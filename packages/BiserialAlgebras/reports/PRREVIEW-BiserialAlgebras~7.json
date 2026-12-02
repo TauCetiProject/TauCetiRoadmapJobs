@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BiserialAlgebras~7",
+  "head": "564491807ed2b79c93b51d344007ce6dd6ae216c",
+  "pr": 3435,
+  "folder": "RepresentationTheory/BiserialAlgebras",
+  "date": "2026-12-02",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 605a7d6. Checked: the previous small correction (scope sentence of Layer 10 item 3) and format note (module docstring on the dihedral group-algebra presentation), both repaired; the new sentence against ES20 Propositions 5.2, 6.2 and Examples 8.2-8.4 with dimensions recomputed for Lambda(2,1,b), Gamma(1,1,1), Omega(1,1,1); the four Mathlib carriers named in the docstring opened at the pin; no sampled section is changed by the diff; all automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with nine sorry warnings only; title and description agree with the head; nothing changed outside the folder.",
+  "text": "9d21bcff70558b20"
+ }
+}
