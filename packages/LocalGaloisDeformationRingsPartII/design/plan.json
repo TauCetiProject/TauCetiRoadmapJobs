@@ -3053,7 +3053,7 @@
       "slug": "kummer-restriction-invariants",
       "supplier": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
       "section": "§R07.4.24",
-      "needs": "for a finite-dimensional continuous `𝔽`-representation `W` of `G_K` that becomes upper triangular over an unramified extension `K′/K` of degree prime to `p` with `H⁰(G_{K′}, (W|_{G_{K′}})^ss ⊗ ω^{−1}) = 0`, the restriction `H⁰(G_K, W) → H⁰(G_{K∞}, W)` is bijective (BHHMS23, Lemma 3.2.8 and its source LLHLM23, Lemma 7.2.10(3))."
+      "needs": "for a finite-dimensional continuous `𝔽`-representation `W` of `G_K` that becomes upper triangular over an unramified extension `K′/K` of degree prime to `p` with `H⁰(G_{K′}, (W|_{G_{K′}})^ss ⊗ ω^{−1}) = 0`, the restriction `H⁰(G_K, W) → H⁰(G_{K∞}, W)` is bijective (LLHLM23, Lemma 7.2.10(1), p. 107; its `Hom` form is Lemma 7.2.10(3) there and BHHMS23, Lemma 3.2.8, pp. 23–24)."
     },
     {
       "slug": "descent-kisin-modules",
@@ -3070,8 +3070,8 @@
     {
       "slug": "deligne-lusztig-reduction",
       "supplier": "ModpRepresentationsOfGL2OverLocalFields",
-      "section": "MP.3, translation-map",
-      "needs": "for `ν ∈ η + Λ_R` and `μ − sw^{−1}ν − η` 1-deep, the Jordan–Hölder constituents of the reduction of the Deligne–Lusztig representation `R_{sw^{−1}}(μ − sw^{−1}ν)` of `GL₂(𝔽_q)` are the weights `F(t_{μ−η}(sw^{−1}(ω − ν̄)))` for `ω ∈ Σ`, each with multiplicity one, in MP.3's translation coordinates (BHHMS23, Proposition 2.4.3, p. 16)."
+      "section": "§3.2",
+      "needs": "for `ν ∈ η + Λ_R` and `μ − sw^{−1}ν − η` 1-deep, the Jordan–Hölder constituents of the reduction of the Deligne–Lusztig representation `R_{sw^{−1}}(μ − sw^{−1}ν)` of `GL₂(𝔽_q)` are the weights `F(t_{μ−η}(sw^{−1}(ω − ν̄)))` for `ω ∈ Σ`, each with multiplicity one, in the translation coordinates of §3.2 (BHHMS23, Proposition 2.4.3, p. 16)."
     },
     {
       "slug": "regular-local-factorial",
