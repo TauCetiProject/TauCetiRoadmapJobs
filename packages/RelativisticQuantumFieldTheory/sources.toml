@@ -461,6 +461,21 @@ accessed = "2026-11-08"
 cited_for = ["Layer 9"]
 
 [[source]]
+id = "os73"
+authors = "Konrad Osterwalder, Robert Schrader"
+title = "Axioms for Euclidean Green's functions"
+year = 1973
+venue = "Communications in Mathematical Physics 31 (1973), 83–112"
+locator_scheme = "section"
+locator = "§2, pp. 86–87 (test spaces); §3, p. 88 (axiom E2)"
+url = "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-31/issue-2/Axioms-for-Euclidean-Greens-functions/cmp/1103858969.pdf"
+licence_class = "none"
+status = "uncertified"
+version_note = "Published version; locators use printed journal pages."
+note = "Registered by published locators. Direct retrieval from Project Euclid on 2026-12-04 returned an HTML block page rather than the PDF; no successful source-file fetch or hash is asserted."
+cited_for = ["Layer 7", "§7.1: zero-diagonal and ordered positive-time test spaces; reflection positivity E2"]
+
+[[source]]
 id = "os75"
 authors = "Konrad Osterwalder, Robert Schrader"
 title = "Axioms for Euclidean Green's functions II"
