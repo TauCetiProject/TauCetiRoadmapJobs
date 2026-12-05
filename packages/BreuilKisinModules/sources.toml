@@ -17,7 +17,7 @@ status = "certified"
 accessed = "2026-12-05"
 version_note = "author's fourth draft (20 pp., the author's page), including the case p = 2 (§4); published in Math. Ann. 346 (2010), 117–138; theorem numbers of this version are cited (Theorem 2.1.1, Lemma 2.2.1, Definition 2.2.3, Theorem 2.3.1, Lemmas 3.1.1–3.1.2, Proposition 3.1.3, Lemma 3.2.2, Example 4.2.1, Theorem 4.2.2), no page numbers; the published numbering is unchecked"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25330#issuecomment-7432691759"
-cited_for = ["1.2", "1.3", "4.4", "5.1", "5.3", "5.4", "6.1"]
+cited_for = ["Conventions", "1.2", "1.3", "3.3", "4.4", "5.1", "5.3", "5.4", "6.1"]
 
 [[source]]
 id = "Liu2018"
@@ -35,7 +35,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
 version_note = "arXiv v1; published in J. reine angew. Math. 740 (2018), 1–24; numbering of the published version unchecked"
-cited_for = ["3.2", "3.3", "6.1", "6.2", "6.3"]
+cited_for = ["3.1", "3.2", "3.3", "6.1", "6.2", "6.3", "Scope and ownership"]
 
 [[source]]
 id = "Gao2023"
@@ -45,7 +45,7 @@ year = 2019
 venue = "J. Eur. Math. Soc. 25(2023), no.10,3979-4032"
 arxiv = "1905.08555v6"
 locator_scheme = "theorem"
-locator = "Theorem 7.1.7"
+locator = "Definition 1.1.15"
 url = "https://arxiv.org/abs/1905.08555v6"
 fetched_from = "https://arxiv.org/pdf/1905.08555v6"
 fetched_at = "2026-12-04T15:13:27Z"
@@ -54,7 +54,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
 version_note = "arXiv v6 (2025); covariant functors with HT(χ) = −1 (§1.4.6)"
-cited_for = ["1.1", "1.2", "1.4", "5.4", "6.3", "Scope and ownership"]
+cited_for = ["Conventions", "1.1", "1.2", "1.4", "5.4", "6.3", "Scope and ownership"]
 
 [[source]]
 id = "CaisLiu2016"
@@ -81,7 +81,7 @@ title = "Prismatic $F$-crystals and crystalline Galois representations"
 year = 2021
 arxiv = "2106.14735v2"
 locator_scheme = "theorem"
-locator = "Theorem 7.9"
+locator = "Theorem 7.2"
 url = "https://arxiv.org/abs/2106.14735v2"
 fetched_from = "https://arxiv.org/pdf/2106.14735v2"
 fetched_at = "2026-12-04T15:13:45Z"
@@ -108,7 +108,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-04"
 version_note = "arXiv v3; published in J. Eur. Math. Soc. 28 (2026), 2581–2636; numbering of the published version unchecked"
-cited_for = ["3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "5.1", "5.2", "5.3", "5.4", "5.5", "7.1", "7.2", "7.3"]
+cited_for = ["Conventions", "3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "5.1", "5.2", "5.3", "5.4", "5.5", "7.1", "7.2", "7.3"]
 
 [[source]]
 id = "LiuMoon2020"
@@ -175,11 +175,11 @@ year = 2007
 venue = "Annales Scientifiques de l’École Normale Supérieure 40"
 doi = "10.1016/j.ansens.2007.05.002"
 locator_scheme = "theorem"
-locator = "Theorem 3.2.2"
+locator = "Lemma 7.1.2"
 url = "https://doi.org/10.1016/j.ansens.2007.05.002"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text"
+version_note = "paywalled; cited by its locator without the text, through Liu2010 (Remark 2.2.2 for Lemma 7.1.2; §3.1 for Lemmas 7.1.3 and 7.3.1)"
 cited_for = ["4.4", "5.3"]
 
 [[source]]
