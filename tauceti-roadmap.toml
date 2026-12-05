@@ -199,6 +199,16 @@ pre_passes = 1
 pre_agent = "claude"
 pre_model = "claude-opus-5-5"
 
+[reports]
+# Roadmap reports (OPERATORS.md, "Roadmap reports"): `board sync` searches the commits of the library's main,
+# where pull requests merged on GitHub and on Forgejo land with their descriptions, for a
+# `tauceti-roadmap-report:v1` marker, and files a REPORT job for each report the board does not have yet. The
+# report lane triages it; a person corrects the roadmap and closes the job.
+enabled = true
+# The library's collecting issues carry this label (on GitHub: TauCetiProject/TauCeti#51017). A worker whose
+# round opened no pull request comments its report there; such a job says it is unreviewed.
+collecting_label = "roadmap-reports"
+
 [agents]
 # Default agent for every lane: "codex" or "claude". Operators override per run with --agent.
 default = "codex"
