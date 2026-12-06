@@ -4,17 +4,17 @@
 
 ## Scope and ownership
 
-This is Part II of `LocalGaloisDeformationRings`. That roadmap stops at general framed lifting rings, Hodge and inertial types, fixed-type potentially semistable quotients, their dimension and generic regularity, bounded-height lattice functors, and the explicit rank-three (`GL₃`) charts of its §§6.9–6.33. This Part owns the explicit rank-two tame theory of BHHMS23 §§2.3–4.3: characteristic-zero tame types `τ(s,μ+η)` with their orientation and Jordan–Hölder labels, rank-two eigenbasis and gauge coordinates, the monodromy derivation and its finite jets on rank-two Kisin modules with tame descent, monomial residual representations and descent along the Kummer tower, the admissible types and residual Kisin modules for a normalized generic `ρ̄`, the polynomial charts and their effective comparison with the actual deformation rings, the single-type and multiple-type presentations, and the exact small-weight ideals and the membership of `p`.
+This is Part II of `LocalGaloisDeformationRings`. That roadmap stops at general framed lifting rings, Hodge and inertial types, fixed-type potentially semistable quotients, their dimension and generic regularity, bounded-height lattice functors, and the explicit rank-three (`GL₃`) charts of its §§6.9–6.33. This Part owns the explicit rank-two tame theory of BHHMS23 §§2.3–4.3: characteristic-zero tame types `τ(s,μ+η)` with their orientation and Jordan–Hölder labels, rank-two eigenbasis and gauge coordinates, the monodromy derivation and its finite jets on rank-two Kisin modules with tame descent, monomial residual representations, the identification of tame quotients along the Kummer tower and descent along it, the admissible types and residual Kisin modules for a normalized generic `ρ̄`, the polynomial charts and their effective comparison with the actual deformation rings, the single-type and multiple-type presentations, and the exact small-weight ideals and the membership of `p`.
 
 The two Hodge profiles `(3,0)` and `(2,1)` are not the potentially Barsotti–Tate profile `(1,0)`: every statement here includes the profile `(3,0)` and its determinant twist `(2,1)`, embedding by embedding.
 
 The following are imported and are not targets here.
 
-- The framed lifting functor of a profinite group, its representing pair `(R□, ρ□)` and the reduced `𝒪`-torsion-free potentially semistable and potentially crystalline quotients `DeformationSupport.pstRing` and `DeformationSupport.crystallineRing`: `PadicLocalLanglandsForGL2Qp`, §0.4. Their specialization to `G_K` and the fixed-type rings `R^{λ,τ}_ρ̄`: `LocalGaloisDeformationRings`, §§1.1, 3.1, 3.4; equidimensionality and generic regularity: §§3.9–3.10.
-- Fundamental characters `ω_f` of every niveau and Teichmüller lifts: `PadicLocalLanglandsForGL2Qp`, §0.3. Tame inertia and the tame quotient: `LocalFieldsRamification`, Layer 4. The local Artin map and its normalization: `ClassFieldTheory`, Layer 7.
+- The framed lifting functor of a profinite group, its representing pair `(R□, ρ□)` and the reduced `𝒪`-torsion-free potentially semistable and potentially crystalline quotients: `PadicLocalLanglandsForGL2Qp`, §0.4. Their specialization to `G_K` and the fixed-type rings `R^{λ,τ}_ρ̄`: `LocalGaloisDeformationRings`, §§1.1, 3.1, 3.4; equidimensionality and generic regularity: §§3.9–3.10.
+- Fundamental characters `ω_f` of every niveau and Teichmüller lifts: `PadicLocalLanglandsForGL2Qp`, §0.3. Tame inertia and the tame quotient: `LocalFieldsRamification`, Layer 4; unramified extensions, Eisenstein generators of totally ramified extensions and the maximal tamely ramified extension: Tau Ceti, as listed below. The local Artin map and its normalization: `ClassFieldTheory`, Layer 7.
 - Henniart's types `σ(τ)` and the lattice-independent semisimplified reduction `σ̄(τ)`: `PadicLocalLanglandsForGL2Qp`, §4.4.
-- Breuil–Kisin coefficient rings, the open-disc ring, `λ` and `N_∇`: `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.4.1; Kisin modules of finite height and with coefficients: §§R07.4.2, R07.4.36; étale `φ`-modules with finite coefficients and their `G_{K∞}`-realization: §R07.4.39; the `(φ,N_∇)` comparison: §R07.4.6. Kisin modules with tame descent data over `𝔖_{L′,R}`, their étale descent and contravariant realization `T*_dd`, and the eigenbasis transformation law: `LocalGaloisDeformationRings`, §6.9. Bounded-height lattice functors: `LocalGaloisDeformationRings`, §§1.2 and 1.8.
-- Regular Serre weights `F(λ)`, alcove depth, the translation map `t_λ`, the set `Σ`, the mod-`p` tame parameter `τ(s,μ)` and the tame weight set `W(ρ̄)`: `ModpRepresentationsOfGL2OverLocalFields`, MP.3. The adjoint tensor decomposition and the `2^f` characteristic-zero constituents of a projective lift: MP.5, *projective-adjoint*.
+- Breuil–Kisin coefficient rings, the open-disc ring, `λ` and `N_∇`: `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.4.1; Kisin modules of finite height and with coefficients: §§R07.4.2, R07.4.36; the field-of-norms identification of `G_{K∞}` and Fontaine's covariant functor: §R07.4.5; étale `φ`-modules with finite coefficients and their covariant `G_{K∞}`-realization: §R07.4.39; the `(φ,N_∇)` comparison: §R07.4.6. Kisin modules with tame descent data over `𝔖_{L′,R}`, their étale descent and contravariant realization `T*_dd`, and the eigenbasis transformation law: `LocalGaloisDeformationRings`, §6.9. Bounded-height lattice functors: `LocalGaloisDeformationRings`, §§1.2 and 1.8.
+- Regular Serre weights `F(λ)`, alcove depth, the translation map `t_λ`, the set `Σ`, the mod-`p` tame parameter `τ(s,μ)` and the tame weight set `W(ρ̄)`: `ModpRepresentationsOfGL2OverLocalFields`, §§3.1, 3.2 and 3.4. The adjoint tensor decomposition and the `2^f` characteristic-zero constituents of a projective lift: §§5.4–5.5.
 - Complete-local coproducts `A ⊗̂_𝒪 B`: `DeformationAndDerivedPatchingAlgebra`, §1.12; relative cotangent spaces and power-series presentations: §1.9; towers and cofinal completions: §§1.8, 1.14; flat completion of finite modules: §1.13; pointed tensor domains and component products: §4.6; detection of reduced `𝒪`-flat quotients by valued points: §4.7; square-free monomial components: §6.8.
 - Weierstrass preparation and division (`PowerSeries.exists_isWeierstrassFactorization`, `PowerSeries.isWeierstrassDivision_weierstrassDiv_weierstrassMod`), multivariate power series and regular local rings: Mathlib.
 
@@ -26,8 +26,8 @@ The unrestricted framed rings in every dimension (complete intersection, compone
 - Fix an embedding `σ₀ : k → 𝔽` and put `σ_j = σ₀ ∘ Frob_p^j`, indices modulo `f`. Coefficient rings decompose along `σ_{−j}`, so that Frobenius moves the `j`-th summand to the `(j+1)`-st.
 - The cyclotomic character `ε` has Hodge–Tate weight `+1`; `ω` is its reduction. Labelled Hodge–Tate weights `λ = (λ_j)_j` with `λ_j ∈ {(3,0),(2,1)}` are written `{30,21}^f` when only the label matters. All deformations are framed, continuous and with unrestricted determinant.
 - The fundamental character `ω_{f′}` of niveau `f′` is `PadicLocalLanglandsForGL2Qp` §0.3's Kummer character of a `(p^{f′}−1)`-st root of a uniformiser, followed by `σ₀`. Composed with the local Artin map normalized to send a uniformiser to **geometric** Frobenius, it restricts on `𝒪_K^×` to reduction; with `ClassFieldTheory` Layer 7's arithmetic normalization, it restricts to the inverse of reduction. The unramified character `nr(α)` sends **arithmetic** Frobenius to `α`. Both statements are used and they are consistent.
-- The Kummer tower is `K∞ = ⋃_n K(p_n)` with `p₀ = −p` and `p_n^p = p_{n−1}`. For `r` the order of `s_τ` below, `K′/K` is unramified of degree `r`, `f′ = rf`, `e′ = p^{f′} − 1` and `L′ = K′((−p)^{1/e′})`. The Kisin variable `u′` satisfies `v = (u′)^{e′}` and `E(u′) = v + p`. The realization of Kisin and étale `φ`-modules is the contravariant `V*_K` (written `T*_dd` with descent data).
-- `η = (1,0)`. `W = S₂ = {1, w}`. `t^ν` is the translation by `ν ∈ ℤ²`. A lowest-alcove weight `μ` is `N`-deep when `N < μ_{j,1} − μ_{j,2} + 1 < p − N` for every `j`; this is MP.3's depth. At `N = 12` the inequalities force `p ≥ 29`.
+- The Kummer tower is `K∞ = ⋃_n K(p_n)` with `p₀ = −p` and `p_n^p = p_{n−1}`. For `r` the order of `s_τ` below, `K′/K` is unramified of degree `r`, `f′ = rf`, `e′ = p^{f′} − 1` and `L′ = K′((−p)^{1/e′})`. The Kisin variable `u′` satisfies `v = (u′)^{e′}` and `E(u′) = v + p`. The realization of étale `φ`-modules is the contravariant `V*_K` of 3.3, and that of Kisin modules with descent data is `LocalGaloisDeformationRings` §6.9's contravariant `T*_dd`.
+- `η = (1,0)`. `W = S₂ = {1, w}`. `t^ν` is the translation by `ν ∈ ℤ²`. A lowest-alcove weight `μ` is `N`-deep when `N < μ_{j,1} − μ_{j,2} + 1 < p − N` for every `j`; this is the depth of `ModpRepresentationsOfGL2OverLocalFields` §3.1. At `N = 12` the inequalities force `p ≥ 29`.
 - From Layer 4 on, fix **normalized data**: `ρ̄` is semisimple, `ρ̄|_{I_K} ≅ τ(s,μ)` with `s_j = 1` for every `j` except `s₀ = w` exactly when `ρ̄` is irreducible, and `μ_j = (r_j + 2, 1)` with `N < r_j + 1 < p − N` for all `j` and `N ≥ 12`. A central twist by a power of `ω_f` puts every 12-deep presentation in this form; a 13-generic semisimple `ρ̄` admits such a presentation (BHHMS23, §4.1, pp. 24–25). The normalized presentation is part of the data; no statement turns an arbitrary 12-generic presentation into normalized 12-deep data.
 - A Kisin matrix table with index `j` describes the Frobenius matrix at embedding `f − 1 − j`; its Hodge label is `λ_{f−1−j}`. The star operation `(s t^μ)^*_j = t^{μ_{f−1−j}} s_{f−1−j}^{−1}` reverses both products and indices (BHHMS23, end of §2.1, p. 13).
 - The admissible shapes are `U₁ = t^(2,1)`, `U₂ = w t^(2,1)` and `U₃ = t^(1,2)`; `Adm∨ = {U₁,U₂,U₃}^f`, and `i(w̃)_j ∈ {1,2,3}` records the shape `w̃_j`.
@@ -36,53 +36,53 @@ The unrestricted framed rings in every dimension (complete intersection, compone
 
 ## Exact supplier contracts
 
-### From Mathlib (pinned at `6b7abb3`)
+### From Mathlib
 
 - `MvPowerSeries`, `MvPowerSeries.C`, `MvPowerSeries.X` (`Mathlib/RingTheory/MvPowerSeries/Basic.lean`): the ambient chart rings `𝒪⟦x₁,…,x_n⟧`; no further completed carrier is introduced. Note that the pin has no theorem that these rings are factorial in more than one variable.
 - `PowerSeries.exists_isWeierstrassFactorization` and `PowerSeries.isWeierstrassDivision_weierstrassDiv_weierstrassMod` (`Mathlib/RingTheory/PowerSeries/WeierstrassPreparation.lean`): Weierstrass preparation and division over a complete local coefficient ring, for a series whose reduction is nonzero.
 - `IsDiscreteValuationRing`, `IsAdicComplete`, `IsLocalRing.maximalIdeal`, `IsLocalRing.notMem_maximalIdeal`, `IsRegularLocalRing` (`Mathlib/RingTheory/RegularLocalRing/Defs.lean`), `Ideal.span`, `Ideal.span_le`, `Ideal.minimalPrimes`, `Matrix.det_fin_two`, `Matrix.adjugate`, `Polynomial.derivative`, `Field.absoluteGaloisGroup`, `modularCyclotomicCharacter`, `LaurentSeries`.
 
-### From Tau Ceti (pinned at `a91d3aa`)
+### From Tau Ceti
 
 - `TauCeti.inertiaTameCharacter` and `TauCeti.quotientWildInertiaSubgroupEquiv` (`TauCeti/NumberTheory/LocalField/Tame/Character.lean`): the tame character of inertia and the identification of the tame inertia quotient, implementing `LocalFieldsRamification` Layer 4.
+- `TauCeti.isTotallyRamified_iff_exists_eisenstein_generator` (`TauCeti/NumberTheory/LocalField/Eisenstein/TotallyRamified.lean`): a finite extension of nonarchimedean local fields is totally ramified exactly when it is generated by a root of an Eisenstein polynomial. `TauCeti.unramifiedExtension` (`TauCeti/NumberTheory/LocalField/Unramified/Existence.lean`): the unramified extension of each degree. `TauCeti.maximalTameExtension` and `TauCeti.wildInertiaSubgroup` (`TauCeti/NumberTheory/LocalField/WildInertia.lean`): the maximal tamely ramified extension `K^t` and wild inertia `P_K`, the subgroup of `G_K` fixing it. Used in 3.4 for the Kummer tower and in 3.7 for the triangularizing extension.
 
 ### From TauCetiRoadmap.LocalFieldsRamification and TauCetiRoadmap.ClassFieldTheory
 
-- `LocalFieldsRamification`, Layer 4: the tame quotient `G_K/P_K`, its generators and the action of an arithmetic Frobenius lift by the `q`-power map. Used in 0.1, 3.1, 3.4, 3.6, 3.7 and 3.9.
-- What LocalFieldsRamification must provide (gap:kummer-tower-tame-quotient): for finite `K/ℚ_p` and the Kummer tower `K∞` of a compatible system of `p`-power roots of a uniformiser, the composite `G_{K∞} → G_K → G_K/P_K` is surjective with kernel `G_{K∞} ∩ P_K`, so that restriction identifies the tame quotients and preserves a chosen Frobenius lift.
+- `LocalFieldsRamification`, Layer 4: inertia `I_K`, wild inertia `P_K`, the maximal tamely ramified extension `K^t`, the tame quotient `G_K/P_K`, its generators and the action of an arithmetic Frobenius lift by the `q`-power map. Used in 0.1, 3.1, 3.4, 3.6, 3.7 and 3.9.
 - `ClassFieldTheory`, Layer 7: the absolute local Artin map with its arithmetic normalization. Used only to translate the normalization of `ω_f` and of `nr(α)`.
 
 ### From TauCetiRoadmap.PadicLocalLanglandsForGL2Qp
 
-- §0.3: `fundamentalCharacter` at every niveau, its independence of the uniformiser, Teichmüller lifts, norm compatibility and Frobenius conjugation by the `q`-power map. Used in 0.1 and 3.5.
+- §0.3: the fundamental characters at every niveau, their independence of the uniformiser, Teichmüller lifts, norm compatibility and Frobenius conjugation by the `q`-power map. Used in 0.1, 3.5 and 3.7.
 - What PadicLocalLanglandsForGL2Qp must provide (gap:fundamental-character-artin): for finite `K/ℚ_p` with residue field `𝔽_q` and the arithmetically normalized Artin map of ClassFieldTheory Layer 7, the niveau-`f` fundamental character satisfies `ω_f(Art_K(u)) = σ₀(ū)^{−1}` for every `u ∈ 𝒪_K^×`, equivalently `σ₀(ū)` for the geometric normalization.
-- §0.4: `DeformationSupport.framed`, the representing pair `(R□, ρ□)` under Mazur's `Φ_p` condition, and the reduced `𝒪`-torsion-free quotients `DeformationSupport.crystallineRing` of bounded labelled Hodge type and finite-image inertial type, with their criterion on all finite local `E`-algebras. Used in 5.1, 5.7, 6.1 and 7.2.
-- §4.4: Henniart's types `σ(τ)` (`HenniartType.sigma`), their twists and the semisimplified reduction `σ̄(τ)` (`HenniartType.reductionSS`), stated there for `GL₂(ℤ_p)` and, in the supercuspidal case, for every nonarchimedean `F`.
+- §0.4: the framed lifting functor of a profinite group, its representing pair `(R□, ρ□)` under Mazur's `Φ_p` condition, and the reduced `𝒪`-torsion-free potentially crystalline quotients of bounded labelled Hodge type and finite-image inertial type, with their criterion on all finite local `E`-algebras. Used in 5.1, 5.7, 6.1 and 7.2.
+- §4.4: Henniart's types `σ(τ)`, their twists and the semisimplified reduction `σ̄(τ)`, stated there for `GL₂(ℤ_p)` and, in the supercuspidal case, for every nonarchimedean `F`.
 - What PadicLocalLanglandsForGL2Qp must provide (gap:tame-types-unramified): for `K/ℚ_p` unramified of degree `f` and a tame inertial type `τ ≅ τ(s,μ+η)` with `μ` 1-deep, the type `σ(τ)` of `GL₂(𝒪_K)` with its occurrence property, its identification with the inflation of the Deligne–Lusztig representation `R_s(μ)` of `GL₂(𝔽_q)` in the normalization of BHHMS23 §2.2 (pp. 13–14), the twist rule `σ(τ ⊗ χ) ≅ σ(τ) ⊗ (χ ∘ det)` and a lattice-independent semisimplified reduction `σ̄(τ)`.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-- §R07.4.1: `𝔖`, `𝒪_ℰ`, the open-disc ring `𝒪` (`kisinOpenDiscBounded`), `λ = ∏_{n≥0} φ^n(E(u)/E(0))` and `N_∇ = −uλ d/du`, with the identity `λ = (E/E(0)) φ(λ)`. §R07.4.2: `KisinModule` of finite `E`-height. §R07.4.36: `KisinModuleCoeff`. §R07.4.39: étale `φ`-modules with finite coefficients and the equivalence with `G_{K∞}`-representations. §R07.4.6: `(φ,N_∇)`-modules over the open disc for scalar coefficients, with `N_∇φ = (p/E(0)) E(u) φ N_∇`.
+- §R07.4.1: `𝔖`, `𝒪_ℰ`, the open-disc ring `𝒪` (`kisinOpenDiscBounded`), `λ = ∏_{n≥0} φ^n(E(u)/E(0))` and `N_∇ = −uλ d/du`, with the identity `λ = (E/E(0)) φ(λ)`. §R07.4.2: `KisinModule` of finite `E`-height. §R07.4.36: `KisinModuleCoeff`. §R07.4.5: the field-of-norms identification of `G_{K∞}` with the absolute Galois group of `k((u)) = 𝒪_ℰ/p` and Fontaine's covariant functor `T(M) = (𝒪̂_{ℰ^ur} ⊗_{𝒪_ℰ} M)^{φ=1}`. §R07.4.39: étale `φ`-modules with finite coefficients and the covariant equivalence `T_A` with `G_{K∞}`-representations, from which 3.3 builds the contravariant `V*_K`. §R07.4.6: `(φ,N_∇)`-modules over the open disc for scalar coefficients, with `N_∇φ = (p/E(0)) E(u) φ N_∇`.
 - What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:relative-monodromy-criterion): for a `p`-adically complete `𝒪`-flat `𝒪`-algebra `R` topologically of finite type and a Kisin module of height `≤ h` over `𝔖_{L′,R}` with tame descent data, the relative open-disc ring `𝒪^rig_R = lim_n R⟦u′, (u′)^n/p⟧[1/p]` with its Frobenius, base change along continuous maps of such `R`, and the theorem that the monodromy derivation of 2.1 preserves `𝔐^rig` exactly when every specialization of `V*(𝔐[1/p])` at a finite `E`-algebra point extends to a potentially crystalline `G_K`-representation of the descent type with weights in `[0,h]`, compatibly with the potentially crystalline quotient of `LocalGaloisDeformationRings` §3.5.
 - §R07.4.24: restriction to `G_{K∞}` is fully faithful on finite flat representations.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:kummer-restriction-invariants): for a finite-dimensional continuous `𝔽`-representation `W` of `G_K` that becomes upper triangular over an unramified extension `K′/K` of degree prime to `p` with `H⁰(G_{K′}, (W|_{G_{K′}})^ss ⊗ ω^{−1}) = 0`, the restriction `H⁰(G_K, W) → H⁰(G_{K∞}, W)` is bijective (BHHMS23, Lemma 3.2.8 and its source LLHLM23, Lemma 7.2.10(3)).
+- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:kummer-restriction-invariants): for a finite-dimensional continuous `𝔽`-representation `W` of `G_K` that becomes upper triangular over an unramified extension `K′/K` of degree prime to `p` with `H⁰(G_{K′}, (W|_{G_{K′}})^ss ⊗ ω^{−1}) = 0`, the restriction `H⁰(G_K, W) → H⁰(G_{K∞}, W)` is bijective (LLHLM23, Lemma 7.2.10(1), p. 107; its `Hom` form is Lemma 7.2.10(3) there and BHHMS23, Lemma 3.2.8, pp. 23–24).
 
 ### From TauCetiRoadmap.LocalGaloisDeformationRings
 
-- §1.1: the local framed deformation ring `R□_ρ̄` of `G_K`. §1.2: `heightLatticeFunctor` and the coordinate height condition `XY = E^h I` on a free lattice; §1.8: its projective model and image. §3.1: `HodgeType` and `GaloisType`. §3.4: the potentially crystalline quotients `R^{λ,τ}_ρ̄` (identified with `DeformationSupport.crystallineRing`). §3.5: potentially crystalline loci in families over a complete local base. §3.9: generic dimension `4 + f` for regular rank-two Hodge type, integral relative dimension `4 + f`. §3.10: regularity of the crystalline generic fibre and formal smoothness at its closed points.
-- §6.9: coefficient Kisin modules with tame descent data over `𝔖_{L′,R} = (W(k′) ⊗ R)⟦u′⟧` for `K′/K` unramified of degree at most three, their étale descent over the completed carrier `𝒪_{ℰ,K,R}`, the realization `T*_dd` and the twisted-conjugation law for a change of eigenbasis, stated there with the `GL₃` chart API.
-- What LocalGaloisDeformationRings must provide (gap:rank-two-descent-kisin-modules): the §6.9 construction in rank two for `K′/K` of degree `r ∈ {1,2}` and every height `h`, over every complete Noetherian local `𝒪`-algebra `R` with residue field `𝔽`: the category `Y^{[0,h],τ}(R)` of rank-two Kisin modules with descent of type `τ`, eigenbases, `T*_dd`, coefficient base change and the eigenbasis transformation law, together with the Hodge-bound subfunctor `Y^{≤λ,τ}` and its minor criterion on `𝒪`-flat `p`-complete `R` (the `i × i` minors of the Frobenius matrix are divisible by `(v+p)` to the sum of the `i` smallest entries of `λ_j`).
+- §1.1: the local framed deformation ring `R□_ρ̄` of `G_K`. §1.2: the functor of bounded-height lattices and the coordinate height condition `XY = E^h I` on a free lattice; §1.8: its projective model and image. §3.1: `p`-adic Hodge types and Galois types. §3.4: the potentially crystalline quotients `R^{λ,τ}_ρ̄` (identified with the potentially crystalline quotients of `PadicLocalLanglandsForGL2Qp` §0.4 for `G_K`). §3.5: potentially crystalline loci in families over a complete local base. §3.9: generic dimension `4 + f` for regular rank-two Hodge type, integral relative dimension `4 + f`. §3.10: regularity of the crystalline generic fibre and formal smoothness at its closed points.
+- §6.9: coefficient Kisin modules with tame descent data over `𝔖_{L′,R} = (W(k′) ⊗ R)⟦u′⟧` for `K′/K` unramified of degree at most three, their étale descent over the completed carrier `𝒪_{ℰ,K,R}`, the contravariant realization `T*_dd` and the twisted-conjugation law for a change of eigenbasis, stated there with the `GL₃` chart API.
+- What LocalGaloisDeformationRings must provide (gap:descent-kisin-modules): the §6.9 construction in every rank `n` for `K′/K` unramified of degree `r = ord(s_τ)` and every height `h`, over every complete Noetherian local `𝒪`-algebra `R` with residue field `𝔽`: the category `Y^{[0,h],τ}(R)` of rank-`n` Kisin modules with descent of type `τ`, eigenbases, the contravariant realization `T*_dd` of the étale descent (over `R = 𝔽` it is the functor `V*_K` of 3.3 applied to the étale `φ`-module over `k((v)) ⊗ 𝔽`), coefficient base change and the eigenbasis transformation law, together with the Hodge-bound subfunctor `Y^{≤λ,τ}` and its minor criterion on `𝒪`-flat `p`-complete `R` (for `1 ≤ i ≤ n` the `i × i` minors of the Frobenius matrix are divisible by `(v+p)` to the sum of the `i` smallest entries of `λ_j`).
 - §8.10 constructs a crystalline lift in a Serre weight for reducible rank-two residual representations over `ℚ_p`.
 - What LocalGaloisDeformationRings must provide (gap:ghls-existence): GHLS17 Theorem D (Theorem 3.1.5): for `K/ℚ_p` unramified, `p ∤ n` and `r̄ : G_K → GL_n(𝔽̄_p)` with a crystalline lift of some extended Fontaine–Laffaille weight `F`, if `F` is a Jordan–Hölder factor of `σ(λ,τ)` then `r̄` has a potentially crystalline lift of type `(λ,τ)`; together with the crystalline extended-Fontaine–Laffaille lift of `ρ̄` in every 3-deep weight of `W(ρ̄)` for semisimple rank-two `ρ̄`, and the dictionary translating GHLS17's `HT(ε) = −1`, dual Galois representations and highest weights to `HT(ε) = +1`, so that the criterion becomes BHHMS23 equation (26), p. 32.
 
 ### From TauCetiRoadmap.ModpRepresentationsOfGL2OverLocalFields
 
-- MP.3, *weight-coordinates*: regular weights, depth and the central twist. MP.3, *translation-map*: `t_λ(ω)`, the domain `Λ_W^λ`, `Σ` and adjacency. MP.3, *tame-weight-set*: the mod-`p` tame parameter `τ(s,ν)` and `W(ρ̄) = {F(t_{μ−η}(sω)) : ω ∈ Σ}`. MP.5, *projective-adjoint*: `A_i ⊗ F(λ)` for 2-deep `λ` and the `2^f` pairwise distinct constituents of `P̃_σ[1/p]` for 3-deep `σ`.
-- What ModpRepresentationsOfGL2OverLocalFields must provide (gap:deligne-lusztig-reduction): for `ν ∈ η + Λ_R` and `μ − sw^{−1}ν − η` 1-deep, the Jordan–Hölder constituents of the reduction of the Deligne–Lusztig representation `R_{sw^{−1}}(μ − sw^{−1}ν)` of `GL₂(𝔽_q)` are the weights `F(t_{μ−η}(sw^{−1}(ω − ν̄)))` for `ω ∈ Σ`, each with multiplicity one, in MP.3's translation coordinates (BHHMS23, Proposition 2.4.3, p. 16).
+- §3.1: regular weights, depth and the central twist. §3.2: `t_λ(ω)`, the domain `Λ_W^λ`, `Σ` and adjacency. §3.4: the mod-`p` tame parameter `τ(s,ν)` and `W(ρ̄) = {F(t_{μ−η}(sω)) : ω ∈ Σ}`. §§5.4–5.5: `A_i ⊗ F(λ)` for 2-deep `λ` and the `2^f` pairwise distinct constituents of `P̃_σ[1/p]` for 3-deep `σ`.
+- What ModpRepresentationsOfGL2OverLocalFields must provide (gap:deligne-lusztig-reduction): for `ν ∈ η + Λ_R` and `μ − sw^{−1}ν − η` 1-deep, the Jordan–Hölder constituents of the reduction of the Deligne–Lusztig representation `R_{sw^{−1}}(μ − sw^{−1}ν)` of `GL₂(𝔽_q)` are the weights `F(t_{μ−η}(sw^{−1}(ω − ν̄)))` for `ω ∈ Σ`, each with multiplicity one, in the translation coordinates of §3.2 (BHHMS23, Proposition 2.4.3, p. 16).
 
 ### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra
 
-- §1.8 (truncations and complete towers), §1.9 (`relativeCotangent`, `seriesPresentation_surjective`), §1.12 (`coeffCompletedTensor`, its joint presentation `Λ⟦X⟧/I ⊗̂ Λ⟦Y⟧/J ≅ Λ⟦X,Y⟧/(I,J)`), §1.13 (`flatCompletion_finiteComparison`), §1.14 (`quotientCompletionComparison`), §4.6 (pointed tensor domains; component products under geometric integrality), §4.7 (valued points detect reduced `𝒪`-flat quotients), §6.8 (square-free monomial component comparison).
+- §1.8 (truncations and complete towers), §1.9 (relative cotangent spaces, `seriesPresentation_surjective`), §1.12 (the complete-local tensor product, its joint presentation `Λ⟦X⟧/I ⊗̂ Λ⟦Y⟧/J ≅ Λ⟦X,Y⟧/(I,J)`), §1.13 (`flatCompletion_finiteComparison`), §1.14 (quotients, finite algebras and cofinal completions), §4.6 (pointed tensor domains; component products under geometric integrality), §4.7 (valued points detect reduced `𝒪`-flat quotients), §6.8 (square-free monomial component comparison).
 - What DeformationAndDerivedPatchingAlgebra must provide (gap:regular-local-factorial): the Auslander–Buchsbaum theorem that a regular local ring is a unique factorization domain, in particular `𝒪⟦x₁,…,x_n⟧` for a complete discrete valuation ring `𝒪`.
 - What DeformationAndDerivedPatchingAlgebra must provide (gap:power-invariance): Hamann's theorem that a local ring is power-invariant (`A⟦X⟧ ≅ B⟦X⟧` implies `A ≅ B`; Hamann75, Theorem 4, pp. 155–156), its iteration to finitely many variables, and for complete local `𝔽`-algebras with residue field `𝔽` the coefficient-field correction making the resulting isomorphism `𝔽`-linear.
 
@@ -92,14 +92,14 @@ Layer 0 builds characteristic-zero tame types, their genericity and orientation,
 
 ## Layer 0: Tame types and their weight labels
 
-The integral models need actual characteristic-zero inertial types; their component labels are mod-`p` weights. This layer builds the Teichmüller sum, its orientation and genericity, and the comparison of the type reduction with the weight coordinates of MP.3.
+The integral models need actual characteristic-zero inertial types; their component labels are mod-`p` weights. This layer builds the Teichmüller sum, its orientation and genericity, and the comparison of the type reduction with the weight coordinates of `ModpRepresentationsOfGL2OverLocalFields` §§3.1–3.4.
 
 ### 0.1 Tame inertial types
 
-For `s ∈ S₂^f` and `μ ∈ (ℤ²)^f` put `s_τ = s₀ s_{f−1} ⋯ s₁`, `r = ord(s_τ)`, `f′ = rf` and `e′ = p^{f′} − 1`. Put `α′_j = (s₁^{−1} ⋯ s_j^{−1})(μ_j + η)`, with `α′_{j+kf} = s_τ^{−k} α′_j`, and `a′^(j) = Σ_{i=0}^{f′−1} p^i α′_{−j+i} ∈ ℤ²`. Define the **tame inertial type** `τ(s, μ+η)` as the sum of the Teichmüller lifts `ω̃_{f′}^{a′^(0)_1}` and `ω̃_{f′}^{a′^(0)_2}`, a representation of `I_K` with open kernel; Frobenius permutes the two characters, so the sum extends to `W_K` (BHHMS23, Definition 2.3.1 and equations (11)–(12), p. 14). Its reduction is MP.3's mod-`p` parameter `τ(s, μ+η)`; this is a refinement of that parameter, not a second definition. *Needs:* `PadicLocalLanglandsForGL2Qp` §0.3 (`fundamentalCharacter`, Teichmüller lift); `LocalFieldsRamification` Layer 4; `LocalGaloisDeformationRings` §3.1 (`GaloisType`); MP.3, *tame-weight-set*; gap:fundamental-character-artin.
+For `s ∈ S₂^f` and `μ ∈ (ℤ²)^f` put `s_τ = s₀ s_{f−1} ⋯ s₁`, `r = ord(s_τ)`, `f′ = rf` and `e′ = p^{f′} − 1`. Put `α′_j = (s₁^{−1} ⋯ s_j^{−1})(μ_j + η)`, with `α′_{j+kf} = s_τ^{−k} α′_j`, and `a′^(j) = Σ_{i=0}^{f′−1} p^i α′_{−j+i} ∈ ℤ²`. Define the **tame inertial type** `τ(s, μ+η)` as the sum of the Teichmüller lifts `ω̃_{f′}^{a′^(0)_1}` and `ω̃_{f′}^{a′^(0)_2}`, a representation of `I_K` with open kernel; Frobenius permutes the two characters, so the sum extends to `W_K` (BHHMS23, Definition 2.3.1 and equations (11)–(12), p. 14). Its reduction is the mod-`p` parameter `τ(s, μ+η)` of `ModpRepresentationsOfGL2OverLocalFields` §3.4; this is a refinement of that parameter, not a second definition. *Needs:* `PadicLocalLanglandsForGL2Qp` §0.3 (fundamental characters, Teichmüller lifts); `LocalFieldsRamification` Layer 4; `LocalGaloisDeformationRings` §3.1 (Galois types); `ModpRepresentationsOfGL2OverLocalFields` §3.4; gap:fundamental-character-artin.
 
-- The tame type is a `GaloisType` of rank two: an inertia representation with open kernel extending to the Weil group.
-- Its reduction modulo `ϖ` is isomorphic, as an inertia representation, to MP.3's `τ(s, μ+η)`.
+- The tame type is a Galois type of rank two in the sense of `LocalGaloisDeformationRings` §3.1: an inertia representation with open kernel extending to the Weil group.
+- Its reduction modulo `ϖ` is isomorphic, as an inertia representation, to the parameter `τ(s, μ+η)` of `ModpRepresentationsOfGL2OverLocalFields` §3.4.
 - Adding `(b_j, b_j)` to every `μ_j` twists both characters by the tame character `ω̃_f^{Σ_j b_j p^j}`; the Weyl data `s` are unchanged.
 
 **Checks.**
@@ -110,7 +110,7 @@ For `s ∈ S₂^f` and `μ ∈ (ℤ²)^f` put `s_τ = s₀ s_{f−1} ⋯ s₁`, 
 
 ### 0.2 Generic tame types
 
-A tame type `τ` is **`N`-generic** if `τ ≅ τ(s, λ+η)` for some `s` and some `λ` that is `N`-deep; a **lowest-alcove presentation** is a pair `(s, μ)` with `μ` 0-deep and `τ ≅ τ(s, μ+η)` (BHHMS23, Definition 2.3.3, pp. 14–15). A continuous `ρ̄ : G_K → GL₂(𝔽)` is `N`-generic if `(ρ̄^ss)|_{I_K} ≅ τ(s, μ)` for some `s` and some `μ` with `μ − η` `N`-deep (BHHMS23, Definition 2.3.4, p. 15). The shift by `η` sits in the type input and not in the residual input, so both conditions are depth of the same alcove coordinate. Residual genericity is a condition on semisimplified inertia and does not assert that `ρ̄` is semisimple. *Needs:* 0.1; MP.3, *weight-coordinates*, *tame-weight-set*.
+A tame type `τ` is **`N`-generic** if `τ ≅ τ(s, λ+η)` for some `s` and some `λ` that is `N`-deep; a **lowest-alcove presentation** is a pair `(s, μ)` with `μ` 0-deep and `τ ≅ τ(s, μ+η)` (BHHMS23, Definition 2.3.3, pp. 14–15). A continuous `ρ̄ : G_K → GL₂(𝔽)` is `N`-generic if `(ρ̄^ss)|_{I_K} ≅ τ(s, μ)` for some `s` and some `μ` with `μ − η` `N`-deep (BHHMS23, Definition 2.3.4, p. 15). The shift by `η` sits in the type input and not in the residual input, so both conditions are depth of the same alcove coordinate. Residual genericity is a condition on semisimplified inertia and does not assert that `ρ̄` is semisimple. *Needs:* 0.1; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.4.
 
 - Type genericity is the existence of an `N`-deep presentation, with the `η` shift.
 - Residual genericity is invariant under isomorphism and under semisimplification.
@@ -138,7 +138,7 @@ For a fixed lowest-alcove presentation `(s, μ)` define the **orientation** `s�
 
 ### 0.4 Depth under change of presentation
 
-Prove: if `τ` is `N`-generic with `N ≥ 1`, every lowest-alcove presentation of `τ` is `(N−1)`-deep (BHHMS23, Remark 2.3.5, p. 15, citing LLHL19, Proposition 2.2.16). The same one-unit loss lets a 13-generic semisimple `ρ̄` be put in the normalized 12-deep form of the Conventions (BHHMS23, §4.1, pp. 24–25). Route: two lowest-alcove representatives differ by the Weyl action and a central ambiguity; a chamber crossing changes the root coordinate by at most one at each embedding. *Needs:* 0.2; MP.3, *weight-coordinates*, *translation-map*.
+Prove: if `τ` is `N`-generic with `N ≥ 1`, every lowest-alcove presentation of `τ` is `(N−1)`-deep (LLHL19, Proposition 2.2.15, p. 14; BHHMS23, Remark 2.3.5, p. 15). The same one-unit loss lets a 13-generic semisimple `ρ̄` be put in the normalized 12-deep form of the Conventions (BHHMS23, §4.1, pp. 24–25). Route: two lowest-alcove representatives differ by the Weyl action and a central ambiguity; a chamber crossing changes the root coordinate by at most one at each embedding. *Needs:* 0.2; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.2.
 
 **Checks.**
 
@@ -148,7 +148,7 @@ Prove: if `τ` is `N`-generic with `N ≥ 1`, every lowest-alcove presentation o
 
 ### 0.5 Weights of a tame type
 
-Let `τ = τ(sw^{−1}, μ − sw^{−1}ν)` with `ν ∈ η + Λ_R`, and assume `μ − sw^{−1}ν − η` is 1-deep. Prove `JH(σ̄(τ)) = {F(t_{μ−η}(sw^{−1}(ω − ν̄))) : ω ∈ Σ}`, with `Σ = {0,η}^f` and `t_{μ−η}` the translation map of MP.3 (BHHMS23, Proposition 2.4.3, p. 16; Remark 2.4.5(iv), p. 17). Reduction is semisimplified, so the set is independent of the lattice. Route: identify `σ(τ)` with the inflated Deligne–Lusztig representation (gap:tame-types-unramified), then apply the finite-group reduction formula (gap:deligne-lusztig-reduction); check the `η` shift and the determinant twist before labelling components. *Needs:* 0.1, 0.2; `PadicLocalLanglandsForGL2Qp` §4.4 with gap:tame-types-unramified; MP.3, *translation-map*, *weight-coordinates*, with gap:deligne-lusztig-reduction.
+Let `τ = τ(sw^{−1}, μ − sw^{−1}ν)` with `ν ∈ η + Λ_R`, and assume `μ − sw^{−1}ν − η` is 1-deep. Prove `JH(σ̄(τ)) = {F(t_{μ−η}(sw^{−1}(ω − ν̄))) : ω ∈ Σ}`, with `Σ = {0,η}^f` and `t_{μ−η}` the translation map of `ModpRepresentationsOfGL2OverLocalFields` §3.2 (BHHMS23, Proposition 2.4.3, p. 16; Remark 2.4.5(iv), p. 17). Reduction is semisimplified, so the set is independent of the lattice. Route: identify `σ(τ)` with the inflated Deligne–Lusztig representation (gap:tame-types-unramified), then apply the finite-group reduction formula (gap:deligne-lusztig-reduction); check the `η` shift and the determinant twist before labelling components. *Needs:* 0.1, 0.2; `PadicLocalLanglandsForGL2Qp` §4.4 with gap:tame-types-unramified; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.2 with gap:deligne-lusztig-reduction.
 
 **Checks.**
 
@@ -163,15 +163,15 @@ Let `τ = τ(sw^{−1}, μ − sw^{−1}ν)` with `ν ∈ η + Λ_R`, and assume
 
 ### Dependencies
 
-`PadicLocalLanglandsForGL2Qp` §§0.3, 4.4; `LocalFieldsRamification` Layer 4; `ClassFieldTheory` Layer 7; `LocalGaloisDeformationRings` §3.1; `ModpRepresentationsOfGL2OverLocalFields` MP.3; gaps fundamental-character-artin, tame-types-unramified, deligne-lusztig-reduction.
+`PadicLocalLanglandsForGL2Qp` §§0.3, 4.4; `LocalFieldsRamification` Layer 4; `ClassFieldTheory` Layer 7; `LocalGaloisDeformationRings` §3.1; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.2, 3.4; gaps fundamental-character-artin, tame-types-unramified, deligne-lusztig-reduction.
 
 ## Layer 1: Rank-two Kisin gauge charts
 
-The category of Kisin modules with descent and its coefficient base change are imported (gap:rank-two-descent-kisin-modules). This layer owns the rank-two coordinate descriptions on that category: normalized Frobenius matrices, shapes, gauge bases and their existence.
+The category of Kisin modules with descent and its coefficient base change are imported (gap:descent-kisin-modules). This layer owns the rank-two coordinate descriptions on that category: normalized Frobenius matrices, shapes, gauge bases and their existence.
 
 ### 1.1 Eigenbasis Frobenius matrices
 
-Let `R` be a complete Noetherian local `𝒪`-algebra with residue field `𝔽` and `𝔐 ∈ Y^{[0,h],τ}(R)` of rank two with an eigenbasis `β` for a fixed 1-deep lowest-alcove presentation `(s, μ)`. Decompose `𝔖_{L′,R} = (W(k′) ⊗_{ℤ_p} R)⟦u′⟧` along `σ_{−j′}`, so that `φ` sends `𝔐^(j′)` to `𝔐^(j′+1)`. Define `C^(j′)` by `β^(j′+1) C^(j′) = φ_𝔐(φ*β^(j′))` and the **normalized Frobenius matrix** `A^(j′) = Ad((ṡ′_{or,j′+1})^{−1} (u′)^{−a′^(j′+1)})(C^(j′))`, where `Ad(g)(C) = g C g^{−1}`; the order of the two conjugating factors is part of the definition (BHHMS23, Definition 3.1.1 and Remarks 3.1.2–3.1.3, pp. 18–19). Prove that `A^(j′) ∈ M₂(R⟦v⟧)`, that it is upper triangular modulo `v`, that it depends only on `j′` modulo `f`, and that on `𝒪`-flat `p`-complete `R` the Hodge bound `𝔐 ∈ Y^{≤λ,τ}(R)` holds exactly when the `i × i` minors of `A^(j)` are divisible by `(v+p)` to the sum of the `i` smallest entries of `λ_j` (BHHMS23, p. 19). *Needs:* 0.1, 0.3; `LocalGaloisDeformationRings` §6.9 with gap:rank-two-descent-kisin-modules; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.2, R07.4.36.
+Let `R` be a complete Noetherian local `𝒪`-algebra with residue field `𝔽` and `𝔐 ∈ Y^{[0,h],τ}(R)` of rank two with an eigenbasis `β` for a fixed 1-deep lowest-alcove presentation `(s, μ)`. Decompose `𝔖_{L′,R} = (W(k′) ⊗_{ℤ_p} R)⟦u′⟧` along `σ_{−j′}`, so that `φ` sends `𝔐^(j′)` to `𝔐^(j′+1)`. Define `C^(j′)` by `β^(j′+1) C^(j′) = φ_𝔐(φ*β^(j′))` and the **normalized Frobenius matrix** `A^(j′) = Ad((ṡ′_{or,j′+1})^{−1} (u′)^{−a′^(j′+1)})(C^(j′))`, where `Ad(g)(C) = g C g^{−1}`; the order of the two conjugating factors is part of the definition (BHHMS23, Definition 3.1.1 and Remarks 3.1.2–3.1.3, pp. 18–19). Prove that `A^(j′) ∈ M₂(R⟦v⟧)`, that it is upper triangular modulo `v`, that it depends only on `j′` modulo `f`, and that on `𝒪`-flat `p`-complete `R` the Hodge bound `𝔐 ∈ Y^{≤λ,τ}(R)` holds exactly when the `i × i` minors of `A^(j)` are divisible by `(v+p)` to the sum of the `i` smallest entries of `λ_j` (BHHMS23, p. 19). *Needs:* 0.1, 0.3; `LocalGaloisDeformationRings` §6.9 with gap:descent-kisin-modules; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.2, R07.4.36.
 
 - `C^(j′)` is characterized by the semilinear identity above.
 - `A^(j′)` is obtained from `C^(j′)` by the ordered conjugation.
@@ -186,7 +186,7 @@ Let `R` be a complete Noetherian local `𝒪`-algebra with residue field `𝔽` 
 
 ### 1.2 Shape of a Kisin module
 
-Let `I ⊂ GL₂(𝔽⟦v⟧)` be the Iwahori subgroup of matrices upper triangular modulo `v`. A residual `𝔐 ∈ Y^{[0,h],τ}(𝔽)` has **shape** `w̃ = (w_j t^{ν_j})_j` if `I A^(j) I = I ẇ_j diag(v^{ν_{j,1}}, v^{ν_{j,2}}) I` in `GL₂(𝔽((v)))` for every `j` (BHHMS23, Definition 3.1.4, p. 19). Prove the shape is independent of the eigenbasis for a fixed presentation of `τ`: a change of eigenbasis multiplies `A^(j)` on both sides by elements of `I`. *Needs:* 1.1; `LocalGaloisDeformationRings` §6.9 with gap:rank-two-descent-kisin-modules.
+Let `I ⊂ GL₂(𝔽⟦v⟧)` be the Iwahori subgroup of matrices upper triangular modulo `v`. A residual `𝔐 ∈ Y^{[0,h],τ}(𝔽)` has **shape** `w̃ = (w_j t^{ν_j})_j` if `I A^(j) I = I ẇ_j diag(v^{ν_{j,1}}, v^{ν_{j,2}}) I` in `GL₂(𝔽((v)))` for every `j` (BHHMS23, Definition 3.1.4, p. 19). Prove the shape is independent of the eigenbasis for a fixed presentation of `τ`: a change of eigenbasis multiplies `A^(j)` on both sides by elements of `I`. *Needs:* 1.1; `LocalGaloisDeformationRings` §6.9 with gap:descent-kisin-modules.
 
 - Shape is membership in the stated Iwahori double coset at every embedding.
 - Every eigenbasis gives the same shape when the presentation of `τ` is fixed.
@@ -214,7 +214,7 @@ Fix a residual module `𝔐̄` with residual eigenbasis `β̄` and shape `w̃_j 
 
 ### 1.4 Existence of gauge bases
 
-Prove: if `τ` is `(h+1)`-generic and `𝔐 ∈ Y^{[0,h],τ}(R)` reduces to the fixed residual module, a gauge basis lifting `β̄` exists, and two gauge bases differ by a unique `f`-periodic tuple in `ker(T(R) → T(𝔽))` (BHHMS23, Proposition 3.1.5, p. 19). Route: use the eigenbasis-change formula and the height bound to remove coefficients above the allowed degrees along the `𝔪_R`-adic filtration; the `(h+1)`-generic inequalities make the off-diagonal corrections contracting, and completeness gives the limit; the same estimates on the ratio of two gauge bases kill everything but residual-trivial diagonal scalings. *Needs:* 1.3, 0.2; `LocalGaloisDeformationRings` §6.9 with gap:rank-two-descent-kisin-modules; `DeformationAndDerivedPatchingAlgebra` §1.8.
+Prove: if `τ` is `(h+1)`-generic and `𝔐 ∈ Y^{[0,h],τ}(R)` reduces to the fixed residual module, a gauge basis lifting `β̄` exists, and two gauge bases differ by a unique `f`-periodic tuple in `ker(T(R) → T(𝔽))` (BHHMS23, Proposition 3.1.5, p. 19). Route: use the eigenbasis-change formula and the height bound to remove coefficients above the allowed degrees along the `𝔪_R`-adic filtration; the `(h+1)`-generic inequalities make the off-diagonal corrections contracting, and completeness gives the limit; the same estimates on the ratio of two gauge bases kill everything but residual-trivial diagonal scalings. *Needs:* 1.3, 0.2; `LocalGaloisDeformationRings` §6.9 with gap:descent-kisin-modules; `DeformationAndDerivedPatchingAlgebra` §1.8.
 
 **Checks.**
 
@@ -228,7 +228,7 @@ Prove: if `τ` is `(h+1)`-generic and `𝔐 ∈ Y^{[0,h],τ}(R)` reduces to the 
 
 ### Dependencies
 
-Layer 0; `LocalGaloisDeformationRings` §6.9 with gap:rank-two-descent-kisin-modules; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.2, R07.4.36; `DeformationAndDerivedPatchingAlgebra` §1.8.
+Layer 0; `LocalGaloisDeformationRings` §6.9 with gap:descent-kisin-modules; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.2, R07.4.36; `DeformationAndDerivedPatchingAlgebra` §1.8.
 
 ## Layer 2: Monodromy and its finite jets
 
@@ -301,7 +301,7 @@ For `(s, μ) ∈ S₂^f × (ℤ²)^f` let `d(i)` be the length of the orbit of `
 
 ### 3.2 Alcove presentations are good
 
-Prove: if `μ − η ∈ C₀`, i.e. `0 < μ_{j,1} − μ_{j,2} < p` for all `j`, then `(s, μ)` is good (BHHMS23, Lemma 3.2.3, p. 22). Route: for a two-cycle write the exponent as `c₀ + q c₁`; the digit inequalities give `0 < |c₀ − c₁| < q`, and modulo `q + 1` the exponent is `c₀ − c₁ ≠ 0`. *Needs:* 3.1; MP.3, *weight-coordinates*.
+Prove: if `μ − η ∈ C₀`, i.e. `0 < μ_{j,1} − μ_{j,2} < p` for all `j`, then `(s, μ)` is good (BHHMS23, Lemma 3.2.3, p. 22). Route: for a two-cycle write the exponent as `c₀ + q c₁`; the digit inequalities give `0 < |c₀ − c₁| < q`, and modulo `q + 1` the exponent is `c₀ − c₁ ≠ 0`. *Needs:* 3.1; `ModpRepresentationsOfGL2OverLocalFields` §3.1.
 
 **Checks.**
 
@@ -311,36 +311,42 @@ Prove: if `μ − η ∈ C₀`, i.e. `0 < μ_{j,1} − μ_{j,2} < p` for all `j`
 
 ### 3.3 Monomial étale φ-modules
 
-For a tuple `w̃_j = w_j t^{ν_j}` and `D = (D_j) ∈ T(𝔽)^f`, define the **monomial étale `φ`-module** `𝓜(w̃, D)`: the free rank-two module over `k((v)) ⊗_{𝔽_p} 𝔽` whose semilinear Frobenius on component `j` has matrix `D_j w̃_j` in the standard basis (BHHMS23, Definition 3.2.4, p. 22). It is an object of the étale `φ`-module category of `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39 with coefficients in `𝔽`; invertibility of each monomial matrix makes the linearized Frobenius an isomorphism. Record the star operation of the Conventions on monomial tuples: it is an anti-isomorphism, not an index-preserving homomorphism. *Needs:* `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39; `LocalGaloisDeformationRings` §6.9; Mathlib `Matrix.det_fin_two`.
+For a tuple `w̃_j = w_j t^{ν_j}` and `D = (D_j) ∈ T(𝔽)^f`, define the **monomial étale `φ`-module** `𝓜(w̃, D)`: the free rank-two module over `k((v)) ⊗_{𝔽_p} 𝔽` whose semilinear Frobenius on component `j` has matrix `D_j w̃_j` in the standard basis (BHHMS23, Definition 3.2.4, p. 22, after LLHL19, Definition 3.1.1, p. 16). Here `k((v)) = 𝒪_ℰ/p` for the Kummer tower of `−p`, and `𝓜(w̃, D)` is an object of the étale `φ`-module category of `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39 with coefficients `A = 𝔽`; invertibility of each monomial matrix makes the linearized Frobenius an isomorphism. For an étale `φ`-module `M` over `k((v)) ⊗_{𝔽_p} 𝔽` define its **contravariant realization** `V*_K(M) = Hom_{k((v)) ⊗ 𝔽, φ}(M, k((v))^sep ⊗_{𝔽_p} 𝔽)`, with `G_{K∞}` acting on `k((v))^sep = 𝒪̂_{ℰ^ur}/p` through the field-of-norms identification of §R07.4.5. Prove that `V*_K(M) ≅ T_𝔽(M^∨)`, where `M^∨` is the dual module with the dual Frobenius and `T_𝔽` the covariant functor of §R07.4.39; hence `V*_K` is an exact, rank-preserving anti-equivalence onto continuous `𝔽`-representations of `G_{K∞}`, compatible with tensor products (BHHMS23, §3.2, p. 22, after LLHL19, §3.1, p. 16). Record the star operation of the Conventions on monomial tuples: it is an anti-isomorphism, not an index-preserving homomorphism. *Needs:* `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.5, R07.4.39; `LocalGaloisDeformationRings` §6.9; Mathlib `Matrix.det_fin_two`.
 
 - The module carries the standard component bases with Frobenius matrices `D_j w̃_j`.
 - Its Frobenius matrix on component `j` is exactly `D_j w̃_j`.
 - It is the residual specialization of the imported coefficient category, with its semilinearity convention.
 - A diagonal basis change `B_j` transforms the matrices into `B_{j+1}^{−1} D_j w̃_j φ(B_j)`.
+- `V*_K(M) ≅ T_𝔽(M^∨)` naturally in `M`; `V*_K` reverses arrows and preserves ranks and tensor products.
 
 **Checks.**
 
-- For `w̃_j = 1` and `D_j = 1` the module is the sum of two trivial rank-one étale modules.
+- For `w̃_j = 1` and `D_j = 1` the module is the sum of two trivial rank-one étale modules, and `V*_K` of it is the trivial two-dimensional representation.
 - `diag(v^{−1}, 1)` is allowed over `k((v))`; a definition demanding polynomial entries rejects it.
+- Variance: for `f = 1` and the rank-one module `M = (k((v)) ⊗ 𝔽) e` with `φ(e) = αe`, `α ∈ 𝔽^×`, `V*_K(M)` is spanned by `e ↦ c` with `φ(c) = αc`, and an arithmetic Frobenius lift acts on it by `α`; `T_𝔽(M)` is spanned by `b ⊗ e` with `αφ(b) = b`, on which the same element acts by `α^{−1}`. Using the covariant `T_𝔽` in place of `V*_K` would invert the unramified twist of 3.5.
 - For `f = 2`, the star factor at index `0` uses the original index `1`, and the star of a product is the product of stars in reversed order.
 
 ### 3.4 Tame monomial representations
 
-Define `V(w̃, D)` as the unique tame continuous `𝔽`-representation of `G_K` whose restriction to `G_{K∞}` is `V*_K(𝓜(w̃, D))` (BHHMS23, Definition 3.2.5, pp. 22–23). Uniqueness is up to the isomorphism fixed by the tame restriction equivalence. For arbitrary `w̃` no semisimplicity is claimed. Route: the realization of §R07.4.39 gives a `G_{K∞}`-representation factoring through the tame quotient, which restriction identifies with that of `G_K` (gap:kummer-tower-tame-quotient). *Needs:* 3.3; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39; `LocalFieldsRamification` Layer 4 with gap:kummer-tower-tame-quotient.
+Prove first that restriction along `G_{K∞} ⊆ G_K` induces an isomorphism of tame quotients `G_{K∞}/(G_{K∞} ∩ P_K) ≅ G_K/P_K` that maps the image of `G_{K∞} ∩ I_K` onto `I_K/P_K`; in particular an arithmetic Frobenius lift can be chosen in `G_{K∞}`, a continuous representation of `G_K` that is trivial on `P_K` is determined up to isomorphism by its restriction to `G_{K∞}`, and `ρ^ss|_{G_{K∞}} ≅ (ρ|_{G_{K∞}})^ss` for every finite-dimensional continuous `𝔽`-representation `ρ` of `G_K` (BHHMS23, proof of Corollary 3.2.9, p. 24; LLHL19, §3.1, p. 16). Route: each `K(p_n)/K` is totally ramified of degree `p^n`, since `x^{p^n} + p` is Eisenstein (`TauCeti.isTotallyRamified_iff_exists_eisenstein_generator`), so a finite subextension of `K∞ ∩ K^t`, with `K^t` the maximal tamely ramified extension, is totally ramified of `p`-power degree and tame, hence trivial; Galois theory then identifies the image of `G_{K∞}` in `Gal(K^t/K) = G_K/P_K` with all of it, with kernel `G_{K∞} ∩ P_K`; since `P_K ⊆ I_K`, an element of `G_{K∞}` whose image lies in `I_K/P_K` lies in `I_K`, which gives the statement on inertia; semisimplifications factor through `G_K/P_K` since `P_K` is pro-`p`, and an irreducible representation of `G_K/P_K` stays irreducible on `G_{K∞}`.
 
+Then define `V(w̃, D)` as the unique tame continuous `𝔽`-representation of `G_K` whose restriction to `G_{K∞}` is `V*_K(𝓜(w̃, D))` (BHHMS23, Definition 3.2.5, p. 22). Uniqueness is up to the isomorphism fixed by the tame restriction equivalence. For arbitrary `w̃` no semisimplicity is claimed. Route: `V*_K(𝓜(w̃, D))` factors through the tame quotient of `G_{K∞}` (LLHL19, Proposition 3.1.2, p. 16), which the first part identifies with that of `G_K`. *Needs:* 3.3; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39; `LocalFieldsRamification` Layer 4; Tau Ceti `TauCeti.isTotallyRamified_iff_exists_eisenstein_generator`, `TauCeti.maximalTameExtension`, `TauCeti.wildInertiaSubgroup`; `ModpRepresentationsOfGL2OverLocalFields` §3.4.
+
+- Restriction identifies the tame quotients of `G_{K∞}` and `G_K`, inertia included, and commutes with semisimplification.
 - `V(w̃, D)` is the tame extension of `V*_K(𝓜(w̃, D))`.
-- Its restriction to `G_{K∞}` is the supplier's contravariant realization, for the tower of `−p`.
-- If `w̃* = t^{μ′} s′`, its restriction to inertia is MP.3's `τ(s′, μ′)`.
+- Its restriction to `G_{K∞}` is the contravariant realization `V*_K` of 3.3, for the tower of `−p`.
+- If `w̃* = t^{μ′} s′`, its restriction to inertia is the parameter `τ(s′, μ′)` of `ModpRepresentationsOfGL2OverLocalFields` §3.4.
 
 **Checks.**
 
 - `w̃ = 1`, `D = 1` gives the trivial two-dimensional representation.
 - A primitive two-cycle gives an irreducible tame representation of niveau `2f`, not a sum of two characters of `G_K`.
 - For a rank-one cycle with product `α` of the `D` entries, arithmetic Frobenius acts by `α`, not `α^{−1}`, in this contravariant convention.
+- The total ramification of `p`-power degree is needed: for `p > 2` the cyclotomic tower `K(μ_{p^∞})` contains the tame extension `K(μ_p) = K((−p)^{1/(p−1)})` of degree `p − 1`, so its Galois group maps onto a proper subgroup of `G_K/P_K`, missing the elements acting nontrivially on `μ_p`. For the Kummer tower every layer `K(p_n)/K` is totally ramified of degree `p^n`, so it has no tamely ramified subextension other than `K`.
 
 ### 3.5 Unramified twists
 
-Prove: for `λ = (λ_j) ∈ (𝔽^×)^f`, `V(w̃, λD) ≅ V(w̃, D) ⊗ nr(∏_j λ_j)` (BHHMS23, Lemma 3.2.6, p. 23). Route: tensor with the rank-one module with `φ_j = λ_j`; a diagonal basis change concentrates the scalars in one component; the contravariant realization gives arithmetic Frobenius `∏_j λ_j`. *Needs:* 3.3, 3.4; gap:fundamental-character-artin for the normalization of `nr`.
+Prove: for `λ = (λ_j) ∈ (𝔽^×)^f`, `V(w̃, λD) ≅ V(w̃, D) ⊗ nr(∏_j λ_j)` (BHHMS23, Lemma 3.2.6, p. 23). Route: tensor with the rank-one module with `φ_j = λ_j`; a diagonal basis change concentrates the scalars in one component; the contravariant realization gives arithmetic Frobenius `∏_j λ_j`, by the variance Check of 3.3. *Needs:* 3.3, 3.4; gap:fundamental-character-artin for the normalization of `nr`.
 
 **Checks.**
 
@@ -360,17 +366,19 @@ Prove: if `w̃* = t^{μ′} s′` and `(s′, μ′)` is good, the isomorphism c
 
 ### 3.7 Cyclotomic-free representations
 
-A finite-dimensional continuous `𝔽`-representation `ρ` of `G_K` is **cyclotomic free** if there is an unramified extension `K′/K` of degree prime to `p` over which `ρ` is upper triangular and `H⁰(G_{K′}, (ρ|_{G_{K′}})^ss ⊗ ω^{−1}) = 0` (BHHMS23, before Lemma 3.2.8, p. 23, after LLHLM18, Definition 3.8). The choice of `K′` is existential. On a triangularization this excludes `ω` as a diagonal constituent; it does not exclude the trivial character. *Needs:* `LocalFieldsRamification` Layer 4; Mathlib `modularCyclotomicCharacter`.
+A finite-dimensional continuous `𝔽`-representation `ρ` of `G_K` is **cyclotomic free** if there is an unramified extension `K′/K` of degree prime to `p` over which `ρ` is upper triangular and `H⁰(G_{K′}, (ρ|_{G_{K′}})^ss ⊗ ω^{−1}) = 0` (BHHMS23, before Lemma 3.2.8, p. 23, after LLHLM18, Definition 3.8, p. 29). The choice of `K′` is existential. On a triangularization this excludes `ω` as a diagonal constituent; it does not exclude the trivial character. Prove: if `ρ₁ : G_K → GL₂(𝔽)` is 2-generic (0.2) and `ρ₂ : G_K → GL₂(𝔽)` is continuous with `ρ₂^ss ≅ ρ₁^ss`, then `ρ₁^∨ ⊗ ρ₂` is cyclotomic free; in particular `ad(ρ̄) = ρ̄^∨ ⊗ ρ̄` is cyclotomic free for every 2-generic `ρ̄` (BHHMS23, proof of Corollary 3.2.9, p. 24, by the analogue of LLHLM18, Proposition 3.9, p. 29, which treats `GL₃`; LLHLM23, Lemma 7.2.10(2), p. 107). In a presentation `ρ₁^ss|_{I_K} ≅ τ(s, μ)` with `μ − η` 2-deep one has `3 ≤ μ_{j,1} − μ_{j,2} ≤ p − 3` for every `j`, so 2-genericity forces `p ≥ 7`. Route: for such a presentation let `K′/K` be unramified of degree `r = ord(s_τ) ∈ {1, 2}`, prime to `p`; the two characters of `τ(s, μ)` take values in `𝔽` (the parameter is formed over `𝔽`, which contains `𝔽_{q^r}`), they are distinct (their exponents differ by an integer `Σ_j p^j δ_j` as below, which is nonzero modulo `p` and of absolute value less than `p^{f′} − 1`), and Frobenius of `K′` fixes each, so `ρ₁^ss|_{G_{K′}} = χ₁ ⊕ χ₂` for characters `χ₁ ≠ χ₂` of `G_{K′}` extending them. Restriction to the normal subgroup `G_{K′}` commutes with semisimplification, so `ρ₁` and `ρ₂` are upper triangular over `K′` with diagonal `χ₁, χ₂`, and `ρ₁^∨ ⊗ ρ₂` is upper triangular with diagonal characters `χ_a^{−1}χ_b`. For `a = b` this is trivial, which is not `ω`, since `ω|_{I_K}` has order `p − 1 > 1`. For `a ≠ b`, on inertia `χ_a^{−1}χ_b = ω_{f′}^{e}` with `e = Σ_{j<f′} p^j δ_j`, where each `δ_j` is `±(μ_{j,1} − μ_{j,2})` (indices of `μ` modulo `f`), so `3 ≤ |δ_j| ≤ p − 3`, and `ω|_{I_K} = ω_{f′}^{(p^{f′}−1)/(p−1)}`; then `e − (p^{f′}−1)/(p−1) = Σ_j p^j (δ_j − 1)` with `2 ≤ |δ_j − 1| ≤ p − 2` is nonzero modulo `p` and of absolute value less than `p^{f′} − 1`, so it is not divisible by `p^{f′} − 1`. *Needs:* 0.2; `LocalFieldsRamification` Layer 4; Tau Ceti `TauCeti.unramifiedExtension`; `PadicLocalLanglandsForGL2Qp` §0.3 (norm compatibility of fundamental characters); `ModpRepresentationsOfGL2OverLocalFields` §3.4; Mathlib `modularCyclotomicCharacter`.
 
 - Cyclotomic freeness is the existence of such `K′` with the vanishing invariant.
 - It is invariant under isomorphism of representations.
 - On an allowed triangularizing extension, no diagonal character of the semisimplification is `ω`.
+- For 2-generic `ρ₁` and `ρ₂^ss ≅ ρ₁^ss`, `ρ₁^∨ ⊗ ρ₂` is cyclotomic free; in particular `ad(ρ̄)` is.
 
 **Checks.**
 
 - For `p > 2` and `K` unramified the trivial character is cyclotomic free, since `ω|_{G_K}` is nontrivial.
 - `ω` is not: `ω ⊗ ω^{−1}` is trivial and has a nonzero invariant.
 - For `ρ₁ = 1` and `ρ₂ = ω`, `ρ₁` is cyclotomic free but `ρ₁^∨ ⊗ ρ₂ = ω` is not; the `Hom` statement of 3.8 must test the tensor.
+- `f = 1`, `p > 2`, `ρ̄ = nr(α)ω^a ⊕ nr(β)ω^b`: `ad(ρ̄) = 1 ⊕ 1 ⊕ nr(α/β)ω^{a−b} ⊕ nr(β/α)ω^{b−a}` is cyclotomic free unless `α = β` and `a − b ≡ ±1` modulo `p − 1`. For normalized data `a − b = r + 1` with `12 < r + 1 < p − 12`, so `a − b ≢ ±1` and `ad(ρ̄)` is cyclotomic free for all `α, β`; for `ρ̄ = ω ⊕ 1`, which is not 2-generic, `ad(ρ̄)` contains `ω` and is not cyclotomic free. For `ρ̄ = nr(α)ω ⊕ 1` with `α ≠ 1`, also not 2-generic, `ad(ρ̄)` is cyclotomic free: 2-genericity is sufficient, not necessary, and dropping the unramified twists from the diagonal characters would misjudge this case.
 
 ### 3.8 Cyclotomic-free restriction on Hom
 
@@ -384,7 +392,7 @@ Prove: if `ρ₁^∨ ⊗ ρ₂` is cyclotomic free, restriction `Hom_{G_K}(ρ₁
 
 ### 3.9 Descent of isomorphisms
 
-Prove: if `ρ₁` is 2-generic and `ρ₂` is a finite-dimensional continuous `𝔽`-representation of `G_K`, restriction `Isom_{G_K}(ρ₁, ρ₂) → Isom_{G_{K∞}}(ρ₁, ρ₂)` is bijective (BHHMS23, Corollary 3.2.9, p. 24). Route: semisimplifications factor through the tame quotient, which the Kummer tower does not change (gap:kummer-tower-tame-quotient), so a restricted isomorphism forces `ρ₁^ss ≅ ρ₂^ss`; then `(ρ₁^∨ ⊗ ρ₂)^ss ≅ ad(ρ₁)^ss` is cyclotomic free for 2-generic `ρ₁` (LLHLM18, Proposition 3.9), and 3.8 applies; a descended invertible map has an equivariant inverse. If the right side is empty so is the left. *Needs:* 0.2, 3.4, 3.7, 3.8; gap:kummer-tower-tame-quotient.
+Prove: if `ρ₁` is 2-generic and `ρ₂` is a finite-dimensional continuous `𝔽`-representation of `G_K`, restriction `Isom_{G_K}(ρ₁, ρ₂) → Isom_{G_{K∞}}(ρ₁, ρ₂)` is bijective (BHHMS23, Corollary 3.2.9, p. 24). Route: semisimplifications factor through the tame quotient, which the Kummer tower does not change (3.4), so a restricted isomorphism forces `ρ₁^ss ≅ ρ₂^ss`; then `ρ₁^∨ ⊗ ρ₂` is cyclotomic free by 3.7, and 3.8 applies; a descended invertible map has an equivariant inverse. If the right side is empty so is the left. *Needs:* 0.2, 3.4, 3.7, 3.8.
 
 **Checks.**
 
@@ -398,7 +406,7 @@ Prove: if `ρ₁` is 2-generic and `ρ₂` is a finite-dimensional continuous `�
 
 ### Dependencies
 
-Layers 0–1; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39 with gap:kummer-restriction-invariants; `LocalFieldsRamification` Layer 4 with gap:kummer-tower-tame-quotient; gap:fundamental-character-artin; MP.3.
+Layers 0–1; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §§R07.4.5, R07.4.39 with gap:kummer-restriction-invariants; `LocalFieldsRamification` Layer 4; Tau Ceti `TauCeti.isTotallyRamified_iff_exists_eisenstein_generator`, `TauCeti.unramifiedExtension`, `TauCeti.maximalTameExtension`, `TauCeti.wildInertiaSubgroup`; `PadicLocalLanglandsForGL2Qp` §0.3; gap:fundamental-character-artin; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.4.
 
 ## Layer 4: Admissible types and residual Kisin modules
 
@@ -406,7 +414,7 @@ From this layer on the normalized data of the Conventions are fixed. A type is a
 
 ### 4.1 Admissible tame types
 
-For `w̃ ∈ Adm∨` write `w̃* = t^ν w` and define the **admissible type** `τ_{w̃} = τ(sw^{−1}, μ − sw^{−1}ν)` with lowest-alcove presentation `(s(τ), μ(τ)) = (sw^{−1}, μ − sw^{−1}ν − η)` (BHHMS23, §4.1, p. 25). Prove that this presentation is `(N−1)`-deep. Explicitly, `μ(τ)_j + η_j` is `(r_j, 0)` or `(r_j + 1, −1)` according to the pair `(t^{ν_j} w_j, s_j)` (BHHMS23, p. 25). *Needs:* 0.1, 0.2, 3.3; MP.3, *weight-coordinates*.
+For `w̃ ∈ Adm∨` write `w̃* = t^ν w` and define the **admissible type** `τ_{w̃} = τ(sw^{−1}, μ − sw^{−1}ν)` with lowest-alcove presentation `(s(τ), μ(τ)) = (sw^{−1}, μ − sw^{−1}ν − η)` (BHHMS23, §4.1, p. 25). Prove that this presentation is `(N−1)`-deep. Explicitly, `μ(τ)_j + η_j` is `(r_j, 0)` or `(r_j + 1, −1)` according to the pair `(t^{ν_j} w_j, s_j)` (BHHMS23, p. 25). *Needs:* 0.1, 0.2, 3.3; `ModpRepresentationsOfGL2OverLocalFields` §3.1.
 
 - `τ_{w̃}` is defined for every tuple of the three shapes.
 - Its presentation is `(sw^{−1}, μ − sw^{−1}ν − η)`.
@@ -420,7 +428,7 @@ For `w̃ ∈ Adm∨` write `w̃* = t^ν w` and define the **admissible type** `�
 
 ### 4.2 Semisimple residual Kisin modules
 
-Prove: for every `w̃ ∈ Adm∨` there is, up to isomorphism, a unique semisimple `𝔐̄ ∈ Y^{≤(3,0),τ_{w̃}}(𝔽)` of shape `w̃` with `T*_dd(𝔐̄) ≅ ρ̄|_{G_{K∞}}`, and it has an eigenbasis with `A^(j) = D_j w̃_j`, `D_j ∈ T(𝔽)` (BHHMS23, Lemma 4.1.1, pp. 25–26). Uniqueness is of an isomorphism class, not of `D` or of a gauge basis, and is not asserted for non-semisimple modules. Route: the monomial module with `A = D w̃` obeys the `(3,0)` bound; its étale matrix is `(D w̃ (sw^{−1})^* t^{(μ − sw^{−1}ν)^*})_j = (D s^* t^{μ^*})_j`, and 3.2 with 3.6 choose `D`; uniqueness compares two lattices using `3 < ⟨μ(τ)_j + η_j, α^∨⟩ < p − 4`. *Needs:* 4.1, 1.2, 1.3, 1.4, 3.2, 3.6; gap:rank-two-descent-kisin-modules.
+Prove: for every `w̃ ∈ Adm∨` there is, up to isomorphism, a unique semisimple `𝔐̄ ∈ Y^{≤(3,0),τ_{w̃}}(𝔽)` of shape `w̃` with `T*_dd(𝔐̄) ≅ ρ̄|_{G_{K∞}}`, and it has an eigenbasis with `A^(j) = D_j w̃_j`, `D_j ∈ T(𝔽)` (BHHMS23, Lemma 4.1.1, pp. 25–26). Uniqueness is of an isomorphism class, not of `D` or of a gauge basis, and is not asserted for non-semisimple modules. Route: the monomial module with `A = D w̃` obeys the `(3,0)` bound; its étale matrix is `(D w̃ (sw^{−1})^* t^{(μ − sw^{−1}ν)^*})_j = (D s^* t^{μ^*})_j`, and 3.2 with 3.6 choose `D`; uniqueness compares two lattices using `3 < ⟨μ(τ)_j + η_j, α^∨⟩ < p − 4`. *Needs:* 4.1, 1.2, 1.3, 1.4, 3.2, 3.6; gap:descent-kisin-modules.
 
 **Checks.**
 
@@ -430,7 +438,7 @@ Prove: for every `w̃ ∈ Adm∨` there is, up to isomorphism, a unique semisimp
 
 ### 4.3 Weights and extreme shapes
 
-Prove: there is a unique bijection `θ : W(ρ̄) → {U₁, U₃}^f` such that, for `σ ∈ W(ρ̄)` and `w̃ ∈ Adm∨`, `σ ∈ JH(σ̄(τ_{w̃}) ⊗ (N_{k/𝔽_p} ∘ det))` if and only if `w̃_j ≠ θ(σ)_j` for every `j`; and for any tame inertial type `τ`, `JH(σ̄(τ) ⊗ (N_{k/𝔽_p} ∘ det)) ∩ W(ρ̄) ≠ ∅` if and only if `τ ≅ τ_{w̃}` for some `w̃ ∈ Adm∨` (BHHMS23, Lemma 4.1.2 and equations (20)–(21), pp. 26–27). If `σ = F(t_{μ−η}(sω))`, `ω ∈ Σ`, then `θ(σ)_j = U₃` when `ω_{f−1−j} = 0` and `θ(σ)_j = U₁` when `ω_{f−1−j} = η`. Hence `X(σ) = {w̃ : w̃_j ≠ θ(σ)_j for all j}` has `2^f` elements and the types `τ_{w̃}`, `w̃ ∈ X(σ)`, are pairwise distinct. Route: the twist by `N ∘ det` adds `(1,1)` to the type parameter; combine 0.5 with MP.3's description of `W(ρ̄)`; settle `f = 1` and take products with index reversal; the converse counts the `2^f` constituents of the projective lift `P̃_σ[1/p]` (MP.5, *projective-adjoint*). *Needs:* 4.1, 0.5; MP.3, *tame-weight-set*, *translation-map*; MP.5, *projective-adjoint*; gap:tame-types-unramified.
+Prove: there is a unique bijection `θ : W(ρ̄) → {U₁, U₃}^f` such that, for `σ ∈ W(ρ̄)` and `w̃ ∈ Adm∨`, `σ ∈ JH(σ̄(τ_{w̃}) ⊗ (N_{k/𝔽_p} ∘ det))` if and only if `w̃_j ≠ θ(σ)_j` for every `j`; and for any tame inertial type `τ`, `JH(σ̄(τ) ⊗ (N_{k/𝔽_p} ∘ det)) ∩ W(ρ̄) ≠ ∅` if and only if `τ ≅ τ_{w̃}` for some `w̃ ∈ Adm∨` (BHHMS23, Lemma 4.1.2 and equations (20)–(21), pp. 26–27). If `σ = F(t_{μ−η}(sω))`, `ω ∈ Σ`, then `θ(σ)_j = U₃` when `ω_{f−1−j} = 0` and `θ(σ)_j = U₁` when `ω_{f−1−j} = η`. Hence `X(σ) = {w̃ : w̃_j ≠ θ(σ)_j for all j}` has `2^f` elements and the types `τ_{w̃}`, `w̃ ∈ X(σ)`, are pairwise distinct. Route: the twist by `N ∘ det` adds `(1,1)` to the type parameter; combine 0.5 with the description of `W(ρ̄)` in `ModpRepresentationsOfGL2OverLocalFields` §3.4; settle `f = 1` and take products with index reversal; the converse counts the `2^f` constituents of the projective lift `P̃_σ[1/p]` (`ModpRepresentationsOfGL2OverLocalFields` §§5.4–5.5). *Needs:* 4.1, 0.5; `ModpRepresentationsOfGL2OverLocalFields` §§3.2, 3.4, 5.4, 5.5; gap:tame-types-unramified.
 
 **Checks.**
 
@@ -444,7 +452,7 @@ Prove: there is a unique bijection `θ : W(ρ̄) → {U₁, U₃}^f` such that, 
 
 ### Dependencies
 
-Layers 0, 1, 3; MP.3, MP.5; gaps rank-two-descent-kisin-modules, tame-types-unramified, deligne-lusztig-reduction.
+Layers 0, 1, 3; `ModpRepresentationsOfGL2OverLocalFields` §§3.1, 3.2, 3.4, 5.4, 5.5; gaps descent-kisin-modules, tame-types-unramified, deligne-lusztig-reduction.
 
 ## Layer 5: Polynomial charts and effective comparison
 
@@ -546,7 +554,7 @@ Prove: let `A` be a `p`-adically complete Noetherian `p`-torsion-free `𝒪`-alg
 
 ### 5.6 Nonempty Hodge profiles
 
-Prove: for every `w̃ ∈ Adm∨` and every `λ ∈ {(3,0),(2,1)}^f`, `ρ̄` has a potentially crystalline lift of inertial type `τ_{w̃}` and labelled Hodge–Tate weights `λ` after a finite extension of `E`; so all `2^f` profile loci are nonempty (BHHMS23, proof of Proposition 4.2.1 and equation (26), p. 32; GHLS17, Theorem D, p. 4, and Theorem 3.1.5, p. 21). This is not deduced from the dimension theorem. Route: 4.3 gives a weight in `JH(σ̄(τ) ⊗ N ∘ det) ∩ W(ρ̄)`; for `λ_j = (3,0)` tensor with the algebraic representation of highest weight `(2,0)`, whose decomposition `L(a,b) ⊗ L(2,0) ≅ L(a+2,b) ⊕ L(a+1,b+1) ⊕ L(a,b+2)` for `2 ≤ a − b ≤ p − 3` contains the middle shift `(1,1)`; for `λ_j = (2,1)` tensor with `det`; the constituents of `σ(τ)` are 7-deep; then apply gap:ghls-existence. *Needs:* 4.3, 0.5; MP.5, *projective-adjoint*; `LocalGaloisDeformationRings` §§3.4, 8.10 with gap:ghls-existence.
+Prove: for every `w̃ ∈ Adm∨` and every `λ ∈ {(3,0),(2,1)}^f`, `ρ̄` has a potentially crystalline lift of inertial type `τ_{w̃}` and labelled Hodge–Tate weights `λ` after a finite extension of `E`; so all `2^f` profile loci are nonempty (BHHMS23, proof of Proposition 4.2.1 and equation (26), p. 32; GHLS17, Theorem D, p. 4, and Theorem 3.1.5, p. 21). This is not deduced from the dimension theorem. Route: 4.3 gives a weight in `JH(σ̄(τ) ⊗ N ∘ det) ∩ W(ρ̄)`; for `λ_j = (3,0)` tensor with the algebraic representation of highest weight `(2,0)`, whose decomposition `L(a,b) ⊗ L(2,0) ≅ L(a+2,b) ⊕ L(a+1,b+1) ⊕ L(a,b+2)` for `2 ≤ a − b ≤ p − 3` contains the middle shift `(1,1)`; for `λ_j = (2,1)` tensor with `det`; the constituents of `σ(τ)` are 7-deep; then apply gap:ghls-existence. *Needs:* 4.3, 0.5; `ModpRepresentationsOfGL2OverLocalFields` §5.5; `LocalGaloisDeformationRings` §§3.4, 8.10 with gap:ghls-existence.
 
 **Checks.**
 
@@ -556,7 +564,7 @@ Prove: for every `w̃ ∈ Adm∨` and every `λ ∈ {(3,0),(2,1)}^f`, `ρ̄` has
 
 ### 5.7 Gauge and Galois deformation comparison
 
-For the fixed residual module and type let `A∞ = R/I∞`. Prove that there is an `𝒪`-algebra isomorphism `R^{≤(3,0),τ}_ρ̄⟦X₁, …, X_{2f}⟧ ≅ A∞⟦Y₁, …, Y₄⟧`, compatible with every additional Hodge-bound condition (BHHMS23, equation (22) and its explanation, p. 29). The `2f` variables are the residual-trivial diagonal gauge choices and the four variables the Galois framing; no determinant is fixed. Route: gap:rank-two-descent-kisin-modules and gap:relative-monodromy-criterion identify Kisin modules of type `τ` with height and monodromy conditions and potentially crystalline lifts; 4.2 fixes the residual chart; 3.8 identifies morphisms of deformations with those of their restrictions; diagonal gauge choices form a formally smooth `2f`-dimensional family and framings a 4-dimensional one. *Needs:* 5.1, 4.2, 1.4, 2.2, 3.8; `LocalGaloisDeformationRings` §§1.1, 1.2, 1.8, 3.4; `DeformationAndDerivedPatchingAlgebra` §1.9; gaps rank-two-descent-kisin-modules, relative-monodromy-criterion.
+For the fixed residual module and type let `A∞ = R/I∞`. Prove that there is an `𝒪`-algebra isomorphism `R^{≤(3,0),τ}_ρ̄⟦X₁, …, X_{2f}⟧ ≅ A∞⟦Y₁, …, Y₄⟧`, compatible with every additional Hodge-bound condition (BHHMS23, equation (22) and its explanation, p. 29). The `2f` variables are the residual-trivial diagonal gauge choices and the four variables the Galois framing; no determinant is fixed. Route: gap:descent-kisin-modules and gap:relative-monodromy-criterion identify Kisin modules of type `τ` with height and monodromy conditions and potentially crystalline lifts; 4.2 fixes the residual chart; since `ad(ρ̄)` is cyclotomic free (3.7), 3.8 identifies morphisms of deformations with those of their restrictions to `G_{K∞}`; diagonal gauge choices form a formally smooth `2f`-dimensional family and framings a 4-dimensional one. *Needs:* 5.1, 4.2, 1.4, 2.2, 3.7, 3.8; `LocalGaloisDeformationRings` §§1.1, 1.2, 1.8, 3.4; `DeformationAndDerivedPatchingAlgebra` §1.9; gaps descent-kisin-modules, relative-monodromy-criterion.
 
 **Checks.**
 
@@ -580,7 +588,7 @@ Prove: the map `R/I^poly → R/I∞` of 5.5 is an isomorphism, and it lifts to a
 
 ### Dependencies
 
-Layers 0–4; `LocalGaloisDeformationRings` §§1.1, 1.2, 1.8, 3.4, 3.9, 3.10, 8.10; `PadicLocalLanglandsForGL2Qp` §0.4; `DeformationAndDerivedPatchingAlgebra` §§1.8, 1.9, 1.12, 4.6, 4.7; Mathlib `MvPowerSeries`, Weierstrass preparation; gaps regular-local-factorial, ghls-existence, rank-two-descent-kisin-modules, relative-monodromy-criterion.
+Layers 0–4; `LocalGaloisDeformationRings` §§1.1, 1.2, 1.8, 3.4, 3.9, 3.10, 8.10; `PadicLocalLanglandsForGL2Qp` §0.4; `DeformationAndDerivedPatchingAlgebra` §§1.8, 1.9, 1.12, 4.6, 4.7; Mathlib `MvPowerSeries`, Weierstrass preparation; gaps regular-local-factorial, ghls-existence, descent-kisin-modules, relative-monodromy-criterion.
 
 ## Layer 6: Single-type rings and their special fibres
 
@@ -675,7 +683,7 @@ Define `R^{≤(3,0),σ}_ρ̄` as the quotient of `R□_ρ̄` by the intersection
 
 ### 7.3 Multiple-type deformation presentation
 
-Prove: `R^{≤(3,0),σ}_ρ̄⟦X₁, …, X_{2f}⟧ ≅ (S/⋂_{w̃ ∈ X(σ)} I_{w̃})⟦Y₁, …, Y₄⟧` as `𝒪`-algebras, compatibly with each single-type quotient; the ring is reduced and `𝒪`-flat with `4^f` irreducible components indexed by `(λ, w̃) ∈ {(3,0),(2,1)}^f × X(σ)`, with kernels generated by `Σ_j P_{w̃,j,λ_{f−1−j}}`, each of relative dimension `f + 4`; distinct type ideals satisfy `p ∈ I_{w̃} + I_{w̃′}` (BHHMS23, Proposition 4.3.1 and its proof, pp. 34–38). The type ideals need not be comaximal in the integral ring. Route: the common étale module gives a map from the framed deformation ring of `ρ̄|_{G_{K∞}}` to the chart with four framing variables, surjective by injectivity on tangent spaces: for an infinitesimal basis change `1 + εM_j` with worst pole order `k_j`, `p k_j ≤ k_{j−1} + r_j + 3 < k_{j−1} + p − 1` forces `max k_j ≤ 0`, and 3.8 kills the remaining endomorphisms; every characteristic-zero point of the intersection lies on a single-type branch, potentially crystalline by 6.1, and 3.9 descends the framed identification to `G_K`; for `w̃ ≠ w̃′` choose an embedding where the shapes differ and use the common equations, together with `a₂ ≢ 1` and `a₁ + a₂ ≡ 2` modulo `p`, to get `p ∈ I_{w̃} + I_{w̃′}`; dimensions `(f + 4) + 2f = 3f + 4` (with `LocalGaloisDeformationRings` §3.10). *Needs:* 7.1, 7.2, 6.1, 6.2, 3.8, 3.9; `DeformationAndDerivedPatchingAlgebra` §§1.9, 4.7; `LocalGaloisDeformationRings` §3.10; gap:rank-two-descent-kisin-modules.
+Prove: `R^{≤(3,0),σ}_ρ̄⟦X₁, …, X_{2f}⟧ ≅ (S/⋂_{w̃ ∈ X(σ)} I_{w̃})⟦Y₁, …, Y₄⟧` as `𝒪`-algebras, compatibly with each single-type quotient; the ring is reduced and `𝒪`-flat with `4^f` irreducible components indexed by `(λ, w̃) ∈ {(3,0),(2,1)}^f × X(σ)`, with kernels generated by `Σ_j P_{w̃,j,λ_{f−1−j}}`, each of relative dimension `f + 4`; distinct type ideals satisfy `p ∈ I_{w̃} + I_{w̃′}` (BHHMS23, Proposition 4.3.1 and its proof, pp. 34–38). The type ideals need not be comaximal in the integral ring. Route: the common étale module gives a map from the framed deformation ring of `ρ̄|_{G_{K∞}}` to the chart with four framing variables, surjective by injectivity on tangent spaces: for an infinitesimal basis change `1 + εM_j` with worst pole order `k_j`, `p k_j ≤ k_{j−1} + r_j + 3 < k_{j−1} + p − 1` forces `max k_j ≤ 0`, and 3.8, with `ad(ρ̄)` cyclotomic free by 3.7, kills the remaining endomorphisms; every characteristic-zero point of the intersection lies on a single-type branch, potentially crystalline by 6.1, and 3.9 descends the framed identification to `G_K`; for `w̃ ≠ w̃′` choose an embedding where the shapes differ and use the common equations, together with `a₂ ≢ 1` and `a₁ + a₂ ≡ 2` modulo `p`, to get `p ∈ I_{w̃} + I_{w̃′}`; dimensions `(f + 4) + 2f = 3f + 4` (with `LocalGaloisDeformationRings` §3.10). *Needs:* 7.1, 7.2, 6.1, 6.2, 3.7, 3.8, 3.9; `DeformationAndDerivedPatchingAlgebra` §§1.9, 4.7; `LocalGaloisDeformationRings` §3.10; gap:descent-kisin-modules.
 
 **Checks.**
 
@@ -753,3 +761,7 @@ Layers 3–6; `DeformationAndDerivedPatchingAlgebra` §§1.9, 1.12, 4.7; `LocalG
 - [GHLS17] Toby Gee, Florian Herzig, Tong Liu, David Savitt, *Potentially crystalline lifts of certain prescribed types*, Doc. Math. 22 (2017), 397–422; arXiv:1506.01050v3.
 - [Elkik73] Renée Elkik, *Solutions d'équations à coefficients dans un anneau hensélien*, Ann. Sci. ÉNS (4) 6 (1973), 553–603.
 - [Hamann75] Eloise Hamann, *On power-invariance*, Pacific J. Math. 61 (1975), 153–159.
+- [Kisin06] Mark Kisin, *Crystalline representations and F-crystals*, in *Algebraic Geometry and Number Theory*, Progr. Math. 253, Birkhäuser (2006), 459–496.
+- [LLHL19] Daniel Le, Bao V. Le Hung, Brandon Levin, *Weight elimination in Serre-type conjectures*, Duke Math. J. 168 (2019), 2433–2506; arXiv:1610.04819v4, whose numbering and printed pages are cited.
+- [LLHLM18] Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano Morra, *Potentially crystalline deformation rings and Serre weight conjectures: shapes and shadows*, arXiv:1512.06380v3, whose numbering and printed pages are cited.
+- [LLHLM23] Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano Morra, *Local models for Galois deformation rings and applications*, Invent. Math. 231 (2023), 1277–1488; arXiv:2007.05398v2, whose printed pages are cited.
