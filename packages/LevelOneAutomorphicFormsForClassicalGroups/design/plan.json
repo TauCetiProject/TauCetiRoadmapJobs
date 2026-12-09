@@ -5632,6 +5632,12 @@
       "supplier": "CFSGBasicProperties",
       "section": "P2-L",
       "needs": "The average characteristic polynomial of Conway's group O(Leech) on Leech tensor Q, (1/|O(Leech)|) sum over gamma in O(Leech) of det(t - gamma) = t^24 + t^16 + t^12 + t^8 + 1, from the conjugacy classes of O(Leech) and the character of its 24-dimensional representation."
+    },
+    {
+      "slug": "scalar-lowest-weight-packet-character",
+      "supplier": "ModularityAndLanglandsExtensions",
+      "section": "3.22",
+      "needs": "For a discrete Arthur parameter psi of Sp_2g and the scalar unitary lowest-weight module pi_g(k) in its real Arthur packet as in 3.22, in both branches and for each of the two classes of Whittaker datum, the value of the packet character of pi_g(k) on every element of the component group of psi (Moeglin-Renard 2018, Proposition 18.3 and Remarque 18.4)."
     }
   ],
   "requests": [
