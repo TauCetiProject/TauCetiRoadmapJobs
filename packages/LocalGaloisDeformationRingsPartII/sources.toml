@@ -83,7 +83,7 @@ venue = "Duke Math. J. 168, no. 13 (2019), 2433-2506"
 doi = "10.1215/00127094-2019-0015"
 arxiv = "1610.04819v4"
 locator_scheme = "theorem"
-locator = "Proposition 2.2.16; Corollary 2.3.5; Definition 3.1.1; Proposition 3.1.2; §3.1; Definition 3.2.23"
+locator = "Proposition 2.2.15; Definition 3.1.1; Proposition 3.1.2; §3.1"
 url = "https://arxiv.org/abs/1610.04819v4"
 fetched_from = "https://arxiv.org/pdf/1610.04819v4"
 fetched_at = "2026-11-13T16:04:21Z"
@@ -92,7 +92,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-13"
 version_note = "arXiv v4"
-cited_for = ["0.4", "0.5", "1.3", "3.3", "3.4", "gap:tame-types-unramified"]
+cited_for = ["0.4", "3.3", "3.4"]
 
 [[source]]
 id = "LLHLM18"
@@ -119,7 +119,7 @@ title = "Local models for Galois deformation rings and applications"
 year = 2020
 arxiv = "2007.05398v2"
 locator_scheme = "theorem"
-locator = "Lemma 7.2.10(3)"
+locator = "Lemma 7.2.10(1), (2), (3), p. 107"
 url = "https://arxiv.org/abs/2007.05398v2"
 fetched_from = "https://arxiv.org/pdf/2007.05398v2"
 fetched_at = "2026-11-13T16:05:07Z"
@@ -128,7 +128,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-13"
 version_note = "arXiv v2"
-cited_for = ["gap:kummer-restriction-invariants"]
+cited_for = ["3.7", "gap:kummer-restriction-invariants"]
 
 [[source]]
 id = "Kisin06"
