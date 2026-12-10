@@ -30,7 +30,8 @@ Not statable at the pins, with what each lacks:
 * the classification of semisimple residual representations with fixed tame inertia by monomial
   étale `φ`-modules (§3.6) and the descent of isomorphisms along the Kummer tower (§3.9): étale
   `φ`-modules over `k((v))` with coefficients and their contravariant Galois realization are
-  missing.
+  missing, and so are the fundamental characters `ω_{f′}` and the genericity of a residual
+  representation that §3.9 assumes.
 -/
 
 namespace TauCetiRoadmap.LocalGaloisDeformationRingsPartII
@@ -43,7 +44,8 @@ open MvPowerSeries
 valuation ring with uniformiser `ϖ`, and let `A = O⟦x₀,…,x_{n+1}⟧` (at least two variables).
 For every `d > 0` and every unit `u` of `A`, the crossing element `x₀x₁ + ϖ^d u` is a prime
 element of `A`. The source proves irreducibility; primality uses that `A` is a regular local
-ring, hence factorial. -/
+ring, hence factorial (Auslander–Buchsbaum), which neither Mathlib nor Tau Ceti proves for power
+series in more than one variable over a discrete valuation ring. -/
 theorem crossing_prime {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     [IsAdicComplete (IsLocalRing.maximalIdeal O) O] {ϖ : O} (hϖ : Irreducible ϖ)
     (n : ℕ) {d : ℕ} (hd : 0 < d) (u : (MvPowerSeries (Fin (n + 2)) O)ˣ) :
