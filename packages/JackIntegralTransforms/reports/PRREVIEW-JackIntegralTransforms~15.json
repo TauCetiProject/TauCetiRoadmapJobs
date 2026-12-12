@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~15",
+  "head": "e0fa238697c381ad427a55f58a2ef99ed44f8878",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 122 changed lines since 28b2cd9. Checked: the previous finding R01 (repaired: the Dunkl L1 transform and inversion target is now stated with locators and a Gaussian-kernel route), C01-C03 and N01-N03 (all repaired); the changed passages of section 2.3 (the seeded sample target 2.3 falls in them), with every new formula recomputed (heat-kernel normalisation, reproduction identity at n=1 k=0 and via the survey's Proposition 2.37(2), the H_t transform formula, second moment 2t(n+2gamma), the nonsymmetric operator identity at n=1, the adapter); 9 source locators read in Roesler's survey, Roesler 2020 and Brennecken-Roesler; the cited Tau Ceti declaration integral_gammaMeasure_eq_smul_iteratedDeriv opened at the pin; SpecialFunctionsGamma 10.3 resolved on main; the pull request's text read against the head (one small correction). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only (docstring-only change). de Jeu 1993 and Roesler-Voit 1998 were not read (alternative routes only).",
+  "text": "50ccc02dc00f3499",
+  "supplier_gaps": "add"
+ }
+}
