@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCohomology~10",
+  "head": "d8eca897f3cd10bc839afea2891735000722f33c",
+  "pr": 5314,
+  "folder": "EllipticCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 65 changed lines since a493cbc. Checked: the 65 lines are rewrites of supplier citations (62 are main's text from the merge, 3 the same rewrite in units this pull request adds); every rewritten citation resolved at this head against BordismFormalGroups, GeneralizedCohomology and ModularCurves (16-row citation table); previous C01 and C02 on the description both repaired; description read against the head (its last part was cut in the copy read); folder differs from main by 314 added lines, no layer or heading removed; dependency check 0 problems; automatic checks passed; Suggested.lean unchanged and elaborates with two sorry warnings only; seeded sample E4.U lies in no changed passage, its arithmetic recomputed.",
+  "text": "0a86900980a28831",
+  "supplier_gaps": "add"
+ }
+}
