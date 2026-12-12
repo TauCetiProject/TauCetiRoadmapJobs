@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~32",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4276caa. Checked: the title and the full live description against the head (table of new units, counts of files, the note on corrected owners and citations, the consumer citations it names, the notes on other open pull requests); trial merges with the live heads of #3027, #4186, #4189, #4349, #4355, #4396, #4628 and #4629, each of which conflicts in this README (C01: the description states this only for #4628 and #4629); the supplier citations of the sections the description names (LocallyCompactAbelianGroups §1.4, EtaleDualityAndPerverseSheaves §§6.1-6.5); the files changed outside the folder since 4276caa, none on a line citing this roadmap. Dependency check: 0 problems, no UPWARD or CYCLE line. Automatic checks all passed; Suggested.lean declares nothing and elaborates with no error or warning. The seeded sample falls in no changed passage and was not re-verified. Format notes N01 and N02 of the previous review carried.",
+  "text": "c59d7b3b910a314f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c59d7b3b910a314f",
+   "to": "c59d7b3b910a314f"
+  }
+ }
+}
