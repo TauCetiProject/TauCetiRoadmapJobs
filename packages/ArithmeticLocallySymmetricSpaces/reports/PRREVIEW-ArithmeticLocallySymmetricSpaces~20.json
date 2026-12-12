@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~20",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 31 changed lines since 90aa369: the citations of AdelicAlgebraicGroups §3.7 resolved at this head (Cartan datum and existence stated there); the Needs lines of ALS.F.7 and ALS.4.5 checked against RepresentationTheory/LieHighestWeight Layers 5, 7, 9 and three Tau Ceti declarations opened at the pin; seeded sample target in a changed passage (shared algebraic Cartan comparison) read in Mil17 Theorem 1.16 and Example 1.17, p. 15; adversarial rows computed for SL2, GL2 and G_m; title and description read against the head; elaboration exit 0 with two sorry warnings; dependency check 0 problems; automatic checks all passed. One small correction (four remaining citations of a Layer 4 that LieHighestWeight lacks, also on main) and one format note carried over.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "head": "bdc20360da4a9c1ff799b2f95f00dd8dabbab3c8",
+   "findings": 1,
+   "lines": 28,
+   "folders": [
+    "ArithmeticLocallySymmetricSpaces"
+   ],
+   "corrections": true,
+   "onto": "3e5ddd08f902a24df414f5b70305e50c5e884543"
+  }
+ }
+}
