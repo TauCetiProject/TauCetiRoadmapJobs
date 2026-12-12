@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRingsPartII~10",
+  "head": "25bb39331a7bc603225437121d85530b91c0dfe7",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRingsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since a9e64ea. Previous R01, R02, C01 and N01 are repaired: 1.1 states the determinant-and-minors criterion as LocalGaloisDeformationRings §6.36; new 4.4 supplies the crystalline lift that 5.6 needs (reductions on inertia, both Checks and the hypotheses of §8.20 recomputed); 6.3 regroups variables for DeformationAndDerivedPatchingAlgebra §1.17; the imports list is complete. Seeded sample checked where it falls in the change (1.1, 4.4, 6.3): 5 source locators read (LLHLM18 Prop. 4.18; BHHMS23 pp. 16, 19, 28; GHLS17 Lemma 2.1.12). 12 supplier citations resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with the sorry warning only. Pull-request text matches the head. Two small corrections: relation of 4.4 to HilbertModularVarietiesAndShimuraCurvesPartII §0.2 unstated; a dimension count in the route of 4.4.",
+  "text": "f0c691def28887e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25bb39331a7bc603225437121d85530b91c0dfe7",
+   "head": "26362ff38f3ba30426c8ee60d1596895f05fcfba",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "LocalGaloisDeformationRingsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
