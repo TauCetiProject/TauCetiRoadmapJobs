@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~61",
+  "head": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+  "pr": 4396,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 225 changed lines since 2c00ae5. Compared Layers 1 and 11 at the merge base and the head: no layer, item, Check or Lean declaration lost, and the moved Checks were recomputed. Checked every new Needs paragraph against its section's statements: four Layer 11 sections omit a section they use (11.4 needs 11.13 and 11.16 needs 11.17, both later; 11.9 needs 11.7; 11.17 needs 11.2). Seeded locators in the changed layers checked against Hiai, Rieffel-van Daele, Anantharaman-Popa, Jones, Connes 1973 (Numdam) and Connes-Feldman-Weiss. Takesaki II, Connes-Takesaki 1977, Araki-Woods and Haagerup 1979 could not be read. Five supplier citations resolved on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 33 sorry warnings only.",
+  "text": "53ef49a88f914d81",
+  "supplier_gaps": "add"
+ }
+}
