@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RuntimeAnalysisOfEvolutionaryAlgorithms~2",
+  "head": "8a8da71dc7f37c049ca94d148267aa9fe6b45764",
+  "pr": 2982,
+  "folder": "RuntimeAnalysisOfEvolutionaryAlgorithms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review of a repaired head. Seeded sample: all 15 targets (1.1-1.5, 2.1-2.2, 3.1-3.5, 4.1-4.3), each with computed values; 26 source locators read in the four arXiv texts (Kotzing-Krejca, Lengler, Doerr twice); 31 library declarations opened at the pins; 3 cross-roadmap citations resolved on main. Exact rational recomputation: OneMax and random local search for n <= 6 at every start, LeadingOnes formula in 116 cases (n <= 5, ten mask laws, ties and strict), lower-tail bound in 5115 cases. 2.1 proved in Lean from the pinned lemmas without two of its hypotheses (C02). Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; automatic checks all passed. Previous review: C02 and C03 repaired; C01, N01, N02 raised again. Six source issues recorded. Left to humans: scope (arXiv-only sources) and two outside Lean libraries named by the README.",
+  "text": "4eecb740ab13fc4c",
+  "supplier_gaps": "add"
+ }
+}
