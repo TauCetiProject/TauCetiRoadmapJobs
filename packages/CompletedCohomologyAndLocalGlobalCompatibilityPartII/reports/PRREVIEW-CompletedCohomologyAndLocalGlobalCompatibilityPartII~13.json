@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~13",
+  "head": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+  "pr": 5277,
+  "folder": "CompletedCohomologyAndLocalGlobalCompatibilityPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 21ea728; this round checked the pull request's title and description against the head and the folder's change against the merge base (13 gap slugs at the merge base, 0 at the head; the description's 'other eight' should be ten and omits CompletedCohomologyAndLocalGlobalCompatibility §5.13 and NoncommutativeAndEquivariantIwasawa §0.18: small correction C01). The 11 supplier sections the description names were opened at the head or on main; AdicSpacesPartIII §R2.14 recomputed on two instances. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with no messages. Carried over: the shared id SR.5.4 with another open pull request (C02), library line numbers in the contracts (N01), one question for the author.",
+  "text": "56c4077cc1965341",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+   "head": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "40bbf0f66723929a",
+   "to": "df5a0c07b80b83a6"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the clash is real.",
+    "where": "SmoothRepresentationsOfLocalGroups §SR.5.4, renumbered by whichever adding pull request merges second",
+    "raised": "PRREVIEW-CompletedCohomologyAndLocalGlobalCompatibilityPartII~13"
+   }
+  ]
+ }
+}
