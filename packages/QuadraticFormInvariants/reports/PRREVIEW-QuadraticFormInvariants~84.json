@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~84",
+  "head": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+  "pr": 4396,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 158 changed lines since 2c00ae5. Checked: the README at the merge base against the head (no layer, item, Check or locator removed; five Layer 9 headings kept with ids 9A-9E; roundness warning moved word for word); every section reference of the new and rewritten Needs lines; the supplier citations of 5B, 5G, 9B, 9C (SemisimpleAlgebras Layers 4 and 6, ProfiniteCohomology Layers 9, 10, 12, 13) on main; 10 locators in ekm2008, kahn1984, serre1984cmh; 7 Tau Ceti declarations at the pin; adversarial table of 12 rows with computed values; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output and is unchanged; description read against the head. Small corrections: Layer 4 Needs lines omit sections their statements use (4B uses 4C's Pfister classes, 4A uses 3A and 4B); two Dependencies paragraphs misattribute uses (9E, 5G); the description says four Layer 9 headings where the head renames five. Format notes on untouched text: 9E cites only Lam; 9E's exact sequence is statable and not in Suggested.lean. Lam (largest share of locators) is uncertified and not readable. One automatic lead set aside as a false positive (two names declared by other roadmaps' Lean files).",
+  "text": "977fba1df7b75483",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+   "head": "9cbf87e1b967781be837f1e092f531ed45621e64",
+   "findings": 3,
+   "lines": 52,
+   "folders": [
+    "QuadraticFormInvariants"
+   ],
+   "corrections": true,
+   "onto": "b5b629de553686fc1847c799eeeacc0c8d5d03c2"
+  }
+ }
+}
