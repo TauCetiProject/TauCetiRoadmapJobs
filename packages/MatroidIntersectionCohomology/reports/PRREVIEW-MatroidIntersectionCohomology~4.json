@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~4",
+  "head": "9f10f1041e968973f56790a6f7e9adc6895ea409",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 131 changed lines since 32150e6. Checked: all seven previous remarks (R01, C01-C04, N01, N02) repaired; the new IsKL, charPoly, kl_coeff_nonneg, klZ, klZ_coeff_mono computed on the empty matroid, rank 1, U(2,3), U(3,4) and compared with the supplier's acceptance file at the open head of MatroidKazhdanLusztigPolynomials and with BHMPW Theorem 1.2; the added deformation route against BHMPW Corollaries 9.7 and 9.9; five cross-roadmap citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry the only warnings; one-tactic probe closes neither new theorem; four TeX-subscript hits set aside as false positives (singleton braces); title and description read against the head.",
+  "text": "31ccd569b9eb9487",
+  "supplier_gaps": "add"
+ }
+}
