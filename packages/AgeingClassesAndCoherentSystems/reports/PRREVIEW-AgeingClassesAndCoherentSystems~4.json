@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AgeingClassesAndCoherentSystems~4",
+  "head": "af8b651deae14534ec051cdc4ec2dada1267b053",
+  "pr": 4779,
+  "folder": "AgeingClassesAndCoherentSystems",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 83 changed lines since a4a9bb5. Checked: the three small corrections of the previous review (none repaired, carried as C01-C03, not blocking); the changed Checks of 1.1, 1.6, 2.3, 2.4 and the sentence of 3.3, recomputed (exact enumeration of the 125 coherent systems on two to four components: 32/32/61; Gamma(2,1) and the parallel exponential system numerically); the changed Needs and Dependencies lines, with the three supplier citations resolved on main (StochasticOrders 3.1, 3.4; ImportanceSamplingAndVarianceReduction 4.1); the added Esary-Proschan reference against its bibliographic record; cited library declarations at the moved pin (the pinned Tau Ceti now has TauCeti.HazardRateLE, which makes one sentence of the description out of date, C04). Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning (16). Seeded sample: the locators into Enger and Mteza remain not verifiable (no legal copy), as in the earlier reviews.",
+  "text": "156d1af4aa365338",
+  "supplier_gaps": "add"
+ }
+}
