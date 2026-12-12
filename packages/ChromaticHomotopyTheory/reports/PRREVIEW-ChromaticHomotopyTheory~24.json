@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChromaticHomotopyTheory~24",
+  "head": "d8eca897f3cd10bc839afea2891735000722f33c",
+  "pr": 5314,
+  "folder": "ChromaticHomotopyTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 60 changed lines since a493cbc. Checked: the new section 5.0 (definition, 0-affineness of the elliptic stacks, API, proof route, both Checks) against mm at 12 locators with printed pages, and recomputed (affine case, pi_3 S = Z/24, pi_* TMF[1/6], pushforward to M_ell[1/N]); the seeded targets 5.0 and 5.1 in the change; 17 supplier citations of the changed sections resolved at this head (EllipticCohomology E1-E3, E4.A, BordismFormalGroups F6.4, GeneralAlgebraicKTheoryPartII 1.3, EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1-2, GeneralizedCohomology Layer 2 and G3.9, ModularCurves 4.3/3.5/5.2/7.1/7.3, re-spelt ids); previous C01 (two inherited gaps) repaired, N01 carried; no gap token left; record kept (one heading added, none removed); duplication search on main and open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no output; title and description read against the head (title count is a small correction).",
+  "text": "0a86900980a28831",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d8eca897f3cd10bc839afea2891735000722f33c",
+   "head": "87d4e5697a1a224cfbf6f64ee693d902e05ed813",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "ChromaticHomotopyTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
