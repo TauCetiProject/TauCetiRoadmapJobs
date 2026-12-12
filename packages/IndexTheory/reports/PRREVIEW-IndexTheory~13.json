@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IndexTheory~13",
+  "head": "d8eca897f3cd10bc839afea2891735000722f33c",
+  "pr": 5314,
+  "folder": "IndexTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 28 changed lines since 583ae4d. Checked: the previous small correction (inherited gap banach-gfinite-density) is repaired by citing CompactGroupsPartII §2.1 at five places; that section is on main and at this head with the hypotheses the README states (compared with its text and with gFiniteSubmodule_dense binder by binder); the density was computed on S¹ acting on C¹(S¹), with controls for norm continuity, non-compact groups, the trivial group and the real target; all seven supplier citations of the changed Needs lines resolved, including SmoothBundlesConnections Layers 3–4 and Layer 6 from main's citation rewrite; the pull request's title and description agree with the head for this folder (15 = 12 + 1 + 2 citations, no gap left). Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry as the only warning (unchanged file). Seeded sample: none of the fifteen targets lies in changed text, locators not opened. Two format notes on untouched text carried from the previous review.",
+  "text": "ec5384a43115394f",
+  "supplier_gaps": "add"
+ }
+}
