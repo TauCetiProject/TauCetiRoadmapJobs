@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~13",
+  "head": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+  "pr": 5442,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since 0668b63: the rewritten route of §7.2 checked against §§1.4 and 1.6 and against [CFS] p. 13 and Lemmas 3.11-3.13 (degrees of unprojection and projection, level 0 kept, one class 2O+P computed); the reworded Needs lines of §§1.6 and 2.6 resolved in ArithmeticStatisticsPartII §§1.7 and 1.5 on main; previous C01 and C02 repaired, N01 carried; description read against the head; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only.",
+  "text": "70a722cca90d657b",
+  "supplier_gaps": "add"
+ }
+}
