@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~31",
+  "head": "382c87f18e9e211f6e3e2f581d8d8341205fb00b",
+  "pr": 3027,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 7 changed lines since 61d121e: the changed Needs sentence of 7.5 (BordismFormalGroups Layer 3 and Layer 4, GeneralizedCohomology G3.9) resolved against the suppliers on main, which state what is used; the sentence is main's text. Stem-four E2 vanishing recomputed at p=3 and p=5, with the stem-three control. No seeded target lies in the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Previous report had no finding; its format note N01 is carried, one format note added.",
+  "text": "80b82e25eca050f3",
+  "supplier_gaps": "add"
+ }
+}
