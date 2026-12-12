@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GammaBetaAndLaplaceIntegralsOnMatrixCones~1",
+  "head": "d16b10f7677a4e753d99c0f1eb7c0039634167a7",
+  "pr": 5488,
+  "folder": "GammaBetaAndLaplaceIntegralsOnMatrixCones",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and the 32 Lean theorems recomputed by hand (degenerate cases, constants, exponents) and the numeric Checks of 1.3, 2.4, 2.5, 3.1-3.5 recomputed independently; every stated result holds. Two false sentences in proof routes (4.1 holomorphy of the tube logarithm, 3.5 action on the Gram matrix). Sources: only Gindikin (Russian original) could be read, 4 of 52 locators verified; Faraut-Koranyi, Muirhead, Gupta-Nagar, Chikuse, Terras, Herz and Mathai-Provost-Haubold not readable. Suppliers EuclideanJordanAlgebras, StandardDistributions, RandomMatrices, SpecialFunctionsGamma read on main, 24 citations resolved; no duplication at the pinned Mathlib or Tau Ceti. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 27 sorry warnings only; one-tactic probe closes none.",
+  "text": "59640ee2c10504ba",
+  "supplier_gaps": "add"
+ }
+}
