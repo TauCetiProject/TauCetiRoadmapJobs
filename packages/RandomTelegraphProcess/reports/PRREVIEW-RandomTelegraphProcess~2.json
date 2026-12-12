@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomTelegraphProcess~2",
+  "head": "6d417dc0fc5266d79d88be3df9d9b34eb170cf04",
+  "pr": 3206,
+  "folder": "RandomTelegraphProcess",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 113 changed lines since d4f7455. Checked: the previous small corrections C01 and C02 (both repaired) and format notes N01 (not repaired) and N02 (partly); every changed passage recomputed (2.1 route step 2, 2.2 measurability with negative times, 2.3 support step, 3.1 law of the real sequence, 3.3 continuity of v, 3.5 route at t = 0 and t > 0, the 3.5 Checks); 13 library declarations opened at the pins, including the three newly cited Tau Ceti ones and the corrected file path; ContinuousTimeMarkovChains 2.2 resolved on main; automatic checks rerun, all pass; dependency check 0 problems; Suggested.lean unchanged and elaborates with 9 sorry warnings only; title and description read against the head. The seeded sample falls in no changed passage with a source locator; Durrett not readable, as before.",
+  "text": "87876b307d989054",
+  "supplier_gaps": "add"
+ }
+}
