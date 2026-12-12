@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRingsPartII~9",
+  "head": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRingsPartII",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 52 changed lines since e8a2a56: the six gap declarations replaced by citations of LocalGaloisDeformationRings 6.36, 6.37, 8.20, PadicLocalLanglandsForGL2Qp 4.12, ModpRepresentationsOfGL2OverLocalFields 5.7 and DeformationAndDerivedPatchingAlgebra 1.17, each opened at this head and read against the use; 11 source locators read (BHHMS23, GHLS17, LLHLM18, Hamann75, LLHL19); seeded sample checked where it falls in the changed text (0.5, 1.1, 2.1, 4.3, 5.6, 6.3); R01: the minor criterion of 1.1 is false and contradicts 6.36 (witness n=1, Frobenius (v+p)^2, lambda=(1)); R02: the crystalline lift in each weight of W(rho-bar) used by 5.6 is not given by GHLS17 Lemma 2.1.12 and no section states it; title and description read against the head; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with the sorry warning only; previous report had no finding, its C01 and C02 repaired, N01 carried",
+  "text": "82aa2d80c94e8f05",
+  "supplier_gaps": "add"
+ }
+}
