@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~33",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since 90aa369: three citations rewritten by the merge of main (AA.2 to AdelicAlgebraicGroups Layer 2 in the Hypotheses of 6.5 and in Scope and ownership; the Needs line of 7.10 listing EtaleCohomologyFoundations 0.8, F.2.1-F.2.7, F.3.0, F.3, F.4.0-F.4.6). Every cited id opened at this head and found to state what is used; adversarial rows computed for 7.10 (trace after pullback is the rank) and 6.5 (four Tamagawa numbers). The previous small correction C01 is repaired in the description, read in full; format notes N01 and N02 carried, N03 new. No seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with no error or warning.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
