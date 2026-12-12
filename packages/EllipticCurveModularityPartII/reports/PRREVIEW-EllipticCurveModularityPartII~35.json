@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityPartII~35",
+  "head": "f57e67fb5debcfdae010f9e9747a74587a35412b",
+  "pr": 5277,
+  "folder": "EllipticCurveModularityPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since e299e1e. Checked: the folder is identical to e299e1e; the previous small correction (the description's silence on #5337) is repaired; the title and the full description read against the head (35 gap tokens removed in 8 consumers, 31 units in 15 suppliers, 23 READMEs and four Lean files): the title says 34, one small correction. No seeded sample target lies in a changed passage. KatoEulerSystems §§2.0, 4.1, 5.1, 5.3 resolved; one adversarial row computed (Euler factor 10/7 for 11a1 at p=7). Trial merges with #4628, #4629, #5337 conflict in this README as the description says. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 17 sorry warnings only.",
+  "text": "0db31072b09cef4e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f57e67fb5debcfdae010f9e9747a74587a35412b",
+   "head": "f57e67fb5debcfdae010f9e9747a74587a35412b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "df5a0c07b80b83a6",
+   "to": "0db31072b09cef4e"
+  }
+ }
+}
