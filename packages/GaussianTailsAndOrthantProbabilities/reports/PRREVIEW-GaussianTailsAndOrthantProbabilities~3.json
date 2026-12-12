@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianTailsAndOrthantProbabilities~3",
+  "head": "a43f286211569612c1c81397d4281f9da566aefd",
+  "pr": 3194,
+  "folder": "GaussianTailsAndOrthantProbabilities",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "incremental re-review of 74 changed lines since a3f79b9. Checked: the 14 changed README hunks (Summary hypothesis for Owen's formula, the Needs lines of 1.0-2.6 against their routes, both Dependencies paragraphs, the repaired covering step in the route of 2.6, the formal-mathfin paragraph against that repository's file); 14 library declarations of the changed lines opened at the pins; recomputed 2.1 (three points and rho = 1), the endpoint values of 2.3 and the covering and value of 2.6 (enumeration and simulation); the three cross-roadmap citations of the scope section resolved on main. The previous review had no finding; its two small corrections and three format notes are not taken up and are repeated. Automatic checks all passed; dependency check 0 problems; no change outside the folder; Suggested.lean (unchanged, pins unchanged) elaborates with sorry as the only warning; pull request text agrees with the head.",
+  "text": "fdc7290ab99c49ce",
+  "supplier_gaps": "add"
+ }
+}
