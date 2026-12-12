@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~37",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4276caa; the folder is unchanged, so the round read the pull request's title and description against this head: the sentences on this roadmap (sections 6.9, 7.8, 2.11, 2.23, 2.24, 6.5-6.6) were resolved in the consumers' READMEs and against main, giving one small correction (section 6.9 is new but not called so). Statements of sections 6.9 and 7.8 recomputed (unitarity criterion, infinitesimal character, K-type, Delta check). Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with the one sorry warning; 51 README and 7 Lean files changed, none outside TauCetiRoadmap/. Two format notes carried (section 2.18 'real'; two contracts inherited from main). Seeded sample: no target in a changed passage.",
+  "text": "ebd6b5fae445d526",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e0f9b90b464cdf0a",
+   "to": "ebd6b5fae445d526"
+  }
+ }
+}
