@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShotNoiseAndCampbellTheorem~4",
+  "head": "5b2388b2bc0d6c1c90eaff64265e9c3a2e1fcc09",
+  "pr": 3204,
+  "folder": "ShotNoiseAndCampbellTheorem",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 54 changed lines since 5aeb826: the previous review had no finding and its format note is repaired; recomputed the Convention 2 counterexample and the frequency sentence of 1.9, read the routes behind the added §2.1 dependencies, opened lintegral_intensity at the pin and five PaperLib declarations at 6fbdced1b; no source locator changed; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning, nothing changed outside the folder, title and description agree with the head.",
+  "text": "0f0fc883d8b379fe",
+  "supplier_gaps": "add"
+ }
+}
