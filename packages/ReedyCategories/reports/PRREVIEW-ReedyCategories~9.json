@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReedyCategories~9",
+  "head": "928ca29329bcef72ad59116bf8db15274b3465ed",
+  "pr": 5440,
+  "folder": "ModelCategoryTheory/ReedyCategories",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 928ca29; this round read the pull request's title and description against the head and against the folder as approved in #4661 (commit 491388a0c, 102 insertions and 45 deletions since). The five ReedyCategories bullets, the 'What it adds' list and the family-index sentence agree with the head; one small correction: the list of differences leaves out three changes (hypotheses written out in 2.3.3, two more supplier sections in 2.2.1, the Scope paragraph on GeneralizedCohomology G2.11). No previous finding was open. Adversarial rows computed for 2.3.3, 2.2.1 and the two Layer 6 Lean theorems; supplier citations of 2.2.1 resolved on main. Automatic checks all pass (one note on the bare import Mathlib); dependency check 0 problems; elaboration gives 5 sorry warnings only.",
+  "text": "fdb224296d7a2308",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "928ca29329bcef72ad59116bf8db15274b3465ed",
+   "head": "928ca29329bcef72ad59116bf8db15274b3465ed",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "da669dbf3d5f3a73",
+   "to": "fdb224296d7a2308"
+  }
+ }
+}
