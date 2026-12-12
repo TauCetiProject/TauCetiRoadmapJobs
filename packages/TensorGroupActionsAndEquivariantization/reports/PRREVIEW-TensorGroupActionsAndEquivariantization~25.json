@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~25",
+  "head": "55d8f3bf2658736ee3bbddd6a5555ffc1a14a66d",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 6bc23bc: the previous small correction (field of 0.4) is repaired by the clause 'With C and A as in 0.3 (so over C)'; checked against the Conventions and 0.3, recomputed the 0.4 equivalence on Vec with C2 and S3; no cross-roadmap citation changed; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no warning; title and description read against the head.",
+  "text": "767b7fbd2d8561ef",
+  "supplier_gaps": "add"
+ }
+}
