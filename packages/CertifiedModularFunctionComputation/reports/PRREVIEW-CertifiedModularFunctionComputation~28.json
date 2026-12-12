@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~28",
+  "head": "357d89358d1e9a7a6deeb064ced9379c90e8f635",
+  "pr": 5005,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 55 changed lines since bb5dd7b (README only; no statement changed). Checked: the previous C01, N01, N02 are repaired; the five Tau Ceti q-expansion declarations named in section 4.2 opened at the pin in the files given, hypotheses as the text says; PrincipalPartsOfVectorValuedModularForms 2.1d read at the head of #5004, CertifiedFourierApproximation 1.1 and QSeriesPartitionsAndMockModularForms 8.1, 8.4a on main; three adversarial rows with computed values; dependency check 0 problems; Suggested.lean elaborates with sorry on its two theorems as the only warnings; nothing changed outside the folder; title and description agree with the head. The seeded sample's source locators are untouched by the diff (spacing only) and stand as in the previous review. One automatic check (the word catalogue, twice) set aside as a false positive. Six points for the human reviewers.",
+  "text": "fe676889d20faa28",
+  "supplier_gaps": "add"
+ }
+}
