@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~53",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 259 changed lines since 2c00ae5. Checked: the new units 2.8, 3.9 and 4.15, the archimedean condition added to admissibility in 3.1 with its Check, the three new consumer rows and the BPCZ reference; every Check recomputed (adversarial table with values); 8 source locators read in BPCZ, Arthur and Witte Morris (sampled targets 2.8, 3.1, 3.9, 4.15); the RG2.0 citation and the consumer rows resolved at this head; previous C01 and N02 repaired, N01 kept as a format note. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
