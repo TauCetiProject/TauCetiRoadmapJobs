@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LindleyRecursionAndQueueRuinDuality~2",
+  "head": "a6939b15727183107221754f5817ce9b50aeb544",
+  "pr": 3277,
+  "folder": "LindleyRecursionAndQueueRuinDuality",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous C01 and N02 repaired, N01 unchanged. All 11 sampled targets and all 19 locators (Durrett 10, Adan-Resing 7, Kevei 2) checked against the texts; every numerical Check recomputed exactly; 51 library declarations #checked at the pins and 7 read in source; 4 RuinTheory citations resolved on main; depcheck 0 problems; automatic checks all passed; one-tactic probe closes none of the 9 theorems. One finding (P2): the deterministic Lindley recursion is also owned by the open roadmap QueueingTheory (#3913) and the scope section does not settle it.",
+  "text": "13cd390bf8834a7a",
+  "supplier_gaps": "add"
+ }
+}
