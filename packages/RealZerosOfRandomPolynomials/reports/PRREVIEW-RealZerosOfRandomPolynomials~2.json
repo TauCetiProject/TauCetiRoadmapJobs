@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealZerosOfRandomPolynomials~2",
+  "head": "1b12fbedefe5e2079ad979e159687137096d71e5",
+  "pr": 5439,
+  "folder": "RealZerosOfRandomPolynomials",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 95 changed lines since c97e4c4. Checked: the previous report had no finding; its two small corrections and one format note are not repaired and are carried. Changed passages recomputed (new negative control of 1.1, junk values of kacIntensity at 0 and ±1, the symmetry rho(1/t) = t^2 rho(t), the measurable versions in the routes of 5.3 and 5.4, the summary against 1.1 and 1.2); supplier §§5.4 and 6.3 of GaussianFieldsSupremaAndExcursions read on main; Measurable.tsum, MeasureTheory.ae_all_iff and AEMeasurable.mk checked at the pin; Edelman–Kostlan read at the changed passages and at the two locators of C02. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only; nothing changed outside the folder; title and description still describe the head.",
+  "text": "23059979699c357c",
+  "supplier_gaps": "add"
+ }
+}
