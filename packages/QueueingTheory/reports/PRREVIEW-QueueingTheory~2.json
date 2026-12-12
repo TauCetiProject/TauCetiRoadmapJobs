@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QueueingTheory~2",
+  "head": "c00a042632f9257e6a20c5c7540b606ad9df757d",
+  "pr": 3913,
+  "folder": "QueueingTheory",
+  "date": "2026-12-12",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since c00a042. The files are unchanged; only the description was rewritten. Each previous finding (R01 redundant residual hypothesis, R02 arrival times and counts already in the pinned Tau Ceti, R03 Lindley recursion owned by LindleyRecursionAndQueueRuinDuality) was rechecked against the head and is not repaired; every claim of the rewritten description was checked against the README and Suggested.lean, and four are contradicted (one small correction). Checked: elaboration of Suggested.lean (eleven sorry warnings only); scratch probe closing little_law from little_law_finite and elaborating the two-hypothesis form; Tau Ceti renewal declarations at the pin; LindleyRecursionAndQueueRuinDuality 1.1, 4.1 and scope at its open head; dependency check (0 problems); the seeded sample found no numbered target and the README has no locators; the automatic checks on TeX delimiters and numbered targets are real and are format notes.",
+  "text": "096503359ffc16f0",
+  "supplier_gaps": "add"
+ }
+}
