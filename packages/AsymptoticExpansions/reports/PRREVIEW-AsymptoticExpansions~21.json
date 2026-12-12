@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~21",
+  "head": "0ff61bb8aba5653c3788ca5bdd384cb42a1fff8e",
+  "pr": 3508,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 1018 changed lines since 1635c47. Checked: every added statement of 4.4a, 5.6-5.9 and 6.3-6.5 recomputed (exact coefficients of criticalPointCoeff, the numerical Checks, degenerate cases m = 0, k = 0); 14 Tau Ceti declarations opened at the pin; 21 cross-roadmap citations resolved; the three sampled targets inside the change (4.4a, 5.6, 5.8), of which the DLMF 1.14 locators were read and the six books are not readable; dependency check 0 problems; elaboration 48 sorry warnings and nothing else; one-tactic probe finds no padding; description read against the head. One finding (P2): 6.3-6.5 duplicate DispersiveHarmonicAnalysis 10.1-10.2 on main, which the README does not name while claiming sole ownership. Three small corrections (a pinned Tau Ceti non-stationary bound not named; DLMF 1.14(iii) credited with statements it lacks; a description sentence main contradicts). Automatic TeX scan hits set aside as false positives (indented fenced blocks). The previous review's carried correction is repaired at this head.",
+  "text": "10414a2393748eff",
+  "supplier_gaps": "add"
+ }
+}
