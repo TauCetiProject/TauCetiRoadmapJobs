@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyaUrnsAndExchangeableSequences~6",
+  "head": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+  "pr": 5442,
+  "folder": "PolyaUrnsAndExchangeableSequences",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 73 changed lines since cccde23. Checked: the four previous small corrections (all repaired) and two format notes (carried); 9 Pemantle page locators against the running heads and the construction of §2.1; the Tau Ceti declarations toFun_comp_weights_injective and extendWeights and Mathlib's weights_apply_le_one at the pins; the fallback wording, the one-colour Check and the weight-zero remark by computed instances; ConjugatePriorsAndPosteriorUpdates §1.2 on main; the automatic checks (all passed for this folder), the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (16 sorry warnings only); the title and description against this head (one small correction: three changes unstated).",
+  "text": "70a722cca90d657b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+   "head": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
