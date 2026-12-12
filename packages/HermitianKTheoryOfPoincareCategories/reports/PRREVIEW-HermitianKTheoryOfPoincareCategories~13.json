@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HermitianKTheoryOfPoincareCategories~13",
+  "head": "d8eca897f3cd10bc839afea2891735000722f33c",
+  "pr": 5314,
+  "folder": "HermitianKTheoryOfPoincareCategories",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 9189cff. Checked: the previous small correction (library commits) is repaired against lake-manifest.json; the changed citations AdicSpacesPartIII R2.1 and GeometryOfNumbersAndQuadraticArithmetic §6.1b resolve on main and state what is used (both lines equal main's); the docstring's dropped carrier is TauCeti.ModuleWithInvolution.IsInvertible at the pin, and the carriers still listed as missing are absent at the pins; the pull request's title and description agree with the head. No seeded sample target lies in the changed lines. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no warning and declares nothing. One small correction (untouched §0.1 does not name the Tau Ceti declarations).",
+  "text": "ec5384a43115394f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d8eca897f3cd10bc839afea2891735000722f33c",
+   "head": "081d5ca6dcaca3822fb94955e1b6a3fce78a8b1d",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "HermitianKTheoryOfPoincareCategories"
+   ],
+   "corrections": true,
+   "onto": "87d4e5697a1a224cfbf6f64ee693d902e05ed813"
+  }
+ }
+}
