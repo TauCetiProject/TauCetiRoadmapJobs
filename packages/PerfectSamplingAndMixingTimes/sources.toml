@@ -1,0 +1,15 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PerfectSamplingAndMixingTimes"
+
+[[source]]
+id = "LPW"
+locator_scheme = "theorem"
+locator = "Example 6.10"
+url = "https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf"
+fetched_from = "https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf"
+fetched_at = "2026-12-12T15:01:06Z"
+sha256 = "9ef39f9467d9647ff3f5e8747b9ce24b7a90d13be2f8156fbd827b95b661a772"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-12"
+cited_for = ["1.3"]
