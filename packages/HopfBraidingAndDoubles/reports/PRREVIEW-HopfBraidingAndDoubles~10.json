@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~10",
+  "head": "270c3ffe9618241bd2d72e00f620b0405f2c5be3",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-12",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 280 changed lines since d39b787. Previous findings checked one by one (R01, R02, N01, N02 repaired; C01 partly). All new statements recomputed (rank bound, finite family, S/T transport, induction comparison, S separating the 33 groups of CGR Theorem 2 on every pair of equal order and rank); 9 source locators read in CGR and EGNO; 6 cross-roadmap citations resolved on main; Mathlib and Tau Ceti declarations opened at the pins. Findings: the character basis/count is set as a target although the pinned Tau Ceti proves it (TauCeti.card_irreducibleCharacters); the restricted 33-group classification rests on an unowned classification of groups with at most 9 conjugacy classes. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings and is unchanged.",
+  "text": "c36e85066da86276",
+  "supplier_gaps": "add"
+ }
+}
