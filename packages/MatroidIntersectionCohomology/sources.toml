@@ -1,0 +1,75 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MatroidIntersectionCohomology"
+
+[[source]]
+id = "BHM20"
+authors = "Tom Braden, June Huh, Jacob P. Matherne, Nicholas Proudfoot, Botong Wang"
+title = "A semi-small decomposition of the Chow ring of a matroid"
+year = 2020
+arxiv = "2002.03341v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/2002.03341v2"
+fetched_from = "https://arxiv.org/pdf/2002.03341v2"
+fetched_at = "2026-12-12T16:00:30Z"
+sha256 = "2b43e634beb395423c63e3a76b1fdb295006006b8ab41b8fbb4bac7e5338b064"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["1.3"]
+
+[[source]]
+id = "BHMPW"
+authors = "Tom Braden, June Huh, Jacob P. Matherne, Nicholas Proudfoot, Botong Wang"
+title = "Singular Hodge theory for combinatorial geometries"
+year = 2020
+arxiv = "2010.06088v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.17"
+url = "https://arxiv.org/abs/2010.06088v2"
+fetched_from = "https://arxiv.org/pdf/2010.06088v2"
+fetched_at = "2026-12-12T16:01:14Z"
+sha256 = "02ac62bc22b4b4e24e6840efb57d3266de07609d6d9e0c21f80fdeb4d2ea0df6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "BV20"
+authors = "Tom Braden, Artem Vysogorets"
+title = "Kazhdan-Lusztig polynomials of matroids under deletion"
+year = 2019
+venue = "Electron. J. Combin. 27 (2020), no. 1, Paper No. 1.17"
+arxiv = "1909.09888v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://arxiv.org/abs/1909.09888v3"
+fetched_from = "https://arxiv.org/pdf/1909.09888v3"
+fetched_at = "2026-12-12T16:00:42Z"
+sha256 = "c48a4bb521b9c66c73cfa7cfc8c8a9d4f289cf73f76ce9e5f0fc91ba79e80400"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v3"
+cited_for = ["3.1"]
+
+[[source]]
+id = "EPW"
+authors = "Ben Elias, Nicholas Proudfoot, Max Wakefield"
+title = "The Kazhdan-Lusztig polynomial of a matroid"
+year = 2014
+arxiv = "1412.7408v3"
+locator_scheme = "theorem"
+locator = "Section 2"
+url = "https://arxiv.org/abs/1412.7408v3"
+fetched_from = "https://arxiv.org/pdf/1412.7408v3"
+fetched_at = "2026-12-12T16:00:49Z"
+sha256 = "ad7944144ea5eb2a7a105b446634654669466ab8ed098742d35f13ba583bf755"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v3"
+cited_for = ["3.1"]
