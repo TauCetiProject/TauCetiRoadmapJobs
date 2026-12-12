@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~26",
+  "head": "55d8f3bf2658736ee3bbddd6a5555ffc1a14a66d",
+  "pr": 5360,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 55d8f3b; this round read the pull request's title and description against the head and the change from main: two small corrections (three added suppliers not named; rewritten field conventions and new targets of 3.2 unstated). Folder unchanged, nothing outside it; adversarial rows recomputed for 1.1a, 1.1b, the Layer 4 regular algebra and the 0.4 field; supplier sections of HopfologicalAlgebra, QuantumGroups, HopfBraidingAndDoubles resolved on main; automatic checks all passed; Suggested.lean elaborates (exit 0, no warning); depcheck 0 problems; seeded sample falls in no changed passage.",
+  "text": "34d7fa5705e46565",
+  "supplier_gaps": "add"
+ }
+}
