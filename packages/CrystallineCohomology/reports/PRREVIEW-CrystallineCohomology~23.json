@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~23",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since 2c00ae5. Checked the new §CR.7.4 (statement, proof sketch, three Checks), its twelve in-roadmap citations and AdicSpacesPartIII §R2.3, the four added list lines, KMPS Proposition 1.3.7 pp. 17-18 and Stacks 09AW and 07JH at their locators, the two seeded sample targets in §CR.7.3, the record against the merge base, duplication against main, the title and description (113 = 95 + 18; 85 units in 26 rows; 51 READMEs and 7 Lean files). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with the two sorry warnings only. The previous review had no remark to account for; the text of the change is unchanged since it.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
