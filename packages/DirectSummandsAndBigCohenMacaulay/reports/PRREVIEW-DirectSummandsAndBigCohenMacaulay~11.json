@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectSummandsAndBigCohenMacaulay~11",
+  "head": "54e27d9fc025639dd95289868505ffc2307795cc",
+  "pr": 5319,
+  "folder": "DirectSummandsAndBigCohenMacaulay",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 74 changed lines since 9699a59: the derivation of the common Cohen extension in §6.1, the new §6.5 and §7.9 with their proof routes and Check, the In Tau Ceti lines of §§0.3-0.4 (15 declarations opened at the pin), 10 supplier citations resolved on main, 9 source locators read (ANDRE18B 2.6.1(4), §4.4, A.2.2; Stacks 081T, 080Y, 081M, 081S, 081R), seeded targets §6.1 and §7.9; title and description read against the head, with trial merges of #4628 and #4629; automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems",
+  "text": "43083547d08eee31",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "54e27d9fc025639dd95289868505ffc2307795cc",
+   "head": "35f214e8d02f1e1af39626fca001e3e3801bc3ac",
+   "findings": 3,
+   "lines": 8,
+   "folders": [
+    "DirectSummandsAndBigCohenMacaulay"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "99c19e8180b15860",
+   "to": "43083547d08eee31"
+  }
+ }
+}
