@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~83",
+  "head": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+  "pr": 4396,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 158 changed lines since 2c00ae5. Checked: README at the merge base against the head, layer by layer (10 layers kept with their titles, no item removed; 5 Layer 9 headings renamed 9A-9E; 17 rewritten and 8 new Needs lines; roundness warning moved verbatim into 4C); 49 section references in the added lines resolved (C01: 4B uses 4C's n-fold Pfister classes without citing 4C); 6 supplier citations of changed sections (SemisimpleAlgebras Layers 4 and 6, ProfiniteCohomology Layers 9, 10, 12, 13) found and stating what is used; no anchor link to a renamed heading; seeded sample: 11 locators in ekm2008, kahn1984, serre1984cmh verified at the text, Lam-only targets (5C-5E) checked by computation; adversarial table of 15 rows with computed values (sample, five headlines, remark targets); description against the head (C03: #4355 already on main, five Layer 9 headings not four). Automatic checks all passed; dependency check 35 roadmaps, 148 edges, 0 problems; Suggested.lean unchanged and elaborates with no output; statement of the Layer 9 exact sequence elaborates (N02). Previous review: no findings; N01 and N02 carried as untouched-text format notes.",
+  "text": "53ef49a88f914d81",
+  "supplier_gaps": "add"
+ }
+}
