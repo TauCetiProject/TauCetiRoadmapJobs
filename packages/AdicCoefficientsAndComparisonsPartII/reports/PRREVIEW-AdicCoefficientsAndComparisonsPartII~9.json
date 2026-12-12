@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~9",
+  "head": "26362ff38f3ba30426c8ee60d1596895f05fcfba",
+  "pr": 5289,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 148 changed lines since 96926fa: the two contracts settled in the folder (log structure of a closed subset in PA.4.1; normality and function field of the normalization from Mathlib and Tau Ceti declarations opened at the pins), the extended Needs lines of PA.4.2 and PA.4.4, the removal of extraction line numbers and four re-cited Examples (7 locators checked against the printed pages); title and full live description checked against the head; all automatic checks passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; two inherited supplier contracts and 40 line-number locators remain as small corrections",
+  "text": "1ea97252243cb6f6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "26362ff38f3ba30426c8ee60d1596895f05fcfba",
+   "head": "ad44e751061b51f7e63843092f66671c16673362",
+   "findings": 2,
+   "lines": 80,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1ea97252243cb6f6",
+   "to": "1ea97252243cb6f6"
+  }
+ }
+}
