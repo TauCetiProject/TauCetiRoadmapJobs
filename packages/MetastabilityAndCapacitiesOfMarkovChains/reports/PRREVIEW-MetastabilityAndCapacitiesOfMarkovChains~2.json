@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MetastabilityAndCapacitiesOfMarkovChains~2",
+  "head": "65589da4b3aa4f443814fda91b1ff145bbd85f53",
+  "pr": 4858,
+  "folder": "MetastabilityAndCapacitiesOfMarkovChains",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 13 sections (1.1-4.5); every Check and worked value recomputed in exact rational arithmetic on the triangle, the two-well network, complete graphs and the path family of 4.2, and every theorem tested on 60 random connected networks over all pairs of sets. 20 source locators read in BEGK (arXiv math/0007160v1) and Landim (arXiv 1807.04144v1). 24 pinned Tau Ceti declarations opened; pinned Tau Ceti found to declare meanHittingTime and its linear system (R01), dirichletForm, spectralGap and stationaryMeasure (C01). Suggested.lean elaborates with 17 sorry warnings only; one-tactic probe closes none; a scratch copy on the library's meanHittingTime elaborates. Dependency check: 0 problems. Automatic checks all passed. Earlier review's remarks checked one by one.",
+  "text": "d97c1516aa2272d1",
+  "supplier_gaps": "add"
+ }
+}
