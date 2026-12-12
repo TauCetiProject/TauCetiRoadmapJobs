@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalPolynomialsOnTheUnitCircle~3",
+  "head": "6519e83c747de4afe490309fed8baa7383ce2a5f",
+  "pr": 3502,
+  "folder": "OrthogonalPolynomialsOnTheUnitCircle",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Sample: all 15 subsections 1.1-4.4; 31 locators checked against Simon (arXiv:math/0502485v1); Golinskii, Khrushchev, Ismail, Nikolski and Boettcher-Silbermann not readable. Every Lean statement recomputed on examples in double precision (recursion, norms, Toeplitz determinants, Geronimus, Christoffel-Darboux, paraorthogonal quadrature, CMV with the Lean index formulas, Szego limit and asymptotics, exact strong theorem). Pinned Tau Ceti declarations opened; supplier sections NevanlinnaPickInterpolation 2.1, 2.3, 2.4 and PositiveDefiniteSequencesAndToeplitzForms 5.3 read on main. Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; no change outside the folder. Automatic checks: one form hit set aside (section comment over the #check block). One small correction (trace-class determinants are planned in RandomMatrices 8.3), two format notes.",
+  "text": "8b7abfdf4b9d6354",
+  "supplier_gaps": "add"
+ }
+}
