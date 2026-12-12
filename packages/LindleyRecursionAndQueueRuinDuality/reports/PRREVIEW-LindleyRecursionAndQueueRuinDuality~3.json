@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LindleyRecursionAndQueueRuinDuality~3",
+  "head": "6ba5ec5de012f537685fe0ddc8a598ef56a7e0c4",
+  "pr": 3277,
+  "folder": "LindleyRecursionAndQueueRuinDuality",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 41 changed lines since a6939b1. Checked: R01 (two owners of the Lindley recursion) repaired by the new scope item, read clause by clause against QueueingTheory at its open head; N01 and N02 repaired; the three declarations the diff adds to Needs lines opened with #check at the pins; the changed Check of 3.4 and the route step of 1.2 recomputed; two RuinTheory citations of the changed sections resolved on main; title and description read against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; no change outside the folder. The diff adds no source locator, so the seeded sample falls in no changed passage.",
+  "text": "76781648db97d1d5",
+  "supplier_gaps": "add"
+ }
+}
