@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~16",
+  "head": "3067883d9c5ec04a0a08cbe981260beaff0d213c",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 65 changed lines since e0fa238. Checked: the previous report's three small corrections and two format notes (four repaired, one partly); the new Gaussian route of 2.3 against Roesler2002 Proposition 2.37 and its proof, formula (2.5), Definition 4.12, Lemma 4.13 (reproduction identity, mass one, first and second moments, concentration bound, L1 contractivity and approximate identity recomputed); the S_n-invariant branch condition for the operator identity (n=1 negative axis, n=2 mixed signs); the n=1 normalisation control; the SpecialFunctionsGamma 10.3 citation on main; pull request title and description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only and is unchanged since e0fa238.",
+  "text": "87523e22d7b14594",
+  "supplier_gaps": "add"
+ }
+}
