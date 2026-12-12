@@ -2354,12 +2354,6 @@
   ],
   "gaps": [
     {
-      "slug": "duality-transfer",
-      "needs": "For a finite extension A⊂B of Dedekind domains with separable fraction-field extension and inverse different 𝔡_(B/A)⁻¹={x : Tr_(B/A)(xB)⊂A}, show that the transfer K(B)→K(A) induced by restriction of scalars intertwines, as a homotopy of maps of spectra, the involution of K(B) induced by the duality P↦Hom_B(P,𝔡_(B/A)⁻¹) with the dualization involution ψ⁻¹ of K(A), through the natural isomorphism Hom_B(P,𝔡_(B/A)⁻¹)≅Hom_A(P,A) given by composition with the trace; so that, when 𝔡_(B/A) is principal, transfer commutes with ψ⁻¹, also after smashing with any coefficient spectrum.",
-      "supplier": "SchemeKTheoryOperations",
-      "section": "§6.11"
-    },
-    {
       "slug": "ppav-embedding-atlases",
       "needs": "For each g≥0 provide the quasi-projective ℚ-schemes, one for each embedding dimension and Hilbert polynomial, parametrizing principally polarized abelian schemes (A,λ) of relative dimension g with a closed embedding into projective space under which O(1) restricts to the cube of the symmetric ample line bundle Δ*(1×λ)*𝒫, 𝒫 the Poincaré bundle; show that their forgetful maps to 𝔄_g⊗ℚ are smooth and jointly surjective; and provide maps of these atlases covering the product 𝔄_g×𝔄_h→𝔄_(g+h) and the splitting of a principally polarized abelian scheme by a Rosati-fixed idempotent, associative and unital up to specified isomorphisms.",
       "supplier": "PELModuli",
