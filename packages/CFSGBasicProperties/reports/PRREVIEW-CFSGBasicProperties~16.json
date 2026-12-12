@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~16",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 90aa369: three citations of ChevalleyGroups changed from 'C2-C5' to 'Layers 2-5' (identical to main's lines, arrived by the merge of main); each resolved against ChevalleyGroups Layers 2-5 and CFSGStatement §3.1 at this head and on main, and the SL3 commutator Check of §2.1 recomputed against ChevalleyGroups §3.1. Previous report had no finding; its format note on the missing Bourbaki reference is carried. Pull request title and description read against the head: no contradiction. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 10 sorry warnings only. Seeded source sample lies in unchanged text and was not reread.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
