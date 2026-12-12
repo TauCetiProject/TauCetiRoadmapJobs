@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~3",
+  "head": "32150e6fe0823ecd37b0be0b57c8de2035b19722",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01-R03 repaired (R01 partly: the positivity headline is statable at the pins and absent, raised as the one finding). All seven sampled targets checked against BHM20 (arXiv v2), BHMPW (arXiv v2, the version cited; v5 renumbers) and BV20 (arXiv v3): 44 locators, all at the cited numbers. Ten cross-roadmap citations resolved on main or at the head of the open supplier. Dependency check: 0 problems. Suggested.lean elaborates with sorry the only warning; one-tactic probes close nothing; yClass_sq_zero proved without its looplessness hypothesis on a copy; the Kazhdan-Lusztig nonnegativity statement elaborates on a copy. One automatic form check (TeX subscripts) set aside as a false positive. The sources service recorded the four fetched sources in the package manifest when asked for them.",
+  "text": "e244d342a30519a9",
+  "supplier_gaps": "add"
+ }
+}
