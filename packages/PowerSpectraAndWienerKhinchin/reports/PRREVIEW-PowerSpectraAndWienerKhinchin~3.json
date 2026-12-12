@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PowerSpectraAndWienerKhinchin~3",
+  "head": "715d17320803c5e5624d493b601e589b69307d57",
+  "pr": 3207,
+  "folder": "PowerSpectraAndWienerKhinchin",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 149 changed lines since 37641f9: the previous report had no finding and its format note is repaired; the changed passages (2.0 Fejer kernel as Tau Ceti's squaredSinc at bandwidth pi*T, the route of 2.3 through tendsto_average_cexp_mul_charFun, the Wiener paragraph, four Checks, namespaced AddCircle names, contract lists) recomputed and every newly cited Tau Ceti and Mathlib declaration opened at the pin; MathematicalBilliards 12.4 and 12.4.1 resolved on main; closest roadmaps read (SecondOrderRandomFields on main shares the d=1 real case and names this roadmap as owner of the complex forms: one small correction); no source locator changed, none reopened; Suggested.lean elaborates with eight sorry warnings only; automatic checks all passed; depcheck 0 problems; no change outside the folder; title and description agree with the head.",
+  "text": "a8bf260307c8a5b6",
+  "supplier_gaps": "add"
+ }
+}
