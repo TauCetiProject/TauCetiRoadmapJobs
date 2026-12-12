@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticDistributions~12",
+  "head": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+  "pr": 5289,
+  "folder": "LocallyAnalyticDistributions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since e8a2a56: the changed sentence (the pointer in the third Check of Banach-Steinhaus for barrelled spaces) was checked against the Check it names and its mathematics recomputed; previous C01 repaired, previous N01 carried as a format note; the title and description were read against this head (counts 41 and 35 recomputed, the five uses in the consumer counted, tokens kept, the partial tensor supply), giving one small correction on a sentence of the description; the seeded sample falls outside the changed passage; no change outside the pull request's own folders; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; library declarations named by the changed unit opened at the pins.",
+  "text": "82aa2d80c94e8f05",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+   "head": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d84449fe12cdca08",
+   "to": "c3dbaeefaaf72c57"
+  }
+ }
+}
