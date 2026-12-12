@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~32",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 90c0e11: the Needs line of 5.3c, which now cites EtaleCohomologyFoundations F.0.4, F.1, F.3, F.4.2, F.4.5 and F.4.4 as main does. All ten citations of that line resolved on main and read for what 5.3c uses; the Euler-characteristic formula of 5.3c recomputed on six Kodaira types; Liu 1994 p. 51 read at the sampled 5.3c (Milne and Saito not readable). The previous report had no finding. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems. One small correction: the description's conflict lists for two open pull requests omit this README.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
