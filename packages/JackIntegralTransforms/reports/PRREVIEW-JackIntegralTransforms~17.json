@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-JackIntegralTransforms~17",
+  "head": "3ec5a786dedd134a56f179f27a2322470a931a17",
+  "pr": 5473,
+  "folder": "JackIntegralTransforms",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since 3067883: the previous C01, C02, N01, N02 are repaired; the reworded Gaussian route and reference entry were checked against Roesler2002 Proposition 2.19/(2.5) and Proposition 2.37 with its proof (printed pp. 8-9, 14-15), and the reproduction, mass, moment and n=1 normalisation values recomputed; the seeded sample falls in the changed passages only at 2.3; SpecialFunctionsGamma 10.3 resolved on main; automatic checks all pass, depcheck 0 problems, Suggested.lean elaborates with three sorry warnings only; title and description read against the head (one format note).",
+  "text": "a4c3919e9eaac3d0",
+  "supplier_gaps": "add"
+ }
+}
