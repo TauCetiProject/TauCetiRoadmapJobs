@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OddsTheoremAndSecretaryVariants"
+
+[[source]]
+id = "AI15"
+authors = "Pieter C. Allaart, Jose A. Islas"
+title = "A sharp lower bound for choosing the maximum of an independent sequence"
+year = 2015
+venue = "J. Appl. Prob. 53 (2016), no. 4, 1041-1051"
+arxiv = "1511.02211v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1511.02211v2"
+fetched_from = "https://arxiv.org/pdf/1511.02211v2"
+fetched_at = "2026-12-12T15:46:18Z"
+sha256 = "9ccb90a73db13ba2ef855a948aee0aca520b67d84735c40555331fc481175677"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v2"
+cited_for = ["3.1"]
