@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~16",
+  "head": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+  "pr": 5289,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 463f53a. Checked the pull request's title and description against the folder's change (55 insertions: 6.36, 6.37, 8.20, three list sentences, four references) and this head: the counts of units (35 in 12 suppliers), of closed declarations (41) and of files (24 README, 4 Suggested.lean), the table row for this roadmap, the note on the determinant condition of 6.36 (recomputed on (v+p)·1_2 for lambda=(1,0)) and the citations from LocalGaloisDeformationRingsPartII all agree. Nine supplier sections of FiniteFlatGroupsAndIntegralPadicHodgeTheory resolved at this head. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. No seeded-sample target lies in changed text. One small correction carried from the previous review (untouched Needs lines of 0.2 and 0.4); deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "8.20 cannot be proved inside this roadmap: its route rests on global theorems owned only by later roadmaps that consume this one",
+    "where": "state GHLS17 Theorem D in PotentialAutomorphyInfrastructurePartII or LocalGaloisDeformationRingsPartII §5.6, then drop §8.20",
+    "raised": "PRREVIEW-LocalGaloisDeformationRings~9"
+   }
+  ],
+  "text": "d84449fe12cdca08",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9e64ea6a8de9954d2f1149e77dbcff37a4733f3",
+   "head": "8cecc3fa70f290ddd8c0c58eef6fab9c31cc8097",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "LocalGaloisDeformationRings"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "82aa2d80c94e8f05",
+   "to": "d84449fe12cdca08"
+  }
+ }
+}
