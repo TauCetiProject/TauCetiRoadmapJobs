@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnriquesSurfacesAndIntegralNonexistence~12",
+  "head": "ad44e751061b51f7e63843092f66671c16673362",
+  "pr": 5289,
+  "folder": "EnriquesSurfacesAndIntegralNonexistence",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since cc53cfa. Checked: the title and the full live description against this head (41 = 32 + 2 + 2 + 5; 35 units in 12 suppliers; 17 declarations kept; 24 README and 4 Suggested.lean files; every sentence about this roadmap; spot checks of the sentences on the five folders changed since cc53cfa); the automatic checks (all passed); the dependency check (0 problems, no UPWARD or CYCLE); elaboration of Suggested.lean (4 sorry warnings, 0 errors); overlaps (no dropped id; shared §7.10.3 noted). The seeded sample lies in no changed passage and was not read. D01 stands. Two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: these suppliers' paragraphs still describe contracts that this roadmap no longer declares, and they have to be reworded there.",
+    "where": "SmallRamificationAndAbelianVarietyBaseCasesPartII ll. 569, 592; AlgebraicModuliForArithmeticGeometryPartII l. 1127",
+    "raised": "PRREVIEW-EnriquesSurfacesAndIntegralNonexistence~9"
+   }
+  ],
+  "text": "1ea97252243cb6f6",
+  "supplier_gaps": "add"
+ }
+}
