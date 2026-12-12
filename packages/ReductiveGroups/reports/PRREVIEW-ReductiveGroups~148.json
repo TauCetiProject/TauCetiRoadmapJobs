@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~148",
+  "head": "e24b4c368708aadab523d858a855c4178d313900",
+  "pr": 4396,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1614 changed lines since 2c00ae5. Checked that the head repairs the previous finding (centre, derived group and simply connected/adjoint forms now close 9D.5; 9D.4 no longer needs 9D.5) and its small corrections; reread 9D.1-9D.8 against Conrad; 52 locators of the seeded sample and the repaired sections checked in milne, conrad-rgs, takeuchi and jantzen-1985; supplier citations of the changed sections resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 13 sorry warnings only. Three small corrections, all in untouched text (ample bundle on the Borel scheme lacks 'dual'; ModularCurves 0E/0B at three places; QuadraticFormsOverABase), one format note.",
+  "text": "d3f2a89704ef5e1b",
+  "supplier_gaps": "add"
+ }
+}
