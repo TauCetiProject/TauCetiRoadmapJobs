@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SporadicOrders~11",
+  "head": "54e27d9fc025639dd95289868505ffc2307795cc",
+  "pr": 5319,
+  "folder": "SporadicOrders",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 41 changed lines since 9998ec0. Checked: the previous review's three remarks on 1.3 (repaired) and its three on untouched text (carried as two small corrections and one format note); the two new theorems of Suggested.lean against README 1.3 (order 10200960 recomputed by a stabilizer chain for the letters 0, 7, 23; the table checked on 300000 random elements of each stabilizer; the carrier equality with TauCeti.Sporadic.M24 elaborated; one-tactic probe closes neither); elaboration of Suggested.lean (22 sorry warnings only); the automatic checks (all pass) and the dependency check (0 problems); the seeded sample where it falls in the change (1.3); the title and description against this head (one omission: the Suggested.lean of QWittVectors is not in the list of changed files).",
+  "text": "99c19e8180b15860",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "54e27d9fc025639dd95289868505ffc2307795cc",
+   "head": "25055efb5962560637c0ce50d78dccf1e268712a",
+   "findings": 3,
+   "lines": 116,
+   "folders": [
+    "SporadicOrders"
+   ],
+   "corrections": true,
+   "onto": "35f214e8d02f1e1af39626fca001e3e3801bc3ac"
+  },
+  "rewrote": {
+   "from": "43083547d08eee31",
+   "to": "155f99ef074c73ff"
+  }
+ }
+}
