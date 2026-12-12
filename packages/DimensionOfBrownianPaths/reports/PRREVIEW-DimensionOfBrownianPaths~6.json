@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DimensionOfBrownianPaths~6",
+  "head": "6d614f92018e4a104668478f45e5db4f4fcd13bf",
+  "pr": 3905,
+  "folder": "DimensionOfBrownianPaths",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of a repaired head. Previous R01, C01, C02, N01 all repaired. Seeded sample 1.1, 2.1-2.3, 3.1, 4.1-4.4 recomputed; 19 Bishop-Peres locators read at their printed pages; 65 library names elaborated with #check at the pins (one contract signature misquoted: C01); 12 cross-roadmap citations resolved on main; 12 outside-repository credits confirmed in the named files; Suggested.lean elaborates with eight sorry warnings only, no binder lost, one-tactic probe closes none; automatic checks all passed; dependency check 0 problems; no change outside the folder.",
+  "text": "dde196e1cab9239c",
+  "supplier_gaps": "add"
+ }
+}
