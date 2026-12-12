@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisonsPartII~16",
+  "head": "26362ff38f3ba30426c8ee60d1596895f05fcfba",
+  "pr": 5289,
+  "folder": "CohomologyComparisonsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 96926fa; the round read the pull request's title and description against this head: title count 41 recomputed from the gap slugs removed between the merge base and the head (13 consumer READMEs), 35 new units over 12 suppliers, 24 README and 4 Suggested.lean files, the remaining-declaration counts, and the account of this folder (one unit, 4.6, 23 insertions, nothing removed or renumbered). Seeded sample falls in no changed passage. ClassicalAdicEtaleCohomology 4.1 resolved on main; consumer citation of 4.6 resolved at this head. Automatic checks all passed; dependency check rerun with 0 problems; Suggested.lean elaborates with no output. Two format notes carried (Needs line of 4.6; extraction-line locators in untouched text).",
+  "text": "f0c691def28887e2",
+  "supplier_gaps": "add"
+ }
+}
