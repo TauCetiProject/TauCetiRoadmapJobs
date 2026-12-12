@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InfinitelyDivisibleLawsAndTriangularArrays~7",
+  "head": "062e739eebe230f6d97ee5719c7689acefa219e0",
+  "pr": 3509,
+  "folder": "InfinitelyDivisibleLawsAndTriangularArrays",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 134 changed lines since 195fd2f: the previous small correction (mass-function API) is repaired; the changed passages of 6.4 (API, negative control, continuity route, re-indexed atom Checks, docstring) recomputed; the two sentences naming pinned Tau Ceti files and the 7.2 conversion to stableMeasure (merged from main) checked against the pin; no seeded-sample section is changed; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 55 sorry warnings only; description agrees with the head.",
+  "text": "aa960b83504f21fc",
+  "supplier_gaps": "add"
+ }
+}
