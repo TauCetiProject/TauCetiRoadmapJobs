@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BoundaryIntegralEquationsAndBoundaryElements~6",
+  "head": "796691b6b029825585ada4628d605395251c2724",
+  "pr": 5482,
+  "folder": "BoundaryIntegralEquationsAndBoundaryElements",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 93 changed lines since 5ebda6b: the previous R01 (Hölder bound on T φ, gradient of S 1) is repaired by proof routes, each step recomputed in the plane and in space, with the new sphere Check; C02, N01, N02 repaired, C01 partly (three chapter citations remain, each with a route). Sampled targets in the change: 2.5, 2.6; Kress and Colton–Kress could not be read. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 36 sorry warnings only; pull request text agrees with the head.",
+  "text": "cbc81c646a148879",
+  "supplier_gaps": "add"
+ }
+}
