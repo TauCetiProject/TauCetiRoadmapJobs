@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KazhdanLusztigCombinatorics~10",
+  "head": "cd29f3e31029a7da349ea74503f4fcbcc81566f5",
+  "pr": 5472,
+  "folder": "KazhdanLusztigCombinatorics",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 49 changed lines since f956573: the previous report's C01, C02 and N01 are repaired; the four new Lean declarations (QConditions, exists_unique_Q, Q_constant, Q_coeff_eq_zero) were compared with README 1.4 and recomputed on the diagonal, covers, e<s1s2 and an S4 interval; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none of the new theorems; dependency check 0 problems; automatic checks all passed; pull request text agrees with the head; no source locator in the changed passages (Bjorner-Brenti not readable, left to the human reviewers).",
+  "text": "b8a0e527fdc623d3",
+  "supplier_gaps": "add"
+ }
+}
