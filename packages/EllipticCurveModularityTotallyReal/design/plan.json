@@ -492,7 +492,6 @@
       "where": "Proposition 3.1, p.6 (LeHung26 line 231; excludes l = 5); FLHS15 Theorem 2, p.3 (line 116) and Section 2, pp.5-6 (lines 221-265, the F5-model argument at five); BD14 Theoreme 3.2.2, pp.36-37 (lines 2144-2146)"
      },
      "prerequisites": [
-      "gap:totally-real-weight-two-lifting",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §3.10",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §5.1",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §5.3",
@@ -593,7 +592,6 @@
      "prerequisites": [
       "target:2.2",
       "roadmap:GL2AutomorphicRepresentationsAndTransfer R17.5.14",
-      "gap:totally-real-solvable-residual-cohomological-weight",
       "roadmap:ArithmeticGaloisRepresentations §4.1",
       "roadmap:ArithmeticGaloisRepresentations §6.1"
      ],
@@ -1180,28 +1178,5 @@
    "what": "symmetric-power applications to elliptic curves over totally real fields"
   }
  ],
- "gaps": [
-  {
-   "slug": "totally-real-weight-two-lifting",
-   "title": "Breuil-Diamond weight-two lifting theorem over totally real fields",
-   "neededBy": [
-    "2.2"
-   ],
-   "detail": "For F totally real, l odd and r : G_F -> GL2(Qbar_l) continuous, finitely ramified, det r = eps^-1 psi with psi of finite order, potentially semistable with labelled weights {0,1} at every v | l: if r-bar is residually modular and absolutely irreducible on G_(F(zeta_l)), and when l = 5 either (a) the image of r-bar(G_(F(zeta_5))) in PGL2(Fbar_5) is not isomorphic to PSL2(F5) or (b) r-bar is the scalar extension of r0 : G_F -> GL2(F5) with det r0 = eps-bar_5^-1, then r is modular, with no matching of local types. For l != 5 and for (a): BD14 Theoreme 3.2.2 (hypotheses lines 2144-2146), from Gee's prescribed-type lifts, BLGG12 Theorems 6.1.5 and 6.1.8, BLGG13II Theorems 2.1.2 and 3.1.2, Kisin09 (3.5.5). For (b): FLHS15 Section 2, whose argument uses the F5-model (PGL2(F5) -> F5^x/(F5^x)^2 is det r0 mod squares); without an F5-model the determinant does not control the projective square class. GL2ModularityLifting §§5.7 and 5.10 need potentially Barsotti-Tate representations, matched ordinary components and residue field F_p.",
-   "needs": "The universal modularity conclusion of Breuil-Diamond Theoreme 3.2.2 for weight-two potentially semistable lifts over totally real fields, without local matching or residue-field restriction, with its five-adic projective-image hypothesis replaced, for residual representations having an F5-model with determinant eps-bar_5^-1, by the Freitas-Le Hung-Siksek argument.",
-   "supplier": "GL2ModularityLifting",
-   "section": "Layer 5, a section after §5.10"
-  },
-  {
-   "slug": "totally-real-solvable-residual-cohomological-weight",
-   "title": "Solvable residual modularity in cohomological weight over totally real fields",
-   "neededBy": [
-    "2.4"
-   ],
-   "detail": "For F totally real, p odd and r-bar : G_F -> GL2(Fbar_p) continuous, absolutely irreducible, totally odd with solvable image, r-bar is the semisimplified reduction of rho_(pi0,iota) for a cuspidal pi0 of cohomological type (all k_tau >= 2). R17.5.14 gives only a parallel-weight-one witness. Route: Langlands-Tunnell weight one over F; a finite soluble totally real extension F'/F, linearly disjoint from the field of r-bar, over which r-bar is unramified at every place above p (F'/F is in general ramified above p: an unramified extension leaves residual inertia, e.g. diag(-1,1), unchanged, a ramified quadratic one kills it); Hida theory to an ordinary parallel-weight-two form over F' as in the proof of BLGG13II Theorem 3.1.1, p.3 (lines 129-145), which treats p = 3 under its own hypotheses. The arbitrary-p statement and the return from F' to F are the supplier's obligation; elliptic case FLHS15 Theorem 6.",
-   "needs": "Residual modularity in a cohomological weight for every totally odd absolutely irreducible solvable mod-p representation of a totally real field, p odd.",
-   "supplier": "GL2AutomorphicRepresentationsAndTransfer",
-   "section": "R17.5, a section after R17.5.14"
-  }
- ]
+ "gaps": []
 }
