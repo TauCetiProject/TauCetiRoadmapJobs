@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoverTimeBoundsByEffectiveResistance~3",
+  "head": "47f4f42d7794c4b34877797d3b60b35803c7112b",
+  "pr": 3122,
+  "folder": "CoverTimeBoundsByEffectiveResistance",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head (593 lines changed since e01fdca; the previous review had no findings). Seeded sample 1.1, 1.2, 1.3, 2.1, 2.2: all source locators read (Lyons-Peres, version of 19 August 2026, Exercises 2.62, 2.68, 2.108, 2.132, printed pp. 65, 69, 73; Levin-Peres 2nd ed., Theorems 11.5, 11.6, (11.12), pp. 154-155). Exact rational recomputation of all six statements on every unit graph with at most 5 vertices with and without loops (396987 voltage triples, 12882 edges, 56544 hitting pairs, 8408 spanning trees, 2316 cover time bounds, 20 regular graphs), every number of every Check reproduced, negative controls confirmed. Route of 1.1 elaborated as a Lean proof from the cited Tau Ceti lemmas; 21 Tau Ceti and 14 Mathlib declarations opened at the pins; supplier sections ElectricalNetworksAndRandomWalks 3.2, 3.3 and HittingAndCoverTimes 1.4, 4.2 read on main. Suggested.lean elaborates with six sorry warnings only; no one-tactic probe closes a statement; dependency check 0 problems; automatic checks all passed; nothing outside the folder. Two small corrections (the lower bound of the Layer 2 Examples is not a consequence of Matthews' theorems; one Mathlib declaration under the wrong file) and one format note.",
+  "text": "68020fde6d66dead",
+  "supplier_gaps": "add"
+ }
+}
