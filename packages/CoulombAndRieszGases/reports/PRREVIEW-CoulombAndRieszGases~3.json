@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoulombAndRieszGases~3",
+  "head": "7344e82c27c6adf39f6297c4c304dec811489945",
+  "pr": 5420,
+  "folder": "CoulombAndRieszGases",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review of a repaired head. The previous review had no finding; its four small corrections and its format note are not repaired and are carried over. Sample: all eleven sections; 69 distinct [S] locators checked by number and printed page against arXiv v1 (two pages off by one), [S] Theorems 2.2 and 3.3 and pp. 69-70, [AS22] Theorem 1, Lemma 3.3 and Proposition 6.1, [DOSW] Theorems 2.1 and 2.4 read at their locators; [BHS] and [L] not readable. Changed passages recomputed (mass-weighted truncation, Kullback-Leibler thermal energy and its Check, tail, boundary-layer and expansion bounds of 1.7 with the counterexample near the boundary, eventual (A5), shift and tightness steps of 2.2, Gamma-law Check). 26 cross-roadmap citations resolved; dependency check 0 problems; targeted build succeeds with sorry the only warning; signature pass on 103 declarations; one-tactic probe closes none of the 60 theorems. Automatic checks: only the form check on 22 proposed names in code font, kept as a format note.",
+  "text": "2b080fa3a4723550",
+  "supplier_gaps": "add"
+ }
+}
