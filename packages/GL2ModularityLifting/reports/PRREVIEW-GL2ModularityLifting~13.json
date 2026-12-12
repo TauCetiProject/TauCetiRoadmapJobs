@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GL2ModularityLifting~13",
+  "head": "8d5fd483b4f0c3fdb5d4ace68649b7698d34b047",
+  "pr": 5277,
+  "folder": "GL2ModularityLifting",
+  "date": "2026-12-12",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since d2ef351. Checked the added section 5.19 (statement, route, Checks, citations) and the added consumer and reference lines against Breuil-Diamond Theoreme 3.2.2 with its proof, FLHS section 2, Kisin's Fontaine-Mazur paper section 2.2 (3), Gee MLT p. 42 and Gee-Kisin Lemma 5.2.5; resolved the supplier citations (SerreWeightAndLevelOptimisation 6.9, LocalGaloisDeformationRings 3.4, 3.9, Layer 4, 8.8) and the patching section 5.6 against Layer 1 and GlobalGaloisDeformations 5.7. Seeded sample: only 5.10 falls in the affected text (its hypotheses as 5.19 describes them, true); the other targets lie in untouched, unaffected text. Previous C01 (12.2 Check) repaired. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged, elaborates with one sorry warning. Findings: R01 the justification of alternative (b) names an impossible configuration (PSL2 instead of Kisin's PGL2 case); R02 the prescribed-ordinarity modular seed (Gee-Kisin lemma, Gee, BLGG) is unowned; R03 the route uses 5.6 over a field ramified above p, outside its Layer 1-2 data. One small correction: the description omits 5.19.",
+  "text": "0db31072b09cef4e",
+  "supplier_gaps": "add"
+ }
+}

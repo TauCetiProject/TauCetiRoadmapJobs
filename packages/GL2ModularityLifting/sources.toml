@@ -287,3 +287,59 @@ licence_class = "publisher-open"
 status = "certified"
 accessed = "2026-11-07"
 cited_for = ["7.8"]
+
+[[source]]
+id = "breuil-diamond"
+authors = "Christophe Breuil, Fred Diamond"
+title = "Formes modulaires de Hilbert modulo p et valeurs d'extensions galoisiennes"
+year = 2012
+venue = "Ann. Sci. Éc. Norm. Supér. (4) 47 (2014), no. 5, 905-974"
+doi = "10.24033/asens.2230"
+arxiv = "1208.5367v3"
+locator_scheme = "theorem"
+locator = "Théorème 3.2.2 and its proof, pp. 36-38 (arXiv v3)"
+url = "https://arxiv.org/abs/1208.5367v3"
+fetched_from = "https://arxiv.org/pdf/1208.5367v3"
+fetched_at = "2026-12-12T19:04:44Z"
+sha256 = "83fbf509af8b0d192d8f5adfcf0812c126a8bd0e128d56bcb65421eab1296a28"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v3"
+cited_for = ["5.19"]
+
+[[source]]
+id = "flhs"
+authors = "Nuno Freitas, Bao V. Le Hung, Samir Siksek"
+title = "Elliptic Curves over Real Quadratic Fields are Modular"
+year = 2013
+arxiv = "1310.7088v4"
+locator_scheme = "section"
+locator = "§2, pp. 5-6 (arXiv v4)"
+url = "https://arxiv.org/abs/1310.7088v4"
+fetched_from = "https://arxiv.org/pdf/1310.7088v4"
+fetched_at = "2026-12-12T19:04:49Z"
+sha256 = "aea71f7698edac25fedaf03627b7703c0ed6138e4e9c012b06b41822819d0403"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v4"
+cited_for = ["5.19"]
+
+[[source]]
+id = "blgg-ordinary-ii"
+authors = "Thomas Barnet-Lamb, Toby Gee, David Geraghty"
+title = "Congruences betwen Hilbert modular forms: constructing ordinary lifts II"
+year = 2012
+arxiv = "1205.4491v1"
+locator_scheme = "theorem"
+locator = "Theorem A, p. 1; Theorem 3.1.2, p. 4 (arXiv v1)"
+url = "https://arxiv.org/abs/1205.4491v1"
+fetched_from = "https://arxiv.org/pdf/1205.4491v1"
+fetched_at = "2026-12-12T19:04:58Z"
+sha256 = "cce437b227af8513133b44a7e3b5ee500c8a2a19ed7235a6adad4e4d1a69c8c0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-12"
+version_note = "arXiv v1"
+cited_for = ["5.21"]
