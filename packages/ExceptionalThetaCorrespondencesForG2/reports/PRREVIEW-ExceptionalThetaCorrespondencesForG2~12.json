@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~12",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since cd43131. Checked the pull request's title and description against this head: 111 closed gap declarations (114 distinct tokens dropped in 27 READMEs, three named apart), 85 new units in 26 supplier roadmaps, 51 README and 7 Lean files, the pins, and this folder's change (one gap become a citation of AutomorphicFormsOnReductiveGroups §2.18, re-read at this head; no heading or declaration removed). No seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. Three format notes carried from the previous review.",
+  "text": "c59d7b3b910a314f",
+  "supplier_gaps": "add"
+ }
+}
