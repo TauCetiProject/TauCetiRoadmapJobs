@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~14",
+  "head": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+  "pr": 4396,
+  "folder": "EllipticCurves",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "review of the change against main: 243 changed lines since 2c00ae5. Checked every new Needs paragraph of Layers 1, 4 and 7 against its section's statements and against how the pinned Tau Ceti proves them; the moved text (verbatim except the comparison clause moved from 4.1 to Layer 4.5a, the 4.7 Needs clause and the 7.1 pointer to 7.3); the 6 cross-roadmap citations (AlgebraicCurves 10.3 and Layer 0, ProfiniteCohomology Layers 2-4, 10, 5.4, 9.4) on main; the library names at the pins; the description against the head. Seeded sample: Out of scope and Already in Tau Ceti checked where the change affects them; No schemes, Complex uniformisation and Pinned sources lie outside the change. Automatic checks all passed; hand-run gate flags only the PR's own four other folders; depcheck 0 problems; Suggested.lean unchanged and elaborates with four sorry warnings. R01 (P2): 1.3's degree form needs 1.7 and 1.8, which need 1.3.",
+  "text": "53ef49a88f914d81",
+  "supplier_gaps": "add"
+ }
+}
