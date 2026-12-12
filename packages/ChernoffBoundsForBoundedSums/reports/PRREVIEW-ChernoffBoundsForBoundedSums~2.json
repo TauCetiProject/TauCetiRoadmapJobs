@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernoffBoundsForBoundedSums~2",
+  "head": "486c9f0b99b418d1a916c985bb56f80d62e6c3b8",
+  "pr": 4668,
+  "folder": "ChernoffBoundsForBoundedSums",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 100 changed lines since 6e01a89. Checked: the replacement of the local klBin by TauCeti.klBin (rfl at the pin), the new route of 6.1 through Tau Ceti's two-sided linear-form tail (row bound proved in a scratch file), the Scope claims about the pinned Tau Ceti (Bennett, Bernstein, Hanson-Wright, binomial far tail), duplication at the new pins, the two boundary citations on main, the pull request's text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. The previous report had no finding; four of its small corrections and two format notes are repeated. Not verifiable: Mitzenmacher-Upfal Theorem 4.11, p. 76 (new locator of 6.1) and Upfal's slides.",
+  "text": "fdf836a72a960550",
+  "supplier_gaps": "add"
+ }
+}
