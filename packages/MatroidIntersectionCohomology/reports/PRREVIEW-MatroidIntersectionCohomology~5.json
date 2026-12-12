@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~5",
+  "head": "6dcb4345b2743b8d2c535b9369c52a3c680ffaf0",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 9 changed lines since 9f10f10: the previous format note is repaired (two narrating sentences removed, two locator spacings fixed; two like spacings remain, one format note). No statement or Lean declaration changed. Checked: the four cross-roadmap citations of the changed lines (MatroidHodgeTheory 1.3 and 3.1 on main, MatroidKazhdanLusztigPolynomials 0.1 and 1.2 at the head of open pull request 5478), Mathlib IncidenceAlgebra.sum_Icc_mu_left at the pin, the Mobius cancellation and Z-palindromy of 3.1 computed on rank 1 and U(2,3), the dependency check (0 problems, no UPWARD or CYCLE), elaboration of Suggested.lean (sorry the only warnings), title and description against the head. The seeded sample does not fall in the changed passages. Text scanners: four brace hits set aside as false positives.",
+  "text": "ac45ea261bcd159c",
+  "supplier_gaps": "add"
+ }
+}
