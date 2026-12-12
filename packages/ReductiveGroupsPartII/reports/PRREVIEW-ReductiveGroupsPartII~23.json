@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~23",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 56 changed lines since 4276caa: all are main's text merged in (citations of AdelicAlgebraicGroups, ChevalleyGroups, ModularCurves and LocalFieldsRamification rewritten to heading ids); 16 cross-roadmap citations resolved against the cited roadmaps and each states what is used; TauCeti.IsTamelyRamified opened at the pin; the one seeded target in a changed passage (generating root datum) checked against Bruhat-Tits I 6.1.1, 6.1.2 (3) and (10), 6.1.11 (ii), pp. 107-115; previous review had no open remark; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 11 sorry warnings only; the truncated tail of the description was not re-read",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
