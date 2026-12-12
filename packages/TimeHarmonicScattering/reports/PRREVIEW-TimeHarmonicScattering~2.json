@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TimeHarmonicScattering~2",
+  "head": "796691b6b029825585ada4628d605395251c2724",
+  "pr": 5482,
+  "folder": "TimeHarmonicScattering",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 147 changed lines since 5ebda6b. Checked: both previous findings (R01 weak divergence and H(div) now taken from IncompressibleFluids §1.1 and MixedAndNonconformingFiniteElements §6.1 with the pinned TauCeti.HasWeakDivergenceOn; R02 exterior Dirichlet uniqueness now for an obstacle) are repaired; previous C02, C03, C04, N01, N02 repaired, C01 (chapter-only book locators) carried as the one small correction. Seeded sample where it falls in the changed passages: 3.3 and 6.2; also 1.2, 2.1, 7.1, 9.1 and the scope paragraphs, with 8 adversarial rows of computed values. Six library declarations opened at the pins; 14 supplier citations of the changed sections resolved on main. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE line; Suggested.lean elaborates with 102 sorry warnings only. Title and description agree with this head. The books (Colton–Kress and others) remain unreadable: listed under Not verifiable and for the human reviewers.",
+  "text": "cbc81c646a148879",
+  "supplier_gaps": "add"
+ }
+}
