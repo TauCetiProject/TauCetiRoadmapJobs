@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StablePopulationTheory~2",
+  "head": "7d0d254d57a3e082a36ff3013e8a2b5ac4f0cf7a",
+  "pr": 4772,
+  "folder": "StablePopulationTheory",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review of the repaired head. Seeded sample: all eleven targets 1.1-3.6; 14 source locators read in BDM, LS and Als (13 agree, 1 wrong section, C01). Every statement recomputed: Leslie identities exactly on 345 random cases, the characteristic polynomial on 200, the period criterion on 300, the peripheral spectrum and the limit of 3.6 on 178 (41 periodic, 58 with a zero survival), renewal sequences and Lotka limits including period 3 with signed forcing. The new route of 2.1 checked against the pinned Tau Ceti source (IsLatticeSpan.isGreatest_setGcd_mul, IsLatticeSpan.tendsto_renewalMeasure_real_mul, renewalMeasure_eq_dirac_add_conv, conv_sum); 29 Mathlib names by #check. Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes nothing; the primitive strong ergodic corollary was written against the file (C02). Dependency check: 0 problems. Automatic checks all passed. Credits to three outside Lean libraries: 17 of 17 names found at the named commits. The previous review's three corrections and two format notes are unrepaired and repeated; one new format note.",
+  "text": "d8eb5bac94867bb4",
+  "supplier_gaps": "add"
+ }
+}
