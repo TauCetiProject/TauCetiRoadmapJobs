@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~18",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4276caa. Checked: the folder is identical to 4276caa; the pull request's title and live description against this head (title count 111 now agrees with the description; the conflict paragraph for this README confirmed by trial merges with nine live open heads: conflicts with #4628 and #4629 only, in the Needs lines of sections 2.0 and 2.1); the description's sentence on gap:form-rayleigh-core against the folder's diff from the merge base; the cited supplier sections AutomorphicFormsOnReductiveGroups 4.7 and AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10, AL.3.6.4, AL.3.9.7 resolved at this head; the one changed line of AdelicAlgebraicGroups since 4276caa does not touch the sections cited here. Both previous small corrections repaired; two format notes carried (line-number locators in 29 lines; an In Tau Ceti line for section 0.5). Automatic checks on the folder passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with three sorry warnings only. The seeded sample falls in no changed passage. lrs95 is paywalled and was not compared.",
+  "text": "ebd6b5fae445d526",
+  "supplier_gaps": "add"
+ }
+}
