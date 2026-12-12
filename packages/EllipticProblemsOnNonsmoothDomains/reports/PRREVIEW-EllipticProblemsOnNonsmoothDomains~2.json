@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticProblemsOnNonsmoothDomains~2",
+  "head": "1fa24b4902b552c17d808e8732e2a5c82ae35087",
+  "pr": 5483,
+  "folder": "EllipticProblemsOnNonsmoothDomains",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 136 changed lines since 328053c. Checked: both previous findings (R01 partly repaired, the remainder now two small corrections; R02 repaired); the four new or changed Lean statements and hessEntry against the pinned Wkp definitions, with computed instances; the new locators read at their pages in Kondratiev 1967, Lockhart-McOwen 1985 and Kadlec 1964 (8 as cited, 1 theorem number wrong); Maz'ya-Plamenevskii 1978 not readable; the supplier citations of the changed sections resolved on main; the automatic checks all passed; elaboration gives 44 sorry warnings only; dependency check 0 problems; one probe statement elaborated on a copy of the file; the pull request's text agrees with the head.",
+  "text": "b4b134b081d3a906",
+  "supplier_gaps": "add"
+ }
+}
