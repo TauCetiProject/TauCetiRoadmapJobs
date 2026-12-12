@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpatialCoxAndClusterProcesses~5",
+  "head": "ab977cdebae2a200db48b25d38788b18cac99a92",
+  "pr": 3389,
+  "folder": "SpatialCoxAndClusterProcesses",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of the repaired head (311 lines changed since 8a2cf62; the previous review had no finding). Seeded sample of 15 targets: the 11 Last-Penrose locators read in the text and confirmed; the other ten sources have no legal copy (two fetches refused by the publisher), so those targets were checked by recomputing every Check and formula. The six definitions now imported from the pinned Tau Ceti were opened at the pin and equal the former local copies. Suggested.lean elaborates with 38 sorry warnings only; #check of all declarations and a one-tactic padding probe (none closes) were run. All 20 cited supplier sections resolve on main and state what is used; dependency check 0 problems. Automatic checks: one hit set aside as a false positive (a file path of an external repository). Two small corrections: a docstring sentence saying the pinned Tau Ceti carriers lack the vague topology, and one supplier use in the description that the README does not list.",
+  "text": "cc018e0757c5d3b3",
+  "supplier_gaps": "add"
+ }
+}
