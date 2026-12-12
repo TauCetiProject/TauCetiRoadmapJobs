@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdditivePolynomialsAndWoundUnipotentGroups~6",
+  "head": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+  "pr": 5442,
+  "folder": "AdditivePolynomialsAndWoundUnipotentGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 39 changed lines since de99247: the replacement of the supplier gap on density of separable points by the pinned Tau Ceti declaration AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections (opened at the pin; the derivation over k_s recomputed on five instances), the fourteen Needs and Dependencies lines that name it, the supplier citations of the ten changed sections resolved on main, the pull request's title and description against the head; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 11 sorry warnings only; of the sampled targets only 6.1, 6.2, 6.3 and 6.6 lie in changed text, and only in their Needs lines",
+  "text": "eb15e957a7e64ab5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7f3a1a6b2a911678eab239ef7d5cc32212e4ee5d",
+   "head": "8d1b96718935a70631a312e0ef981723d12b32bb",
+   "findings": 1,
+   "lines": 149,
+   "folders": [
+    "AdditivePolynomialsAndWoundUnipotentGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ed98ef4e0e3b7882",
+   "to": "eb15e957a7e64ab5"
+  }
+ }
+}
