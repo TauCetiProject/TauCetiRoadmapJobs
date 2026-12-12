@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetastabilityAndCapacitiesOfMarkovChains~3",
+  "head": "40385f307e5049cf8ff97d3033cd46da4787cd8a",
+  "pr": 4858,
+  "folder": "MetastabilityAndCapacitiesOfMarkovChains",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01, C01-C03, N01-N02 all repaired. All 13 sampled sections: every theorem and Check recomputed in exact rational arithmetic on the triangle, the two-well network, paths, complete graphs and 60 random connected networks (1-5 states, all pairs of sets); 21 source locators read in BEGK and Landim (arXiv v1); 40 library declarations opened at the pin; 4 cross-roadmap citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings only; one-tactic probe closes none; automatic checks all passed. One small correction (stale description sentence), two format notes.",
+  "text": "52becc72b2e49286",
+  "supplier_gaps": "add"
+ }
+}
