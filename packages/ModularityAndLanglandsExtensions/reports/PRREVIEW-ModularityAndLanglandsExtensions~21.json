@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~21",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 4276caa. Checked: the base-case sentence added to the route of §3.34 and the new clause of its needs line against moeglin-renard-2018 (Proposition 17.6 second assertion p. 41, base case pp. 42-43, §16.2 properties (3')-(5') p. 35); the section ids the needs lines of §§2.9 and 2.23 take from main (EtaleCohomologyFoundations, InverseGaloisAndArithmeticFundamentalGroups, ModularCurves) resolved by heading; previous C01 and C02 repaired, N01 carried; the live pull-request description agrees with the head. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; dependency check 0 problems, no UPWARD or CYCLE. None of the 15 seeded sample targets lies in changed text. One small correction (stale ModularCurves ids in the body of §2.23, untouched text) and one format note, none blocking.",
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "head": "92339221dd19b511e555fa3ed9681dab1f2cf8e9",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ModularityAndLanglandsExtensions"
+   ],
+   "corrections": true,
+   "onto": "bdc20360da4a9c1ff799b2f95f00dd8dabbab3c8"
+  }
+ }
+}
