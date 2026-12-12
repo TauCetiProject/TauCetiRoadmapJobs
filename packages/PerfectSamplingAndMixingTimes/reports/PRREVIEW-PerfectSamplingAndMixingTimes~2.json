@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectSamplingAndMixingTimes~2",
+  "head": "0204688038623d009c222cde554d58b727909e85",
+  "pr": 3332,
+  "folder": "PerfectSamplingAndMixingTimes",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 120 changed lines since bf5911b. Checked: the changed routes of 1.3, 1.4 and 2.2 (recomputed: the n = 1 counterexample to the wrong filtration, the dependence of the stopping times on the draws, the bound of 2.2 for j, m <= 3 on the three-state walk including j = 0 and m = 0, the N-infinity conventions by elaboration); every supplier citation of the moved Needs lines (MarkovChainMixing 1.2, 5.1-5.3 and CouplingFromThePast 1.1, 1.2, 2.1, 3.1, 3.2, read on main); the Levin-Peres locators of the changed passages (Examples 6.10, 6.15, Definition 6.13, Proposition 6.14) against the text; the seeded sample where it falls in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 11 sorry warnings only; no change outside the folder; title and description agree with the head. The previous report had no finding; its small correction and two format notes are carried, one format note added. Propp-Wilson remains unread.",
+  "text": "c9931aa791aa47d4",
+  "supplier_gaps": "add"
+ }
+}
