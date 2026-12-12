@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LinearHyperbolicCauchyProblems~1",
+  "head": "b1997e7bf59bafdb4cc88c030764e09d22451443",
+  "pr": 5487,
+  "folder": "LinearHyperbolicCauchyProblems",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Every statement, Check and Lean signature of the 13 layers recomputed by hand (adversarial table, 38 rows); the 15 sampled targets: 5 cite no source, 2 checked against the text (10.1 against Chazarain 1974, 11.2 against Colombini-De Giorgi-Spagnolo 1979 and Colombini-Jannelli-Spagnolo 1983), 8 cite only texts that could not be read legally. Finding R01 (P2): the degenerate case of 11.2 is not in the cited 1979 paper; it is Theorem 1 of Colombini-Jannelli-Spagnolo 1983. 13 supplier sections and 6 comparison sections resolved on main; 29 library declarations opened at the pins; dependency check 0 problems; Suggested.lean elaborates with 18 sorry warnings only; one-tactic probe closes none; automatic checks all passed, none set aside. Two questions for the author (10.2, 10.3). No manifest was edited and no request for references was filed.",
+  "text": "d5d042a7060a561b",
+  "supplier_gaps": "add"
+ }
+}
