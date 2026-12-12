@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidKazhdanLusztigPolynomials~7",
+  "head": "4d1865adf3561939f0c6988bb35872f479845a32",
+  "pr": 5478,
+  "folder": "MatroidKazhdanLusztigPolynomials",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since 72f9021: previous R01, C01, N01 all repaired; the changed 2.1 and the new charPoly_sum computed on U(1,1)+U(1,1), a loop factor, an empty factor and the truncated-subtraction case; EPW Proposition 2.7 and Corollary 2.10 read at their locators; TuttePolynomialAndArrangements 2.1 resolved on main; Suggested.lean elaborates with six sorry warnings only; one-tactic probe does not close charPoly_sum; dependency check 0 problems; automatic checks all passed; title and description agree with the head.",
+  "text": "d0bf76fac7f4ab15",
+  "supplier_gaps": "add"
+ }
+}
