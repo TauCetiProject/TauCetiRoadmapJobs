@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DimensionOfBrownianPaths~5",
+  "head": "4042d862a15a27df95c4e31945db614ebbc84579",
+  "pr": 3905,
+  "folder": "DimensionOfBrownianPaths",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all nine seeded targets (1.1, 2.1-2.3, 3.1, 4.1-4.4) read against the Bishop-Peres draft at 18 locators, every printed page as cited. Adversarial table recomputed for every statement, including the new routes for (H) and 4.4. 48 cited Mathlib and Tau Ceti names checked at the pins; 10 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with eight sorry warnings only. Finding R01: the three copied definitions (IsBrownianVector, upperBoxDim, lowerBoxDim) and the facts of route step (M) are declarations of the pinned Tau Ceti (confirmed by an rfl and iff probe), and IsBrownian on an inner-product space exists there too. Previous review's C01 and N01 not applied (C02, N01 here).",
+  "text": "a82d8e5c1411dd4f",
+  "supplier_gaps": "add"
+ }
+}
