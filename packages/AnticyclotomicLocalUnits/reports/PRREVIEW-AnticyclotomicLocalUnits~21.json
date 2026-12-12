@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnticyclotomicLocalUnits~21",
+  "head": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+  "pr": 5277,
+  "folder": "AnticyclotomicLocalUnits",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 21ea728. Checked the pull request's title and whole description against this head: the folder's row (section 4.6 for InertAnticyclotomicCMMainConjecture), the counts (31 units in 15 suppliers, 8 consumers, 34 declarations, nine corrected sentences, 23 README and four Lean files), and the sentences on other open pull requests for this folder; the previous C01 is repaired. Resolved the three cross-roadmap citations of section 4.6 and its consumer; recomputed the section 4.6 Check at p=5 and p=7. One small correction (a stale target name in the PadicMeasuresIwasawaAlgebras contract, untouched text) and one format note carried over. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; trial merge with main clean. The seeded sample falls in no changed passage.",
+  "text": "56c4077cc1965341",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+   "head": "d6860409d855f79e27ef2d7bd641a1ccadeb1e51",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
