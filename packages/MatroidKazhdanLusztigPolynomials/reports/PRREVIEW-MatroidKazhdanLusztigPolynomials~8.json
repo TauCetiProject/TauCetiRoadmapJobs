@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidKazhdanLusztigPolynomials~8",
+  "head": "a9e0efa3b3960a489af522b3ff9a4aa4f67183ff",
+  "pr": 5478,
+  "folder": "MatroidKazhdanLusztigPolynomials",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 4d1865a: the clause added to 0.1 (rank additivity of a direct sum on arbitrary subsets) computed on four instances and against the subset-sum proof of 2.1; previous format note N01 repaired; the citation of TuttePolynomialAndArrangements 2.1 resolved on main; dependency check 0 problems; Suggested.lean elaborates with six sorry warnings only; automatic checks all passed; title and description agree with the head.",
+  "text": "16c6c23a509f6f30",
+  "supplier_gaps": "add"
+ }
+}
