@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfieldModelThermodynamics~4",
+  "head": "41099043c3717be072b8b88ba41806cba14cfb15",
+  "pr": 3007,
+  "folder": "HopfieldModelThermodynamics",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1, 2.1, 2.2, 3.1, 3.2, 4.1, 4.2 read against BBSC (arXiv:1105.2790v3), Bovier-Gayrard (arXiv:cond-mat/9607103) and Levin-Peres 2nd ed. at 13 locators, all agreeing. Adversarial pass over all ten theorems with computed values (exact rational Glauber chain for 4.2, numerical maximisers for 2.2). 32 library names resolved at the pins; 14 cross-roadmap citations resolved on main or at the open head of HopfieldNetworks. Suggested.lean elaborates with ten sorry warnings only; no one-tactic probe closes a theorem. Dependency check: 0 problems. Automatic checks all passed. The previous review's three small corrections and two format notes (Prior formalization passage, description) are not repaired and are raised again; one new format note.",
+  "text": "09fea76800ec5020",
+  "supplier_gaps": "add"
+ }
+}
