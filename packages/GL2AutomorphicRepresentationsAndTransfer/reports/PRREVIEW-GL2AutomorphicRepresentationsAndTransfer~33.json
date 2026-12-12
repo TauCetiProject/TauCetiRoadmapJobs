@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GL2AutomorphicRepresentationsAndTransfer~33",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "GL2AutomorphicRepresentationsAndTransfer",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 38 changed lines since be62bee: 19 citation phrases rewritten by the merge of main (AdelicAlgebraicGroups by layer, EtaleCohomologyFoundations F.* sections, ModularCurves 5.2/6.1/0.5, the Tau Ceti declaration exists_pair_hilbertSymbol_eq_ite), each resolved against the supplier at this head or the pin f98bd9c; Hilbert sign prescription computed on three instances over Q; no statement and no Lean declaration changed; the previous report had no finding to account for; one small correction (the old declaration name survives in two untouched sentences and the Tau Ceti contract lacks the new one); title and description totals recomputed at merge base 2c00ae5 (113, 27, 51, 7) and agree; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings only; no seeded-sample target lies in a changed passage, so no source locator was read",
+  "text": "d2e7ea5862d332be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+   "head": "3e5ddd08f902a24df414f5b70305e50c5e884543",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "GL2AutomorphicRepresentationsAndTransfer"
+   ],
+   "corrections": true,
+   "onto": "573a999c30bc44bf90d0af1dee0ba1f2fa44fda5"
+  }
+ }
+}
