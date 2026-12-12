@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheoryPartII~7",
+  "head": "9df42146d4c3cb08acf5ab610963eaea4a053774",
+  "pr": 5277,
+  "folder": "IntegralIwasawaTheoryPartII",
+  "date": "2026-12-12",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 46 changed lines since 7dd32de. Checked every supplier citation of the changed passages at this head: NoncommutativeAndEquivariantIwasawa §§F.7, F.8 and F.10 are cited in 11 README lines and do not exist at this head (dropped from the supplier by a later commit of the same pull request); §F.9, PadicFamilies §5.15 and OrdinaryAutomorphicFormsAndModularityLifting §§6.15-6.16 exist and state what is used, except the reversed family at p = 2 that the §F.9 contract claims. Weight-one spaces and E_1(1, eta) are on main in OrdinaryAutomorphicFormsAndModularityLifting §§2.13-2.14 (values recomputed); the reversed family E(chi, 1) and the product of classical forms have no owner. Seeded sample checked where it falls in changed passages (2.2, 2.2b, 2.3, 2.5, 2.6); 6 source locators read in DKV16 and DDP11. Title and description read against the head: the description already states that these citations do not resolve; one small correction on it. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "42a01191b819ed9a",
+  "supplier_gaps": "add"
+ }
+}
