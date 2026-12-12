@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PatternRacesAndPenneysGame~2",
+  "head": "8532e1bd3352ed5a7dd30303d8a56ebe181aa866",
+  "pr": 4378,
+  "folder": "PatternRacesAndPenneysGame",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 5bb9ce7. Checked: the five changed README passages (n >= 1 in the summary, the empty-index sentence of the Conventions, the measurability argument of 2.1, the Dependencies of Layers 2 and 5) against the statements and Needs lines; exact recomputation of the decomposition of {tau > m} (346 680 cases) and of the fair-game identity (8 448 instances); the empty-family case of 3.1; the previous review's C01 and N01 (neither repaired, both repeated, non-blocking); title and description against the head; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning. The seeded sample's locators lie outside the changed passages and stand as in the previous review; Kang's notes remain unreadable from a legal place.",
+  "text": "a9401188836a5f9f",
+  "supplier_gaps": "add"
+ }
+}
