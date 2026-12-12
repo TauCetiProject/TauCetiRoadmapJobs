@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~13",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 1aad0c0; this round checked the pull request's title and description against the head: 111 = 95 + 16 declarations, 85 units in 26 suppliers (table recounted), 27 consumer READMEs, 51 README files and 7 Lean files, the 7 contracts that stay declared, and the sentences on BorelRegulators (gap:inner-type-a-structure, ClassicalArithmeticCompletion §§7.26 and 7.44, #4867, #5417) all hold. Cited supplier sections opened (AdelicAlgebraicGroups §2.8 at head; ClassicalArithmeticCompletion §§7.26, 7.44 and ArithmeticGaloisDuality §R02.4.7 on main); §3.5 Check values recomputed. Automatic checks all pass; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only. No seeded-sample target falls in a changed passage. Five format notes carried from the previous review.",
+  "text": "ebd6b5fae445d526",
+  "supplier_gaps": "add"
+ }
+}
