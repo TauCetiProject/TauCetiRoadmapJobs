@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~12",
+  "head": "49e29ba22e19e10a448d52edfdc34fb320d51282",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 90aa369: the one changed sentence (supplier contract for AdelicAlgebraicGroups, 'AA.1' replaced by 'AdelicAlgebraicGroups Layer 1') resolved against that roadmap at this head and is main's own text; adversarial row computed on GL_1 over Q for the cited layer; pull request title and description checked against this head for this folder (113 = 95 + 18, 51 README and 7 Lean files, the §10.8 table row, Sources and Overlap notes); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; N01 (extraction line numbers, 106 lines) carried as a format note; D01 stands, deferred; seeded sample lies outside the changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "With §10.8, two roadmaps on main own the local converse theorem for generic `GL_n`: this one and LocalFactorsOfTwistsAndTypes (§6.4)",
+    "where": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes §6.4 must cite §10.8",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4"
+   }
+  ],
+  "text": "3b1e3461d48f0952",
+  "supplier_gaps": "add"
+ }
+}
