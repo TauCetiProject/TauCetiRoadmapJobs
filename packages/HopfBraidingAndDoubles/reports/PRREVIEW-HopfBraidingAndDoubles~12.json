@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~12",
+  "head": "f3ee3d66d0cd30f2e8d23e8c82fd4a99cde17712",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-12",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 116 changed lines since 270c3ff. Checked: the six previous remarks (R01, C01, C02, C03, N01 repaired; R02 partly repaired and raised again as R01: the classification of groups with at most nine conjugacy classes is a target with no stated list and no locator, on sources the text calls unread); the four cited Tau Ceti CharacterTable declarations and three Mathlib Morita declarations at the pin; four supplier sections on main; [CGR] (2.25), Theorem 2 and its proof sketch at the source; the reduction r(G) <= 50 => k(G) <= 9 recomputed (k = 10 gives r >= 51); [VL85] and [VL86] are paywalled and not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings only; title and description agree with the head.",
+  "text": "22b1cf1eeb7e02b9",
+  "supplier_gaps": "add"
+ }
+}
