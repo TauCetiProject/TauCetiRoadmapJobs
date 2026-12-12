@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfLFunctions~63",
+  "head": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+  "pr": 4396,
+  "folder": "ZerosOfLFunctions",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 2c00ae5. Checked: Layer 9 divided into 9.1-9.4 against the README at the merge base (text carried word for word, no id lost); the four new Needs lines and the rewritten Dependencies against what each section uses; sampled 9.2 and 9.4 by computation (no locators in the changed text; the other sampled sections are untouched); pinned Tau Ceti and Mathlib declarations for Layer 9 opened; description against the head; overlap with #3027 (id 9.1 added by both, trial merge conflicts); automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with 23 sorry warnings only. Four small corrections, two of them on untouched text.",
+  "text": "977fba1df7b75483",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "22ad5d2bb9f5f55f1041e5e28f825429ebf6a329",
+   "head": "b5b629de553686fc1847c799eeeacc0c8d5d03c2",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "ZerosOfLFunctions"
+   ],
+   "corrections": true,
+   "onto": "e24b4c368708aadab523d858a855c4178d313900"
+  }
+ }
+}
