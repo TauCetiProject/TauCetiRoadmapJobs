@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGaloisDeformationRings~15",
+  "head": "9df42146d4c3cb08acf5ab610963eaea4a053774",
+  "pr": 5277,
+  "folder": "LocalGaloisDeformationRings",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 010f360: the reworded hypothesis on E in §1.26 computed against the section's statement (3), its three Checks, the descent paragraph and the consumer's Conventions, and compared with BIP23 §1.4 and introduction (arXiv v2); previous C01 repaired, previous N01 (two adders of SmoothRepresentationsOfLocalGroups §SR.5.4) carried. Title and description read against the head and the folder's change: unit and file counts, the §1.26 row and the shared-folder paragraph agree. Seeded sample: no target in the changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only.",
+  "text": "42a01191b819ed9a",
+  "supplier_gaps": "add"
+ }
+}
