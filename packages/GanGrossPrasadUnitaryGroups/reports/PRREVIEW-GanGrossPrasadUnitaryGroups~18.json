@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~18",
+  "head": "be62bee18e48470b68df3c1c413880e851cb670e",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since 055b6d5: the citations of AutomorphicLFunctionsAndLocalFactors AL.3.3.11 and AL.3.1.1 that replace the contract gl-tempered-genericity (sections opened at this head and on main, hypotheses compared with the uses in sections 3.10, 3.11, 3.11a and 5.1a, torus conjugacy of nondegenerate characters computed for k=1,2,3, negative control on GL2), the admissibility clause of the contract for AutomorphicSpectralTheory 0.52, the count of remaining contracts (22 of 34); the pull request's title and whole description read against the head (12 citations and 22 kept contracts, 85 units in 26 suppliers, 113 declarations, the two added sections and the new supplier named); seeded sample checked where it falls in changed lines (3.10); automatic checks all passed, Suggested.lean elaborates with no diagnostic, dependency check 0 problems; previous C01 and C02 repaired, inherited gaps and extraction line numbers carried as one small correction and one format note",
+  "text": "d2e7ea5862d332be",
+  "supplier_gaps": "add"
+ }
+}
