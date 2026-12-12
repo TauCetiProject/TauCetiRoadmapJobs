@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiHopfAlgebrasAndTwists~11",
+  "head": "885728a8a6c637842eae552365dfbd2c94c5aab7",
+  "pr": 5372,
+  "folder": "QuasiHopfAlgebrasAndTwists",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 288 changed lines since 21a025e. Both findings of the previous review (congruence theorem applied as if supplied; class bound resting on an open revision) are repaired. Checked: 2.2 gauge algebra by hand; 4.2-4.3 cocycle, block, equivariance and S/T identities numerically on S3 (coboundary and non-coboundary), D4, C3, C2^3 and the trivial group; 4.4 bound by its induction with values for Q=1..4; 14 locators in CGR, GM and Dong-Lin-Ng (arXiv) read at the text; 10 cross-roadmap citations resolved on main; 2 library declarations opened at the pins; record compared layer by layer (nothing removed); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning and neither theorem closes by one tactic. Not readable: Kassel Chapter XV and the journal pages of Dong-Lin-Ng. Five small corrections (one on untouched text), two format notes.",
+  "text": "9965a6340f529a0a",
+  "supplier_gaps": "add"
+ }
+}
