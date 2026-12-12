@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanSheavesAndBesselIsocrystals~14",
+  "head": "ad44e751061b51f7e63843092f66671c16673362",
+  "pr": 5289,
+  "folder": "KloostermanSheavesAndBesselIsocrystals",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since cc53cfa; the pull request's title and description were checked against this head (41 = 32 + 2 + 2 + 5; 35 new units in 12 suppliers; 17 declarations listed open; 24 READMEs and 4 Lean files changed; this roadmap's 9 kept declarations and its citations of PadicDifferentialEquationsAndRigidCohomology RD.3.54 and RD.6.99) and agree; no sampled target lies in a changed passage; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with four sorry warnings only; previous C01 is deferred finding D01, which stands; two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: each of the nine contracts has to be stated as a new section at the end of the layer it names, two in GlobalShtukasAndFunctionFieldLanglands, five in PadicDifferentialEquationsAndRigidCohomology,",
+    "where": "new sections in GlobalShtukasAndFunctionFieldLanglands Layers 0–1, PadicDifferentialEquationsAndRigidCohomology RD.3/RD.5/RD.6, ReductiveGroups Layer 7, AffineLieAlgebras A7–A8",
+    "raised": "PRREVIEW-KloostermanSheavesAndBesselIsocrystals~13"
+   }
+  ],
+  "text": "1ea97252243cb6f6",
+  "supplier_gaps": "add"
+ }
+}
