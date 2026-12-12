@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CountingBundlesAndHallAlgebrasOfCurves~21",
+  "head": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+  "pr": 4856,
+  "folder": "CountingBundlesAndHallAlgebrasOfCurves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 42 changed lines since e022175. Checked: the two supplier contracts replaced by derivations (coherent Ext-Serre duality from SchemeAndStackFoundations 2.19 and 2.21; affine-bundle compact cohomology from EtaleDualityAndPerverseSheaves 0.4 with EtaleCohomologyFoundations G.2, 0.11, F.2.4, F.2.7), each cited section opened at this head and the derivations recomputed on instances; the changed Needs lines, dependencies and scope items; S16 at the locators of 7.2 and of the seeded target 9.1 (the other 14 seeded targets lie in no changed passage); title and description against the head (58 files: 51 README, 7 Lean; 95 + 16 = 111). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with the two sorry warnings only. Two inherited supplier contracts remain (not blocking).",
+  "text": "d2e7ea5862d332be",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "90aa369668dd00d859eb26d52e8dc5af865be18d",
+   "head": "be62bee18e48470b68df3c1c413880e851cb670e",
+   "findings": 2,
+   "lines": 102,
+   "folders": [
+    "CountingBundlesAndHallAlgebrasOfCurves"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c59d7b3b910a314f",
+   "to": "d2e7ea5862d332be"
+  }
+ }
+}

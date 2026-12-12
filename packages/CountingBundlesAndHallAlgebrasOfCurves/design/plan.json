@@ -5365,20 +5365,7 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "slug": "reductive-character-git",
-      "supplier": "AlgebraicModuliForArithmeticGeometry",
-      "section": "§4.19",
-      "needs": "Provide character-linearized reductive GIT for products of general linear groups, the Hilbert–Mumford criterion, geometric free projective-group quotients, base change and the projective morphism from the character quotient to the affine quotient."
-    },
-    {
-      "slug": "macdonald-admissibility",
-      "supplier": "QSeriesPartitionsAndMockModularForms",
-      "section": "§3.5",
-      "needs": "On the stable ring Λ_R and Hall pairing of RepresentationTheory/SchurWeyl §7.5, provide modified Macdonald functions, the S-twisted Hall pairing `(p_λ,p_μ)_S=(p_λ,p_μ)∏_i S(q^(λ_i),t^(λ_i))` with S(q,t)=−(q−1)(t−1), equivalently (f,g)_S=(f,g[SX]) under plethystic substitution, ∇ and τ, integral HLV logarithms and Mellit’s regular symmetric Laurent sequence deformation theorem over rational λ-rings with injective localization."
-    }
-  ],
+  "gaps": [],
   "sourceIssues": [
     {
       "id": "CountingBundlesAndHallAlgebrasOfCurves/E1",
