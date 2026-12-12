@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormalAndPoissonApproximationForDependentSums~3",
+  "head": "687cc58aff8c0409c22113a50dfb8f88952334ff",
+  "pr": 3278,
+  "folder": "NormalAndPoissonApproximationForDependentSums",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 74 changed lines since f039b39. Checked: the sharpened variance count of 1.2 (covariance Cauchy-Schwarz chain, Var T <= 4 D^3 sum a_i, constant 2*sqrt(2)/sqrt(pi) <= 4/sqrt(pi)) and its four Checks recomputed; the size-bias convention at mean 0 against MeasureTheory.Measure.weighted at the Tau Ceti pin; the reordered degenerate cases in the routes of 5.1 and 5.2 (n = 0, 1, 2, p = 0, 1); the scope sentence; six cross-roadmap citations of the changed sections resolved on main; the previous format note (not repaired, carried); the pull request text against the head (one small correction: the old constant 8 in the AI-use paragraph). Automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning; no change outside the folder against main.",
+  "text": "943304e7f96526d5",
+  "supplier_gaps": "add"
+ }
+}
