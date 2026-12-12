@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeanFieldAndBeliefPropagation~2",
+  "head": "22c876052b1fc5ee86872136b019d41df0ecffee",
+  "pr": 3005,
+  "folder": "MeanFieldAndBeliefPropagation",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous review had no findings; its two format notes: one repaired, one stands (N01). All 9 statements recomputed by hand and by script (exact rationals for 2.1 and 2.2 with zeros, numerical fixed points for 3.2 and 3.3). Seeded sample 1.1-3.3: 16 locators read in Blei-Kucukelbir-McAuliffe and Wainwright-Jordan; the Mezard-Montanari draft and the Yedidia-Freeman-Weiss report could not be read legally (listed as not verifiable). 28 Mathlib names and the Tau Ceti declarations opened at the pin; 13 cross-roadmap citations resolved (four suppliers on main, EvidenceLowerBound at its open head). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes 0 of 9.",
+  "text": "19baebae72a01308",
+  "supplier_gaps": "add"
+ }
+}
