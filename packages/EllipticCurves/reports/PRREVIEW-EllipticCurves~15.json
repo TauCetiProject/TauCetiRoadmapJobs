@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~15",
+  "head": "e24b4c368708aadab523d858a855c4178d313900",
+  "pr": 4396,
+  "folder": "EllipticCurves",
+  "date": "2026-12-12",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 310 changed lines since 2c00ae5. Checked: the previous review's finding and corrections against this head (R01 repaired by the new section 1.12, C01-C04 and N01 repaired; the remarks on untouched text carried); the stated needs of sections 1.1-1.12 for cycles (none); the added sentence of 1.12 computed on f = 0, -1, [n] and the Frobenius of two curves; every library name in the rewritten Needs lines opened at the pins; the six cross-roadmap citations of the changed sections resolved on main; the description against the head. The seeded sample lies in text the change does not touch. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with four sorry warnings only. Two small corrections (both untouched text) and three format notes, none blocking.",
+  "text": "d3f2a89704ef5e1b",
+  "supplier_gaps": "add"
+ }
+}
