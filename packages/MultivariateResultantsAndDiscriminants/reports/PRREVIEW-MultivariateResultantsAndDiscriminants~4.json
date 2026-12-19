@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultivariateResultantsAndDiscriminants~4",
+  "head": "cb68d9f46a005769e4d625778b3ed93361041227",
+  "pr": 7190,
+  "folder": "MultivariateResultantsAndDiscriminants",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 20 changed lines since b32aa7e: previous C01 (alternating Koszul matrix, §1.3) and C02 (step 6 of §2.1 over factorial domains) repaired and recomputed on instances, previous N01 carried; title and description read against the head and found in agreement; gate, dependency check (0 problems) and section check (0 findings) rerun and passing; Suggested.lean elaborates with 47 sorry warnings only; one small correction (metadata.toml lacks core = true); no seeded sample target falls in the changed passages.",
+  "text": "630c03a57d17ae34",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cb68d9f46a005769e4d625778b3ed93361041227",
+   "head": "cb68d9f46a005769e4d625778b3ed93361041227",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: `metadata.toml` holds only the line `topic = \"math.AC\"` at the head, and it has to gain the line `core = true` after that line.",
+    "where": "`TauCetiRoadmap/MultivariateResultantsAndDiscriminants/metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-MultivariateResultantsAndDiscriminants~4"
+   }
+  ]
+ }
+}
