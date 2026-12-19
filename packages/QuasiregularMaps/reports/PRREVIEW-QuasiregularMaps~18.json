@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~18",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since 7bd4391. Checked: the 16 rewritten Needs lines and the 6 relabelled contract paragraphs against SobolevMapsBetweenManifolds (sections 1.2, 3.1, 3.3, 4.2-4.6, 5.1-5.3, 6.1-6.3, 7.1) and DifferentialGeometry 12.1 on main, 20 citation rows; adversarial table of 25 rows with computed values; 8 source locators (Martio-Rickman-Vaisala 2.1, 2.20, (2.24)-(2.25); Heikkila-Pankka section 1 and Appendix B); 15 Tau Ceti declarations at the pin; dependency check 0 problems, section check 0 findings; automatic checks all passed; Suggested.lean elaborates with five sorry warnings only; the other open pull request changing the same lines read at its head. Seven small corrections (three in untouched text) and one format note, none blocking.",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+   "head": "14e22a48f2a078c204ee100c9ef9762794829195",
+   "findings": 4,
+   "lines": 52,
+   "folders": [
+    "QuasiregularMaps"
+   ],
+   "corrections": true
+  }
+ }
+}
