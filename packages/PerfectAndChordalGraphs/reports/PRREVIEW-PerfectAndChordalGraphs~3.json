@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectAndChordalGraphs~3",
+  "head": "44427b425941cbd16ae59c34b8bfafa61338a0c9",
+  "pr": 7215,
+  "folder": "PerfectAndChordalGraphs",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since f50dae0. Checked: the one changed passage (route of 4.2, the word 'nonempty'), re-derived by hand and by brute force over all perfect graphs on at most 5 vertices (reduction false only on the empty graph; replicated graph and clique cover confirmed); statement of 4.2 and Suggested.lean unchanged, elaborates with sorry warnings only; dependency check 0 problems, section check 0 findings, automatic checks all passed; consumers of 4.2 on main resolved; pull request text agrees with the head. Diestel Chapter 5 (password-protected file) could not be read, so the route's attribution and the seeded-sample locators into it are under Not verifiable. Three small corrections (two in untouched text) and one format note, none blocking.",
+  "text": "d379dc538829a1da",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "44427b425941cbd16ae59c34b8bfafa61338a0c9",
+   "head": "5b43495f076fe44c9a8ae82f4123a35049e2f5d0",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "PerfectAndChordalGraphs"
+   ],
+   "corrections": true
+  }
+ }
+}
