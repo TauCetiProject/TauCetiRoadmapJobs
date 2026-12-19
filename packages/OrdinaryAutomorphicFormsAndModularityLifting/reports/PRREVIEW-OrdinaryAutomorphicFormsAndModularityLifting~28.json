@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~28",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391; the previous review's R01 (contract now requires the splitting field of chi abelian over Q, as SW99 Theorem A p. 74 and ClassicalSerreModularity part (b)), C01 and C02 are repaired; the new 2.16 need on 2.13 is correct; seeded sample: 2.16 checked against BCGP25 proof of Lemma 8.3.1 p. 185, the other sampled targets are untouched; 16 supplier citations of the changed lines resolved on main; automatic checks all passed, dependency check 0 problems (50 roadmaps, 189 edges), section check 0 findings, Suggested.lean elaborates with four sorry warnings only; small corrections: Layer 2 Dependencies sentence for 2.16 lacks 2.13, and (untouched text) Waldschmidt's bound (i) stated both in 3.38 and in ClassicalSerreModularity",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add"
+ }
+}
