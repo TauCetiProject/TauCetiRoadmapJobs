@@ -50,8 +50,9 @@ It leaves to named roadmaps, by section:
   infinity: AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5, 6.7,
   6.8, 7.2, 7.2a, 7.4 and 7.5.
 - Archimedean gamma and epsilon factors, Rankin–Selberg `L`-functions, their poles and functional
-  equations, and strong multiplicity one for isobaric sums: AutomorphicLFunctionsAndLocalFactors,
-  Conventions, §§AL.1.4, AL.3.6, AL.3.7 and AL.3.9.
+  equations, the Jacquet–Shalika bound on Satake roots, and strong multiplicity one for isobaric
+  sums: AutomorphicLFunctionsAndLocalFactors, Conventions, §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.7 and
+  AL.3.9.
 - Weil's explicit formula in Mestre's formalism, for an arbitrary pair of completed functions with
   products of gamma factors: AnalyticNumberTheoryPartI §§1.3 and 1.8.
 - The Odlyzko kernel `g = 2(u ∗ u)`, the test functions `g(x/b)/cosh(x/2)` and the nonnegativity of
@@ -59,9 +60,11 @@ It leaves to named roadmaps, by section:
   SmallRamificationAndAbelianVarietyBaseCases §§1.5–1.7.
 - The Zassenhaus spinor-norm formula for an isometry of a nondegenerate quadratic space over a
   field of characteristic different from `2`: SymplecticReidemeisterTorsionModSquares §4.1.
-- Conway's group `Co₀ = O(Leech)` as the isometry group of the Leech lattice, its Conway
-  generators and order, the simplicity of `Co₁ = Co₀/{±1}`, and the average characteristic
-  polynomial of its action on `Leech ⊗ ℚ`: CFSGBasicProperties P2-L.
+- The identification of the permutation automorphism group of the Golay code with `M24`, the
+  comparison of Leech-lattice coordinates with Conway's, Conway's group `Co₀ = O(Leech)` as the
+  isometry group of the Leech lattice, its Conway generators and order, the simplicity of
+  `Co₁ = Co₀/{±1}`, and the average characteristic polynomial of its action on `Leech ⊗ ℚ`:
+  CFSGBasicProperties P2-L (§§8.1–8.3).
 - Finite multiplicities of the discrete spectrum, the residual spectrum, Wallach's tempered
   cuspidality criterion, Euler–Poincaré functions and Arthur's `L²`-Lefschetz trace formula:
   AutomorphicSpectralTheory §§4.4, 4.5, 4.10, 6.9, 6.17, 6.19 and 6.20.
@@ -198,6 +201,10 @@ sets of classes are counted as natural numbers only after their finiteness is pr
   `weightEnumerator_code` (rank 12, doubly even, minimum distance 8, weight enumerator
   `1 + 759y⁸ + 2576y¹² + 759y¹⁶ + y²⁴`), and `TauCeti.BinaryGolay.constructionALattice`, an even
   unimodular positive definite lattice of rank 24 with roots, used as a rooted control in §8.5.
+- `TauCeti.leechLattice` (`TauCeti/LinearAlgebra/IntegralLattice/Rank24/Leech/Basic.lean`): the Leech
+  lattice on `Fin 24 → ℚ`, the Golay Construction B lattice `K` glued with the odd shift
+  `s = (−3/2, 1/2, …, 1/2)`, with the halved dot product; it is even, unimodular and positive
+  definite. These are the coordinates of §8.4.
 - `CliffordAlgebra.orthogonalSpinorNorm` (`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinorNorm/Basic.lean`):
   the spinor norm `O(Q) → Kˣ/Kˣ²` of a nondegenerate quadratic form over a field, the Clifford
   norm of a Lipschitz lift taken modulo squares; a reflection in `v` has spinor norm the class of
@@ -236,6 +243,9 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 - Conventions and §AL.1.4: the factors `Γ_ℝ` and `Γ_ℂ` with the normalization above, and the
   archimedean standard epsilon factor with `ε(1) = 1`, `ε(sgn) = i` and `ε(I_w) = i^{w+1}`
   (§AL.1.4.3).
+- §AL.3.3.8: the Jacquet–Shalika bound `p^{−1/2} < |α| < p^{1/2}` for every unitary-normalized
+  Satake root `α` of a unitary cuspidal representation at an unramified prime `p`; temperedness is
+  not asserted.
 - §AL.3.6: continuation of `Λ(s, π × π′)`, simple poles exactly at `s = 0, 1` when `π′ ≅ π^∨` up to
   a unitary norm twist (§AL.3.6.1), the functional equation (§AL.3.6.2) and boundary nonvanishing
   (§AL.3.6.3); §AL.3.9.2: boundedness in vertical strips; §AL.3.7: strong multiplicity one for
@@ -243,11 +253,12 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartI
 
-- §1.3: the admissible test-function class `weil_test_function(c, F)`; §1.8: Weil's explicit
+- §1.3: the admissible test-function class `WeilTestFunction c F`; §1.8: Weil's explicit
   formula in Mestre's formalism for two completed functions with finitely many poles, finite-order
-  growth in strips, gamma factors `∏ Γ(a_i s + b_i)` and Euler products with
+  growth in strips, gamma factors `A^s ∏ Γ(a_i s + b_i)` and Euler products with
   `|α_i(p)| ≤ p^c`, with zeros summed by symmetric heights. The Rankin–Selberg application in
-  §2.6 is a specialization of that statement with `c = 0`.
+  §2.6 is that statement with `c = 1`: the roots `α_i(p)α′_j(p)` have modulus less than `p` by
+  AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
 
 ### From TauCetiRoadmap.SmallRamificationAndAbelianVarietyBaseCases
 
@@ -376,9 +387,13 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 
 ### From TauCetiRoadmap.CFSGBasicProperties
 
-- P2-L: Conway's group `Co₀ = O(Leech)`, the isometry group of the Leech lattice of
-  Rank24LatticeConstructions Layer 6, its Conway generators and the proof that they generate it, its
-  order, and the simplicity of `Co₁ = Co₀/{±1}`.
+- P2-L §8.1: an equivalence between the `M24` model of SporadicOrders and the full permutation
+  automorphism group of the Golay code of AlgebraicCodingTheory Layer 5, compatible with the actions
+  on the 24 coordinates; with it the order `244823040` transfers to the group of §8.4.
+- P2-L §8.2: the Leech lattice of Rank24LatticeConstructions Layer 6 as Tau Ceti's
+  `TauCeti.leechLattice`, with the explicit comparison to Conway's coordinates and its scaling;
+  Conway's group `Co₀ = O(Leech)`, its Conway generators and the proof that they generate it, its
+  order; and (P2-L §8.3) the simplicity of `Co₁ = Co₀/{±1}`.
 - What CFSGBasicProperties must provide (gap:conway-group-average-charpoly): the average
   characteristic polynomial of Conway's group on `Leech ⊗ ℚ`,
   `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, from the conjugacy classes
@@ -432,11 +447,13 @@ representation.
 - The rank is the common dimension of the Weil parameter `L(π∞)` and of the Satake classes.
 - The contragredient preserves `Π_alg`, the rank and the level, and is an involution on classes.
 - For every prime `p`, `π_p` is spherical, and `c_p(π)` is an unordered multiset of `m` nonzero complex
-  numbers of absolute value one by purity (§1.5), without a chosen order.
+  numbers `α` with `p^{−1/2} < |α| < p^{1/2}` (AutomorphicLFunctionsAndLocalFactors §AL.3.3.8),
+  without a chosen order; temperedness is not asserted.
 - The adelic description and the description by level-one cuspidal functions on
   `PGL_m(ℤ)\PGL_m(ℝ)` give the same set.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2 and 5.1.
+*Needs:* AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2 and 5.1; AutomorphicLFunctionsAndLocalFactors
+§AL.3.3.8.
 
 **Checks.**
 
@@ -634,7 +651,7 @@ weight 22, which is `Sym²Δ₁₁`.
 ### Dependencies
 
 AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2, 5.1, 5.5; AutomorphicLFunctionsAndLocalFactors
-§§AL.1.4, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §3.4;
+§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §3.4;
 ReductiveGroups Layer 9; LieHighestWeight Layer 6; ClassicalGroups Layer 3; Tau Ceti's symplectic
 group scheme.
 
@@ -649,7 +666,7 @@ nonnegative unit spheres, whose negative values exclude hypothetical classes.
 ### 2.1 Even test functions and the positivity condition
 
 Work with even real functions `F : ℝ → ℝ` of class `C²` with compact support, which lie in the
-admissible class `weil_test_function(0, F)` of AnalyticNumberTheoryPartI §1.3. Define
+admissible class `WeilTestFunction c F` of AnalyticNumberTheoryPartI §1.3 for every `c ≥ 0`. Define
 `F̂(ξ) = ∫ F(x) exp(−2πixξ) dx` for `ξ ∈ ℂ`; it is entire. Say that `F` satisfies (POS) when
 `F(x) ≥ 0` for real `x` and `Re F̂(ξ) ≥ 0` whenever `|Im ξ| ≤ 1/(4π)` (CT20 §2.3).
 
@@ -665,8 +682,10 @@ admissible class `weil_test_function(0, F)` of AnalyticNumberTheoryPartI §1.3. 
 - A zero `ρ` with `0 ≤ Re ρ ≤ 1` sits at `ξ = (1 − 2ρ)/(4πi)`, whose imaginary part
   `−(1 − 2 Re ρ)/(4π)` lies in `[−1/(4π), 1/(4π)]`.
 - The conjugation identities hold for every even real integrable function: for the triangle
-  function `1_{[−1,1]} ∗ 1_{[−1,1]}` (continuous but not `C²`, so outside the class) the transform
-  `sin²(2πξ)/(πξ)²` is real on `ℝ` and equals `sinh²(2πy)/(πy)² > 0` at `ξ = iy`.
+  function `1_{[−1,1]} ∗ 1_{[−1,1]}` (continuous but not `C²`, so outside the class) the transform is
+  `sin²(2πξ)/(πξ)²` for `ξ ≠ 0` and `4`, the integral of the triangle, at `ξ = 0`; it is real on `ℝ`,
+  and at `ξ = iy` it equals `sinh²(2πy)/(πy)² > 0` for `y ≠ 0` and `4 > 0` at `y = 0`, the limit of
+  both quotients there.
 - A function whose transform is nonnegative only on `ℝ`, such as `G_ℓ` of §2.2, does not satisfy
   (POS) by definition: `Ĝ_ℓ(ξ)` for `ξ` near `i/(4π)` is not controlled by its real-axis values.
 
@@ -772,13 +791,20 @@ diagonal; and `C^F(π, π′) = A_F δ(π, π′) − J_F(L(π∞)L(π′∞)) �
 ### 2.6 The Rankin–Selberg explicit formula
 
 Prove that for every test function of §2.1, `B_f^F + B∞^F + (1/2) Z^F = A_F δ` as bilinear forms on
-`ℝ[Π_alg]` (CT20 (2.3.5)). Apply AnalyticNumberTheoryPartI §1.8 to `Λ₁(s) = Λ(s, π^∨ × π′)` and
-`Λ₂(s) = Λ(s, π × π′^∨)` with `c = 0`; the poles of `Λ(s, π^∨ × π′)` contribute exactly `δ(π, π′)` at
+`ℝ[Π_alg]` (CT20 (2.3.5)). Apply AnalyticNumberTheoryPartI §1.8 to `Λ₁(s) = κ⁻¹Λ(s, π^∨ × π′)` and
+`Λ₂(s) = κ⁻¹Λ(s, π × π′^∨)` with `c = 1`, which the Satake bound of §1.1 permits: the Euler roots
+`α_i(p)α′_j(p)` have modulus less than `p`. Here `κ` is the product of the constants of the gamma
+factors of the summands of `L(π∞)L(π′∞)` (`π^{−1/2}` for `e`, `2(2π)^{−w/2}` for `I_w`), which the
+supplier's form `A^s ∏ Γ(a_i s + b_i)` does not carry; division by `κ` changes no zero, pole,
+logarithmic derivative or functional equation, the two pairs having the same self-dual infinity type and
+hence the same `κ`. Every zero of `Λ(s, π^∨ × π′)` lies in `0 < Re s < 1`, by the boundary
+nonvanishing §AL.3.6.3 and the functional equation, so the zeros the supplier sums over
+`−1 ≤ Re s ≤ 2` are all of them. The poles of `Λ(s, π^∨ × π′)` contribute exactly `δ(π, π′)` at
 `s = 0` and `s = 1`, the norm twists allowed by the pole theorem being excluded by the fixed unitary
 algebraic infinity types; then extend bilinearly.
 
-*Needs:* §2.5; AnalyticNumberTheoryPartI §1.8; AutomorphicLFunctionsAndLocalFactors §§AL.3.6 and
-AL.3.9.2.
+*Needs:* §§1.1 and 2.5; AnalyticNumberTheoryPartI §1.8; AutomorphicLFunctionsAndLocalFactors
+§§AL.3.3.8, AL.3.6 and AL.3.9.2.
 
 **Checks.**
 
@@ -788,6 +814,12 @@ AL.3.9.2.
   `Λ₁`, once for `Λ₂`, complex conjugate to each other for even `F`), and the poles at `s = 0, 1`
   contribute `Φ_F(0) + Φ_F(1) = 2A_F δ`, while the zeros of `Λ₁` are counted once.
 - `F = 0` makes every term vanish.
+- The exponent `c = 0` is not justified by the Satake bound alone: local roots `p^{1/4}, p^{−1/4}`
+  satisfy `p^{−1/2} < |α| < p^{1/2}`, and the products `α_iα_j` of two such roots include
+  `p^{1/2} > 1 = p^0`, while `p^{1/2} ≤ p = p^1`.
+- For `(π, π′) = (1, Δ₁₁)` the gamma factor is `Γ(s, I₁₁) = 2(2π)^{−11/2} · (2π)^{−s} Γ(s + 11/2)`, so
+  `κ = 2(2π)^{−11/2} ≈ 8.15·10⁻⁵`, and `Λ(s, Δ₁₁)` itself is not of the supplier's shape; for `π = π′ = 1`,
+  `κ = 1`.
 
 ### 2.7 The Stark–Odlyzko cone inequality
 
@@ -834,16 +866,25 @@ An admissible quadruple `Q = (r, U, δ, m)` consists of `r ≥ 1`, `U_i ∈ K∞
 symmetric matrix `β_ij = (A_F/m_i) δ_ij − J_F(U_iU_j) − (B_F/4) δ_iδ_j (1 − ε(U_iU_j))`, let
 `D_r = {t ∈ ℝ^r : t_i ≥ 0, Σ t_i² = 1}` and `μ_F(Q) = min_{t ∈ D_r} tᵀβt` (CT20 (2.4.3)–(2.4.5)).
 
-- The diagonal entry is `A_F/m_i − J_F(U_i²)`, with the factor `1/m_i` and the root coefficient `1/4`.
+- The diagonal entry is `A_F/m_i − J_F(U_i²) − (B_F/4) δ_i (1 − ε(U_i²))`, with the factor `1/m_i`
+  and the root coefficient `1/4`. When `δ_i = 0` or `det U_i = 1` it is `A_F/m_i − J_F(U_i²)`, since
+  `det U = 1` forces `ε(U²) = 1`; this covers every `U_i = L(π∞)` with `π ∈ Π_alg`, since the
+  determinant of `L(π∞)` corresponds to the central character of `π∞`, which is trivial on `PGL_m`.
 - The minimum is attained, since `D_r` is compact and nonempty.
 - `μ_F(Q) < 0` exactly when `tᵀβt < 0` for some nonzero `t ≥ 0`.
 
-*Needs:* §§1.4, 2.1, 2.3.
+*Needs:* §§1.1, 1.4, 2.1, 2.3.
 
 **Checks.**
 
 - For `r = 1`, `m₁ = 2`, `δ₁ = 0`: `β₁₁ = A_F/2 − J_F(U₁²)`.
 - `U₁ = 1`, `U₂ = e` with `δ₁ = δ₂ = 1` is not admissible, because `ε(e) = i`.
+- The root term can survive on the diagonal: `r = m₁ = δ₁ = 1` and `U₁ = I₀ = 1 + e` is admissible,
+  with `U₁² = 2 + 2e`, `ε(U₁²) = i² = −1` and `det U₁ = e`, and `β₁₁ = A_F − J_F(2 + 2e) − B_F/2`;
+  dropping the root term would be wrong by `B_F/2`, which is positive for a nonzero (POS) function.
+- For `U = x + ye + Σ_w c_w I_w` put `N = Σ_w c_w(w + 1)`; then `det U = e^{y+N}` and
+  `ε(U²) = (−1)^{xy + (x+y+1)N}`, since `ε(I_vI_w) = ε(I_w²) = (−1)^{w+1}` for `v ≤ w`. When `det U = 1`,
+  `N ≡ y mod 2` and the exponent is `2xy + y(y + 1)`, even; for `I₀` (`x = y = 1`, `N = 0`) it is `1`.
 - Vectors on a coordinate face such as `(1, 0)` belong to `D₂`; strict positivity of the coordinates
   is not required.
 
@@ -879,8 +920,10 @@ Proposition 2.5). A minimizer with support `I` is an interior local minimum on t
 - For `β = diag(1, −1)` the minimum `−1` is attained on the face `I = {2}`.
 - For `β = [[1, 2], [2, 1]]` the least eigenvector `(1, −1)` has mixed signs, so `I = {1, 2}` is not
   eligible, and `μ = 1` is attained on a single coordinate.
-- Enumerating all nonempty supports is part of the statement; omitting `I = {1}` in the previous
-  example would give no candidate at all.
+- Enumerating all nonempty supports is part of the statement: for `β = diag(1, −1)`, omitting
+  `I = {2}` leaves only `I = {1}` (the support `{1, 2}` is not eligible, its least eigenvalue `−1`
+  having the eigenvector `(0, 1)`) and gives `1` instead of `−1`. In `[[1, 2], [2, 1]]` omitting
+  `I = {1}` changes nothing, the face `{2}` giving the same value `1`.
 
 ### 2.12 The two-coordinate criterion
 
@@ -998,15 +1041,19 @@ by a rational upper bound for it, and the cover is then a cover at that enlarged
 
 Prove: for `0 ≤ n ≤ 12` no nontrivial `π ∈ Π_alg` has `L(π∞) = I₁ + I₃ + ⋯ + I_{2n+1}`, and none has
 `L(π∞) = e^n + I₂ + I₄ + ⋯ + I_{2n}` (CT20 §2.4.1; Mil02 Theorem 1.6, constant-coefficient cuspidal
-cohomology of `SL_N(ℤ)` vanishes for `1 < N < 27`). For each of these parameters evaluate §2.8 with
-`F_ℓ` at a suitable rational `ℓ` and conclude by §2.16 that `J_{F_ℓ}(U²) > A_{F_ℓ}`.
+cohomology of `SL_N(ℤ)` vanishes for `1 < N < 27`). For the first family with `0 ≤ n ≤ 12` and the
+second with `1 ≤ n ≤ 12` evaluate §2.8 with `F_ℓ` at a suitable rational `ℓ` and conclude by §2.16 that
+`J_{F_ℓ}(U²) > A_{F_ℓ}`. The second family at `n = 0` is the parameter `1` of rank one, where there is
+nothing to exclude: `PGL₁` is trivial, so the trivial representation is the only element of `Π_alg`
+of rank one, and §2.8 gives `J_{F_ℓ}(1) ≤ A_{F_ℓ}`, so no strict inequality is claimed there.
 
 *Needs:* §§2.2, 2.4, 2.8, 2.16.
 
 **Checks.**
 
 - For `n = 0` the second parameter is `1`, the trivial representation, which is excluded from the
-  statement and is not ruled out.
+  statement and is not ruled out; the strict inequality `J_{F_ℓ}(1) > A_{F_ℓ}` would contradict §2.8
+  for the trivial class, so the exclusion step runs over `n ≥ 1` in that family.
 - The parameters have ranks `2n + 2` and `2n + 1`, so the theorem covers `GL_N` for `2 ≤ N ≤ 26`,
   agreeing with Mil02's range `1 < N < 27`.
 - `e^n + I₂ + ⋯ + I_{2n}` has determinant `e^n · e^n = 1`, as level one requires.
@@ -1056,7 +1103,7 @@ is the smallest case where the normalized minima differ.
 ### Dependencies
 
 AnalyticNumberTheoryPartI §§1.3, 1.8; SmallRamificationAndAbelianVarietyBaseCases §§1.5–1.7;
-AutomorphicLFunctionsAndLocalFactors §§AL.1.4, AL.3.6, AL.3.9.2; AutomorphicFormsOnReductiveGroups
+AutomorphicLFunctionsAndLocalFactors §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.9.2; AutomorphicFormsOnReductiveGroups
 §7.2; ModularForms Layers 3–4; ComputationalNumberTheory §§4.17, 4.17a, 4.26, 4.29–4.34; Mathlib's
 Rayleigh quotient and level-one dimension formula; Layer 1.
 
@@ -1279,9 +1326,9 @@ Remark 5.3).
 ### 3.11 The even generators in case (H)
 
 Define `e_s(π)` in (H1) by positions in the list `(k − 1, k − 2, …, 1)`, and in (H2) by positions in the
-same list with `g − k + 1` omitted, renumbered `1, …, k′ − 1`. Prove `r(π) + 2e₁(π) + 2e_{−1}(π) = n_π`, and
-(CT20 §5.2.2, (5.2.5)–(5.2.8)): for `i ∈ I_even \ I₀`, `χ(s_i) = (−1)^{n_id_i/4}` for even `d_i` and
-`(−1)^{e_δ(π_i)}` for odd `d_i`; for `i ∈ I₀ ∩ I_even`, `i ≠ i₀`, necessarily `d_i = 1`, `r_i = 2` and
+same list with `g − k + 1` omitted, renumbered `1, …, k′ − 1`. Prove `r(π) + 2e₁(π) + 2e_{−1}(π) = n_π`
+(CT20 (5.2.4)), and (CT20 §5.2.2, (5.2.5)–(5.2.7)): for `i ∈ I_even \ I₀`, `χ(s_i) = (−1)^{n_id_i/4}` for
+even `d_i` and `(−1)^{e_δ(π_i)}` for odd `d_i`; for `i ∈ I₀ ∩ I_even`, `i ≠ i₀`, necessarily `d_i = 1`, `r_i = 2` and
 `χ(s_i) = (−1)^{e_δ(π_i)} δ(−1)^{k′−1}`; if `i₀ ∈ I_even` then (H1) holds and `χ(s_{i₀}) = (−1)^{e_δ(π_{i₀})}`
 times `δ(−1)^{k−1}` when `n_{i₀} ≡ 0 mod 4`, and times `1` otherwise.
 
@@ -1295,8 +1342,8 @@ times `δ(−1)^{k−1}` when `n_{i₀} ≡ 0 mod 4`, and times `1` otherwise.
 
 ### 3.12 The odd generators in case (H)
 
-Prove (CT20 §5.2.2, (5.2.9)–(5.2.12)): if `I_odd` is a singleton there are no odd-pair generators;
-otherwise `I_odd = {i₀, i₁, i₂}` with `d_{i₁} = 1` and `d_{i₂} = 2a − 1`, `a ≥ 1`. Let `P` be the condition
+Prove (CT20 §5.2.2, (5.2.8) and (5.2.10), with the congruence (5.2.9)): if `I_odd` is a singleton there
+are no odd-pair generators; otherwise `I_odd = {i₀, i₁, i₂}` with `d_{i₁} = 1` and `d_{i₂} = 2a − 1`, `a ≥ 1`. Let `P` be the condition
 that `L(π_{i₀},∞) + L(π_{i₂},∞)` contains both `1` and `e`. Then
 `χ(s_{i₁}s_{i₂}) = (−1)^{e_δ(π_{i₁}) + e_δ(π_{i₂}) + ⌊δ(−1)^{k′−a}a/2⌋}`, and `χ(s_{i₀}s_{i₂})` is
 `(−1)^{e_δ(π_{i₀}) + e_δ(π_{i₂})}` times `δ(−1)^{k−1}` if `P` holds and times `(−1)^{k−k′}` otherwise.
@@ -1331,7 +1378,7 @@ well-defined finite test.
 
 For a permitted `G` and dominant `λ`, let `A²` be the `K`-finite square-integrable automorphic forms on
 `G(ℚ)\G(𝔸)` fixed by `G(Ẑ)`, with `K` the full maximal compact subgroup of `G(ℝ)`, and define
-`EP(G; λ) = Σ_q (−1)^q dim H^q(𝔤, K; A² ⊗ V_λ^∨)` (CT20 §1.4, (1.4.1)). The space `A²` includes the
+`EP(G; λ) = Σ_q (−1)^q dim H^q(𝔤, K; A² ⊗ V_λ^∨)` (CT20 §1.4, p. 8). The space `A²` includes the
 residual spectrum.
 
 - `EP(G; λ) = Σ_π m_disc(π) EP(π∞ ⊗ V_λ^∨)`, a finite sum.
@@ -1477,7 +1524,10 @@ exchanges odd `m > 1` with `2m`, and fixes `m ≡ 0 mod 4`.
 
 - `P ∈ P(G)` exactly when it has degree `d_G`, is a product of cyclotomic polynomials, and has an even
   exponent of `Φ₂`; the constant term is then `(−1)^{d_G}`.
-- `P ↦ P^−` is an involution of `P(G)`.
+- For even `d_G` (`Sp_{2n}` and `SO_{2n}`), `P ↦ P^−` is an involution of `P(G)`: since `φ(m)` is even
+  for `m ≥ 3`, `a₁ + a₂ ≡ d_G mod 2`, so an even `a₂` forces an even `a₁`, which becomes the new
+  exponent of `Φ₂`. For odd `d_G` (`SO_{2n+1}`) the same parity count makes `a₁` odd, so `P^−` never
+  lies in `P(G)`, and `∼` is equality.
 - `P(G)` is finite, since `φ(m) ≤ d_G` bounds the indices.
 
 *Needs:* §§1.3, 1.9.
@@ -1487,6 +1537,8 @@ exchanges odd `m > 1` with `2m`, and fixes `m ≡ 0 mod 4`.
 - `P(Sp₂)/∼` has three elements: `{Φ₁², Φ₂²}`, `{Φ₃, Φ₆}` and `{Φ₄}`.
 - `P(SO₃)` has five elements `Φ₁³, Φ₁Φ₂², Φ₁Φ₃, Φ₁Φ₄, Φ₁Φ₆`, not three: `−I` is not in odd `SO`, so no
   quotient is taken.
+- Negation leaves `P(SO₃)`: `P = (X − 1)³ = Φ₁³` has `a₂ = 0`, and `P^− = (X + 1)³ = Φ₂³` has `a₂ = 3`,
+  odd. In `Sp₂` the same move sends `Φ₁²` to `Φ₂²`, with `a₂ = 2`, inside `P(Sp₂)`.
 - A polynomial of degree `17` is not an index for `Sp₁₆`, whose `d_G = 16`; `m_G = 17` is the dual
   dimension.
 
@@ -1565,9 +1617,11 @@ requested there (gap:integral-spinor-norm-units) for `p = 2`; Mathlib `Matrix.to
   local integral points everywhere; its mass is `0`, as the `SO₃` table of §4.12 confirms.
 - `P = Φ₁Φ₃`: `a = 1`, `b = 0`, `Q(−1) = Φ₃(−1) = 1`, a square; the obstruction is silent.
 - The hyperbolic plane `c = [[0, 1], [0, 0]]` is regular (`det(c + cᵀ) = −1`). For
-  `γ = diag(t, t⁻¹)` with `t ∈ ℤ_p^×` the polynomial is `X² − (t + t⁻¹)X + 1`, and
-  `Q(−1) = (1 + t)²/t` and `Q(1) = −(1 − t)²/t` have even `p`-adic valuation: this is the local
-  content of the statement at `p`.
+  `γ = diag(t, t⁻¹)` with `t ∈ ℤ_p^×` and `t ≠ ±1` the polynomial is `X² − (t + t⁻¹)X + 1`, so `a = b = 0`
+  and `Q = P`, and `Q(−1) = (1 + t)²/t` and `Q(1) = −(1 − t)²/t` are nonzero of even `p`-adic valuation:
+  this is the local content of the statement at `p`. At `t = 1`, `P = (X − 1)²` gives `a = 2`, `b = 0`,
+  `Q = 1`; at `t = −1`, `P = (X + 1)²` gives `a = 0`, `b = 1`, `Q = 1`; in both cases `Q(−1) = Q(1) = 1`,
+  of valuation `0`, whereas the unreduced expressions would give `(4, 0)` and `(0, 4)`.
 - The odd-rank form `x₁x₃ + x₂²` (`det(c + cᵀ) = −2`) satisfies `IsRegularIntegralForm`, while
   `x₁² + x₂²` (`det(c + cᵀ) = 4`) does not.
 
@@ -1790,24 +1844,30 @@ dictionary of §2.20; exhaustion from Layer 2.
 
 ### 5.1 Covers and exclusions
 
-Prove the interpretation theorem used by every classification below: let `D` be a set of effective
-parameters in `K∞^{≤w}` cut out by parity and determinant conditions, `C ⊂ D` a finite set containing
-every represented parameter of `D` with `J_{F_ℓ}(U²) ≤ c` (§2.18), and for each `U ∈ C` outside a
-residual list `R` let a triple `(ℓ, S′, t)` satisfy §2.16 for the quadruple of §2.17 attached to
-`(U, δ, m)` and the known set `S′`. Then every `π ∈ Π_alg` with `L(π∞) ∈ D` and `π ∉ S` has `L(π∞) ∈ R`,
-under the stated `(δ, m)` hypothesis (CT20 §§2.4.3–2.4.5 and §§4.1–4.3). The finite verification is
-ComputationalNumberTheory §5.1.
+Prove the interpretation theorem used by every classification below (CT20 §§2.4.3–2.4.5 and
+§§4.1–4.3). Fix an integer `w ≥ 0`, `δ ∈ {0, 1}`, an integer `m ≥ 1`, `ℓ₀ > 0` and a real
+`c ≥ A_{F_{ℓ₀}}/m`. Let `D` be a set of effective parameters in `K∞^{≤w}` (in practice cut out by parity
+and determinant conditions), `C ⊂ D` a finite set containing every `U ∈ D` with
+`J_{F_{ℓ₀}}(U²) ≤ c` (§2.18), `S ⊂ Π_alg` a finite set of known classes, and `R ⊂ C`. Suppose that for
+each `U ∈ C ∖ R` some triple `(ℓ, S′, t)` with `S′ ⊂ S` satisfies §2.16 for the quadruple of §2.17
+attached to `(U, δ, m)` and `S′`. If `π₁, …, π_m` are distinct elements of `Π_alg ∖ S` with a common
+parameter `U ∈ D`, each self-dual when `δ = 1`, then `U ∈ R`: §2.8 gives
+`J_{F_{ℓ₀}}(U²) ≤ A_{F_{ℓ₀}}/m ≤ c`, so `U ∈ C`, and a triple at a `U ∉ R` would contradict §2.17, the
+`π_i` lying outside `S′`. The finite verification is ComputationalNumberTheory §5.1.
 
-- Every represented parameter in the range lies in `C`.
+- A parameter `U ∈ D` of `m` distinct classes of `Π_alg` lies in `C`, by §2.8 and `c ≥ A_{F_{ℓ₀}}/m`.
 - Each excluded `U` excludes exactly the `(U, δ, m)` hypothesis of its triple, for classes outside `S`.
 - The residual list is `C` minus the excluded parameters; known classes are subtracted only when they
   are proved distinct.
 
-*Needs:* §§2.16–2.18; ComputationalNumberTheory §5.1.
+*Needs:* §§2.8, 2.16–2.18; ComputationalNumberTheory §5.1.
 
 **Checks.**
 
 - A cover that omits a parameter of `D` satisfying the bound is not a cover, whatever its exclusions.
+- For `w = 0`, `D = {1}`, `S = ∅`, `m = 1` and a real `c < J_{F_{ℓ₀}}(1)`, the empty cover and `R = ∅`
+  would meet the other hypotheses and exclude the trivial class; `c ≥ A_{F_{ℓ₀}}` forbids this, since
+  §2.8 gives `J_{F_{ℓ₀}}(1) ≤ A_{F_{ℓ₀}}`.
 - Replacing the two `I₂₃` classes by one changes the diagonal `A_F/m` of the Gram matrices that use them,
   and invalidates the corresponding triples.
 - A cover at an enlarged bound `1.001c` is a cover at `c`; its cardinality is not the number of
@@ -1940,7 +2000,9 @@ Prove (CT20 Theorem 4 and §4.3): assume the generalized Riemann hypothesis of t
 `π ∈ Π_alg` has motivic weight 23 and the weight `23/2` with multiplicity greater than one, then
 `L(π∞) = I₁ + I₇ + I₁₁ + I₁₅ + I₁₉ + I₂₁ + 2I₂₃`, `π` has rank 16, and it is the only element of `Π_alg` with
 these weights. Use `G_ℓ` in place of `F_ℓ`: first exclude the dual pair at `U_exc` with `δ = 0`, `m = 2`,
-then every element of `V` with `δ = m = 1`.
+then every element of `V` other than `A = I₁ + I₇ + I₁₁ + I₁₅ + I₁₉ + I₂₁ + 2I₂₃` with `δ = m = 1`. The
+element `A ∈ V` is retained, no exclusion being reached there, and by §5.7 its fibre has at most one
+class; the conclusion is this restriction and uniqueness, not existence.
 
 *Needs:* §§2.2, 2.4, 2.17, 5.1, 5.7.
 
@@ -1949,6 +2011,8 @@ then every element of `V` with `δ = m = 1`.
 - The flag for a dual pair is `δ = 0` with `m = 2`; `δ` takes only the values `0` and `1`.
 - The hypothesis is part of the statement; no existence follows.
 - The surviving parameter has `8` summands of dimension two, so rank `16`.
+- The exclusions run over the `180` elements of `V ∖ {A}`, not over all `181`: excluding `A` as well
+  would prove that no such `π` exists, which the statement does not claim.
 
 ### 5.9 The rank bound in weight 24
 
@@ -2061,9 +2125,12 @@ IntegralLattices §4G (`[L : L ∩ L′] = [L′ : L ∩ L′] = p`), identified
 characteristic function of the corresponding double coset (CL14 III and V §1). Import
 `|X₈| = 1`, `|X₁₆| = 2` and `|X₂₄| = 24` from OrthogonalTamagawaAndLatticeMass §§4.1–4.2.
 
-- `ℂ[X_n]` is dual to the level-one algebraic modular forms with trivial coefficients, and the basis is
-  unweighted; the mass-weighted pairing is used only for the duality.
-- `T_p` commutes with `T_q` and is self-adjoint for the mass-weighted inner product.
+- `ℂ[X_n]` is dual to the level-one algebraic modular forms with trivial coefficients, that is to the
+  functions on `X_n`, through the evaluation pairing, and the basis is unweighted.
+- `T_p` commutes with `T_q` and is self-adjoint for the inner product `⟨[L], [M]⟩ = |O(L)| δ_{[L],[M]}`
+  on the free basis (CL14 III Proposition 2.3); equivalently, its transpose on functions on `X_n` is
+  self-adjoint for the mass-weighted inner product `Σ_L f(L) overline(f′(L))/|O(L)|`, the two inner
+  products corresponding under `[L] ↦ |O(L)| 1_{[L]}`.
 - `|X₈| = 1`, `|X₁₆| = 2`, `|X₂₄| = 24`.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§7.4–7.5; OrthogonalTamagawaAndLatticeMass §§3.1, 4.1–4.2;
@@ -2073,8 +2140,12 @@ Completed/IntegralLattices Layer 1; IntegralLattices §4G.
 
 - On `ℂ[X₈]`, `T_p[E₈]` is the number of `p`-neighbours of `E₈` times `[E₈]`, the number of isotropic
   lines of the quadratic space `E₈/pE₈`; for `p = 2` it is `(2⁴ − 1)(2³ + 1) = 135`.
-- The mass-weighted pairing on `ℂ[X₁₆]` has weights `1/|O(E₈ ⊕ E₈)|` and `1/|O(D₁₆⁺)|`, whose sum is the
-  rank-16 mass of OrthogonalTamagawaAndLatticeMass §3.1.
+- On `ℂ[X₁₆]` the weights are `|O(E₈ ⊕ E₈)|` and `|O(D₁₆⁺)|`, in the ratio `405/286` (CL14 III §3.2): the
+  neighbour counts `N₂(D₁₆⁺, E₈ ⊕ E₈) = 12870` and `N₂(E₈ ⊕ E₈, D₁₆⁺) = 18225` (CL14 III §3.1) give
+  `12870 · 405 = 18225 · 286 = 5212350`, whereas the reciprocal weights would need
+  `12870/405 = 18225/286`, false (about `31.8` and `63.7`). The reciprocals `1/|O(E₈ ⊕ E₈)|` and
+  `1/|O(D₁₆⁺)|` are the weights of the dual function space, and their sum is the rank-16 mass of
+  OrthogonalTamagawaAndLatticeMass §3.1.
 - Dividing `[L]` by `|O(L)|` changes the basis but not the space; the theta map of §6.4 is defined on the
   unweighted basis.
 
@@ -2102,8 +2173,10 @@ MetaplecticAutomorphicForms §3.21 (CT20 §5.3.2; CL14 V and VII §1).
 
 - Every `θ_g[L]` has constant coefficient `1`.
 - `θ₁[E₈] = E₄` (ThetaSeries Layer 8).
-- Replacing `[L]` by `[L]/|O(L)|` gives constant coefficient `1/|O(L)|` and breaks `Φ θ_g = θ_{g−1}` on the
-  unweighted basis.
+- Rescaling to `θ′_g[L] = θ_g[L]/|O(L)|` in every genus keeps `Φ θ′_g = θ′_{g−1}`, by linearity, but has
+  constant coefficient `1/|O(L)|` and `θ′₀[L] = 1/|O(L)| ≠ 1` (for `E₈`, `1/696729600`): the unweighted
+  normalization is pinned by the constant coefficient `1` and by `θ₀[L] = 1`, not by the
+  Siegel-operator relation.
 
 ### 6.5 First occurrence
 
@@ -2414,16 +2487,19 @@ for `k = 4, 8, 12`, and by §6.10 every realized lift is noncuspidal except `g =
 
 Prove (CT20 §5.3.2, case (H2), Lemmas 5.8–5.9): for `1 ≤ k ≤ 13` and `g ≥ k`, a realized case-(H2) parameter
 has `π_{i₀} = 1`, `k` odd and `g` even; if another zero-weight block is nontrivial it is `Sym²Δ₁₁` with
-`d = 1`, `k = 13`, `g = 24` and a third trivial block of length at least five. The sign test at the
-odd-pair generator forces a summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`, and exactly two parameters remain:
-`(g, k) = (16, 13)` with `ψ = Δ₁₇[8] ⊕ [9] ⊕ [7] ⊕ [1]`, and `(g, k) = (24, 13)` with `ψ = Δ₁₁[12] ⊕ [25]`.
-Both pass, with multiplicity one, and are cuspidal by odd weight.
+`d = 1`, `k = 13`, `g = 24` and a third trivial block of length at least five. If `Δ₁₁[12]` is a summand,
+then `ψ = Δ₁₁[12] ⊕ [25]` with `(g, k) = (24, 13)`. Otherwise the sign test at the odd-pair generator
+forces a summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`, and only `(g, k) = (16, 13)` with
+`ψ = Δ₁₇[8] ⊕ [9] ⊕ [7] ⊕ [1]` remains. So exactly these two parameters remain; both pass, with
+multiplicity one, and are cuspidal by odd weight.
 
 *Needs:* §§3.10–3.12, 5.3, 5.6, 5.10, 6.2, 7.1.
 
 **Checks.**
 
 - The genus-16 parameter uses the trivial class at `d = 9, 7, 1`; forbidding a repeated class would lose it.
+- The branch `ψ = Δ₁₁[12] ⊕ [25]` has dimension `24 + 25 = 49 = 2·24 + 1` and none of the three blocks
+  `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`; imposing that restriction before separating it would lose it.
 - The rejected shapes `Δ₂₁[4] ⊕ Δ₁₁[6] ⊕ [5] ⊕ [3] ⊕ [1]` and `Δ₂₃,₇[2] ⊕ Δ₁₇[4] ⊕ Δ₁₁[2] ⊕ [5] ⊕ [3] ⊕ [1]`
   fail at the `Δ₁₁` generator: `χ = (−1)^{d/2} = −1` against `ε_ψ = 1`.
 - In (H2) the weight `g − k + 1` is omitted from the remainder; for `(16, 13)` it is `4`, and the
@@ -2431,7 +2507,7 @@ Both pass, with multiplicity one, and are cuspidal by odd weight.
 
 ### 7.8 The twenty-nine nonscalar spaces
 
-Prove (CT20 Theorem 2 and Table 5): for nonscalar dominant `k` with `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`,
+Prove (CT20 Theorem 2 and Table 6, p. 58): for nonscalar dominant `k` with `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`,
 `dim S_k(Γ_g)` is `1` at the 29 weights below, with the stated standard parameter, and `0` at every other
 such weight.
 
@@ -2477,7 +2553,7 @@ such weight.
 
 ### 7.9 All scalar cusp dimensions through weight thirteen
 
-Prove (CT20 Theorem 2 and Table 6): for every `g ≥ 1` and integer `0 ≤ k ≤ 13`, `dim S_k(Γ_g)` is the number of
+Prove (CT20 Theorem 2 and Table 5, p. 59): for every `g ≥ 1` and integer `0 ≤ k ≤ 13`, `dim S_k(Γ_g)` is the number of
 rows of the table below with that `(g, k)`, and `0` when there is none. The rows are the 29 regular scalar
 eigenparameters of §7.4 and the three singular ones of §§7.5 and 7.7. For `k < 0` there are no forms (§6.2).
 
@@ -2617,12 +2693,14 @@ stabilizer acts on `S` by even permutations. For each orbit of orientable `g`-su
 ### 8.4 The Mathieu forms on the Leech lattice
 
 Let `Ω` be a 24-element set and `G₂₄` the extended binary Golay code on `Ω` (AlgebraicCodingTheory Layer 5,
-`TauCeti.BinaryGolay.code`); define `M₂₄` as the group of permutations of `Ω` preserving `G₂₄`. Prove: its
-order is `244823040`, matching SporadicOrders Layer 1; `(1/|M₂₄|) Σ_{γ ∈ M₂₄} det(t − γ)` is
+`TauCeti.BinaryGolay.code`); define `M₂₄` as the group of permutations of `Ω` preserving `G₂₄`; by
+CFSGBasicProperties P2-L §8.1 it is the group `M24` of SporadicOrders Layer 1, of order `244823040`.
+Prove: `(1/|M₂₄|) Σ_{γ ∈ M₂₄} det(t − γ)` is
 `t²⁴ − t²³ − t¹⁷ + 2t¹⁶ − t¹⁵ − t¹³ + 2t¹² − t¹¹ − t⁹ + 2t⁸ − t⁷ − t + 1` (CT19a Fact 1.1); a subset of `Ω` is
 `M₂₄`-orientable exactly when it is `C + P` with `C ∈ G₂₄` and `|P| ≤ 1`, or `|P| = 2` and `|P ∩ C| = 1` (CT19a
-Lemma 1.3). In Conway's coordinates for the Leech lattice (compared with Rank24LatticeConstructions
-Layer 6), `M₂₄` and the sign changes `G₂₄` generate a subgroup `N = 2¹²M₂₄` of `O(Leech)`. For `C ∈ G₂₄` with
+Lemma 1.3). In the coordinates of `TauCeti.leechLattice` (Rank24LatticeConstructions Layer 6), which are
+Conway's up to the scaling of CFSGBasicProperties P2-L §8.2, the permutations in `M₂₄` and the sign
+changes along codewords of `G₂₄` generate a subgroup `N = 2¹²M₂₄` of `O(Leech)`. For `C ∈ G₂₄` with
 `|C| = g ∈ {0, 8, 12, 16, 24}` define `ω_g` as the alternating form corresponding to `σ_C` under the inner
 product (CT19a Definition 1.5).
 
@@ -2632,16 +2710,28 @@ product (CT19a Definition 1.5).
 - The `N`-invariants of `⋀^g ℚ^Ω` are `ℚσ_C` for `g ∈ {0, 8, 12, 16, 24}` and `0` otherwise (CT19a
   Proposition 1.4, proof).
 
-*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; Rank24LatticeConstructions Layer 6;
-`TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`.
+*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; CFSGBasicProperties P2-L §8.1;
+Rank24LatticeConstructions Layer 6; `TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`,
+`TauCeti.leechLattice`.
 
 **Checks.**
 
 - The average characteristic polynomial has coefficient `2` at `t¹⁶`, `t¹²` and `t⁸`: the `M₂₄`-invariants of
   `⋀^g` have dimension two for `g = 8, 12, 16`, one of which is not `N`-invariant.
-- An element `S ∈ G₂₄` acts on `σ_T` by `(−1)^{|S ∩ T|}`; since codewords meet in an even number of points,
-  `σ_C` is `N`-invariant, while `C + {p}` with `p ∉ C` is negated by the complement of `C`.
+- The sign change along `S ∈ G₂₄` multiplies each wedge monomial `e_T` (the wedge of the basis vectors of
+  `T` in a fixed order) by `(−1)^{|S ∩ T|}`; it acts diagonally on monomials, not by a scalar on an orbit
+  sum. Every monomial of `σ_C` is indexed by a codeword, which meets `S` evenly, so `σ_C` is
+  `N`-invariant. For an orientable `T ∉ G₂₄` some codeword meets `T` oddly (`G₂₄` is self-dual) and
+  negates the coefficient of `e_T`, so `σ_T` is not `N`-invariant: for `T = {p}` and an octad `S ∋ p`,
+  the image of `σ_{{p}} = Σ_i e_i` has eight negative and sixteen positive coefficients.
 - A non-orientable subset gives `σ = 0`: its stabilizer contains an odd permutation of it.
+- `N` preserves `TauCeti.leechLattice = K ∪ (s + K)` with `s = (−3/2, 1/2, …, 1/2)`: both kinds of map
+  preserve the halved dot product and `K` (a sign change along `C` alters `x ∈ K` by `−2x|_C`, whose
+  coordinate sum is divisible by four because codewords meet evenly); a permutation `γ ∈ M₂₄` gives
+  `γs − s = 2e₀ − 2e_{γ(0)} ∈ K`; and the sign change along a codeword `C` changes `s` by `−1_C` when
+  `0 ∉ C` and by `3` at `0` and `−1` on `C ∖ {0}` when `0 ∈ C`, a vector reducing to `C` modulo two with
+  coordinate sum `−|C|` or `4 − |C|`, divisible by four since `|C| ∈ {0, 8, 12, 16, 24}`, so again in `K`
+  (for an octad through `0` the sum is `3 − 7 = −4`). No change of coordinates is needed.
 
 ### 8.5 Invariant alternating forms of Niemeier lattices
 
