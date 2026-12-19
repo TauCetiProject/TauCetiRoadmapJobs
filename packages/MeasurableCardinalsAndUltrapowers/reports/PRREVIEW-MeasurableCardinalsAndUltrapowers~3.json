@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeasurableCardinalsAndUltrapowers~3",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "MeasurableCardinalsAndUltrapowers",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 62 changed lines since 7bd4391. Checked every changed passage by computation (1.1, 1.4, 2.1, 2.2 Check, 4.1, 4.2 new representation, 4.3, 5.1, 5.2 route, 6.3), with witnesses for the four corrected falsehoods. Checked the supplier citations of changed sections against TransitiveModelsAndAbsoluteness at main and head, the record against the merge base, and the pull request's text. Dependency check: 0 problems. Section check: 0 findings. Suggested.lean elaborates with sorry warnings only. The sampled locators could not be verified: the sources are paywalled and the author-page copy was refused. Two remarks concern untouched text (a sorry'd def, an import of another roadmap's module).",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add"
+ }
+}
