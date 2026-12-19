@@ -1519,10 +1519,10 @@
     "2.3",
     "7.3"
    ],
-   "detail": "Every geodesic pseudometric space satisfying Gromov's four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of TauCeti.IsCATZeroSpace. Route: for a metric midpoint m of x, y and any z, the condition gives d(z, m) ≤ max(a, b) − c/2 (a = d(z, x), b = d(z, y), c = d(x, y)); for a ≥ b, (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b². The Examples of CATZeroSpaces Layer 1 record this argument as a remark, not a target; the addition states it as §6.4, at the end of Layer 6. With ContinuumRandomTrees §1.3 it makes complete ℝ-trees Hadamard spaces.",
+   "detail": "Every geodesic pseudometric space satisfying Gromov's four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of TauCeti.IsCATZeroSpace. Route: for a metric midpoint m of x, y and any z, the condition gives d(z, m) ≤ max(a, b) − c/2 (a = d(z, x), b = d(z, y), c = d(x, y)); for a ≥ b, (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b². The Examples of CATZeroSpaces Layer 1 record this argument as a remark, not a target; this roadmap states it as 2.4, at the end of its Layer 2, in a section of its own; it belongs with CATZeroSpaces Layer 6 (examples). With ContinuumRandomTrees §1.3 it makes complete ℝ-trees Hadamard spaces.",
    "needs": "The statement that a geodesic pseudometric space satisfying Gromov's four-point condition is CAT(0).",
-   "supplier": "CATZeroSpaces",
-   "section": "Layer 6: examples"
+   "supplier": "HarmonicMapsDictionary",
+   "section": "Layer 2: tension field and harmonic maps, as 2.4 (belongs with CATZeroSpaces Layer 6: examples)"
   }
  ]
 }
