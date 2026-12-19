@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticKTheory~8",
+  "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+  "pr": 7211,
+  "folder": "EllipticKTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since f50dae0. Checked the seven changed passages (sections 5.7 and 5.9, Layer 5 Dependencies, ownership bullet, SchemeKTheoryOperations and KTheoryFiniteLocalFields contracts) against KTheoryFiniteLocalFields 3.0a-3.0b and NormResidueIsomorphism 7.3-7.4 at this head; the previous R01 and C01 are repaired. Sample: 5.6 and 5.8 (needed by the changed sections) and the K-book locators VI.4.1, VI.6.1-6.7 read in the text; the other sampled targets lie in untouched, unaffected text. Dependency check 0 problems, section check 0 findings, elaboration gives only sorry warnings, all automatic checks passed. One small correction (three supplier gaps inherited from main) and one format note on untouched text.",
+  "text": "02919910e45f012a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
