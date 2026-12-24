@@ -45,7 +45,7 @@ Layer 1 builds environments, cells, bricks and stocks, signed cell tables with t
 - **The prime count.** θ is Mathlib's `Chebyshev.theta` and P(σ) the statement of RankAndOrderOfVanishing §4.1: some C > 0 has |θ(y) − y| ≤ C·y^σ·(1 + log y)² for every y ≥ 1. P(1/2) is equivalent to the Riemann hypothesis. It appears here only as a conclusion of 4.17(c) and 4.17(d)(ii) under their hypotheses; no section asserts a Riemann hypothesis, and no section composes those two with the sections that discharge their hypotheses.
 - **Words with other meanings.** In this roadmap a cell and a site are those of 1.1 and 2.8, not those of PressureLawsAndTaggedPackets §1.1; a request is that of 3.12(d), not the request of PressureLawsAndTaggedPackets §1.7; Fit and Good are those of 3.12(a) and 1.1, not the predicates of PressureLawsAndTaggedPackets §§2.9–2.10; a dial and a voice are those of 2.7 and 3.15, not those of ActivationOfProjectedProductsPartIV 2.5; a stage is that of 2.8, not that of ActivationOfProjectedProductsPartIV 2.4; a stock is that of 1.1, not that of PressureLawsAndTaggedPacketsPartIV §2.2; Ready is that of 1.2(e), not the Ready of an activation problem in ActivationOfProjectedProductsPartII 4.15(b); Fits is that of 1.1(e), not the fitting of tokens in SimultaneousFeasibilityOfPrices 1.2; Adds is the lyric relation of 3.14(b), not the joint law of SimultaneousFeasibilityOfPrices 1.7(g); good is said of cells and bricks only. A *frame* is the theater's chart in 2.9 and 3.13(b), and a frame of a scene (PressureLawsAndTaggedPackets §1.1) in 3.12(a). A *bank* is an arena with the bank property (ActivationOfProjectedProductsPartIV §1.1(d)) in 4.16; the wallet bank of SimultaneousFeasibilityOfPrices (its §3.12(e)) is named only in Scope and ownership.
 - **Choices and junk values.** cellSector and brickSector (1.2(d)) choose a sector with a given cone; two sectors with the same cone have the same slopes, and every statement below holds for every choice. prev(i) = i − 1 is taken in the cyclic group Fin 2N, so prev(0) = 2N − 1. In 1.3, 1/0 = 0. λ, m_Z and n_i of 5.18 are ceilings and rows(k) of 5.19 a floor (Mathlib `Nat.ceil`, `Nat.floor`).
-- **Formal statements.** The roadmap's Lean file is to state, with `sorry`, from Mathlib alone and under names that the formal library does not use: the calculus of 1.3; the cone criterion 1.4(c) and the brick bound 1.4(d), with momenta as functions on {∗} ⊔ Axis(d); the pins 1.6(a)–(f); the consequences of a dial 2.7, with the inequalities of the scale as hypotheses; and the arithmetic of tiles 5.18(b). The other objects rest on scenes, costs, kits, estates, studios, grids, catalogs and palettes, which are carriers of other roadmaps and not of the pinned libraries, so the theorems about them are stated in this README only.
+- **Formal statements.** The roadmap's Lean file is to state, with `sorry`, from Mathlib alone and under names that the formal library does not use, the headline that is statable at the pins: the pins 1.6(a)–(f), with momenta as functions on {∗} ⊔ Axis(d) and the definitions of 1.1 they use. The calculus of 1.3, the consequences of a dial 2.7 and the arithmetic of tiles 5.18(b) are short steps and numerical side conditions, stated in this README only; the cone criterion 1.4(c) is about sectors, which the pinned libraries lack, and could be stated in Lean only with a native definition of a sector. The other headlines, hosts, the uniform fees and the activation supply, rest on scenes, costs, kits, estates, studios, activation problems, sectors, grids, catalogs and palettes, which are carriers of other roadmaps and not of the pinned libraries, so they are stated in this README only.
 - **Universes.** Number fields, sets of labels, alphabets and the index sets of problems lie in the lowest universe, as in the library.
 
 ## Layer 1: cells, bricks and signed cell tables
@@ -79,7 +79,7 @@ Locators: OAI26lib HO/Basic.lean (Rect, Rect.vol, Rect.core, Env, Env.delta, Env
 
 **Checks.**
 
-- *A stock with Fits.* Take a valid environment and one colour, one label and one slot; the cell has level z = M, all tags 0, ballast centres M and widths s^1000; the brick has active tag 1, shifts e_1 (1 at tag 1, 0 elsewhere), ballast centres 0 and widths s^1000. The cell is good (zmin ≤ M, |c_i − z| = 0, 1/M ≤ s^1000 because M ≥ s^(−1000)), the brick is good (|σ_1| = 1, |c_i| = 0 ≤ M), the tag H of the cell and the shift at H of the brick are 0, and 1 ≤ M: Fits holds. With shifts e_0 instead, the brick is still good but Fits fails, the shift at H being 1.
+- *A stock with Fits.* Take a valid environment and one colour, one label and one slot; the cell has level z = M, all tags 0, ballast centres M and widths s^1000; the brick has active tag 1, shifts e_1 (1 at tag 1, 0 elsewhere), ballast centres 0 and widths s^1000. The cell is good (zmin ≤ M, |c_i − z| = 0, 1/M ≤ s^1000 because M ≥ s^(−1000)), the brick is good (|σ_1| = 1, |c_i| = 0 ≤ M), the tag H of the cell and the shift at H of the brick are 0, and 1 ≤ M: Fits holds. With active tag 0 and shifts e_0 instead, the brick is still good (|σ_0| = 1) but Fits fails, the shift at H being 1; with active tag 1 and shifts e_0 the brick would not be good, as |σ_1| = 0.
 - *Validity is not vacuous.* d = 999 with any s, zmin, M, ε is not valid; and for a valid environment s ≤ 1/d² ≤ 10^(−6), M ≥ zmin ≥ s^(−1000) ≥ 10^6000 and ε ≤ M^(−10).
 
 ### 1.2 Signed cell tables, scalars and the square law; sectors; activation problems
@@ -360,7 +360,7 @@ Locators: OAI26lib GA/Measure.lean (rows_mass, site_two, site_le, W_upper, W_low
 **Checks.**
 
 - *The factor 2.* Over the 2N rows the row bounds of (d) sum to 2·vol(a), twice the exact total of (d); the factor is the 2 of (a).
-- *The window of (a) is not empty.* ε^100 ≤ κ·ε^6 asks ε^94 ≤ κ. For d = 1000, κ ≥ 10^(−1008) (Conventions), while ε ≤ s^(10^6) ≤ 10^(−6·10^6) (2.7), so ε^94 ≤ 10^(−5.6·10^8) ≤ κ.
+- *The window of (a) is not empty.* ε^100 ≤ κ·ε^6 asks ε^94 ≤ κ. For d = 10^6, the least d of a dial (2.7), κ ≥ 10^(−(10^6 + 8)) (Conventions), while ε ≤ s^(10^6) ≤ 10^(−6·10^6) (2.7), so ε^94 ≤ 10^(−5.64·10^8) ≤ κ.
 
 ### 2.11 Hops
 
@@ -396,12 +396,12 @@ Locators: OAI26lib GA/Hop/Basic.lean (prev, offset_prev, offset_abs, node, goodN
 
 **Checks.**
 
-- *Two rows.* For N = 1 the rows are 0 and 1, offset(0) = half, offset(1) = −half and prev(0) = 1, prev(1) = 0: the offsets alternate cyclically, hop(0) = 2·half at H and hop(1) = −2·half.
-- *The fuel ratio.* On the fuel site the vertical share q_∗ of a hop at level 1 is v·(1 ± s^40) = ε²(1 ± s^40) by (d), while a brick's is δ(1 ± s^8) = εs^20(1 ± s^8) by 1.6(e): the fuel is ε/s^20 times lighter in the vertical.
+- *The wrap at row 0.* prev(0) = 2N − 1, which is odd as 2N is even, so offset(0) = half and offset(prev 0) = −half: the offsets alternate cyclically, hop(0) = 2·half at H and hop(2N − 1) = −2·half, and at H the identity cen(0, c) = cen(2N − 1, c) + hop(0) reads half = −half + 2·half. With prev(0) = 0, as subtraction in ℕ would give, the identity would ask hop(0) = 0, false as half > 0.
+- *The fuel ratio.* On the fuel site the vertical share q_∗ of a hop at level 1 is v·(1 ± s^40) = ε²(1 ± s^40) by (d), while a brick's is δ(1 ± s^8) = εs^20(1 ± s^8) by 1.6(e): up to these factors the fuel's vertical share is ε/s^20 times the brick's, and ε/s^20 ≤ s^(10^6 − 20) < 1 (2.7).
 
 ### Examples
 
-The dial of 2.7 (Checks); a stage with one slot and one lane (2.8, Checks); the two-row stage (2.11, Checks).
+The dial of 2.7 (Checks); a stage with one slot and one lane (2.8, Checks); the wrap of the rows at row 0 (2.11, Checks).
 
 ### Dependencies
 
@@ -465,7 +465,7 @@ Locators: OAI26lib GA/Tone.lean (Lane, line, pitch, lineLift, Tone, Tuned, Limit
 **Checks.**
 
 - *Least absolute representatives.* For k = 2 (R = ℤ/4) the lift sends 0, 1, 2, 3 to 0, 1, 2, −1, twice the least absolute representative lying in (−4, 4]; the representative in {0, 1, 2, 3} would send 3 to 3. At width(a) + w = log 2 the bound of Short is 2, which −1 meets and 3 does not.
-- *The register pair fits a key.* With ρ = width = G = 10^6 (at the bottom of the allowed range), vol(Pair r) = 2·10^12, while M_I ≥ G^64 = 10^384: the mark keys meet the palette's bound vol(shape k) ≤ M_I with room to spare.
+- *The register pair fits a key.* With the dial of 2.7 (Checks), where G = 2^30720, M_I = G^64 = 2^1966080 and width = 2·log 2, and the ratio ρ = G, vol(Pair r) = 2ρ·width = 4·log 2·2^30720 ≈ 2^30721.47, below 2G² = 2^61441 and far below M_I: the mark keys meet the palette's bound vol(shape k) ≤ M_I with room to spare.
 
 ### 3.14 Lane and slot actions; lyrics
 
@@ -694,7 +694,7 @@ Locators: OAI26lib HU/Rows.lean (A, Amin, prod_width, relative, rows, rows_ge, r
 
 OAI26TSF by printed number; one line for each difference; no status.
 
-1. Definition 8.2, "Cells, boxes and stacks" (p. 167), with Definition 8.1, "Slope and angular mass" (p. 167), which allows between 1 and 10·log d tags: cubes of side ε, the H-interval [0, ε], other tags centred at integers of size at most d, ballast endpoints on the ε-grid. A cell here (1.1(c)) has a real level, six real tags with |τ| ≤ d, and a ballast rectangle with widths in [1/M, s^1000] within s^1000 of the level; the constants of 1.5(c) depend on the six tags (ε^100 needs at most 96 tags).
+1. Definition 8.2, "Cells, boxes and stacks" (p. 167), with Definition 8.1, "Slope and angular mass" (p. 167), which allows between 1 and 10·log d tags: cubes of side ε, the H-interval [0, ε], other tags centred at integers of size at most d, ballast endpoints on the ε-grid. A cell here (1.1(c)) has a real level, six real tags with |τ| ≤ d, and a ballast rectangle with widths in [1/M, s^1000] within s^1000 of the level; the constants of 1.5(c) depend on the six tags (the route of 1.5(c) gives ε^100 for at most 95 tags).
 2. Definition 8.3, "Multiplier sector" (p. 168): vertical δ(1 ± S^(−1/2)), active tag within ε of a signed unit, inactive tags within ε·S^(−1/2). A brick here (1.1(d)) has the vertical within δs^10 and the tags within εs^10, relative to the travel.
 3. Definition 8.4, "Paths between cells", and the paragraphs after it (p. 168): factors 1 + O(ε) and trimmed intermediate slopes. 1.6 gives |T − 1| ≤ ε/s with the vertical within relative error s^8, and 2.11(e) the intermediate cones.
 4. Definition 8.5, "Scalar and gate arrows" (p. 169): integer linear forms in labels of bit length O(e_21) and integer matrices as scalar arrows. Here a table has one coefficient in {−1, 0, 1} per label (≥ 0 in Ready), and scalars are signed colour-preserving partial permutations (1.2(a)).
@@ -742,7 +742,7 @@ It leaves:
 - scenes, frames, worlds, tags, setups, desks, flows and contexts, the world rules and the tag rule, the pressure laws, harvest, rebates, Gaussian coupons, engines, destruction and the packet estimates to PressureLawsAndTaggedPackets (§§1.1–1.9, 2.1–2.12 and 5.8); costs to PressureLawsAndTaggedPacketsPartII §1.3; arenas, the prism statement and the proofs of the prism statement and of WAPI to PressureLawsAndTaggedPacketsPartIII (§§1.2, 3.7, 3.8 and 4.9); kits, estates, the four classes, the harvest, the rebates, the Gaussian coupons and sectors with their angular measure to PressureLawsAndTaggedPacketsPartIV (§§2.2, 2.3, 3.6, 3.7, 4.9, 4.12 and 5.10); the gate step to PressureLawsAndTaggedPacketsPartX (its §4.11); the propagation theorem with its uniform constant to PressureLawsAndTaggedPacketsPartXII §4.15;
 - the star scene, its modular prices and its tripods datum to ArithmeticTensorProductFormulaPartX (§§2.5, 3.2, 3.3, 4.2 and 4.3);
 - booths, sector types, studios, activation problems, certificates, knots and the activation inequality to ActivationOfProjectedProductsPartII (its §§1.1, 1.2, 2.6, 4.14 and 4.15), banks and banks from scenes to ActivationOfProjectedProductsPartIV (its §§1.1 and 2.8), and the activation inequality from a bank at ℂ_2 to ActivationOfProjectedProductsPartV (its §3.14);
-- grids, shapes, catalogs, tokens, scales, rolls, coupons, palettes and the inventory contract to SimultaneousFeasibilityOfPrices (its §§1.1, 1.2, 1.5, 1.6 and 1.7); the inventory theorem (SimultaneousFeasibilityOfPricesPartII, its §5.17(e)) and the wallet bank of a ready expedition (SimultaneousFeasibilityOfPricesPartIV, its §5.20) to those roadmaps, which this part does not use;
+- grids, shapes, catalogs, tokens, scales, rolls, coupons, palettes and the inventory contract to SimultaneousFeasibilityOfPrices (its §§1.1, 1.2, 1.5, 1.6 and 1.7); the inventory theorem (recalled in SimultaneousFeasibilityOfPrices, its §3.13, and stated with its proof in SimultaneousFeasibilityOfPricesPartII, its §5.17(e)) and the wallet bank of a ready expedition (SimultaneousFeasibilityOfPricesPartIV, its §5.20) to those roadmaps, which this part does not use;
 - the statement P(σ) to RankAndOrderOfVanishing §4.1;
 - the realization theorem and everything after this vocabulary to SimultaneousArithmeticRealizationPartII–SimultaneousArithmeticRealizationPartV. In the family's numbering, its chain runs: under WAPI and PrismAPI a house gives every item an initial supply (Part III, §16(b)), hence a play (Part V, §15; Part IV, §11), whose piles are steady (Part V, §14) and whose cast has Quality and Meets (Part V, §13); its trip, with the translator's machine (Part II, §13) and the table operator (Part II, §§14–17), absorbs and pays (Part V, §§18–19; Part IV, §§8(e) and 10(d)) and is ready (Part V, §20); quotes give Direct and Voice (Part V, §§21–23); and the wallet bank of a ready expedition with the inventory theorem gives the booking (Part V, §24(b) and (c)). This part proves no step of that chain.
 

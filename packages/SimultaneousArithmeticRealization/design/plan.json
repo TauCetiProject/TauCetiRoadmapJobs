@@ -46,7 +46,7 @@
       {
        "name": "stock with Fits",
        "kind": "computation",
-       "statement": "One colour, one label, one slot; cell at level M with tags 0, centres M, widths s^1000; brick with active tag 1, shifts e_1, centres 0, widths s^1000: Fits holds; shifts e_0 break Fits."
+       "statement": "One colour, one label, one slot; cell at level M with tags 0, centres M, widths s^1000; brick with active tag 1, shifts e_1, centres 0, widths s^1000: Fits holds; active tag 0 with shifts e_0 keeps the brick good and breaks Fits (shift at H is 1); active tag 1 with shifts e_0 is not a good brick."
       },
       {
        "name": "validity",
@@ -377,7 +377,7 @@
       {
        "name": "window nonempty",
        "kind": "computation",
-       "statement": "eps^94 <= kappa for d = 1000."
+       "statement": "eps^94 <= kappa for d = 10^6, the least d of a dial."
       }
      ]
     },
@@ -407,14 +407,14 @@
      "api": [],
      "tests": [
       {
-       "name": "two rows",
+       "name": "wrap at row 0",
        "kind": "degenerate",
-       "statement": "N = 1: offsets half, -half; prev(0) = 1."
+       "statement": "prev(0) = 2N-1 is odd: offsets half and -half, cen(0,c) = cen(2N-1,c) + hop(0) at H; prev(0) = 0 would force hop(0) = 0."
       },
       {
        "name": "fuel ratio",
        "kind": "computation",
-       "statement": "Fuel vertical share eps^2 against brick eps*s^20."
+       "statement": "Fuel vertical share eps^2 is eps/s^20 times the brick share eps*s^20, and eps/s^20 < 1."
       }
      ]
     }
@@ -500,7 +500,7 @@
       {
        "name": "register pair fits",
        "kind": "computation",
-       "statement": "vol(Pair r) = 2e12 <= M_I."
+       "statement": "Dial of 2.7 with rho = G = 2^30720 and width = 2 log 2: vol(Pair r) = 4 log 2 * 2^30720 <= 2G^2 = 2^61441 <= M_I = 2^1966080."
       }
      ]
     },
