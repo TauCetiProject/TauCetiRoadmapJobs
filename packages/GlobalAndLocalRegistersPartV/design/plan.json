@@ -1,0 +1,997 @@
+{
+ "roadmap": "GlobalAndLocalRegistersPartV",
+ "title": "Global and local registers, part V",
+ "parent": "GlobalAndLocalRegisters",
+ "summary": "Supplier roadmap for the three results reached by the source collection from named inputs (zeros of elliptic L-functions on the central line, rank equal to order of vanishing, finiteness of Tate–Shafarevich groups), through InterpolationAtRetainedPlaces, RestrictionToSynchronizedIntervalsPartVIII and ExistenceOfInitialSquares, which take a delivery. This fifth part of GlobalAndLocalRegisters constructs a delivery with no hypothesis: panes, stamps and the presentation of every cold zone by a stamp; heights from token fees with the reset bound and the two split inequalities; local silences, reductions at labels as free bars, the projection gap, the graded inequality and the gauge of an input; silence, primitive and observation zones; the cash inequality; enumeration by numbered stamps, stamp programs and depth completeness; the cold and hot compilers and their pairing; descent along zooms; and the mill, plant, yield and delivery.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Batches, panes and stamps",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.Batch.ready",
+     "statement": "(a) C(z), H(z): the models of the motors of the cold lab (master, cold) and the hot lab (master, integral over the cloud), length categories at G with signature sig(z), H(z) with the rolls of GLR II 5.16; span(v) = transfer of the hurdle, span(cold) = 1, span(hot i) = D. (b) count, depth (0 if no token), Fits of a batch; if count(x) is moderate, depth(x) ≼ A and Fits(x) then x is ready (its stage is sound); conversely a ready batch has moderate count, Fits, depth ≼ A, active tokens and a good lot as slot list. (c) plain(a), duet(x, r) (code(u) − code(u′) on two copies of the stage); x clear for r iff ready and h_ω(duet) ≤ rate_ω(x) at every eye; every ready batch is clear for plain(a); a clear batch sings (T2).",
+     "hypotheses": [
+      "z an input",
+      "x a batch (internal bundle of the token catalog) on a register a",
+      "r a naming of a",
+      "ω an eye"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Pane.lean (C, H, span), Ready.lean (dmax, Batch.ready, Batch.Ready.count, .active, .fits, .depth, .good), Sing.lean (plain, Batch.duet, Batch.Clear, Batch.Clear.sings, Batch.cell_le, Batch.Ready.clear)"
+     },
+     "prerequisites": [
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartII §5.14",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.7",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.8",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.13",
+      "roadmap:GlobalAndLocalRegistersPartIV §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIV §2.3",
+      "roadmap:GlobalAndLocalRegistersPartIV §3.9",
+      "roadmap:GlobalAndLocalRegistersPartIV §3.10",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.18",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.19",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [
+      {
+       "name": "count, depth, Fits",
+       "role": "size data of a batch",
+       "statement": "depth(x) ≤ d iff 0 ≤ d and every token has depth ≤ d"
+      },
+      {
+       "name": "clear",
+       "role": "flatness of a batch",
+       "statement": "clear for r means ready and entropy of the duet at most the rate at every eye"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty batch",
+       "kind": "degenerate",
+       "statement": "no slots: count 0, depth 0, Fits, ready, rate 0, clear for every naming"
+      },
+      {
+       "name": "good is weaker than ready",
+       "kind": "non-example",
+       "statement": "a token of depth J fits and is good, but J ≼ A fails, so its batch is not ready"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.Batch.pane_dim",
+     "statement": "plan(x) = raw plan with plain(a); pane_ω,v(x) = its zone in single(ω, v); pane_ω = cold pane; zone(x) = pane_master(x). (a) tap(scan(x, f), v, span v) records dim(pane_ω,v(x).image f); dim pane_ω,v(x) = res(span v)·rate_ω(x); dim pane_ω(x) = rate_ω(x) ≤ res vol(a); h_ω(scan(x, f)) = dim(pane_ω(x).image f). (b) pair(x, y): depth max, ready, pane = product at every eye and mode, rates add, clear for the product naming. (c) pane_ω(x).image f ≤ pane_ω(y) gives pane_ω,v(x).image f ≤ pane_ω,v(y) at every mode; for ready x, u on a, pane_ω(x) ≤ pane_ω(u) gives ≤ at every mode, equal cold panes give equal panes. (d) ★(context of x projects to that of y along f) gives y ready and pane_ω(x).image f = pane_ω(y).",
+     "hypotheses": [
+      "x, u ready batches on a, y a ready batch on b",
+      "f ∈ Map(a, b)",
+      "ω an eye, v a mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Pane.lean (Batch.plan, Batch.pane, Batch.image_record, Batch.pane_dim, Batch.sale_dim, Batch.scan_eq, Batch.zone), Pair.lean (Batch.pair, Batch.pane_pair, Batch.rate_pair, Batch.Clear.pair), Edge.lean (image_delta, Batch.fringe, Batch.vectors, Batch.pane_le, Batch.pane_eq, Batch.Project.image)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.5",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.7",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.8",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §5.15",
+      "roadmap:GlobalAndLocalRegistersPartIV §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
+     ],
+     "api": [
+      {
+       "name": "pane",
+       "role": "zone of the raw plan of a batch in a lab",
+       "statement": "dim pane_ω,v(x) = res(span v)·rate_ω(x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero and identity arrow",
+       "kind": "computation",
+       "statement": "h(scan(x, 0)) = 0 and h(scan(x, id)) = rate_ω(x)"
+      },
+      {
+       "name": "depth 0",
+       "kind": "degenerate",
+       "statement": "D = 0 makes every hot pane ⊥ while the cold pane keeps dimension rate"
+      },
+      {
+       "name": "products",
+       "kind": "compatibility",
+       "statement": "res(span v)·(rate x + rate y) = dim(pane x × pane y) by HLC III 2.7(c)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.Plan.sale_mint",
+     "statement": "(a) stamps (token with an isomorphism of its shape onto a); pad(a): depth 0, Fits, ready, rate 0, fees 0, pane ⊥ at every eye and mode. (b) for ready x on pair(a, b): its fork is good; low, high have depth depth(x) + 1, are ready, and at every eye dim pane(x) = dim pane(low) + dim pane(high), pane(high) = pane(x).image snd, pane(low).image inl = ker(pane(x), snd). (c) chart(x, f) = pair(x, pad b) turned by (u, v) ↦ (u, f(u) − v): depth of x, ready, pane_ω,v(chart) = pane_ω,v(x).image(id, f) at every eye and mode; sortK, sortI: depth + 1, ready, panes ker(pane x, f) and (pane x).image f; press(x) = sortI(x, id). (d) mint(E) = sortI(sortK(load E, probe E), read E) is a ready stamp of depth depth(load E) + 2 whose cold pane at every eye is the zone of E in single(ω, cold); legal families of cold zones over a testable index are cold panes of legal families of ready stamps; emblem(U); dim U ≤ res vol(a).",
+     "hypotheses": [
+      "a, b registers",
+      "x ready",
+      "E a plan of a",
+      "P testable, a(p), U(p) legal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Stamp.lean (Coin, Stamp, Stamp.pad, Batch.pane_pad), Pick.lean (Pick.fork, Pick.Cut, Pick.cut), Cut.lean (Batch.low, Batch.high, Batch.dim_split, Batch.high_eq, Batch.low_eq), Graph.lean (reflect, Batch.chart, Batch.pane_chart, Batch.sortK, Batch.sortI, Batch.press), Range.lean (Plan.mint, Plan.sale_mint, present_stamp, rep_stamp, emblem, vol_bound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.4",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.19",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "emblem",
+       "role": "chosen ready stamp of a zone",
+       "statement": "zone(emblem U) = U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty batch on a pair register",
+       "kind": "degenerate",
+       "statement": "pane ⊥ and both stamps have zone ⊥, depth 1"
+      },
+      {
+       "name": "splitting a pair",
+       "kind": "computation",
+       "statement": "for x = pair(y, w): pane(high) = pane w, pane(low) = pane y"
+      },
+      {
+       "name": "kernel, not first projection",
+       "kind": "non-example",
+       "statement": "pane(low(chart(y, f))) = ker(pane y, f) ≠ pane y = pane(chart).image fst when f is nonzero on pane y"
+      },
+      {
+       "name": "extreme arrows",
+       "kind": "computation",
+       "statement": "f = 0: sortK pane U, sortI pane ⊥; f = id: sortI pane U, sortK pane ⊥"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Heights",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.ht_change",
+     "statement": "(a) wallet(x) = Σ of the fees of the tokens of x; amount_ω(x) = res(ω.eval wallet x); reset(x, y) = L·((diff − rate x) + (diff − rate y)) + slack(a); wallet(pad) = 0, wallet(chart) = wallet. (b) for ready x, y on a: wallet(x) reads amount_ω(x) ≥ 0; amount_ω(x) ≤ amount_ω(y) + lip·(leak(pane x, pane y) + leak(pane y, pane x)); equal cold panes give equal amounts. (c) ht(U) = amount_master(emblem U): ht(zone x) = amount_master(x), legal, ht(U) ≤ ht(V) + lip·(leak(U, V) + leak(V, U)), ht(U × V) = ht U + ht V.",
+     "hypotheses": [
+      "x, y ready batches on a register a",
+      "ω an eye",
+      "U, V zones of C(z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Reset.lean (lip, disc, Batch.wallet, Batch.amount, Batch.reset, Batch.reset_reads, Batch.on_reset, Batch.wallet_reads, Batch.change_le, Batch.amount_eq, ht, Batch.ht_zone, legal_ht, ht_change, ht_prod)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8"
+     ],
+     "api": [
+      {
+       "name": "ht",
+       "role": "height of a cold zone",
+       "statement": "ht(zone x) = amount_master(x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ht of ⊥",
+       "kind": "degenerate",
+       "statement": "ht(⊥) = 0 and 0 ≤ ht(V) ≤ lip·dim V"
+      },
+      {
+       "name": "reset of a batch with itself",
+       "kind": "non-example",
+       "statement": "two-copy diff reads rate and reset(x, x) reads 0; the one-copy variant would give −2·lip·rate and a false honesty"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.ht_weight",
+     "statement": "For ready y on a, f ∈ Map(a, b), K = ker(zone y, f), I = (zone y).image f: (a) ht K + ht I ≤ ht(zone y); (b) if rebate(chart(y, f)) reads r at master then ht K + ht I + r ≤ (1 + disc)·ht(zone y); (c) ht is a weight on C(z) (HLC III 4.17).",
+     "hypotheses": [
+      "y ready on a register a",
+      "f ∈ Map(a, b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Grade.lean (Batch.rebate, Batch.bothWallet, Batch.payoutRead, Batch.on_both, Batch.on_rebate, Batch.chart_grade, Batch.chart_bonus, ht_weight)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extreme arrows",
+       "kind": "degenerate",
+       "statement": "f = 0 and f = id give equality in (a)"
+      },
+      {
+       "name": "factor 1 + disc",
+       "kind": "non-example",
+       "statement": "disc = 1/10, ht K + ht I = 5, ht(zone y) = 6, r = 1.4: (b) reads 6.4 ≤ 6.6; the variant with 1 − disc would assert 6.4 ≤ 5.4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Silences, reductions, the gauge, primitive zones, cash",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.Batch.molten_reads",
+     "statement": "(a) for a tick d: dim push(pane_ω,hot i(x), res d) = max(res D − res d, 0)·rate_ω(x). (b) the raw plan of x with any naming it sings for has the pane as zone; torch_i(x, t) reads dim pane − dim molten; molten ≤ pane; molten(wait(t, d)) = pull(pane, res d, molten(t)); t(i) = 0 gives the pane; t(i) = tap(r, f)(i) gives ker(pane, f); blind(r, mask) gives ⊥ if i ∈ mask, else the pane; stereo gives products.",
+     "hypotheses": [
+      "x ready (clear for r in (b)) on a",
+      "t, u valid commands",
+      "i a place, ω an eye",
+      "d a tick"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Glass.lean (lock_invoice, glass_reads, Batch.pane_roll, Batch.torch, Batch.molten_reads, Batch.molten_sub, Batch.molten_wait, Batch.molten_empty, Batch.molten_exact, Batch.molten_blind, Batch.molten_stereo), Pane.lean (Batch.zone_rawPlan)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §5.15",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.5",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.7",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.18",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.20",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no time and the whole depth",
+       "kind": "degenerate",
+       "statement": "d = 0 gives dim pane; res d ≥ res D gives 0, so the hot pane is a free bar of length res D and mass rate; wait(t, 0) = t"
+      },
+      {
+       "name": "two commands that agree",
+       "kind": "compatibility",
+       "statement": "tap(r, id) = blind(r, every place): ker(pane, id) = ⊥; blind(r, no place) = 0 gives the pane"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.free_red",
+     "statement": "(a) Inside(p, i): p a mark and i in its group; pan_p(x) = smelt(x, blind(plain, outside p)), local zone pane_master,hot i(x) if Inside, else ⊥. (b) red_p(U) = zone of pan_p(emblem U) in H(z); red_p(zone x) = zone of pan_p(x); red legal; ⊥ off the marks; U.image f ≤ V gives (red_p U).image f ≤ red_p V. (c) for a mark p and a tick d: dim push(red_p U, res d) = max(res D − res d, 0)·dim U; red_p(U) as an object is a free bar of length res D and mass dim U.",
+     "hypotheses": [
+      "p a label",
+      "U, V zones of C(z)",
+      "x ready",
+      "d a tick"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Red.lean (Inside, outside, Batch.pan, Batch.pan_local, red, Batch.red_eq, legal_red, red_off, red_carries), Collect.lean (ingress, red_roll, free_red)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.6",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIV §3.9",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.12",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.20",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:RestrictionSpacesOfStations §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weights, not counts",
+       "kind": "non-example",
+       "statement": "group of two places of weight 1/2: integral c; the unweighted sum 2c contradicts dim = B·m of a free bar"
+      },
+      {
+       "name": "depth 0",
+       "kind": "degenerate",
+       "statement": "D = 0 gives red_p = ⊥; res d ≥ res D kills red_p(U)"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.ht_grade",
+     "statement": "(a) gap_i(x) = res B·h_master(scan(x, snd)) − fare of the hot tap at depth B; the cold minus hot tap readers read it; gap ≥ 0; res D·dim(zone(x).image snd) − dim(pane_master,hot i(x).image snd) ≤ gap_i(x); rebate(x) reads ∫ gap d(cloud). (b) Σ_marks (res D·dim((zone y).image f) − dim((red_p zone y).image f)) ≤ ∫ gap(chart(y, f)). (c) graded inequality: ht(ker(U, f)) + ht(U.image f) + Σ_marks (res D·dim(U.image f) − dim((red_p U).image f)) ≤ (1 + disc)·ht U. (d) gauge(z): a gauge (RSS 5.17(b)) at G for the marks, depth res D, sig(z), with C(z), H(z), red, δ = disc, lip, ht, all propositions proved.",
+     "hypotheses": [
+      "x ready on pair(a, b), y ready on a",
+      "U a zone of a in C(z)",
+      "f ∈ Map(a, b)",
+      "i a place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/GradeRed.lean (Batch.gap, Batch.gapRead, Batch.gap_reads, Batch.rebate_reads, Batch.gap_nn, Batch.gap_ge, Batch.gap_chart, Batch.gap_sum, ht_grade, gauge), Collect.lean (combine)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.7",
+      "roadmap:GlobalAndLocalRegistersPartIV §3.9",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.12",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "without marks",
+       "kind": "degenerate",
+       "statement": "(b) reads 0 ≤ ∫ gap and (c) follows from 2.5(c)"
+      },
+      {
+       "name": "rebate terms",
+       "kind": "computation",
+       "statement": "every term ≥ 0; terms vanish for f = 0 and f = id"
+      },
+      {
+       "name": "disjoint groups",
+       "kind": "non-example",
+       "statement": "two marks with the same group {i}: the left side of (b) counts one term twice, 6 > 3 = gap_i"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.Batch.hush_split",
+     "statement": "cloak_p(x, t) = both(pan_p(x), smelt(x, t)); hush_p(x, t) its zone in H(z): ≤ red_p(zone x); = red_p(zone x) at 0; meets for sums; products for stereo; pull(red_p, res d, ·) for wait; ker(red_p, f) for tap(r, f); (W ⊓ hush(blind mask)) ⊔ (W ⊓ hush(blind flip mask)) = W for W ≤ red_p(zone x).",
+     "hypotheses": [
+      "x ready and clear for r",
+      "p a label",
+      "t, u valid",
+      "d a tick",
+      "mask an internal predicate on places"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Hush.lean (Batch.cloak, Batch.cloak_local, Batch.hush, Batch.hush_le, Batch.hush_zero, Batch.hush_add, Batch.hush_stereo, Batch.hush_wait, Batch.hush_tap, Batch.hush_split)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:3.7",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.12",
+      "roadmap:GlobalAndLocalRegistersPartIV §6.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "off the marks",
+       "kind": "degenerate",
+       "statement": "hush_p = ⊥ = red_p for p not a mark"
+      },
+      {
+       "name": "split at the empty mask",
+       "kind": "computation",
+       "statement": "(W ⊓ red_p) ⊔ (W ⊓ ⊥) = W"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.mute_price",
+     "statement": "(a) stockpile(x) = transfer of the offer-renaming of x ∈ Ore(a): products, count, fine iff ready, cap =ₐ val rate, joint reads h(duet), clearness iff, products of clear bundles. (b) primitive zone zone(x) = zone(stockpile x) if ready, else ⊥: legal, products, projections, cap =ₐ val dim, val ht ≤ₐ cost, master.eval(e(x, f)) =ₐ val dim(zone(x).image f). (c) mute_p(x, t) = hush_p(stockpile x, t) if clear and valid, else ⊥: legal; ≤ red_p(zone x); for marks the metered price is the colength; meets; products; wait for moderate d ≥ 0; 0, taps and the split for clear x.",
+     "hypotheses": [
+      "x ∈ Ore(a) (fine, clear for r where stated)",
+      "p a label",
+      "t, u valid commands"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Ore.lean (prim, stockpile, stock_prod, stock_ready, stock_fine, stock_reads, stock_joint, stock_clear, clear_prod, ingot, legal_ingot, prod_ingot, proj_ingot, dim_ingot, ht_ingot, fee_ingot), Mute.lean (mute, legal_mute, mute_price, mute_le, mute_zero, mute_add, mute_stereo, mute_wait, mute_tap, mute_split)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "target:3.6",
+      "target:3.7",
+      "target:3.9",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty bundle",
+       "kind": "degenerate",
+       "statement": "zone(nil) = ⊥, cap(nil) = 0"
+      },
+      {
+       "name": "price for marks only",
+       "kind": "non-example",
+       "statement": "off the marks meter reads wt(v)·res D·rate > 0 for tap(r, id) while dim red_p − dim mute_p = 0"
+      },
+      {
+       "name": "fineness needed",
+       "kind": "non-example",
+       "statement": "Γ copies of a key of rate 1: cap = Γ not moderate, zone = ⊥"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.cash",
+     "statement": "For Ω small at G, fine x ∈ Ore(fog), internal test and S with Accept(x, test, S): val(lip·dim U − 2·lip·mean_o dim((U × zone x).image test(o)) − (1 + disc)·ht U) ≤ₐ S for every zone U of src in C(z).",
+     "hypotheses": [
+      "Ω small at G",
+      "x ∈ Ore(fog) fine",
+      "test : Ω →ᵢ Map(pair(src, fog), dst)",
+      "Accept(x, test, S)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Cash.lean (slip, charge, charge_reads, jackpot, cash_on, cash)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:3.10",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero zone",
+       "kind": "degenerate",
+       "statement": "U = ⊥ gives val(−2·lip·mean) ≤ₐ S"
+      },
+      {
+       "name": "factor 1 + d on the wallet",
+       "kind": "non-example",
+       "statement": "L = 2, rate 3, charge 1, S = 1, d = 1/2, wallet 0.8: cleared form 0.8 ≤ 1 holds, the factor-1 form 1.2 ≤ 1 fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Enumeration and compilers",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.enum_all",
+     "statement": "(a) valid through d, ensure(d, s), number(s) ∈ ℕˢ (transferred injection into ℕ), ofNum(a, ·) its Function.invFun: ofNum(a, number s) = s; valid through d with 0 ≤ d ≼ A gives ready; ensure(d, s) valid through d ≥ 0. (b) browse(n, a, i) = zone(ensure(A·n, ofNum(a, i))) for standard n, legal. (c) for a probe P and legal a(p), U(p) some standard N has: for every standard n ≥ N an internal i with browse(n, a(p), i(p)) = U(p).",
+     "hypotheses": [
+      "s a stamp of a",
+      "n a standard natural number",
+      "P a probe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Browse.lean (Stamp.Valid, Stamp.ensure, encode, Stamp.number, Stamp.ofNum, Stamp.of_number, bound, browse, legal_browse, enum_all)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:GlobalAndLocalRegisters §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "mathlib:Countable.exists_injective_nat",
+      "mathlib:Function.invFun",
+      "mathlib:Function.leftInverse_invFun"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty probe",
+       "kind": "degenerate",
+       "statement": "N = 0"
+      },
+      {
+       "name": "why ensure",
+       "kind": "non-example",
+       "statement": "off the range ofNum is unspecified; ensure replaces it by pad"
+      },
+      {
+       "name": "n = 0",
+       "kind": "computation",
+       "statement": "browse(0, a, ·) lists zones of seed stamps and ⊥"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartV.idc",
+     "statement": "(a) calls through d; map, ker, pair and many call image, kernel, product and Π through d + 1; pad calls ⊥ through 0; legal families over a testable index are called through A·N. (b) running programs (m ≼ A, n ≼ 1, internal k) closed under ×, image, kernel, ⊔, ⊓, small Π, reads and constants. (c) lattice programs run after hull. (d) every object of C(z) is depth complete at every N ∈ ℕˢ with N ≼ A (T2).",
+     "hypotheses": [
+      "I small at G",
+      "P testable",
+      "V an object of C(z)",
+      "N ∈ ℕˢ with N ≼ A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Many.lean (many, project_many, many_ready, sale_many), Calls.lean (Stamp.Calls, Stamp.Calls.map, .ker, .pair, Stamp.calls_many, Stamp.pad_calls, Stamp.present), Program.lean (Runs and its closure rules), Compile.lean (compile, idc)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:4.12",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:GlobalAndLocalRegisters §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §3.7",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.10",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth 0",
+       "kind": "degenerate",
+       "statement": "N = 0 asks only y(0) = x"
+      },
+      {
+       "name": "standard budget per step",
+       "kind": "non-example",
+       "statement": "a budget ≼ A per step would need depth N·A, not ≼ A for infinite A"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "construction",
+     "name": "GlobalAndLocalRegistersPartV.compilerPairing",
+     "statement": "(a) wide families of plans; Fast_cold (boxed calling stamps), Fast_hot (wide plans with the given zones in H(z)). (b) the cold compiler of C(z) with A the A of z, supply and catalogs. (c) the hot compiler of H(z) with supply, reset and roll. (d) window: Readout of dim U(i) with window [dim V(g i), dim W(g i)]. (e) the compiler pairing of z with reduce and price.",
+     "hypotheses": [
+      "z an input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Wide.lean, WideOps.lean, WideStamp.lean, WidePi.lean, Window.lean (readout, stable, window), Fast.lean (Slow, Flash), FastPi.lean, Slow.lean (slowCompiler, coldCompiler), Hot.lean (hotCompiler); EllipticRank/FQ/Finish.lean (Forge.compiler)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:3.7",
+      "target:4.12",
+      "target:4.13",
+      "roadmap:GlobalAndLocalRegisters §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:GlobalAndLocalRegistersPartIV §3.9",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.11",
+      "roadmap:GlobalAndLocalRegistersPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A positive",
+       "kind": "compatibility",
+       "statement": "1 ≤ A gives A > 0"
+      },
+      {
+       "name": "catalog at budget 0",
+       "kind": "computation",
+       "statement": "zones of seed stamps and ⊥"
+      },
+      {
+       "name": "hot budgets inert",
+       "kind": "compatibility",
+       "statement": "Fast_hot ignores the budget"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Descent",
+   "targets": [
+    {
+     "id": "5.15",
+     "kind": "construction",
+     "name": "GlobalAndLocalRegistersPartV.chute",
+     "statement": "For a zoom r of z with high input z′: (a) batches of z are batches of z′ on up(a), readiness passes up, stamps ready for z′ are ready for z, every zone of up(a) in C(z′) is top(x); (b) val dim top(x) =ₐ val dim zone(x), top(x) ≤ top(y) gives zone(x) ≤ zone(y); (c) drop and the chute of r with every field proved.",
+     "hypotheses": [
+      "r a zoom of z",
+      "x, y ready batches of z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Drop.lean (rise, top, ready_sink, present, exists_top, dim_top, le_top, drop, drop_top, legal_drop, onto, dim_drop, ht_drop, drop_ingot, drop_bot, drop_image, drop_ker, drop_prod, drop_sup, drop_inf, drop_pi), Plant.lean (chute)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:3.10",
+      "target:4.13",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial zoom",
+       "kind": "degenerate",
+       "statement": "G′ = G gives drop = id"
+      },
+      {
+       "name": "stamps go down",
+       "kind": "non-example",
+       "statement": "a batch moderate at G′ and not at G is ready for z′ only"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Assembly",
+   "targets": [
+    {
+     "id": "6.16",
+     "kind": "construction",
+     "name": "GlobalAndLocalRegistersPartV.delivery",
+     "statement": "(a) mill(z) from 3.8(d), 4.13(d), 4.12, 1.3(d), 3.10(b), 3.11; (b) plant(z) from mill(z), 3.10(a), 3.10(c); (c) yield(z) with the pairing of 4.14(e), budget by definition; (d) headline: a delivery is constructed, gives(z) = yield(z), chute(r) = the chute of 5.15; no hypothesis, ready used only as a field of each input.",
+     "hypotheses": [
+      "none: the construction has no hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Kiln/Plant.lean (mill, plant); EllipticRank/FQ/Finish.lean (Forge.compiler, FQ.delivery)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.7",
+      "target:3.8",
+      "target:3.10",
+      "target:3.11",
+      "target:4.12",
+      "target:4.13",
+      "target:4.14",
+      "target:5.15",
+      "roadmap:GlobalAndLocalRegisters §4.12",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegisters §5.14",
+      "roadmap:GlobalAndLocalRegisters §5.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "budget is a field",
+       "kind": "non-example",
+       "statement": "a cold compiler with 2A is valid but its pairing is not a yield"
+      },
+      {
+       "name": "one delivery",
+       "kind": "compatibility",
+       "statement": "the chute goes from the mill of yield(z′) to the mill of yield(z)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§4.11",
+    "§4.12",
+    "§5.13",
+    "§5.14",
+    "§5.15"
+   ],
+   "what": "price readers and frames, countability of tokens, inputs, good worlds, registers, sig(z), bundles, namings and commands, lattice programs, compilers, mills, plants, yields, zooms, chutes, deliveries (accepted board design and package, in the merge order)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "sections": [
+    "§1.3",
+    "§5.14",
+    "§5.15",
+    "§5.16"
+   ],
+   "what": "open keys; the model of a motor; ticks, push, kernel, pull; the rolls and the clock lift (board target; ids under its triage scheme)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.11",
+    "§3.13"
+   ],
+   "what": "reads and On; stages; windows; rates; fares; records; exact reads, cold bound, step rule; projections, marginals, subadditivity; beds; flat beds (board target; ids under its triage scheme)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIV",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§3.9",
+    "§3.10",
+    "§4.11",
+    "§4.12",
+    "§5.15",
+    "§5.16",
+    "§6.18",
+    "§6.19",
+    "§6.20"
+   ],
+   "what": "hurdle; stock; cloud and labs; motor of a lab; plans and zones; lengths and integration; scenes and Shows; batches, singing, raw plans; stage, load, probe, read; smelting and molten zones (board target; ids under its triage scheme)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7"
+   ],
+   "what": "shapes, tokens, forks, offer, laws on tables, bundles and prices, scales, coupons and palettes, the inventory contract (open pull request)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§2.8",
+    "§2.9",
+    "§5.17"
+   ],
+   "what": "rolling actions, free bars, gauges"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer, ℕˢ, testable types and probes, legality and its closure rules"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.7",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "orders of magnitude, scales, small types, residue integrals and sums"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§3.9",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "zones, dim, leakage, objects and hull, subobjects as objects, products, joins, weights"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§3.11"
+   ],
+   "what": "observers and near, blends, boxed families"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "6.16(d): a delivery as provision (6) of its performance theorem"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+   "what": "6.16(d): a delivery among the inputs of its headline proofs"
+  },
+  {
+   "roadmap": "ExistenceOfInitialSquares",
+   "what": "3.7, 3.10 and 6.16(d): the plant of the delivery is colored"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "6.16(d) named as the construction of the headline"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "what": "6.16(d) named as the construction of the headline"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIII",
+   "what": "6.16(d) named as the construction of the headline"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIV",
+   "what": "6.16(d) named as the construction of the headline"
+  }
+ ],
+ "gaps": []
+}
