@@ -1,0 +1,975 @@
+{
+  "roadmap": "SimultaneousArithmeticRealization",
+  "title": "Simultaneous arithmetic realization",
+  "parent": null,
+  "summary": "Supplier roadmap for the realization theorem of SimultaneousArithmeticRealizationPartV, one step of the source collection's assemblies for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. It builds the geometry of cells, bricks and signed cell tables with the pins, dials, stages, theaters and hops, the vocabulary of scripts, voices, shows, houses and Audience, hosts with Hospitality (and hosts over every number field and finite axis set), the uniform fees (conditional on PrismAPI and WAPI, never an unconditional P(1/2)), and the activation supply of far targets.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Cells, bricks and signed cell tables",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "SAR.SlopeEnvironment",
+          "statement": "Environments (d, s, zmin, M, eps) with delta = eps*s^20 and Valid; rectangles on Fin d with vol, core and Apart; cells (level, six tags, ballast rectangle) with x^h, core, solid, Good, center, width(x,t), CellCone and payload = vol/z^(d+8); bricks (active tag, shifts, ballast rectangle) with Good, travel and BrickCone; stocks (finite colours, labels, slots) with place and Fits.",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Basic.lean (Env, Env.Valid, Cell, GoodCell, Brick, GoodBrick, CellCone, BrickCone, Stock, Fits); Housing/Cell.lean (center, width)"
+          },
+          "prerequisites": [
+            "mathlib:Finset.prod"
+          ],
+          "api": [
+            {
+              "name": "core/vol",
+              "role": "evaluation",
+              "statement": "core(R,0) = R and vol(core(R,s)) = (1-s)^d vol(R); Apart is symmetric."
+            },
+            {
+              "name": "withH",
+              "role": "evaluation",
+              "statement": "(x^h)^h' = x^h'; core and width commute with x^h; payload(x^h) = payload(x)."
+            },
+            {
+              "name": "cone homogeneity",
+              "role": "structure",
+              "statement": "CellCone(x,.,t) and BrickCone(b,.) are closed under multiplication by r >= 0."
+            }
+          ],
+          "tests": [
+            {
+              "name": "stock with Fits",
+              "kind": "computation",
+              "statement": "One colour, one label, one slot; cell at level M with tags 0, centres M, widths s^1000; brick with active tag 1, shifts e_1, centres 0, widths s^1000: Fits holds; active tag 0 with shifts e_0 keeps the brick good and breaks Fits (shift at H is 1); active tag 1 with shifts e_0 is not a good brick."
+            },
+            {
+              "name": "validity",
+              "kind": "non-example",
+              "statement": "d = 999 is never valid; a valid environment has s <= 1e-6 and M >= 10^6000."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "SAR.SignedCellTable",
+          "statement": "Tables G : slots x slots x labels -> Z; signed cell tables (|G| <= 1, nonzero entries respect tag differences); scalars (signed colour-preserving partial permutations) with identity, mul, post, pre; Missing; Vote and the square law Square; chosen sectors cellSector(x,t), brickSector(b); the activation problem activation(G,h) and mass(h); Ready(tol,G).",
+          "hypotheses": [
+            "stock S"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Basic.lean (Stock.Table, Gate); Housing/Ops.lean (Scalar, Stock.identity, Stock.mul, Stock.post, Stock.pre, Missing, Vote, Square); Housing/Region.lean (cellSector, brickSector); Housing/Ready.lean (activation, activationMass, Ready)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:ActivationOfProjectedProductsPartII §4.14"
+          ],
+          "api": [
+            {
+              "name": "zero and negation",
+              "role": "structure",
+              "statement": "0 is signed, Missing(0), Square(0,0,0,0) with c = 0; negatives of signed tables are signed."
+            },
+            {
+              "name": "scalar monoid",
+              "role": "structure",
+              "statement": "identity is a scalar, mul of scalars is a scalar, mul is associative with unit identity, post/pre are actions and commute."
+            },
+            {
+              "name": "post/pre signed",
+              "role": "compatibility",
+              "statement": "post(u,G) and pre(G,u) are signed cell tables for every scalar u and signed cell table G."
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty D",
+              "kind": "degenerate",
+              "statement": "For D empty the problem has no input and no edge, mass(h) = 0, and the empty matrix certificate is valid at every N with claim 0."
+            },
+            {
+              "name": "only zero table",
+              "kind": "computation",
+              "statement": "The stock of 1.1 has 0 as its only signed cell table."
+            },
+            {
+              "name": "colour clause",
+              "kind": "non-example",
+              "statement": "A swap between slots of different colours keeps |u| <= 1 and the permutation shape but post(u,G) fails to be signed."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "SAR.logClose_calculus",
+          "statement": "Up(a,x,y): 0 <= x <= e^a y; Close(a,x,y): Up both ways. Up gives y >= 0, (1-a)x <= y, x <= (1+b)y for 0 <= b <= 1, a <= b/2; Up widens, composes, multiplies, sums, powers, inverts; Close is reflexive, symmetric, transitive (a+b), multiplicative, closed under powers, inverses (1/0 = 0), quotients and sums; |x - y| <= (a/2)y with 0 <= a <= 1, y >= 0 gives Close(a,x,y); Close(a,x,y), 0 <= b <= 1, a <= b/2 give |x - y| <= b y.",
+          "hypotheses": [
+            "a, b, x, y real"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Ratio.lean"
+          },
+          "prerequisites": [
+            "mathlib:Real.add_one_le_exp",
+            "mathlib:Real.one_sub_le_exp_neg"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "zero tolerance",
+              "kind": "degenerate",
+              "statement": "Up(0,x,y) iff 0 <= x <= y; Close(0,x,y) iff x = y >= 0."
+            },
+            {
+              "name": "factor 1/2",
+              "kind": "non-example",
+              "statement": "Close(1,e,1) holds but |e-1| = 1.718 > 1: a <= b/2 cannot be weakened to a <= b."
+            },
+            {
+              "name": "zero against positive",
+              "kind": "non-example",
+              "statement": "Close(a,0,y) fails for y > 0 at every a."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "SAR.cellSector_eq_rect",
+          "statement": "For a valid environment: (a) solid cells, t < 1: cellSector(x,t) = rect(center, width(x,t)) with cone CellCone, containing the centre, volume vol*((1-t)eps)^6, core inclusions; (b) good cells are solid with positive level, volume and payload, x^h good for |h| <= 1, slope bounds, a centre coordinate >= s^-500, |center| <= 1/eps, widths in [eps,1], Apart gives disjoint interiors; (c) cone criterion: for f linear, f(c) = 1, w > 0, w_* < c_*, some sector has cone {f(p) >= 0, |p_k - f(p)c_k| <= f(p)w_k}; (d) good bricks: cone of brickSector is BrickCone, p_* <= 2 delta travel, slopes have |q_(tag a)| > 4d, disjoint from good cell sectors.",
+          "hypotheses": [
+            "Valid(e)",
+            "for (c): any finite iota, f(c) = 1, w > 0, w_* < c_*"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Cell.lean, Housing/Brick.lean, Housing/Bounds.lean, Apex/Wind/Rect.lean, Apex/Wind/Sector.lean; OAI26TSF Definitions 8.2-8.3 (pp. 167-168)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "mathlib:Real.volume_Icc_pi"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "criterion at no slopes",
+              "kind": "degenerate",
+              "statement": "iota empty, f = p_*, c_* = 1, w_* = 1/2: the set is {p_* >= 0}."
+            },
+            {
+              "name": "criterion needs w_* < c_*",
+              "kind": "non-example",
+              "statement": "f = p_1, c = (0,1), w = (1/2,1): the set contains (-1/4,1) with p_* < 0."
+            },
+            {
+              "name": "cells against bricks",
+              "kind": "computation",
+              "statement": "d = 1000: cell slopes |q_tag| <= 2000, brick slopes >= 10^120/2."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "theorem",
+          "name": "SAR.cellSector_mass_close",
+          "statement": "(o) For finite iota and measurable A of finite volume: |dir x| >= R > 0 on A gives mass(A) <= dens(R) vol(A); |dir x| <= R gives dens(R) vol(A) <= mass(A). (a) ||p| - sqrt(d) z| <= s^500 sqrt(d) z under the coordinate bounds; (b) factor identity; (c) Close(s^498, mass(cellSector x), factor*payload(x)), core bound (1-s^3) mass <= mass(core sector), and eps^100 <= mass when M^(100000d) <= 1/eps.",
+          "hypotheses": [
+            "Valid(e)",
+            "x good for (c)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Mass.lean (factor_eq, mass_close, core_mass, mass_lower), Apex/Wind/Angular.lean, Apex/Wind/Mass.lean; OAI26TSF Definition 8.1 (p. 167)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:1.4",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "no slopes",
+              "kind": "degenerate",
+              "statement": "iota empty: mass = vol = 1 and dens(1) = 1, equality in (o)."
+            },
+            {
+              "name": "interval witness",
+              "kind": "computation",
+              "statement": "One axis: 0.353553 <= mass([-1,1]) = 0.707107 <= 1."
+            },
+            {
+              "name": "payload exponent",
+              "kind": "non-example",
+              "statement": "z^(d+6) in place of z^(d+8) is off by z^2 in (b)."
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "kind": "theorem",
+          "name": "SAR.pin_step",
+          "statement": "Ride, Locked, Bridge, Mark as in the README; (a) two rides with two marks lock both; (b) one ride with one mark locks it (x good); (c) Ride with T <= 2 gives |q_*| <= s^9 eps and |p_* - 1| <= eps; (d) the strict intermediate bound; (e) brick cones give rides, Pinned gives |travel - 1| <= eps/s and q_* in [(1-s^8)delta,(1+s^8)delta]; (f) a step from a good cell through a good brick pins the brick; (g) the vertical window of a nonzero entry of a signed cell table of a stock with Fits.",
+          "hypotheses": [
+            "Valid(e)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Housing/Pin.lean (Ride, Locked, Bridge, Mark, pin_two, pin_one, Ride.small, BrickCone.ride, Pinned, Pinned.vertical, pin_step, Gate.range); OAI26TSF Definition 8.4 (p. 168)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "Locked against Pinned",
+              "kind": "non-example",
+              "statement": "Travel 2 satisfies T <= 2 but not |T-1| <= eps/s."
+            },
+            {
+              "name": "vertical window",
+              "kind": "computation",
+              "statement": "s = 1e-6: relative half-width 1e-48 against 2e-60."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Dials, stages, theaters and hops",
+      "targets": [
+        {
+          "id": "2.7",
+          "kind": "theorem",
+          "name": "SAR.Dial.valid",
+          "statement": "A dial: environment, scale I = (J,l,L,G,M_I,B) with H = M_I^(J^4), naturals N, n, k with the inequalities of the README. Consequences: N, n, H, M, L, G >= 10^6; n <= k; s <= 1e-6; M^10000 <= 1/eps; eps <= s^(10^6); 0 < half <= 1; d^100000 <= 1/s; M_I^100000 <= H; the environment is valid.",
+          "hypotheses": [
+            "dial inequalities"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Dial.lean (Dial, Dial.valid and the bounds), Gate/Bound.lean"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "a dial exists",
+              "kind": "computation",
+              "statement": "Scale J = l = 2^30, ..., M_I = 2^1966080, d = 10^6, s = H^-10000, zmin = M = s^-1000, eps = M^(-100000d), N = G^10000, n = N^10000, k = 2n: all inequalities hold, width = 2 log 2."
+            },
+            {
+              "name": "no dial at J = 10^6",
+              "kind": "non-example",
+              "statement": "No scale has J = 10^6."
+            }
+          ]
+        },
+        {
+          "id": "2.8",
+          "kind": "theorem",
+          "name": "SAR.Stage.vol_register",
+          "statement": "Shards, stages (dial, stock with Fits, lanes D with #D <= 1/s, ratio rho in [1,G]); rows Fin 2N with alternating offsets; sites; omega; W; grids g(r), registers S(r), Pair(r), adjust. Statement: width, rho, omega(c), W > 0 and vol(S(r)) = rho*width.",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Stage.lean (Stage, offset, site, W, g, S, vol, adjust)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.7",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "one slot one lane",
+              "kind": "computation",
+              "statement": "The single slot of S(r) has mass rho*width."
+            }
+          ]
+        },
+        {
+          "id": "2.9",
+          "kind": "theorem",
+          "name": "SAR.Theater.space_ratio",
+          "statement": "Theaters (stage, number field K Galois over Q, scene, costs, kit, frame on Axis(d), retained places with #retain*wt_K <= l); E(r), Z(r); the clock; the setup P; spaceAt(D,Z) = studio (K,S,C,kit,frame,D,Z); space(r). Statement: E(r), Z(r) > 0 and D/Z = 1/E(r) in space(r).",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Theater.lean (Stage.E, Stage.Z, Theater, clock, P), Gate/Space.lean (spaceAt, space, DZ)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.7",
+            "target:2.8",
+            "roadmap:PressureLawsAndTaggedPackets §1.1",
+            "roadmap:PressureLawsAndTaggedPackets §1.4",
+            "roadmap:PressureLawsAndTaggedPackets §1.5",
+            "roadmap:PressureLawsAndTaggedPackets §1.9",
+            "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+            "roadmap:ActivationOfProjectedProductsPartII §2.6"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "units at one",
+              "kind": "computation",
+              "statement": "r = one: E = 2nNW, Z = 2n^2NW; doubling the shard halves D/Z."
+            }
+          ]
+        },
+        {
+          "id": "2.10",
+          "kind": "theorem",
+          "name": "SAR.Stage.site_mass_bounds",
+          "statement": "(a) eps^100 <= mass(site) <= kappa eps^6, factor 2 between rows; (b) eps^101 <= W <= kappa eps^5; (c) mu(a) = vol(a) W/width, wire sums, (sum of site masses) k log 2 = E(r) vol(a); (d) capacities sum to vol(a), one row's to at most vol(a)/N.",
+          "hypotheses": [
+            "stage"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Measure.lean, Gate/Hop/Mass.lean, Gate/FSum.lean; OAI26TSF Definition 9.28 (p. 260)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.4",
+            "target:1.5",
+            "target:2.7",
+            "target:2.8",
+            "target:2.9",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+            "mathlib:finsum"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "factor 2",
+              "kind": "characterisation",
+              "statement": "Row bounds over 2N rows sum to 2 vol(a)."
+            },
+            {
+              "name": "window nonempty",
+              "kind": "computation",
+              "statement": "eps^94 <= kappa for d = 10^6, the least d of a dial."
+            }
+          ]
+        },
+        {
+          "id": "2.11",
+          "kind": "theorem",
+          "name": "SAR.Stage.intermediate_cones",
+          "statement": "Hops: (a) offsets alternate, nodes good, cen(i,c) = cen(prev i,c) + hop(i), site and trimmed site rectangles, (1-s^3) mass(site) <= mass(trimSite); (b) fuel cone, rides, eps/s^3 <= 2 half; (c) kappa eps^4 <= mass(fuelSite); (d) |q_*/v - 1| <= s^40; (e) intermediate cones for a nonzero entry of a signed cell table; (f) W <= eps mass(fuelSite), W <= eps.",
+          "hypotheses": [
+            "stage"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Hop/Basic.lean, Gate/Hop/Mass.lean, Gate/Hop/Equilibrium.lean (intermediate), Gate/Measure.lean; OAI26TSF Definition 8.4 (p. 168)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.4",
+            "target:1.5",
+            "target:1.6",
+            "target:2.7",
+            "target:2.8",
+            "target:2.10",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "wrap at row 0",
+              "kind": "degenerate",
+              "statement": "prev(0) = 2N-1 is odd: offsets half and -half, cen(0,c) = cen(2N-1,c) + hop(0) at H; prev(0) = 0 would force hop(0) = 0."
+            },
+            {
+              "name": "fuel ratio",
+              "kind": "computation",
+              "statement": "Fuel vertical share eps^2 is eps/s^20 times the brick share eps*s^20, and eps/s^20 < 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Scripts, voices and houses",
+      "targets": [
+        {
+          "id": "3.12",
+          "kind": "definition",
+          "name": "SAR.Script",
+          "statement": "SKUs with stripes, In, Short, TrueOn, Fit, Supply; items, packets, sidecars; demands; scripts with marks, keys, catalogs cat(r), read(r), request(r,j,S). Statement: TrueOn(0,d,x) iff every stripe has PowerTag.",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/ANG/SKU.lean (trueOn_zero), Gate/Script.lean, RankCircuits/Flow/Raw.lean (Flow.Packet)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.7",
+            "target:2.8",
+            "target:2.9",
+            "roadmap:PressureLawsAndTaggedPackets §1.1",
+            "roadmap:PressureLawsAndTaggedPackets §1.5",
+            "roadmap:PressureLawsAndTaggedPackets §1.7",
+            "roadmap:PressureLawsAndTaggedPackets §1.9",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.6"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "trim 0 is inside",
+              "kind": "computation",
+              "statement": "Band (1,2): (1,1.5) not in it at trim 0, (1.1,1.9) in it; at trim log 1.2 not."
+            },
+            {
+              "name": "Supply monotone",
+              "kind": "characterisation",
+              "statement": "Supply(P,h,e) gives Supply(P,h',e') for h <= h', e' <= e."
+            }
+          ]
+        },
+        {
+          "id": "3.13",
+          "kind": "theorem",
+          "name": "SAR.Cast.palette",
+          "statement": "Pitch, line, lift (ZMod.valMinAbs), tone, tuning, Limit; casts with award, Meets; tables at r, physical, Direct. Statement (d): under Meets, (g(r), cat(r), clock, I, rate, cost, roll, acceptance) is a palette.",
+          "hypotheses": [
+            "Meets(x)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Tone.lean, Gate/Cast.lean (palette), Gate/Plain.lean"
+          },
+          "prerequisites": [
+            "target:2.7",
+            "target:2.8",
+            "target:2.9",
+            "target:3.12",
+            "roadmap:PressureLawsAndTaggedPackets §1.6",
+            "roadmap:PressureLawsAndTaggedPackets §1.7",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+            "roadmap:ActivationOfProjectedProductsPartII §1.1",
+            "roadmap:ActivationOfProjectedProductsPartII §1.2",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+            "mathlib:ZMod.valMinAbs"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "least absolute representative",
+              "kind": "computation",
+              "statement": "On Z/4 the lift sends 3 to -1, not 3."
+            },
+            {
+              "name": "register pair fits",
+              "kind": "computation",
+              "statement": "Dial of 2.7 with rho = G = 2^30720 and width = 2 log 2: vol(Pair r) = 4 log 2 * 2^30720 <= 2G^2 = 2^61441 <= M_I = 2^1966080."
+            }
+          ]
+        },
+        {
+          "id": "3.14",
+          "kind": "theorem",
+          "name": "SAR.slotMul_laneMul",
+          "statement": "slotMul(u), laneMul(A) on S(r): homomorphisms, coordinates for scalars, commute, slotMul(identity) = id, additive, multiplicative on scalars. Lyrics, report, Echo, face, IsGraph, Active, Keeps, Adds, Slides, Squares.",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Arrow/Lane.lean, Arrow/Lyric.lean"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.8",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "colour trim",
+              "kind": "non-example",
+              "statement": "A swap between colours acts as 0."
+            },
+            {
+              "name": "add report",
+              "kind": "computation",
+              "statement": "The last component of the add report carries v_A.2 + v_B.2 - v_C.2; a sign error gives v_A.2 + v_B.2 + v_C.2."
+            }
+          ]
+        },
+        {
+          "id": "3.15",
+          "kind": "definition",
+          "name": "SAR.Audience",
+          "statement": "lyr, PlainSum, Voice (clauses graph, add, lane, post, pre, missing, square, keeps, keepsSlot, active); extra, Quality, shows, Booking; under WAPI houses (estate + activation inequality in every spaceAt(D,Z)) and Audience (every script whose theater has a house has a booking).",
+          "hypotheses": [
+            "WAPI for houses and Audience"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Gate/Voice.lean, Gate/Contract.lean (Show, Booking), Gate/House.lean (Theater.House, Audience); OAI26TSF Theorem 9.27 (p. 260)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.8",
+            "target:2.9",
+            "target:3.12",
+            "target:3.13",
+            "target:3.14",
+            "roadmap:PressureLawsAndTaggedPackets §2.1",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+            "roadmap:ActivationOfProjectedProductsPartII §4.15",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+            "roadmap:SimultaneousFeasibilityOfPrices §1.7"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "house reaches every shard",
+              "kind": "characterisation",
+              "statement": "space(r) = spaceAt(n, Z(r)) with n, Z(r) > 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Hosts and uniform fees",
+      "targets": [
+        {
+          "id": "4.16",
+          "kind": "theorem",
+          "name": "SAR.exists_fieldHost",
+          "statement": "Under WAPI. (a) Host of (K,d) for K Galois: scene, costs, kit, chart on Axis(d), tripods datum on seven axes, estate, activation inequality in every studio; a host gives a house to every matching theater; Hospitality (every Galois K with sqrt(-1), every d, has a host). (b) If the star scene over N has modular prices, Hospitality holds. (c) Host of (K, iota) for any number field K and finite iota: (i) under modular prices of the star scene, a host on the star scene exists; (ii) with WAPI from PL-III 4.9(d) and modular prices from ATPF-X 4.2(a), with no hypothesis.",
+          "hypotheses": [
+            "WAPI",
+            "(b), (c)(i): the star scene has modular prices"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Ambient/Host.lean (ConcertHost, Hospitality), Apex/Hospitality.lean (hospitality, chart), Star/Spec.lean (Goal, tripods)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.9",
+            "target:3.15",
+            "roadmap:PressureLawsAndTaggedPackets §2.1",
+            "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+            "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+            "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:ArithmeticTensorProductFormulaPartX §2.5",
+            "roadmap:ArithmeticTensorProductFormulaPartX §3.2",
+            "roadmap:ArithmeticTensorProductFormulaPartX §3.3",
+            "roadmap:ArithmeticTensorProductFormulaPartX §4.2",
+            "roadmap:ArithmeticTensorProductFormulaPartX §4.3",
+            "roadmap:ActivationOfProjectedProductsPartII §2.6",
+            "roadmap:ActivationOfProjectedProductsPartII §4.15",
+            "roadmap:ActivationOfProjectedProductsPartIV §1.1",
+            "roadmap:ActivationOfProjectedProductsPartIV §2.8",
+            "roadmap:ActivationOfProjectedProductsPartV §3.14",
+            "mathlib:IsAlgClosed.lift",
+            "mathlib:PadicComplex.isAlgClosed",
+            "mathlib:PadicComplex.charZero"
+          ],
+          "api": [
+            {
+              "name": "host gives house",
+              "role": "compatibility",
+              "statement": "A host of (K,d) gives a house to every theater with its field, scene, costs, kit and chart."
+            },
+            {
+              "name": "host of (K,d) is host of (K,Axis d)",
+              "role": "compatibility",
+              "statement": "For K Galois the two notions agree."
+            }
+          ],
+          "tests": [
+            {
+              "name": "fields outside Hospitality",
+              "kind": "non-example",
+              "statement": "Q(sqrt 2) has no square root of -1; Q(2^(1/3)) is not Galois; both have hosts by (c)(ii)."
+            },
+            {
+              "name": "chart needs distinct lines",
+              "kind": "non-example",
+              "statement": "r = s on an axis gives no apartment."
+            }
+          ]
+        },
+        {
+          "id": "4.17",
+          "kind": "theorem",
+          "name": "SAR.uniform_fees",
+          "statement": "(a) Score(P,K0) = Laws, Harvest, Packets(P, K0/10^8); under WAPI Uniform(K0) over hosts of Galois K with sqrt(-1). (b) Packets(P,C) and C <= C' give Packets(P,C'). (c) Under PrismAPI and WAPI, Hospitality gives some K0 >= 10^12 with Uniform(K0), and P(1/2). (d) Under PrismAPI and WAPI: (i) some K0 >= 10^12 gives Score(setup of h's kit, K0) for every host h of (K, iota), K Galois with sqrt(-1), iota finite; (ii) every such host gives P(1/2).",
+          "hypotheses": [
+            "(c), (d): PrismAPI and WAPI",
+            "(c): Hospitality"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Ambient/Score.lean (Score, Uniform), Ambient/Toll.lean (toll_log, toll), Ambient/Fees.lean (fees), RankCircuits/Sharp/Flowering.lean; OAI26BSD Proposition 3.43 (p. 63)"
+          },
+          "prerequisites": [
+            "target:4.16",
+            "roadmap:PressureLawsAndTaggedPackets §1.9",
+            "roadmap:PressureLawsAndTaggedPackets §2.1",
+            "roadmap:PressureLawsAndTaggedPackets §2.5",
+            "roadmap:PressureLawsAndTaggedPackets §2.6",
+            "roadmap:PressureLawsAndTaggedPackets §2.7",
+            "roadmap:PressureLawsAndTaggedPackets §2.8",
+            "roadmap:PressureLawsAndTaggedPackets §2.10",
+            "roadmap:PressureLawsAndTaggedPackets §2.11",
+            "roadmap:PressureLawsAndTaggedPackets §2.12",
+            "roadmap:PressureLawsAndTaggedPackets §5.8",
+            "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §3.6",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §3.7",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §4.9",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §4.12",
+            "roadmap:PressureLawsAndTaggedPacketsPartX §4.11",
+            "roadmap:PressureLawsAndTaggedPacketsPartXII §4.15",
+            "roadmap:RankAndOrderOfVanishing §4.1",
+            "mathlib:Chebyshev.tendsto_theta_div_atTop"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "why b <= 2a",
+              "kind": "non-example",
+              "statement": "Band (1,100): log(2/l_b) = -0.834 < 0, monotonicity in C would fail."
+            },
+            {
+              "name": "uniform constant",
+              "kind": "computation",
+              "statement": "D = 5 gives K0 = 10^12; D = 10^5 gives K0 = 10^13; D <= K0/10^8 in both."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Far targets",
+      "targets": [
+        {
+          "id": "5.18",
+          "kind": "theorem",
+          "name": "SAR.farTarget_tiles",
+          "statement": "For a dial: source, problem(Y,Z), targets, Good(Y,Z); bounds on lambda and m_Z; tiles of the source (side bounds, cover, disjoint interiors, total mass <= 1); the radius over(c) and the two mass bounds of a rectangle whose slopes stay near its centre, with their instances for targets and tiles.",
+          "hypotheses": [
+            "dial"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Apex/Huge/API.lean, Apex/Huge/Tiles.lean, Apex/Huge/Radii.lean, Apex/ACT/Knot.lean; OAI26TSF Definition 8.8 (p. 170)"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.7",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:ActivationOfProjectedProductsPartII §4.14",
+            "mathlib:Nat.ceil",
+            "mathlib:one_add_mul_le_pow"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "tiles in one coordinate",
+              "kind": "computation",
+              "statement": "2U = 4, theta = 1, w = 1: n = 8, side = 1/2, knots -7/4..7/4 cover [-2,2]."
+            },
+            {
+              "name": "count",
+              "kind": "computation",
+              "statement": "mass(Z) = eps^100 gives m_Z <= eps^-5000."
+            }
+          ]
+        },
+        {
+          "id": "5.19",
+          "kind": "theorem",
+          "name": "SAR.activationSupply",
+          "statement": "(a) A(k) >= theta, tile masses, rows(k) and rowMap; (b) the fuel sector and range [(1-q)nu,(1+q)nu]; (c) Good(fuel, Z), so every sector with a target has Y with Good(Y,Z); the centre and width of a good cell form a target of its sector.",
+          "hypotheses": [
+            "dial",
+            "target (c,w) of Z"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "EllipticRank/Apex/Huge/Rows.lean, Fuel.lean, Plan.lean, Jump.lean (exists_good), Cell.lean (targetCell); OAI26TSF Definition 8.8 (p. 170)"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:1.5",
+            "target:5.18",
+            "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+            "roadmap:ActivationOfProjectedProductsPartII §4.14",
+            "mathlib:Nat.floor",
+            "mathlib:one_add_mul_le_pow"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "far coordinate needed",
+              "kind": "non-example",
+              "statement": "At c_i = 0 the bounds do not pin beta."
+            },
+            {
+              "name": "A at least ratio",
+              "kind": "computation",
+              "statement": "Ry/Rx = s^-300 gives A = s^-(200d+1700) >= theta."
+            }
+          ]
+        },
+        {
+          "id": "5.20",
+          "kind": "example",
+          "name": "SAR.comparison",
+          "statement": "Comparison with OAI26TSF Definitions 8.1-8.8, Theorems 9.9 and 9.27, Definitions 9.28-9.30 and OAI26BSD Proposition 3.43, one line per difference.",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26TSF",
+            "where": "Definitions 8.1-8.8 (pp. 167-170), Theorem 9.9 (p. 238), Theorem 9.27 and Definition 9.28 (p. 260), Definitions 9.29-9.30 (p. 262)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.6",
+            "target:2.8",
+            "target:2.11",
+            "target:3.15",
+            "target:4.16",
+            "target:4.17",
+            "target:5.19"
+          ],
+          "api": [],
+          "tests": []
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "PressureLawsAndTaggedPackets",
+      "sections": [
+        "§1.1",
+        "§1.4",
+        "§1.5",
+        "§1.6",
+        "§1.7",
+        "§1.9",
+        "§2.1",
+        "§2.5",
+        "§2.6",
+        "§2.7",
+        "§2.8",
+        "§2.10",
+        "§2.11",
+        "§2.12",
+        "§5.8"
+      ],
+      "what": "scenes, worlds, flows, setups, WAPI, the interfaces, destruction"
+    },
+    {
+      "roadmap": "PressureLawsAndTaggedPacketsPartII",
+      "sections": [
+        "§1.3"
+      ],
+      "what": "costs"
+    },
+    {
+      "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+      "sections": [
+        "§1.2",
+        "§3.7",
+        "§4.9"
+      ],
+      "what": "arenas, PrismAPI, WAPI holds"
+    },
+    {
+      "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+      "sections": [
+        "§2.2",
+        "§2.3",
+        "§3.6",
+        "§3.7",
+        "§4.9",
+        "§4.12",
+        "§5.10"
+      ],
+      "what": "kits, estates, four classes, harvest, rebates, Gaussian, sectors and angular measure"
+    },
+    {
+      "roadmap": "PressureLawsAndTaggedPacketsPartX",
+      "sections": [
+        "§4.11"
+      ],
+      "what": "the gate step"
+    },
+    {
+      "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+      "sections": [
+        "§4.15"
+      ],
+      "what": "packet estimates with uniform constant and P(1/2)"
+    },
+    {
+      "roadmap": "ArithmeticTensorProductFormulaPartX",
+      "sections": [
+        "§2.5",
+        "§3.2",
+        "§3.3",
+        "§4.2",
+        "§4.3"
+      ],
+      "what": "star scene, modular prices, charts, tripods"
+    },
+    {
+      "roadmap": "ActivationOfProjectedProductsPartII",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§2.6",
+        "§4.14",
+        "§4.15"
+      ],
+      "what": "solo prices, types, studios, activation problems, certificates, knots, the activation inequality"
+    },
+    {
+      "roadmap": "ActivationOfProjectedProductsPartIV",
+      "sections": [
+        "§1.1",
+        "§2.8"
+      ],
+      "what": "bank arenas, banks from scenes"
+    },
+    {
+      "roadmap": "ActivationOfProjectedProductsPartV",
+      "sections": [
+        "§3.14"
+      ],
+      "what": "the activation inequality from a bank at C_2"
+    },
+    {
+      "roadmap": "SimultaneousFeasibilityOfPrices",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.5",
+        "§1.6",
+        "§1.7"
+      ],
+      "what": "grids, shapes, catalogs, tokens, scales, coupons, palettes, contract"
+    },
+    {
+      "roadmap": "RankAndOrderOfVanishing",
+      "sections": [
+        "§4.1"
+      ],
+      "what": "the statement P(sigma)"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "SimultaneousArithmeticRealizationPartII",
+      "what": "1.1, 1.2(a)-(c), (e), 1.4(b), (d), 1.6(g), 2.7-2.11, 3.12(b), 3.13(b), 3.14, 3.15(d)"
+    },
+    {
+      "roadmap": "SimultaneousArithmeticRealizationPartIII",
+      "what": "1.1(c), (e), 2.7-2.9, 2.10(a), 3.12(a)-(b), 3.13(a), 3.15(d), 5.18(a)-(b), 5.19(c)"
+    },
+    {
+      "roadmap": "SimultaneousArithmeticRealizationPartIV",
+      "what": "1.1(e), 2.7-2.9, 3.12(b)-(d), 3.13(a)-(c), 3.15(d)"
+    },
+    {
+      "roadmap": "SimultaneousArithmeticRealizationPartV",
+      "what": "1.2(a), (e), 1.6(g), 2.7-2.11, 3.12-3.15; proves Audience (3.15(e)) under WAPI and PrismAPI; hosts and fees in prose"
+    },
+    {
+      "roadmap": "ObstructionToMixing",
+      "what": "1.1-1.6"
+    },
+    {
+      "roadmap": "ObstructionToMixingPartII",
+      "what": "1.1-1.6"
+    },
+    {
+      "roadmap": "ObstructionToMixingPartIII",
+      "what": "1.1, 1.2, 1.6"
+    },
+    {
+      "roadmap": "InterpolationAtRetainedPlaces",
+      "what": "2.8, 3.12-3.15, 4.16, 4.17"
+    },
+    {
+      "roadmap": "InterpolationAtRetainedPlacesPartII",
+      "what": "1.1, 1.2, 2.7-2.9, 3.12-3.15, 4.16, 4.17"
+    },
+    {
+      "roadmap": "InterpolationAtRetainedPlacesPartIII",
+      "what": "1.1, 1.2, 2.7-2.10, 3.12-3.15, 4.16(b), 4.17(c)"
+    },
+    {
+      "roadmap": "InterpolationAtRetainedPlacesPartIV",
+      "what": "3.15(e), 4.16(a)-(b), 4.17(a),(c)"
+    },
+    {
+      "roadmap": "InterpolationAtRetainedPlacesPartV",
+      "what": "3.15(e), 4.16(a)-(b), 4.17(a),(c)"
+    },
+    {
+      "roadmap": "VerticalFluxReductionPartII",
+      "what": "1.1, 1.2"
+    },
+    {
+      "roadmap": "VerticalFluxReductionPartIII",
+      "what": "1.1, 1.2"
+    },
+    {
+      "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+      "what": "3.15(e), 4.16(b), 4.17(c)"
+    }
+  ],
+  "gaps": []
+}
