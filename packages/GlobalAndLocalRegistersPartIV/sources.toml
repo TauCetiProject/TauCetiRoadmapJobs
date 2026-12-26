@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 279, 280, 282, 283, 284 and 286). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as the manifests of the other parts of this family and of HyperfiniteLengthCategories. Cited as M2 for the Scope, §16 (Definition 10.18) and the comparisons of §21 only, never as a route input."
-cited_for = ["Scope", "16", "21"]
+version_note = "openai/math at commit 25d68c0, Apache-2.0, edition of December 19, 2026; machine-written, not refereed. Printed page numbers equal page positions (running heads read)."
+cited_for = ["5.16", "Relation to the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank/FQ/Forge, all 24 files (Letters, Render, Panel, Stock, Firing, Rack, Charge, Slide, Exchange, Join, Method, Motor, Plan, Collect, Roots, Mold, MoldPair, Picture, Unique, Spark, Batch, Parcel, Split, Smelt); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/EllipticRank/FQ/Forge, all 24 files (Letters, Render, Panel, Stock, Firing, Rack, Charge, Slide, Exchange, Join, Method, Motor, Plan, Collect, Roots, Mold, MoldPair, Picture, Unique, Spark, Batch, Parcel, Split, Smelt); each section names its files and declarations; located only: EllipticRank/FQ/Kiln/Pane.lean, EllipticRank/FQ/Finish.lean, EllipticRank/Ambient/Perform.lean, EllipticRank/Production.lean, EllipticRank/Main.lean"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Forge/Motor.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Forge/Motor.lean"
 fetched_at = "2026-12-22T15:29:18Z"
@@ -34,5 +34,5 @@ sha256 = "806fb12250b1a6e2278421f8c7a0d171cf045ce078f3b9ee2b40a8f04c57003a"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by FQ/Forge/Motor.lean (the market and the motor of a lab, §10); the other 23 files of the folder were read at the same commit through the same service, and every named declaration locator of the filing agrees with them. None of the 24 files contains sorry, axiom or native_decide. Consulted as text, nothing built; the roadmap cites the library by file path and declaration name. Same work as the key OAI26lib of the other manifests of this family."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by FG/Motor.lean; the other 23 files of the folder were read at the same commit."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "5.13", "5.14", "5.15", "5.16", "5.17", "6.18", "6.19", "6.20", "Downstream consumers"]
