@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "length-functions-on-strict-calculi",
+      "supplier": "VerticalFluxReduction",
+      "layer": "Layer 0: Meet-preserving maps of valued lattices; length functions",
+      "id": "0.15",
+      "title": "Length functions on a strict calculus"
+    }
+  ]
+}
