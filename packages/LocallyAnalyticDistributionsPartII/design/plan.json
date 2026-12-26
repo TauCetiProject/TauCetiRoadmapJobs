@@ -4360,7 +4360,20 @@
    ]
   }
  ],
- "gaps": [],
+ "gaps": [
+  {
+   "slug": "frechet-stein-general",
+   "supplier": "PadicLocalLanglandsForGL2Qp",
+   "section": "0.1",
+   "needs": "State the Fréchet–Stein notion and the coadmissible-module theory of §0.1 for an arbitrary left (and two-sided) K-Fréchet–Stein algebra A rather than for D(H, L) only: Theorems A and B, the base change A_n ⊗_A M ≅ M_n, flatness of the Banach stages over A, the abelian category of coadmissible modules with its closedness criterion and the strictness of maps between them, closedness of finitely generated left ideals, Fréchet–Stein quotients by closed two-sided ideals with A/I ≅ lim_n A_n/A_n I, and, for a continuous unital homomorphism A → B of K-Fréchet–Stein algebras such that B is coadmissible as a left A-module, that a left B-module is coadmissible over B iff it is coadmissible over A (Schneider–Teitelbaum 2003, §3, Theorem (A and B), Corollaries 3.1–3.5, Lemma 3.6, Proposition 3.7 and Lemma 3.8)."
+  },
+  {
+   "slug": "radius-algebras",
+   "supplier": "PadicLocalLanglandsForGL2Qp",
+   "section": "0.1",
+   "needs": "For a compact group H with a p-valuation of finite rank and an ordered basis satisfying Schneider–Teitelbaum's condition (HYP), provide the unique expansion λ = Σ d_α b^α of a distribution in the ordered coordinates b_i = h_i − 1, the submultiplicative and basis-independent norms ‖λ‖_r = sup_α |d_α| r^{τ_α} for 1/p ≤ r < 1, the Banach radius algebras D_r(H, L) as completions (series with |d_α| r^{τ_α} → 0) beside the larger D_{<r}(H, L), their graded rings, multiplicativity and noetherianity for r ∈ p^ℚ and r = 1/p, their role as the Banach stages of the Fréchet–Stein presentation of §0.1, and (HYP) with τ_α = |α| for a uniform group with the valuation ω_U and p odd (Schneider–Teitelbaum 2003, §4, Lemmas 4.1, 4.3, 4.4, Proposition 4.2, Theorem 4.5, Remark 4.6 and the remark following Lemma 4.3)."
+  }
+ ],
  "sourceIssues": [
   {
    "id": "LocallyAnalyticDistributionsPartII/E1",
