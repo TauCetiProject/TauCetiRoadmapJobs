@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "hinge-moments-real-random-variable", "supplier": "StandardDistributions", "layer": "Layer 1: complete the elementary theory of existing distributions", "id": "1.13", "title": "Hinge moments of a real random variable"},
+  {"slug": "stop-loss-determination-higher-degree", "supplier": "StochasticOrders", "layer": "Layer 4: Convex-type orders and martingale couplings", "id": "4.6", "title": "Determination by stop-loss transforms of higher degree"}
+]}
