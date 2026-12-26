@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "§13 (p. 348); Theorem 13.5 (p. 350); §13.2.2 with Definition 13.10 (p. 354); §13.2.3 (p. 356); §13.2.4 (p. 358)"
+locator = "§13 (p. 348); Theorem 13.5 (p. 350); §13.2.2 (pp. 354–356) with Definition 13.10 (p. 354); §13.2.3 (pp. 356–357); §13.2.4 (p. 358)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T17:28:22Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 cited_for = ["Scope", "1.8", "2.13", "2.14", "2.17"]
-version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 350, 354, 355, 356 and 358 checked). Cited by printed number and page, never by build/main.tex line. Comparison only (the Comparison lines of 1.8, 2.13, 2.14 and 2.17, and the scope of the family)."
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 350, 354, 355, 356 and 358 checked). In §13.2.2 the walk, its truncation and the matchings are on p. 356; in §13.2.3 the cost bounds, the telescoping over retirements of columns and the lower bound for one refresh are on p. 357. Cited by printed number and page, never by build/main.tex line. Comparison only (the Comparison lines of 1.8, 2.13, 2.14 and 2.17, and the scope of the family)."
 
 [[source]]
 id = "OAI26lib"
