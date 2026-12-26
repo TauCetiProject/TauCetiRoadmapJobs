@@ -75,9 +75,16 @@ It leaves to other roadmaps, by section:
   multipliers (Mathlib `completeIntegralClosure`, `IsAlmostIntegral`), localisations, flat and
   faithfully flat modules, adic completion, Witt vectors, power series rings, cyclotomic
   polynomials, Krull's intersection theorem (`Ideal.mem_iInf_smul_pow_eq_bot_iff`), linear functors
-  and derived categories; Tau Ceti's Huber and Tate rings, power-bounded subrings, uniformity and
-  presentationwise rational localisations with their plus rings. No perfectoid, almost or uniform
-  Banach notion is in either library.
+  and derived categories; Tau Ceti's Huber and Tate rings, power-bounded subrings, uniformity,
+  presentationwise rational localisations with their plus rings, perfectoid Tate rings
+  (`TauCeti.Perfectoid.IsPerfectoidTateRing`), basic setups with the root setup of compatible
+  `p`-power roots and the setup of a valuation ring, almost zero modules and the category of almost
+  modules (`TauCeti.Almost.Module`), towers of modules with `lim`, `lim¹`, Mittag-Leffler vanishing
+  and the Milnor sequence, pro-zero towers and pro-isomorphisms, almost-pro-zero and uniformly
+  almost-pro-zero towers with the almost vanishing of their `lim` and `lim¹`, pure module and ring
+  maps (`LinearMap.IsPure`, `RingHom.IsPure`) and the finite-projective trace
+  `LinearMap.projectiveTrace`. Uniform Banach algebras with their localisations and limits, almost
+  algebras and almost perfectoid algebras are in neither library.
 - Stated by PerfectoidSpaces: basic setups, the root and valuation setups, almost modules and
   algebras, almost elements, `(·)_!` and `(·)_!!` with the preservation of faithful flatness,
   almost flat, faithfully flat, projective and finite étale algebras, traces, faithfully flat
@@ -87,10 +94,11 @@ It leaves to other roadmaps, by section:
   perfectoid rational localisation with Scholze's almost integral model, the approximation lemma,
   completed tensor products of perfectoid pairs and the almost formula for their plus rings (P2);
   almost purity, almost finite étaleness of integral closures and perfectoidness of finite étale
-  algebras (P3). The predicate `IsPerfectoidTateRing` of `Suggested.lean` restates P1.1's
-  `Perfectoid.IsPerfectoidTateRing` with the same fields, and `IsAlmostZero`, `IsAlmostFlat` and
-  `IsAlmostFaithfullyFlat` restate P0.1's and P0.11's notions for modules over a ring with an
-  ideal, only to make the headline statements statable; the definitions stay PerfectoidSpaces'.
+  algebras (P3). Tau Ceti's perfectoid predicate, basic setups and almost-module category realise
+  P1.1 and P0.1–P0.3, and `Suggested.lean` uses them; its `IsAlmostFlat` and
+  `IsAlmostFaithfullyFlat` specialise P0.11's conditions to ordinary modules over a ring with an
+  ideal, with Mathlib's `Module.IsTorsionBySet` for "killed by the ideal", only to make the
+  headline statements statable; the definitions stay PerfectoidSpaces'.
   P1.29's completed filtered colimits are the perfectoid case of §2.7's uniform colimits, which
   differ by applying to all uniform Banach algebras and by separating for the spectral seminorm.
 - Stated by AdicSpaces, AdicSpacesPartII and AdicSpacesPartIII: rational localisation of Huber
@@ -105,10 +113,10 @@ It leaves to other roadmaps, by section:
   descent of modules (A4.2a). §4.1 is their almost analogue and §4.2 adds the `S_r`-Galois
   closure and Galois rigidity, which A4.2 does not state.
 - Stated by DerivedModuleAlgebra and EnhancedDerivedSheaves: Koszul complexes (DerivedModuleAlgebra
-  §0.K.1), derived tensor products of modules (§0.2), towers with `lim` and `lim¹` and the module
-  Milnor sequence (§1.T.1), derived limits of towers (§1.1); ordinary pro-zero towers and
-  pro-isomorphisms (EnhancedDerivedSheaves E2:towers.2). Layer 0's towers are the almost
-  generalisation of the latter.
+  §0.K.1), derived tensor products of modules (§0.2), derived limits of towers (§1.1); ordinary
+  pro-zero towers and pro-isomorphisms (EnhancedDerivedSheaves E2:towers.2), which Tau Ceti
+  realises. Towers of modules with `lim`, `lim¹` and the Milnor sequence are Tau Ceti's
+  `TauCeti.ModuleTower`. Layer 0's towers are the almost generalisation of the pro-zero towers.
 - Stated by DerivedDeRhamCohomology and DeformationAndDerivedPatchingAlgebra: Bhatt's criterion
   lifting (faithful) flatness from a reduction modulo a nonzerodivisor over a Noetherian complete
   base (DerivedDeRhamCohomology §1.10), and the flatness of completions of flat algebras over a
@@ -199,8 +207,9 @@ It leaves to other roadmaps, by section:
   `Polynomial.cyclotomic`, `IsIntegralClosure.finite`, `Algebra.adjoin`, `Subalgebra.inclusion`.
 - Étale algebras and traces: `Algebra.Etale`, `Module.Finite`, `Module.Free`, `LinearMap.trace`.
   `LinearMap.trace` is defined through a finite basis and is `0` on a module without one; every
-  trace below on a finite projective module that need not be free is PerfectoidSpaces P0.12's
-  trace, not Mathlib's.
+  trace below on a finite projective module that need not be free is Tau Ceti's
+  `LinearMap.projectiveTrace`, and on almost finite projective almost modules it is
+  PerfectoidSpaces P0.12's almost trace, not Mathlib's.
 - Categories and homological algebra: `CategoryTheory.Functor.Linear`, `DerivedCategory`,
   `CategoryTheory.Limits.limit`.
 - Perfection and fields: `Perfection` (the inverse limit along Frobenius), `PerfectClosure` (the
@@ -215,8 +224,10 @@ It leaves to other roadmaps, by section:
   `TauCeti.Huber.PairOfDefinition` (`TauCeti/RingTheory/Huber/Basic.lean`), `TauCeti.Huber.IsBounded`
   (`Bounded.lean`), `TauCeti.Huber.IsPowerBounded`, `TauCeti.Huber.powerBoundedSubring`,
   `TauCeti.Huber.topologicallyNilpotentIdeal` and `TauCeti.Huber.isPowerBounded_of_isIntegral`
-  (`PowerBounded.lean`), `TauCeti.Huber.IsUniform` (`Uniform.lean`). `Suggested.lean` uses the
-  first five; the power-bounded subring is the `A°` of every statement.
+  (`PowerBounded.lean`), `TauCeti.Huber.IsUniform` (`Uniform.lean`). `Suggested.lean` uses
+  `TauCeti.Huber.IsTateRing`, `TauCeti.Huber.PairOfDefinition` and `TauCeti.Huber.powerBoundedSubring`
+  directly, and `TauCeti.Huber.IsBounded` and `TauCeti.Huber.IsPseudoUniformizer` through the fields
+  of Tau Ceti's perfectoid class; the power-bounded subring is the `A°` of every statement.
 - Rational localisation: `TauCeti.ValuationSpectrum.rationalSubset`,
   `TauCeti.Huber.PairOfDefinition.completionLocObj` (the completed localisation `A⟨T/s⟩` of one
   presentation), `TauCeti.Huber.PairOfDefinition.completedPlusSubring` (its plus ring,
@@ -226,16 +237,64 @@ It leaves to other roadmaps, by section:
   `TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset` (the comparison morphism of an
   inclusion of rational subsets, `AlgebraicGeometry/AdicSpace/Spa/Localization/PlusComparison.lean`).
   These objects are presentationwise: there is no functor on the rational subsets and no limit over
-  them, which is why Layer 1's tower is a README target; the two clauses of §1.2 use one
-  restriction map at a time and `Suggested.lean` states them on these carriers.
+  them, which is why Layer 1's tower is a README target; the two clauses of §1.2 and the kernel
+  clause of §1.4 use one restriction map at a time and `Suggested.lean` states them on these
+  carriers.
+- Perfectoid Tate rings: `TauCeti.Perfectoid.IsPerfectoidTateRing p R`
+  (`TauCeti/RingTheory/Perfectoid/Basic.lean`: complete Hausdorff Tate, `R°` bounded, a
+  pseudouniformizer `ϖ ∈ R°` with `ϖᵖ ∣ p` in `R°` and Frobenius `R°/ϖ → R°/ϖᵖ` bijective), the
+  class every perfectoid statement of `Suggested.lean` assumes.
+- Almost mathematics: `TauCeti.Almost.BasicSetup` and `TauCeti.Almost.BasicSetup.IsAlmostZero`
+  (`TauCeti/RingTheory/Almost/BasicSetup.lean`; almost zero is `Module.IsTorsionBySet` for the
+  ideal of the setup), the root setup `TauCeti.Almost.BasicSetup.ofCompatibleRoots`
+  (`RootSetup.lean`), the valuation setup `TauCeti.Almost.BasicSetup.ofValuationRing`
+  (`ValuationRing.lean`) and the category of almost modules `TauCeti.Almost.Module`
+  (`Module.lean`), the Serre quotient by almost zero modules.
+- Towers of modules (`TauCeti/Algebra/Category/ModuleCat/Tower/`): `TauCeti.ModuleTower`
+  (`ℕᵒᵖ ⥤ ModuleCat R`), `TauCeti.ModuleTower.lim` and `TauCeti.ModuleTower.limOne`
+  (`Basic.lean`), the connecting map `TauCeti.ModuleTower.connecting` of the six-term
+  `lim`–`lim¹` sequence (`Exact.lean`), Mittag-Leffler vanishing
+  `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler` (`MittagLeffler/Basic.lean`), the
+  Milnor sequence `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`
+  (`Milnor/Basic.lean`), the derived limit `TauCeti.ModuleTower.derivedLimit`
+  (`DerivedLimit.lean`), and `TauCeti.ModuleTower.lim_eq_bot_of_isProZero` and
+  `TauCeti.ModuleTower.subsingleton_limOne_of_isProZero` (`ProZero.lean`) for pro-zero towers.
+- Pro-zero diagrams and pro-isomorphisms (`TauCeti/CategoryTheory/Functor/ProZero.lean`):
+  `CategoryTheory.Functor.IsProZero`, the morphism class `CategoryTheory.Functor.proIsomorphisms`
+  and the cofinality statement `CategoryTheory.Functor.isProZero_monotone_comp_iff`; they realise
+  EnhancedDerivedSheaves E2:towers.2.
+- Almost-pro-zero towers (`TauCeti/RingTheory/Almost/`): `TauCeti.Almost.BasicSetup.IsAlmostProZero`,
+  `TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`,
+  `TauCeti.Almost.BasicSetup.isAlmostProZero_of_isProZero`,
+  `TauCeti.Almost.BasicSetup.isAlmostProZero_of_forall_isAlmostZero`,
+  `TauCeti.Almost.BasicSetup.isAlmostProZero_monotone_comp_iff` and the morphism class
+  `TauCeti.Almost.BasicSetup.almostProIsomorphisms` (`ProZero.lean`);
+  `TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero`,
+  `TauCeti.Almost.BasicSetup.IsUniformAlmostProIso`,
+  `TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_mono`,
+  `TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_epi`,
+  `TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_le_constants` and
+  `TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_of_isUniformlyAlmostProZero`
+  (`UniformProZero.lean`); `TauCeti.Almost.BasicSetup.IsAlmostProZero.isAlmostZero_lim`,
+  `TauCeti.Almost.BasicSetup.IsAlmostProZero.isAlmostZero_limOne`,
+  `TauCeti.Almost.BasicSetup.isAlmostIso_limMap_of_almostProIsomorphism` and
+  `TauCeti.Almost.BasicSetup.isAlmostIso_limOneMap_of_almostProIsomorphism`
+  (`TowerLimit.lean`).
+- Purity and traces: `LinearMap.IsPure` (`TauCeti/RingTheory/Pure/Basic.lean`: `M → N` with
+  `P ⊗ M → P ⊗ N` injective for every module `P`), `RingHom.IsPure`
+  (`TauCeti/RingTheory/RingHom/Pure.lean`: the ring map is pure as a map of modules over its source),
+  and `LinearMap.projectiveTrace` (`TauCeti/LinearAlgebra/Trace/Projective.lean`: the trace of an
+  endomorphism of a finite projective module, through the contraction `M^∨ ⊗ M → R`; it agrees
+  with `LinearMap.trace` on finite free modules).
 
 ### From TauCetiRoadmap.PerfectoidSpaces
 
-- P0.1–P0.3: basic setups `(V, m)` (`Almost.BasicSetup`), almost zero modules and almost
-  isomorphisms, the root setup `BasicSetup.ofCompatibleRoots` of an element with compatible
-  `p`-power roots (*root-ideal-basic-setup*) and the setup `BasicSetup.ofValuationRing` of a valuation
-  ring (*valuation-ring-basic-setup*). Assumed: almost zero means killed by `m`; the root ideal is
-  generated by the roots and needs no nonzerodivisor hypothesis.
+- P0.1–P0.3: basic setups `(V, m)`, almost zero modules and almost isomorphisms, the root setup of
+  an element with compatible `p`-power roots (*root-ideal-basic-setup*) and the setup of a valuation
+  ring (*valuation-ring-basic-setup*); their carriers are the Tau Ceti declarations
+  `TauCeti.Almost.BasicSetup`, `TauCeti.Almost.BasicSetup.ofCompatibleRoots` and
+  `TauCeti.Almost.BasicSetup.ofValuationRing` listed above. Assumed: almost zero means killed by
+  `m`; the root ideal is generated by the roots and needs no nonzerodivisor hypothesis.
 - P0.6: almost elements `M_*` and the left adjoint `M_!` (*almost-hom-and-adjoints*); P0.8: almost
   algebras; P0.9: the left adjoint `B_!!` on algebras (*almost-algebra-lower-shriek-shriek*),
   with Gabber–Ramero's exact sequence `0 → m̃ → V ⊕ B_! → B_!! → 0` for exact almost algebras.
@@ -247,7 +306,8 @@ It leaves to other roadmaps, by section:
   preserves and reflects faithful flatness (*lower-shriek-shriek-faithful-flatness*); P0.26: the
   almost Nakayama lemma (*almost-nakayama*); P0.27: products, limits, `lim¹` and colimits of almost
   zero modules are almost zero (*almost-zero-limits-and-colimits*).
-- P1.1: perfectoid Tate rings (*perfectoid-tate-rings-and-algebras*, `Perfectoid.IsPerfectoidTateRing`);
+- P1.1: perfectoid Tate rings (*perfectoid-tate-rings-and-algebras*), whose carrier is Tau Ceti's
+  `TauCeti.Perfectoid.IsPerfectoidTateRing`;
   P1.4–P1.5: the tilt of a perfectoid Tate ring, the sharp map and the Frobenius surjectivity
   criterion (*sharp-map*, *frobenius-surjectivity-criterion*); P1.7: the tilt of a complete uniform
   Tate ring in which `p` is topologically nilpotent (*tilt-of-uniform-tate-ring*); P1.11: the
@@ -293,10 +353,13 @@ It leaves to other roadmaps, by section:
 
 - DerivedModuleAlgebra §0.K.1: the Koszul complex `K(x)` of a finite sequence, acyclic in positive
   degrees for a weakly regular sequence; §0.2: derived tensor products on module derived categories;
-  §1.T.1: towers `ℕᵒᵖ ⥤ ModuleCat R` with `ModuleTower.lim`, `ModuleTower.limOne` and the module
-  Milnor sequence; §1.1: derived limits of towers, with the comparison of cofinal towers.
-- EnhancedDerivedSheaves E2:towers.2: `IsProZero`, `IsProIsomorphism` and `proZero_cofinal` for
-  ordinary towers.
+  §1.1: derived limits of towers, with the comparison of cofinal towers. The towers
+  `ℕᵒᵖ ⥤ ModuleCat R` themselves, with `lim`, `lim¹` and the module Milnor sequence, are Tau Ceti's
+  (*From Tau Ceti* above).
+- EnhancedDerivedSheaves E2:towers.2: pro-zero towers, pro-isomorphisms and their invariance under
+  cofinal reindexing, for ordinary towers; Tau Ceti realises them as
+  `CategoryTheory.Functor.IsProZero`, `CategoryTheory.Functor.proIsomorphisms` and
+  `CategoryTheory.Functor.isProZero_monotone_comp_iff`.
 
 ### From TauCetiRoadmap.DerivedDeRhamCohomology and DeformationAndDerivedPatchingAlgebra
 
@@ -347,8 +410,10 @@ paragraph before Definition 3.2, p. 5). A morphism of towers of `A`-modules is a
 **almost-pro-isomorphism** if its kernel and cokernel towers are almost-pro-zero; a morphism of
 towers in `D^b(A)` is an almost-pro-isomorphism if for every `i` the tower of `i`-th cohomology
 modules of its cone is almost-pro-zero (Bhatt, Definition 3.2). No hypothesis on `t` enters the
-definition. *Needs:* PerfectoidSpaces P0.2; EnhancedDerivedSheaves E2:towers.2; DerivedModuleAlgebra
-§1.T.1.
+definition. *Needs:* PerfectoidSpaces P0.2; EnhancedDerivedSheaves E2:towers.2; Tau Ceti
+`TauCeti.Almost.BasicSetup.ofCompatibleRoots`, `TauCeti.ModuleTower`,
+`CategoryTheory.Functor.IsProZero`, `CategoryTheory.Functor.proIsomorphisms`,
+`CategoryTheory.Functor.isProZero_monotone_comp_iff`.
 
 Its API consists of the following facts.
 
@@ -386,9 +451,18 @@ Its API consists of the following facts.
   almost-pro-zero.
 - For `A = K°` and `t = ϖ ≠ 0`, the constant tower `(A, id)` is not almost-pro-zero: every image is
   `A`, which `ϖ^{1/p^k}` does not kill.
-- For `t = 1` with all roots equal to `1`, almost-pro-zero coincides with EnhancedDerivedSheaves'
-  `IsProZero`: a definition that forgot the torsion condition would accept the constant tower `(ℤ, id)`
-  over `A = ℤ`, which `IsProZero` rejects.
+- For `t = 1` with all roots equal to `1`, almost-pro-zero coincides with
+  `CategoryTheory.Functor.IsProZero`: a definition that forgot the torsion condition would accept the
+  constant tower `(ℤ, id)` over `A = ℤ`, which `IsProZero` rejects.
+
+*In Tau Ceti:* for towers of modules, `TauCeti.Almost.BasicSetup.IsAlmostProZero` (in the root setup
+`TauCeti.Almost.BasicSetup.ofCompatibleRoots`),
+`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`,
+`TauCeti.Almost.BasicSetup.isAlmostProZero_of_isProZero`,
+`TauCeti.Almost.BasicSetup.isAlmostProZero_of_forall_isAlmostZero`,
+`TauCeti.Almost.BasicSetup.isAlmostProZero_monotone_comp_iff`,
+`TauCeti.Almost.BasicSetup.almostProIsomorphisms`. The almost-pro-isomorphisms of towers in
+`D^b(A)` are not in Tau Ceti.
 
 ### 0.2 uniformly almost-pro-zero towers relative to a second root system
 
@@ -401,7 +475,7 @@ measured in `t`-almost modules (by `g^{1/p^k}t^{1/p^l}` for every `l`, not by `g
 morphism `(f_n : L → L_n)_n` from a constant module to a tower, compatible with the transitions, is a
 **uniform almost-pro-isomorphism** with constants `c` if every `ker f_n` is killed by `m_t` and the
 cokernel tower is uniformly almost-pro-zero with constants `c`. *Needs:* §0.1; PerfectoidSpaces
-P0.2.
+P0.2; Tau Ceti `TauCeti.Almost.BasicSetup.ofCompatibleRoots`.
 
 Its API consists of the following facts.
 
@@ -426,6 +500,13 @@ Its API consists of the following facts.
 - Every uniformly almost-pro-zero tower is almost-pro-zero in the sense of §0.1 for the root
   system of `tg`; the converse fails by the previous Check.
 
+*In Tau Ceti:* `TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero`,
+`TauCeti.Almost.BasicSetup.IsUniformAlmostProIso`,
+`TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_le_constants`,
+`TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_mono`,
+`TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero.of_epi`,
+`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_of_isUniformlyAlmostProZero`.
+
 ### 0.3 derived limits of almost-pro-zero towers are almost zero
 
 Let `t` be a nonzerodivisor of `A` with a root system (Bhatt, Notation 3.1, p. 5). Prove: (1) if
@@ -437,13 +518,19 @@ is an almost isomorphism: the cohomology of its cone is killed by every `t^{1/p^
 The nonzerodivisor hypothesis is Bhatt's standing one; part (1) does not use it.
 
 *Proof sketch.* Fix `k`. The torsion subtower is pro-isomorphic to `M`, pro-isomorphic towers have
-isomorphic `lim` and `lim¹` (DerivedModuleAlgebra §1.1), and the torsion subtower has `lim` and `lim¹`
-killed by `t^{1/p^k}`. For (2), `R lim` commutes with cones, and the Milnor sequence expresses each
-cohomology of `R lim` of the cone through `lim` and `lim¹` of its cohomology towers, which are almost
-zero by (1).
+isomorphic `lim` and `lim¹` (the six-term sequence of `TauCeti.ModuleTower.connecting` applied to
+kernel and cokernel, which have vanishing `lim` and `lim¹` by
+`TauCeti.ModuleTower.lim_eq_bot_of_isProZero` and
+`TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`), and the torsion subtower has `lim` and
+`lim¹` killed by `t^{1/p^k}`. For (2), `R lim` commutes with cones, and the Milnor sequence
+expresses each cohomology of `R lim` of the cone through `lim` and `lim¹` of its cohomology towers,
+which are almost zero by (1).
 
-*Needs:* §0.1; DerivedModuleAlgebra §§1.T.1, 1.1; EnhancedDerivedSheaves E2:towers.2;
-PerfectoidSpaces P0.27.
+*Needs:* §0.1; DerivedModuleAlgebra §1.1; EnhancedDerivedSheaves E2:towers.2; PerfectoidSpaces
+P0.27; Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`,
+`TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.lim_eq_bot_of_isProZero`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isProZero`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ModuleTower.derivedLimit`.
 
 **Checks.**
 
@@ -451,6 +538,12 @@ PerfectoidSpaces P0.27.
 - If `t` is a unit the statement reduces to the vanishing of `lim` and `lim¹` of pro-zero towers.
 - The tower `ℤ ←p ℤ ←p ⋯` over `A = ℤ` with `t = 1` is not almost-pro-zero and has
   `lim¹ = ℤ_p/ℤ ≠ 0`, so the hypothesis cannot be dropped.
+
+*In Tau Ceti:* part (1) is `TauCeti.Almost.BasicSetup.IsAlmostProZero.isAlmostZero_lim` and
+`TauCeti.Almost.BasicSetup.IsAlmostProZero.isAlmostZero_limOne`, with
+`TauCeti.Almost.BasicSetup.isAlmostIso_limMap_of_almostProIsomorphism` and
+`TauCeti.Almost.BasicSetup.isAlmostIso_limOneMap_of_almostProIsomorphism` for
+almost-pro-isomorphisms of module towers; part (2), for towers in `D^b(A)`, is not in Tau Ceti.
 
 ### 0.4 linear functors preserve almost-pro-zero towers
 
@@ -521,8 +614,10 @@ with `K`; in the long exact sequence of `K → K ⊗^L R_n → K ⊗^L C_n` the 
 
 ### Dependencies
 
-PerfectoidSpaces P0.2, P0.27; DerivedModuleAlgebra §§0.2, 1.T.1, 1.1; EnhancedDerivedSheaves
-E2:towers.2; Mathlib `CategoryTheory.Functor.Linear`, `DerivedCategory`.
+PerfectoidSpaces §§P0.2, P0.27; DerivedModuleAlgebra §§0.2, 1.1; EnhancedDerivedSheaves
+E2:towers.2; Tau Ceti `TauCeti.ModuleTower`, `CategoryTheory.Functor.IsProZero` and the
+almost-pro-zero towers of `TauCeti/RingTheory/Almost/`; Mathlib `CategoryTheory.Functor.Linear`,
+`DerivedCategory`.
 
 ## Layer 1: The quantitative Riemann extension theorem
 
@@ -592,7 +687,7 @@ Its API consists of the following facts.
 In the setting of §1.1 fix `m ≥ 0` and assume that `g` is an almost nonzerodivisor modulo `tᵐ`
 (the kernel of multiplication by `g` on `A/tᵐ` is killed by `m_t`). Let
 `f_n : A/tᵐ → A⟨tⁿ/g⟩/tᵐ`. Prove, in almost mathematics with respect to `t^{1/p^∞}` (Bhatt,
-Theorem 4.2 and proof, pp. 6–7; Theorem 1.6, p. 2):
+Theorem 4.2 and proof, pp. 6–7; Theorem 1.6, p. 3):
 
 1. every `ker f_n` is almost zero;
 2. for every `k ≥ 0`, with `c = pᵏm`, and every `n ≥ 1`, the image of the transition
@@ -606,9 +701,9 @@ constant `pᵏm` depends on `k` and `m` only.
 
 `Suggested.lean` states (1) as `bhatt_riemann_extension_ker_almostZero` and (2) as
 `bhatt_quantitative_riemann_extension`, on the presentationwise carriers of §1.1: `R = A[1/t]` is a
-perfectoid Tate ring (`IsPerfectoidTateRing p R`) which is a topological algebra over a field `K`
-satisfying the perfectoid-field criterion of PerfectoidSpaces P1.11, `t` is given by its compatible
-`p`-power roots in `K` with `0 < ‖t‖ < 1`, `A = R°` is Tau Ceti's `powerBoundedSubring R` (Bhatt's
+perfectoid Tate ring (Tau Ceti's `TauCeti.Perfectoid.IsPerfectoidTateRing p R`) which is a
+topological algebra over a field `K` satisfying the perfectoid-field criterion of PerfectoidSpaces
+P1.11, `t` is given by its compatible `p`-power roots in `K` with `0 < ‖t‖ < 1`, `A = R°` is Tau Ceti's `powerBoundedSubring R` (Bhatt's
 integral perfectoid `K°`-algebras are exactly the rings `R°`, since they satisfy `A = A_*`; Bhatt,
 §1.4, p. 3), `g` is given by its roots in `R°`, `A⟨tⁿ/g⟩` is `completedPlusSubring` of the
 presentation `({tⁿ, g}, g)` with localisation `R[1/g]`, `f_n` is `toCompletionLoc`, and the
@@ -674,6 +769,14 @@ hypothesis on `g`. Prove that for every `m ≥ 0` the map of towers `(A/tᵐ)_n 
 almost-pro-isomorphism with respect to `(tg)^{1/p^∞}` (Bhatt, Remark 4.4, p. 7). Only conclusion (3)
 of §1.2 survives; almost injectivity of each `f_n` can fail (§1.1).
 
+The transition of the kernel tower from `n′` to `n` is the inclusion `ker f_{n′} ⊆ ker f_n`, so the
+kernel half says: for all `m`, `k` and `n` there is `c ≥ 0` such that `(tg)^{1/p^k}` kills
+`ker f_{n+c}`, that is, `f_{n+c}(a) ∈ tᵐA⟨t^{n+c}/g⟩` for `a ∈ A` forces
+`g^{1/p^k}t^{1/p^k}a ∈ tᵐA`; the offset `c` may depend on `m`, `k` and `n` and is chosen before `a`.
+`Suggested.lean` states this half as `bhatt_kernel_without_regularity`, on the carriers of §1.2.
+The cokernel half is §1.2(2), whose statement `bhatt_quantitative_riemann_extension` has no
+regularity hypothesis; taking the larger of the two offsets gives the almost-pro-isomorphism.
+
 *Proof sketch.* In the universal case `R = K°⟨T^{1/p^∞}⟩`, `g = T`, the element `T` is a nonzerodivisor
 on `R/tᵐ = (K°/tᵐ)[T^{1/p^∞}]` and §1.2 applies. The universal property of perfected Tate algebras
 (PerfectoidSpaces P1.30) gives a unique continuous `K°`-algebra map `R → A` with
@@ -689,7 +792,9 @@ base change, so `R⟨tⁿ/T⟩ ⊗_R A/tᵐ` is almost `A⟨tⁿ/g⟩/tᵐ`; tak
 - For `g = 0` the root ideal of `tg` is zero, every module is almost zero for it, and the statement is
   empty, matching `A⟨tⁿ/0⟩ = 0`.
 - For `A = K°⟨T^{1/p^∞}⟩ × K°` and `g = (T, 0)` the conclusion holds although §1.2(1) fails: the
-  kernel `(0) × K°` is killed by `(tg)^{1/p^k} = (t^{1/p^k}T^{1/p^k}, 0)`.
+  kernel `(0) × K°` is killed by `(tg)^{1/p^k} = (t^{1/p^k}T^{1/p^k}, 0)`. The factor `g^{1/p^k}` in
+  `bhatt_kernel_without_regularity` cannot be dropped: `t^{1/p^k}` alone sends the kernel element
+  `(0, 1)` to `(0, t^{1/p^k}) ≠ 0` modulo `tᵐ` for `m ≥ 1`.
 
 ### 1.5 Riemann extension after limits
 
@@ -725,8 +830,9 @@ appears; the almost isomorphism passes to the limit (PerfectoidSpaces P0.27).
 
 ### Dependencies
 
-Layer 0; PerfectoidSpaces P0.2, P0.27, P1.25, P1.30, P2.3, P2.4; DerivedModuleAlgebra §§0.K.1, 0.2;
-Tau Ceti `TauCeti.Huber.PairOfDefinition.completedPlusSubring`,
+Layer 0; PerfectoidSpaces §§P0.2, P0.27, P1.25, P1.30, P2.3, P2.4; DerivedModuleAlgebra §§0.K.1, 0.2;
+Tau Ceti `TauCeti.Perfectoid.IsPerfectoidTateRing`,
+`TauCeti.Huber.PairOfDefinition.completedPlusSubring`,
 `TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset`.
 
 ## Layer 2: Uniform Banach algebras: closures, localisations, uniform limits and colimits
@@ -863,10 +969,12 @@ proof, pp. 26–27): `g^{-1/p^∞}B°` is `p`-root closed in `B°[1/g]`; it is `
 integral closure of `B°` in `B[1/g]`; it is completely integrally closed in `B°[1/g]`; it is
 completely integrally closed in `B[1/g]`. Root saturation commutes with projective limits:
 `g^{-1/p^∞}(lim B_α°) = lim g^{-1/p^∞}B_α°` (André A, Lemme 2.8.2, p. 32). The intended signature is
-a subring of `B°[1/g]` attached to a uniform Banach `K⟨T^{1/p^∞}⟩`-algebra. `Suggested.lean` writes the
-root saturation of a perfectoid Tate ring inside `R[1/g]` directly in the statement of
-`riemann_extension_completeIntegralClosure`. *Needs:* §2.1, §2.2; PerfectoidSpaces P0.2, P0.6,
-P0.16.
+a subring of `B°[1/g]` attached to a uniform Banach `K⟨T^{1/p^∞}⟩`-algebra. `Suggested.lean`
+defines the root saturation of `R°` inside `R[1/g]`, for a nonarchimedean ring `R` and a root system
+of `g` in `R°`, as the `R°`-subalgebra `rootSaturation` (closed under products because
+`g^{1/p^m} = (g^{1/p^{m+1}})^p` and `p ≥ 2`), and uses it in
+`riemann_extension_completeIntegralClosure` and `abhyankar_trace_almost_surjective`. *Needs:* §2.1,
+§2.2; PerfectoidSpaces P0.2, P0.6, P0.16.
 
 *Construction.* Since `B` is uniform, `Hom_V(V°°, B°) = B°`; as `m` is the colimit of `V°°` along
 multiplication by `T^{1/p^m − 1/p^{m+1}}`, `(B°^a)_*` is the stated limit, a reduced ring on which `g`
@@ -1152,8 +1260,15 @@ statement is §2.7.
 
 ### Examples
 
-- For `A = K⟨T^{1/p^∞}⟩` and `g = T`: the root saturation is `K°⟨T^{1/p^∞}⟩`, the annuli `A{ϖ^j/T}`
-  have uniform limit `A`, and the root algebra `A⟨T^{1/p^∞}⟩` is `A` again.
+- For `A = K⟨T^{1/p^∞}⟩` and `g = T`: the root saturation is `K°⟨T^{1/p^∞}⟩` and the annuli
+  `A{ϖ^j/T}` have uniform limit `A`. The root algebra `A⟨T^{1/p^∞}⟩` freely adjoins a second root
+  system `S_i` of `T`; the universal property of §2.8 applied to the given roots gives a retraction
+  onto `A`, `S_i ↦ T^{1/p^i}`, but in characteristic `0` the root algebra keeps the other branches.
+  Over `K = ℂ₂` the maps `S_1 ↦ T^{1/2}` and `S_1 ↦ −T^{1/2}` are two distinct `A`-algebra maps to
+  `A`, and specialising `T` and its given roots to `1` turns the level-`1` algebra into
+  `ℂ₂[S]/(S² − 1) ≅ ℂ₂ × ℂ₂`, with four idempotents against the two of `ℂ₂`. In characteristic `p`
+  the root algebra is `A`: `(S_i − T^{1/p^i})^{p^i} = S_i^{p^i} − T = 0`, and the nilpotent
+  `S_i − T^{1/p^i}` dies in the uniformization.
 - For `A = K × K`, `g = (ϖ², 1)`, the Laurent localisations separate the quotient norm from the
   one-parameter infimum and show that restriction maps need not be injective.
 
@@ -1175,35 +1290,6 @@ of `A°` in `A[1/g]`. With Scholze's limit lemma and a `lim¹` estimate it shows
 perfectoid algebras on the annuli are equivalent to a coreflective part of almost perfectoid
 algebras. `K` is a perfectoid field of residue characteristic `p` and `ϖ ∈ K°°` has `pK° ⊆ ϖK°` and a
 root system.
-
-### 3.0 perfectoid Tate rings, as restated for the headline
-
-`Suggested.lean` restates PerfectoidSpaces P1.1's predicate as `IsPerfectoidTateRing p R`: a complete
-Hausdorff Tate ring `R` (Tau Ceti `TauCeti.Huber.IsTateRing`) whose power-bounded subring `R°` is
-bounded and which has a pseudouniformizer `ϖ ∈ R°` with `ϖ^p ∣ p` in `R°` such that every element of
-`R°` is a `p`-th power modulo `ϖ^p` and `ϖ^p ∣ y^p` forces `ϖ ∣ y` (Frobenius `R°/ϖ → R°/ϖ^p`
-bijective). For a uniform Banach `K`-algebra over a perfectoid field this is André's notion of a
-perfectoid `K`-algebra (André A, §3.2, p. 36). *Needs:* PerfectoidSpaces P1.1; Tau Ceti
-`TauCeti.Huber.IsTateRing`, `TauCeti.Huber.IsPseudoUniformizer`, `TauCeti.Huber.IsBounded`,
-`TauCeti.Huber.powerBoundedSubring`.
-
-Its API consists of the following facts.
-
-- A perfectoid Tate ring is uniform and reduced (PerfectoidSpaces P1.1, from
-  `TauCeti.Huber.IsUniform`).
-- Surjectivity of Frobenius `R°/ϖ → R°/ϖ^p` suffices; injectivity is automatic (PerfectoidSpaces P1.1).
-- In characteristic `p`, perfectoid is perfect (PerfectoidSpaces P1.2).
-
-**Checks.**
-
-- `ℂ_p` and the completed perfected Tate algebra `ℂ_p⟨T^{1/p^∞}⟩` satisfy the predicate, with
-  `ϖ = p^{1/p}`.
-- `ℚ_p` fails it: a pseudouniformizer `ϖ ∈ ℤ_p` with `ϖ^p ∣ p` would have `p^{−1/p} ≤ |ϖ| < 1`,
-  while the absolute values of `ℤ_p ∖ {0}` are the `p^{−n}`, `n ≥ 0`; no such `ϖ` exists. A predicate
-  that only asked Frobenius to be surjective on `R°/p` would still reject `ℚ_p`, but would accept
-  `ℂ_p[ε]/(ε²)`, which the next Check excludes.
-- `ℂ_p[ε]/(ε²)` with its natural topology fails uniformity (`ε/p^n` is power-bounded for every `n`), so
-  the boundedness field cannot be dropped.
 
 ### 3.1 the perfectoid coreflection `A ↦ A^♮`
 
@@ -1344,8 +1430,10 @@ of unit balls).
 
 - For `A = K⟨T^{1/p^∞}⟩` this is the closed perfectoid annulus `|ϖʲ| ≤ |T| ≤ 1`.
 - The almost presentation agrees with that of §1.1 for `t = ϖ`, `n = j`.
-- The power-bounded subring strictly contains the quotient-norm unit ball: `(ϖʲ/T)^{1/p}` is
-  power-bounded but does not lie in `K°⟨T^{1/p^∞}, ϖʲ/T⟩`.
+- For `j ≥ 1` the power-bounded subring strictly contains the quotient-norm unit ball:
+  `(ϖʲ/T)^{1/p} = ϖ^{j/p − j}T^{1 − 1/p}·(ϖʲ/T)` has spectral norm `1` but quotient norm
+  `|ϖ|^{−j(1 − 1/p)} > 1`, so it does not lie in `K°⟨T^{1/p^∞}, ϖʲ/T⟩`. At `j = 0` the two norms agree
+  on it: with `U = 1/T`, `T^{−1/p} = T^{1 − 1/p}U` lies in `K°⟨T^{1/p^∞}, U⟩` and both norms are `1`.
 
 ### 3.5 Scholze's limit lemma for root localisations
 
@@ -1400,13 +1488,13 @@ pp. 56–57). The formula is the perfectoid analogue of Bartenwerfer's rigid-ana
 theorem (André A, §4, formula (4.1), p. 53).
 
 `riemann_extension_completeIntegralClosure` states (2), for a perfectoid Tate ring `R`
-(`IsPerfectoidTateRing p R`) which is a topological algebra over a field `K` satisfying the
-perfectoid-field criterion of PerfectoidSpaces P1.11 (norms accumulating at `1`, `‖p‖ < 1`, Frobenius
-surjective on `K°/p`), with `R°` Tau Ceti's `powerBoundedSubring R`, `R[1/g]` Mathlib's
-`Localization.Away`, the root saturation written as the set of `b` with `g^{1/p^m}b` in the image of
-`R°` for every `m`, and the complete integral closure written with `Submodule.FG`. Statements (1), (3)
-and (4) need the Banach localisations `A{λ/g}` with their transition maps and uniform limits, which the
-pins lack.
+(Tau Ceti's `TauCeti.Perfectoid.IsPerfectoidTateRing p R`) which is a topological algebra over a
+field `K` satisfying the perfectoid-field criterion of PerfectoidSpaces P1.11 (norms accumulating at
+`1`, `‖p‖ < 1`, Frobenius surjective on `K°/p`), with `R°` Tau Ceti's `powerBoundedSubring R`,
+`R[1/g]` Mathlib's `Localization.Away`, the root saturation the `R°`-subalgebra `rootSaturation` of
+§2.3 (the `b` with `g^{1/p^m}b` in the image of `R°` for every `m`), and the complete integral
+closure written with `Submodule.FG`. Statements (1), (3) and (4) need the Banach localisations
+`A{λ/g}` with their transition maps and uniform limits, which the pins lack.
 
 *Proof sketch.* Reduce the almost perfectoid case to `A^♮`. By §3.4, `A°⟨(ϖʲ/g)^{1/p^∞}⟩ → A{ϖʲ/g}°`
 is an almost isomorphism; apply §3.5 to `R = A°/ϖ^r` to get
@@ -1506,7 +1594,8 @@ Lemma 2.4.2(iii), pp. 22–23. To see that every `s^ε`, `ε = 1/p^l`, kills the
 `z_N = 0` and lift `s^{b_k − b_{k+1}}(z_k − s^{ε − b_k}y_k)` through `ψ_k`, which is possible because
 `b_k − b_{k+1} ≥ 6/pᵏ`; extend `x` backwards through the finite head. All exponents lie in `ℤ[1/p]_{≥0}`.
 
-*Needs:* §3.5; PerfectoidSpaces P0.6, P0.27; DerivedModuleAlgebra §1.T.1.
+*Needs:* §3.5; PerfectoidSpaces §§P0.6, P0.27; Tau Ceti `TauCeti.ModuleTower.limOne`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`.
 
 **Checks.**
 
@@ -1514,10 +1603,13 @@ Lemma 2.4.2(iii), pp. 22–23. To see that every `s^ε`, `ε = 1/p^l`, kills the
 - For a nested system with surjective transitions `R_{i+1} → R_i`, Mittag-Leffler gives `lim¹ = 0`
   before almostification.
 - If every `R_j` is almost zero, the nested condition holds trivially and `lim¹_j (R_j)^a = 0` also
-  follows from PerfectoidSpaces P0.27; the tower `K°/ϖ` with transitions multiplication by `ϖ^{1/p}`
-  and `T` acting by `1` is not nested (`R_i[j] → R_j[j]` is multiplication by `ϖ^{(i−j)/p}`, whose
-  cokernel `K°/ϖ^{(i−j)/p}` is not almost zero), and it is pro-zero, since `p` consecutive transitions
-  compose to multiplication by `ϖ = 0`: the hypothesis is sufficient, not necessary.
+  follows from PerfectoidSpaces P0.27.
+- The hypothesis is sufficient, not necessary. Let `R_i = (K°/ϖ)[X]` with `T` and its roots acting by
+  `1` and every transition `R_{i+1} → R_i` the unital algebra map `X ↦ 0`. As `T = 1`, the root
+  localisations are `R_i[j] = R_i`; for `i > j` the image of `R_i[j] → R_j[j]` is the constants
+  `K°/ϖ`, and the cokernel contains the class of `X`, with `ϖ^{1/p}[X] ≠ 0`, so it is not almost zero
+  and the system is not nested. Its images stabilise after one step, so Mittag-Leffler gives
+  `lim¹ = 0` before almostification.
 
 ### 3.10 compatible systems of perfectoid algebras on the annuli
 
@@ -1591,11 +1683,11 @@ and the vanishing of `lim¹`, the limit sequence stays exact, and the ramified c
 
 ### Dependencies
 
-Layer 2; PerfectoidSpaces P0.2, P0.6, P0.9, P0.14, P0.16, P0.27, P1.1, P1.2, P1.4, P1.5, P1.7, P1.11, P1.25,
-P1.27, P1.30, P2.3, P2.13, P2.16, P3.11; DerivedModuleAlgebra §1.T.1; Tau Ceti
-`TauCeti.Huber.IsTateRing`, `TauCeti.Huber.IsPseudoUniformizer`, `TauCeti.Huber.IsBounded`,
-`TauCeti.Huber.powerBoundedSubring`; Mathlib `Localization.Away`, `Submodule.FG`, `ModP`,
-`NormedField.valuation`.
+Layer 2; PerfectoidSpaces §§P0.2, P0.6, P0.9, P0.14, P0.16, P0.27, P1.1, P1.2, P1.4, P1.5, P1.7, P1.11, P1.25,
+P1.27, P1.30, P2.3, P2.13, P2.16, P3.11; Tau Ceti `TauCeti.Perfectoid.IsPerfectoidTateRing`,
+`TauCeti.Huber.IsTateRing`, `TauCeti.Huber.powerBoundedSubring`, `TauCeti.ModuleTower.limOne`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; Mathlib `Localization.Away`,
+`Submodule.FG`, `ModP`, `NormedField.valuation`.
 
 ## Layer 4: The perfectoid Abhyankar lemma
 
@@ -1799,7 +1891,9 @@ Its API consists of the following facts.
 
 - The envelope is a perfectoid `A`-algebra with an isomorphism between its localisation at `g` and
   `B′`.
-- Its integral model is `B̃°`, the integral closure of `g^{-1/p^∞}A°` in `B′`.
+- Its integral model is `(B̃^♮)°`; the natural inclusion `(B̃^♮)° → B̃°` is an almost isomorphism in
+  `(K°[T^{1/p^∞}], T^{1/p^∞}K°°[T^{1/p^∞}])` (André A, Théorème 0.3.1(1), p. 2; Proposition 5.3.1,
+  pp. 67–68). `B̃°`, the integral closure of `g^{-1/p^∞}A°` in `B′`, is the integral model of `B̃`.
 - `B̃ = ulim_j B′ ⊗ A[j]`.
 - Every perfectoid `A`-algebra contained in `B′` with continuous structure map lies in the envelope.
 - `B̃°` is almost isomorphic to the integral closure of `A°` in `B′` in the ramified setup.
@@ -1829,12 +1923,23 @@ with proof, pp. 67–68):
    almost isomorphic to it, and almost isomorphic to the integral closure of `A°` in `B′`;
 2. for every `m ∈ ℕ`, `B°/p^m` is almost finite étale over `A°/p^m`, and `B°[1/g]` is almost finite
    étale over `A°[1/g]` in `(K°, K°°)`;
-3. if `B′` is a faithful `A[1/g]`-module, the trace `tr_{B′/A[1/g]}` (PerfectoidSpaces P0.12) maps `B°`
-   almost onto `g^{-1/p^∞}A°`.
+3. if `B′` is a faithful `A[1/g]`-module, the trace `tr_{B′/A[1/g]}` of the finite projective
+   `A[1/g]`-module `B′` (Tau Ceti `LinearMap.projectiveTrace`) maps `B°` almost onto
+   `g^{-1/p^∞}A°`.
 
 The structure map `A → B` is injective when `B′` is faithful over `A[1/g]`, which (3) assumes; for
 `B′ = 0` it is not. Whether `B°` is almost finite étale over `A°` itself (rather than modulo every `p^m`)
 is not established (André A, §0.3; Remarque 5.2.1).
+
+`abhyankar_trace_almost_surjective` states (3) in the integral-closure model `B̃°` of §4.6, which
+contains `B°` and is almost isomorphic to it, following André A, Proposition 5.3.1(3), p. 68: for a
+perfectoid Tate ring `R` over a field `K` as in §3.6, `g ∈ R°` a nonzerodivisor with a root system,
+`S = rootSaturation` (§2.3) and `B′` a finite étale `R[1/g]`-algebra, finite projective as a module
+and faithful (injective structure map), the trace of multiplication by an element of the integral
+closure of `S` in `B′` lies in `S`, and for every `a ∈ S`, every `c ∈ K` with `‖c‖ < 1` and every `l`,
+`c·g^{1/p^l}·a` is such a trace. The first half holds because `S` is completely integrally closed in
+`R[1/g]` (§3.6), so it contains the traces of elements integral over it. (1) and (2) need topologies
+on the intermediate algebras and almost finite étale algebras, which the pins lack.
 
 *Proof sketch.* Take `B` to be the envelope of §4.6, which gives (1) and maximality. (2) is §4.4
 applied to `B`, with `B[1/g] = B′`, transferred along the almost isomorphism with `B̃°` when the
@@ -1843,7 +1948,8 @@ integral-closure model is used. (3): if `B′` is faithful, `B̃°` is a faithfu
 trace is almost surjective modulo `p` onto `(A°^a)_* = g^{-1/p^∞}A°`, and almost surjective by the almost
 Nakayama lemma for complete modules (PerfectoidSpaces P0.26).
 
-*Needs:* §3.7, §4.4, §4.5, §4.6; PerfectoidSpaces P0.12, P0.14, P0.26, P3.13.
+*Needs:* §3.7, §4.4, §4.5, §4.6; PerfectoidSpaces §§P0.12, P0.14, P0.26, P3.13; Tau Ceti
+`LinearMap.projectiveTrace`.
 
 **Checks.**
 
@@ -1895,9 +2001,9 @@ one.
 
 ### Dependencies
 
-Layer 2, Layer 3; PerfectoidSpaces P0.1, P0.8, P0.9, P0.11, P0.12, P0.14, P0.16, P0.25, P0.26, P2.16, P3.10–P3.13;
-AdicSpacesPartII R0.9; AdicEtaleGeometry A4.2; Mathlib `Algebra.Etale`, `Module.FaithfullyFlat`,
-`integralClosure`.
+Layer 2, Layer 3; PerfectoidSpaces §§P0.1, P0.8, P0.9, P0.11, P0.12, P0.14, P0.16, P0.25, P0.26, P2.16, P3.10–P3.13;
+AdicSpacesPartII R0.9; AdicEtaleGeometry A4.2; Tau Ceti `LinearMap.projectiveTrace`; Mathlib
+`Algebra.Etale`, `Module.FaithfullyFlat`, `integralClosure`.
 
 ## Layer 5: Purity and André's flatness theorem for Kummer towers
 
@@ -1916,9 +2022,11 @@ Let `R` be a commutative ring. Define an `R`-linear map `u : M → N` to be **pu
 `P ⊗_R u : P ⊗_R M → P ⊗_R N` is injective for every `R`-module `P`; it suffices to test finitely
 presented `P`. Define a ring map `R → S` to be **pure** if it is pure as a map of `R`-modules,
 equivalently `R′ → S ⊗_R R′` is injective for every `R`-algebra `R′` (André B, Annexe A.1, Lemme A.1.1,
-p. 89; Annexe A.2, Lemme A.2.1, pp. 89–90). `Suggested.lean` defines the ring-map form as
-`IsPureHom f`: with `S` an `R`-algebra through `f`, the map `P → P ⊗_R S` (Mathlib `LinearMap.lTensor` of
-the structure map) is injective for every `R`-module `P` in the universe of `R`. Prove, after Lazard:
+p. 89; Annexe A.2, Lemme A.2.1, pp. 89–90). Both notions are Tau Ceti's: `LinearMap.IsPure u`
+(`u.lTensor P` injective for every `R`-module `P` in the universe of `R`) and `RingHom.IsPure f` (with
+`S` an `R`-algebra through `f`, the structure map is pure as a map of `R`-modules, so `P → P ⊗_R S`
+is injective); `Suggested.lean` states purity of Kummer extensions with `RingHom.IsPure`. Prove,
+after Lazard:
 `M ⊆ N` is pure iff `Hom(P, N) → Hom(P, N/M)` is surjective for every finitely presented `P`; if `N/M`
 is finitely presented, `M ⊆ N` is pure iff `M` is a direct summand; pure maps are the filtered colimits
 of split injections and are `Tor`-injective; if `N` is flat, `M ⊆ N` is pure iff `N/M` is flat; pure maps
@@ -1930,7 +2038,8 @@ retraction iff `S` is a generator, the dual in the generator criterion being `Ho
 is distinct from the spectral universal injectivity of Mathlib's
 `AlgebraicGeometry.UniversallyInjective` (injectivity on points after base change), which the finite
 free extension `ℤ → ℤ[i]` fails (two primes of `ℤ[i]` lie over `5`) although it is pure. *Needs:* Mathlib `LinearMap.lTensor`,
-`Module.Flat`, `Module.FaithfullyFlat`, `Module.FaithfullyFlat.lTensor_injective_iff_injective`.
+`Module.Flat`, `Module.FaithfullyFlat`, `Module.FaithfullyFlat.lTensor_injective_iff_injective`;
+Tau Ceti `LinearMap.IsPure`, `RingHom.IsPure`.
 
 *Construction.* Lazard's characterisation through finitely presented modules and filtered colimits of
 split monomorphisms; `Tor`-injectivity because filtered colimits commute with `Tor`. Ring-level
@@ -1956,7 +2065,8 @@ Its API consists of the following facts.
 
 **Checks.**
 
-- The identity of any module is pure, and so is `0 → N`; `IsPureHom` holds for the identity ring map.
+- The identity of any module is pure, and so is `0 → N`; `RingHom.IsPure` holds for the identity ring
+  map.
 - The inclusion of the first factor `ℤ → ℤ × ℤ` is pure (split), and `ℤ → ℤ[i]` is pure (free with basis
   `1, i`).
 - Multiplication by `2` on `ℤ` is injective but not pure: tensoring with `ℤ/2` gives the zero map
@@ -1965,6 +2075,14 @@ Its API consists of the following facts.
 - For `R = K[x, y]/(xy)` and its normalisation `S = K[x] × K[y]`, `R → S` is injective and finite but not
   pure: `x` lies in `(x + y)S ∩ R` (as `(x + y)·(1, 0) = (x, 0)`) but not in `(x + y)R` (André B, §0.2,
   p. 72).
+
+*In Tau Ceti:* `LinearMap.IsPure`, `LinearMap.isPure_iff_forall_finitePresentation`,
+`LinearMap.IsPure.injective`, `LinearMap.IsPure.comp`, `LinearMap.IsPure.of_comp`,
+`LinearMap.isPure_of_comp_eq_id`, `LinearMap.IsPure.baseChange`, `LinearMap.IsPure.restrictScalars`,
+`LinearMap.isPure_iff_flat_of_exact`, `RingHom.IsPure`, `RingHom.IsPure.injective`,
+`RingHom.IsPure.comp`, `RingHom.IsPure.of_comp`, `RingHom.IsPure.isStableUnderBaseChange`,
+`RingHom.isPure_algebraMap_iff_forall_injective_algebraMap`, `RingHom.FaithfullyFlat.isPure`,
+`RingHom.faithfullyFlat_iff_flat_and_isPure`, `RingHom.Flat.of_comp_of_isPure`.
 
 ### 5.2 almost pure maps and almost flatness
 
@@ -1979,16 +2097,20 @@ Let `(V, m)` be a basic setup, `R` a `V`-algebra and `u : M → N` a map of `R`-
 `M → M′ → N` with `M → N` almost pure, `M → M′` is almost pure; an almost faithfully flat map of almost
 algebras is almost pure (André B, Corollaire 2.6.1 proof and Théorème 3.2.1, pp. 82–83).
 
-To state André's flatness theorem, `Suggested.lean` restates PerfectoidSpaces P0.1's and P0.11's
-module-level notions for a commutative ring `V` with an ideal `m` and `V`-modules: `IsAlmostZero m N`
-(every element of `m` kills `N`), `IsAlmostFlat m M` (for every injective `V`-linear `f : N → N′` between
-modules in the universe of `V`, the kernel of `f.lTensor M` is almost zero) and
-`IsAlmostFaithfullyFlat m M` (almost flat, and `M ⊗_V N` almost zero forces `N` almost zero): `M^a ⊗ −`
-is exact, respectively exact and faithful, on almost modules (GR, Definition 2.4.4(i)). For an idempotent `m` these agree with the almost flatness and almost faithful
-flatness of `M^a` (an almost injective `f` factors as a surjection with almost zero kernel followed by an
-injection, and an extension of `m`-killed modules is killed by `m² = m`).
+To state André's flatness theorem, `Suggested.lean` specialises PerfectoidSpaces P0.11's
+module-level notions to a commutative ring `V` with an ideal `m` and `V`-modules. Almost zero is
+Mathlib's `Module.IsTorsionBySet V N m` (every element of `m` kills `N`), which is what Tau Ceti's
+`TauCeti.Almost.BasicSetup.IsAlmostZero` unfolds to for a basic setup; `IsAlmostFlat m M` says that
+for every injective `V`-linear `f : N → N′` between modules in the universe of `V`, the kernel of
+`f.lTensor M` is killed by `m`, and `IsAlmostFaithfullyFlat m M` that `M` is almost flat and that
+`M ⊗_V N` killed by `m` forces `N` killed by `m`: `M^a ⊗ −` is exact, respectively exact and
+faithful, on almost modules (GR, Definition 2.4.4(i)). For an idempotent `m` these agree with the
+almost flatness and almost faithful flatness of `M^a` (an almost injective `f` factors as a
+surjection with almost zero kernel followed by an injection, and an extension of `m`-killed modules
+is killed by `m² = m`).
 
-*Needs:* §5.1; PerfectoidSpaces P0.1, P0.6, P0.9, P0.11, P0.25.
+*Needs:* §5.1; PerfectoidSpaces §§P0.1, P0.6, P0.9, P0.11, P0.25; Tau Ceti `TauCeti.Almost.BasicSetup`,
+`TauCeti.Almost.BasicSetup.IsAlmostZero`; Mathlib `Module.IsTorsionBySet`.
 
 *Construction.* `(·)_!` is exact and commutes with `⊗` (GR, §2.2 and Proposition 2.4.35; PerfectoidSpaces
 P0.6), so almost injectivity of `P ⊗ u` is injectivity of its `(·)_!`. Lemme A.4.1 is Lazard's lifting criterion applied to `N^a_!`: with
@@ -2007,7 +2129,7 @@ Its API consists of the following facts.
   `f : N/M → N` with `π ∘ f = η·id`, and the extension class in `Ext¹(N/M, M)` is almost zero.
 - If `v ∘ u` is almost pure then `u` is almost pure.
 - An almost faithfully flat map of almost algebras (PerfectoidSpaces P0.11) is almost pure.
-- For `m = V`, `IsAlmostZero` means zero, `IsAlmostFlat` is flatness (Mathlib
+- For `m = V`, `Module.IsTorsionBySet V N m` means `N = 0`, `IsAlmostFlat` is flatness (Mathlib
   `Module.Flat.iff_lTensor_injective`) and `IsAlmostFaithfullyFlat` is faithful flatness.
 
 **Checks.**
@@ -2060,10 +2182,12 @@ ambient algebra. Prove: `A°_jl` contains `K_j°⟦T^{1/p^j}⟧[g^{1/p^l}]` and 
 `(j, l)` it is Noetherian and `p`-adically complete; `A°_{j0} = K_j°⟦T^{1/p^j}⟧` and `A°_{00} = A`;
 `A°_{j′l′} = A°_jl ∩ A_{j′l′}` for `j′ ≤ j`, `l′ ≤ l`; for `j = ∞`, `A°_{∞l}` is the increasing union of
 Noetherian rings finite over one another, each integrally closed in its generic algebra, and `A°_{∞l}`
-is completely integrally closed in `A_{∞l}`. These algebras may have zero divisors. The maps
-`A°_{j0} → A°_{j′0}` are finite free, `A°_{∞0}` is faithfully flat over every `A°_{j0}`, and so is its
-`p`-adic completion `Â°_{∞0} ≅ W(k⟦T^{1/p^∞}⟧) ⊗̂_{W(k)} K̂_∞°` (André A, Exemple 3.2.3(2), formula
-(3.1), p. 37). `K̂_∞` is perfectoid for every perfect `k` (André A, Exemple 3.1.2(1), p. 35).
+is completely integrally closed in `A_{∞l}`. These algebras may have zero divisors. For
+`0 ≤ j ≤ j′ < ∞` the maps `A°_{j0} → A°_{j′0}` are finite free; the union `A°_{∞0}` is faithfully flat,
+but not finite, over every finite stage `A°_{j0}`, and its `p`-adic completion
+`Â°_{∞0} ≅ W(k⟦T^{1/p^∞}⟧) ⊗̂_{W(k)} K̂_∞°` (André A, Exemple 3.2.3(2), formula (3.1), p. 37) is
+faithfully flat over every `A°_{j0}` and over `A°_{∞0}` (André B, §2.3, p. 78). `K̂_∞` is perfectoid
+for every perfect `k` (André A, Exemple 3.1.2(1), p. 35).
 
 `Suggested.lean` encodes the tower by generators and relations, in one ambient ring:
 
@@ -2122,7 +2246,8 @@ Its API consists of the following facts.
 - `A°_jl` is Noetherian and `p`-adically complete for finite `j, l`.
 - `A°_{j′l′} = A°_jl ∩ A_{j′l′}`.
 - `A°_{j0} = K_j°⟦T^{1/p^j}⟧` and `A°_{00} = A`.
-- `A°_{j0} → A°_{j′0}` is finite free; `A°_{∞0}` and `Â°_{∞0}` are faithfully flat over every `A°_{j0}`.
+- `A°_{j0} → A°_{j′0}` is finite free for `0 ≤ j ≤ j′ < ∞`; `A°_{∞0}` and `Â°_{∞0}` are faithfully
+  flat over every `A°_{j0}` with `j` finite, and `Â°_{∞0}` is faithfully flat over `A°_{∞0}`.
 - `A°_{∞l}` is completely integrally closed in `A_{∞l}`.
 
 **Checks.**
@@ -2144,7 +2269,17 @@ Its API consists of the following facts.
 - For `p = 2`, `k = 𝔽_2`, `n = 0`, `g = 1` and `(j, l) = (0, 1)`, `A_{01} = ℚ₂[X]/(X² − 1) ≅ ℚ₂ × ℚ₂` and
   `A°_{01} ≅ ℤ₂ × ℤ₂`: freely adjoining roots of `1` does not give the identity algebra.
 - For `n = 0`, `A°_{∞0}` is `W(k)[ζ_{p^∞}] = K°_∞` and `kummerAlmostIdeal` is its maximal ideal `K°°_∞`;
-  an ideal generated by `p` alone would be strictly smaller (`ζ_p − 1 ∉ pK°_∞`).
+  an ideal generated by `p` alone would be strictly smaller: `ζ_{p²} − 1` has normalised valuation
+  `1/(p(p − 1))` (`1/2` for `p = 2`, `1/6` for `p = 3`), so `ζ_{p²} − 1 ∉ pK°_∞`. The element
+  `ζ_p − 1` does not witness this for every `p`: `ζ₂ − 1 = −2 ∈ 2K°_∞`.
+- Finite freeness stops at finite indices: for `n = 0`, `k = 𝔽₂`, the stages `K_r° = ℤ₂[ζ_{2^r}]` have
+  ranks `1, 2, 4` over `ℤ₂` for `r = 1, 2, 3` (rank `2^{r−1}`), so their union `A°_{∞0} = K°_∞` is not
+  finite over `ℤ₂`; it is faithfully flat over each `K_r°`.
+- The free root algebra need not be a domain when `n = 0`: for `p = 2`, `k = 𝔽₂`, `g = 2` and
+  `(j, l) = (3, 1)`, `u = ζ₈ + ζ₈⁻¹ ∈ K₃` has `u² = 2`, so `A_{31} = K₃[X]/(X² − 2) ≅ K₃ × K₃`
+  (`X ↦ (u, −u)`), and `e = (1 + X/u)/2` satisfies `e² = e` with `e ≠ 0, 1`. Being integral over
+  `ℤ₂`, `e` lies in `A°_{31}`; `e` and `1 − e` have spectral norm `1`, and the isometric transitions of
+  §5.5 keep them nonzero in every later stage and in `Â°_∞∞`.
 
 ### 5.5 the spectral norm of the Kummer tower and isometric transitions
 
@@ -2197,9 +2332,17 @@ unit-ball form of §2.9 for `A = Â_∞0`.
 **Checks.**
 
 - For `g = 1` the tubes around `T = 1` recover `Â_∞0⟨1^{1/p^∞}⟩`, which keeps all cyclotomic branches.
-- For `n = 0` and `g = p`, `Â_∞∞` is the completion of `K_∞(p^{1/p^∞})`, a perfectoid field.
-- Adjoining only cyclotomic and `g`-roots, without the coordinate roots, does not give a perfectoid
-  algebra for `n ≥ 1`: Frobenius on the reduction is not surjective on `T₁`.
+- For `n = 0` and `g = p`, `Â_∞∞` is the perfectoid root algebra `K̂_∞⟨p^{1/p^∞}⟩`, which keeps all
+  branches of the roots of `p`. For odd `p` it is the completion of the field `K_∞(p^{1/p^∞})`. A
+  `p`-th root `y` of `p` in the abelian extension `K_∞` of `K₀` would make `K₀(y)` Galois of degree
+  `p` over `K₀` (`X^p − p` is Eisenstein), hence would put `ζ_p`, of degree `p − 1`, inside it, which
+  is impossible for odd `p`; so `p ∉ K_∞^p` and every `X^{p^l} − p` is irreducible over `K_∞`
+  (Capelli). For `p = 2` it is not a field: the idempotent `e` of §5.4 lies in it.
+- The coordinate roots cannot be omitted in general. For `n ≥ 1` and `g = 1`, the cyclotomic and
+  `g`-roots alone do not give a perfectoid algebra: modulo `p` every `p`-th power has all its exponents
+  of `T₁` divisible by `p`, also after adjoining the roots of unity and the roots of `1`, so `T₁` is not
+  a `p`-th power modulo `p`. For `n = 1` and `g = T₁`, the `g`-roots are the coordinate roots and
+  nothing is lost by omitting the separately adjoined ones.
 
 ### 5.7 faithful flatness of the Noetherian tube models
 
@@ -2276,9 +2419,11 @@ DeformationAndDerivedPatchingAlgebra §1.13; Mathlib `AdicCompletion`.
 - For `g = 1`, freely adjoining roots keeps all cyclotomic branches and does not give the identity
   algebra `Â°_∞0`; evaluation at the root system `1` gives a quotient to the base, not an equality.
 - Consequence: `Â_∞∞` is faithfully flat over `A[1/p]` and `g` is a nonzerodivisor of `Â_∞∞` (§5.10).
-- For `n = 0` and `g = p`, `Â°_∞∞` is the valuation ring of a perfectoid field, a torsion-free module over
-  the valuation ring `K°_∞`, hence flat; it is almost faithfully flat because `Â°_∞∞/K°°_∞Â°_∞∞` is the
-  nonzero residue field.
+- For `n = 0` and `g = p`, `Â°_∞∞` is a torsion-free module over the valuation ring `K°_∞`, hence flat.
+  It is faithfully flat, so almost faithfully flat, because `1 ∉ K°°_∞Â°_∞∞`: a choice of compatible
+  `p`-power roots of `p` in `ℂ_p` gives a continuous `K̂_∞`-algebra map `Â_∞∞ → ℂ_p` (§2.8), which
+  sends `Â°_∞∞` into `ℂ_p°` and `K°°_∞Â°_∞∞` into the maximal ideal. `Â°_∞∞` need not be a valuation
+  ring: for `p = 2` it contains the idempotent `e` of §5.4.
 
 ### 5.9 purity of normalized Kummer extensions
 
@@ -2289,7 +2434,8 @@ unity and of the coordinates. This proves the direct summand theorem for Kummer 
 `W(k)⟦T⟧` without the perfectoid Abhyankar lemma (André B, §0.6, p. 74). Infinite indices mean directed
 unions, not completions.
 
-`kummer_isPureHom` states it: for `g ≠ 0` and `j, l ∈ ℕ∞`, `IsPureHom` holds for the inclusion
+`kummer_isPureHom` states it: for `g ≠ 0` and `j, l ∈ ℕ∞`, Tau Ceti's `RingHom.IsPure` holds for the
+inclusion
 `kummerIntegralStage p k n g j 0 → kummerIntegralStage p k n g j l`.
 
 *Proof sketch.* It suffices that `A°_∞∞` is pure over `A°_∞0`, since `A°_∞0` is faithfully flat over each
@@ -2332,7 +2478,8 @@ preserves this.
 - For `g = T₁` and `j = 0`, `A°_{0l} = W(k)⟦T₁^{1/p^l}, T₂, …, Tₙ⟧` is finite free over `A`; at `j = l = 1`,
   however, `X^p − T₁` already factors over the coordinate-root base and `A°_{11}` has zero divisors
   (§5.4), so it is not a power series domain in `T₁^{1/p^2}`.
-- For `n = 0`, `Â_∞∞` is a field extension of `K_∞` when `g = p`, faithfully flat over `K_∞` trivially.
+- For `n = 0` and `g = p`, `Â_∞∞` is a nonzero algebra over the field `K_∞`, hence faithfully flat
+  over it; it is a field for odd `p` and has the nontrivial idempotent `e` for `p = 2` (§5.6).
 - For `g = 0` the stages `A_{0l} = A[1/p][X]/(X^{p^l})` are still free over `A[1/p]` but contain the nonzero
   nilpotent `X`, while a perfectoid completion is reduced; the layer assumes `g ≠ 0`, under which every
   finite stage is reduced (§5.4).
@@ -2372,9 +2519,16 @@ Its API consists of the following facts.
 - `S` is `A`-torsion-free: a faithfully flat module over the domain `A` has no torsion.
 - `S ⊗_A A/p^m = S/p^mS` is faithfully flat over `A/p^m` for every `m`, by base change of faithful
   flatness; this is the form in which the direct summand theorem uses `S`.
-- For `n = 0` and `g = p`, `S = Â°_∞∞`: the residue field of `Â°_∞∞` is `k`, so every element is a lift
-  in `K°_∞` of its residue class plus an element `x` of the maximal ideal, and `x ∈ K°°_∞Â°_∞∞` because
-  some `ζ_{p^j} − 1` has `|ζ_{p^j} − 1| ≥ |x|`.
+- For `n = 0`, `g = p` and odd `p`, `S = Â°_∞∞`: `Â°_∞∞` is the valuation ring of the completion of the
+  field `K_∞(p^{1/p^∞})` (§5.6), with residue field `k`, so every element is a lift in `K°_∞` of its
+  residue class plus an element `x` of the maximal ideal, and `x ∈ K°°_∞Â°_∞∞` because some
+  `ζ_{p^j} − 1` has `|ζ_{p^j} − 1| ≥ |x|`.
+- For `n = 0`, `g = p` and `p = 2`, the inclusion `S ⊆ Â°_∞∞` is strict. Two compatible systems of
+  roots of `2` in `ℂ₂`, with square roots `u` and `−u` (§5.4), give `K̂_∞`-algebra maps `Â_∞∞ → ℂ₂`
+  sending `e` to `1` and to `0`, so the pair of residues of `e` is `(1, 0)`. Every element of
+  `S = K°_∞ + K°°_∞Â°_∞∞` has a pair of equal residues `(a, a)`, the first summand being fixed by both
+  maps and the second reducing to `0`. Hence `e ∈ Â°_∞∞ ∖ S`, while `Â°_∞∞/S` is still killed by
+  `K°°_∞`.
 
 ### 5.12 ramified almost flatness and purity modulo `p^m` for the Kummer tower
 
@@ -2417,10 +2571,12 @@ both setups and `S` is almost isomorphic to `Â°_∞∞` there, so `S/p^m → B
 
 ### Examples
 
-- For `n = 0`, `k = 𝔽_p` and `g = p`: `A°_{0l} = ℤ_p[p^{1/p^l}]`, `A°_{∞∞}` is the integral closure of `ℤ_p` in
-  `ℚ_p(ζ_{p^∞}, p^{1/p^∞})`, `Â_∞∞` is a perfectoid field, `kummerAlmostIdeal` is `K°°_∞` on `A°_∞0 = K°_∞`,
-  §5.8 says the valuation ring of the completion is almost faithfully flat over `K°_∞`, and §5.9 says
-  every `ℤ_p[ζ_{p^j}] → A°_{jl}` splits.
+- For `n = 0`, `k = 𝔽_p` and `g = p`: `A°_{0l} = ℤ_p[p^{1/p^l}]`; `A°_{∞∞}` is the integral closure of
+  `ℤ_p` in the free root algebra `colim_{j,l} K_j[X]/(X^{p^l} − p)`, which is the field
+  `ℚ_p(ζ_{p^∞}, p^{1/p^∞})` for odd `p` and has the nontrivial idempotent `e` of §5.4 for `p = 2`;
+  `Â_∞∞` is perfectoid, `kummerAlmostIdeal` is `K°°_∞` on `A°_∞0 = K°_∞`, §5.8 says that `Â°_∞∞` is
+  almost faithfully flat over `K°_∞`, and §5.9 says that every `ℤ_p[ζ_{p^j}] → A°_{jl}` with `l` finite
+  splits.
 - For `n = 1` and `g = T₁`: `A°_{0l} = W(k)⟦T₁^{1/p^l}⟧` is free over `A`, while `A°_{11}` has zero divisors;
   purity of `A°_{10} ⊆ A°_{11}` holds although the target is not a domain.
 
@@ -2467,8 +2623,9 @@ The statements above incorporate the following corrections; each is paraphrased 
   the valuation of `K` is discrete", formula (3) treating the non-discrete case.
 - André B, introduction §0.6, p. 74: the completion `Â_∞⟨g^{1/p^∞}⟩°` is described through the integral
   closures of `A` in `A[ζ_{p^i}, g^{1/p^i}, 1/p]`, without the coordinate roots; §5.6 uses the completed
-  directed union of the `A°_jl` of §§2.2–2.3, which adjoin the `T_i^{1/p^j}`. Without them Frobenius on the
-  reduction is not surjective for `n ≥ 1`.
+  directed union of the `A°_jl` of §§2.2–2.3, which adjoin the `T_i^{1/p^j}`. Without them the
+  completion need not be perfectoid: for `n ≥ 1` and `g = 1`, Frobenius on the reduction misses `T₁`
+  (§5.6); for `n = 1` and `g = T₁` the roots of `g` already supply the coordinate roots.
 - André B, Annexe A.4, first paragraph, p. 92: for an intermediate module the source says `M′ → M` is
   almost injective; for a factorisation `M → M′ → N` with `M → N` almost pure, `M → M′` is almost pure
   (§5.2).
@@ -2476,7 +2633,7 @@ The statements above incorporate the following corrections; each is paraphrased 
   `A{λ/g}` is identified with `inf_{m≥0} ‖(g/λ)^m a‖`; it is the Banach quotient norm
   `inf_h ‖a + ((g/λ)U − 1)h‖_Gauss`, and the two differ for `A = K × K`, `λ = ϖ`, `g = (ϖ², 1)`,
   `a = (1, ϖ²)` (`q²` against `q`, §2.4).
-- André A, Proposition 4.4.4, proof (2), p. 63: the trace argument embeds `A[1/g]` into the uniform limit
+- André A, Proposition 4.4.4, proof (3), p. 63: the trace argument embeds `A[1/g]` into the uniform limit
   of the `A[j]`; for `A = K⟨T^{1/p^∞}⟩`, `g = T`, the element `1/T` has annular norms `|ϖ|^{−j}` and is not
   in the bounded uniform limit. §4.3 uses the algebraic limit `lim_j A[j]`, where `g` is invertible.
 - André B, proof of Lemme A.2.1, p. 90: the dual used for the generator criterion is written with
@@ -2505,9 +2662,12 @@ The statements above incorporate the following corrections; each is paraphrased 
   its unit ball is almost finite étale of rank `ℓ` over `K°⟨T^{1/p^∞}⟩` in the setup of `T^{1/p^∞}K°°`
   (§4.3–§4.7).
 - **The arithmetic Kummer tower in dimension zero.** `n = 0`, `k = 𝔽_p`, `g = p`: the normalized stages are
-  the integral closures of `ℤ_p` in `ℚ_p(ζ_{p^j})[X]/(X^{p^l} − p)`, the completed tower is a perfectoid field, André's flatness
-  theorem reduces to the flatness of a torsion-free module over the valuation ring `K°_∞`, and purity
-  reduces to the splitting of finite free extensions of discrete valuation rings (§5.4–§5.9).
+  the integral closures of `ℤ_p` in `ℚ_p(ζ_{p^j})[X]/(X^{p^l} − p)`; the completed tower is perfectoid, the
+  completion of a field for odd `p` and a ring with a nontrivial idempotent for `p = 2` (§5.4, §5.6).
+  André's flatness theorem reduces to the flatness of a torsion-free module over the valuation ring
+  `K°_∞` together with `1 ∉ K°°_∞Â°_∞∞` (§5.8), and purity reduces to the splitting of the finite free
+  extensions `ℤ_p[ζ_{p^j}] → A°_{jl}`, whose cokernels are torsion-free because `ℤ_p[ζ_{p^j}]` is
+  integrally closed (§5.9).
 - **A non-domain stage.** `n = 1`, `g = T₁`, `j = l = 1`: `X^p − T₁` splits over `K_1°⟦T₁^{1/p}⟧`, the stage
   `A°_{11}` has zero divisors, and the inclusion `A°_{10} ⊆ A°_{11}` is still pure (§5.4, §5.9).
 
@@ -2516,7 +2676,7 @@ The statements above incorporate the following corrections; each is paraphrased 
 - [BHATT18] Bhargav Bhatt, *On the direct summand conjecture and its derived variant*,
   [arXiv:1608.08882v2](https://arxiv.org/abs/1608.08882v2) (2017); Invent. Math. 212 (2018), 297–317.
   Definition 3.2, Example 3.3, Lemmas 3.4–3.6, pp. 5–6; Notation 4.1, Theorem 4.2, Remarks 4.3–4.4,
-  pp. 6–7; Theorem 1.6, Remarks 1.7–1.8, pp. 2–3; Proposition 5.1, p. 8.
+  pp. 6–7; Theorem 1.6, Remarks 1.7–1.8, p. 3; Proposition 5.1, p. 8.
 - [ANDRE18A] Yves André, *Le lemme d'Abhyankar perfectoïde*, Publ. Math. IHÉS 127 (2018), 1–70,
   DOI 10.1007/s10240-017-0096-x ([Numdam](https://www.numdam.org/item/10.1007/s10240-017-0096-x.pdf);
   preprint arXiv:1609.00320). §§1.9, 2.3, 2.5–2.9, 3.2–3.6, 3.8, 4.2–4.4, 5.1–5.4.
