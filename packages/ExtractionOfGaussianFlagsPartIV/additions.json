@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "lattice-form-of-fano",
+      "supplier": "ProjectiveConfigurationTheorems",
+      "layer": "Layer 1: configuration theorems over a division ring",
+      "id": "1.4",
+      "title": "The lattice form of Fano's theorem"
+    },
+    {
+      "slug": "valuation-quotient-convex-subgroup",
+      "supplier": "ExtractionOfGaussianFlagsPartIV",
+      "layer": "Layer 0: Valuation quotients of lattices and a stop lemma over an ordered field",
+      "id": "0.21",
+      "title": "The quotient of a lattice by an isotone valuation modulo a convex subgroup"
+    }
+  ]
+}
