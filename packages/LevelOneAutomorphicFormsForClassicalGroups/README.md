@@ -35,7 +35,8 @@ triangular Euler–Poincaré relation; the masses of torsion classes, the spinor
 their characteristic polynomials, resting on the imported Zassenhaus spinor-norm formula; Taïbi's
 explicit evaluation of the geometric side of the level-one `L²`-Lefschetz formula; the
 low-weight classifications; the genus-`g` unweighted theta map on even unimodular lattices, the
-harmonic theta map, first occurrence and the Rallis parameter relation at level one; the
+harmonic theta map, first occurrence and the Rallis parameter relation at level one, with
+Böcherer's criterion for the image of the harmonic theta map; the
 Siegel-modular-form inputs needed at level one (the Siegel operator and its standard-`L`-function
 relation, the vanishing and spanning theorems of the singular range, odd-weight boundary
 vanishing); the classification of Siegel eigenforms in low weight; the invariant alternating forms
@@ -46,12 +47,14 @@ It leaves to named roadmaps, by section:
 
 - The adelic group, cuspidal and automorphic representations, restricted tensor products, the real
   Weil group and the local Langlands correspondence for `GL_n(ℝ)`, Clozel purity, holomorphic
-  discrete series, the `GL₂` adelization and algebraic modular forms for groups compact at
+  discrete series, the unitary lowest-weight modules of `Sp_{2g}(ℝ)` and their Enright–Howe–Wallach
+  criterion, the `GL₂` and `Sp_{2g}` adelizations and algebraic modular forms for groups compact at
   infinity: AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5, 6.7,
-  6.8, 7.2, 7.2a, 7.4 and 7.5.
-- Archimedean gamma and epsilon factors, Rankin–Selberg `L`-functions, their poles and functional
-  equations, and strong multiplicity one for isobaric sums: AutomorphicLFunctionsAndLocalFactors,
-  Conventions, §§AL.1.4, AL.3.6, AL.3.7 and AL.3.9.
+  6.8, 6.9, 7.2, 7.2a, 7.4, 7.5 and 7.8.
+- Archimedean gamma and epsilon factors, the Jacquet–Shalika bound on Satake parameters,
+  Rankin–Selberg `L`-functions, their poles and functional equations, and strong multiplicity one for
+  isobaric sums: AutomorphicLFunctionsAndLocalFactors, Conventions, §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.7
+  and AL.3.9.
 - Weil's explicit formula in Mestre's formalism, for an arbitrary pair of completed functions with
   products of gamma factors: AnalyticNumberTheoryPartI §§1.3 and 1.8.
 - The Odlyzko kernel `g = 2(u ∗ u)`, the test functions `g(x/b)/cosh(x/2)` and the nonnegativity of
@@ -59,17 +62,23 @@ It leaves to named roadmaps, by section:
   SmallRamificationAndAbelianVarietyBaseCases §§1.5–1.7.
 - The Zassenhaus spinor-norm formula for an isometry of a nondegenerate quadratic space over a
   field of characteristic different from `2`: SymplecticReidemeisterTorsionModSquares §4.1.
-- Conway's group `Co₀ = O(Leech)` as the isometry group of the Leech lattice, its Conway
-  generators and order, the simplicity of `Co₁ = Co₀/{±1}`, and the average characteristic
-  polynomial of its action on `Leech ⊗ ℚ`: CFSGBasicProperties P2-L.
+- The identification of the permutation automorphism group of the Golay code with `M24` and the
+  comparison of Conway's Leech coordinates with the Leech lattice of Rank24LatticeConstructions
+  Layer 6, Conway's group `Co₀ = O(Leech)` as the isometry group of the Leech lattice, its Conway
+  generators and order, and the simplicity of `Co₁ = Co₀/{±1}`: CFSGBasicProperties §§8.1–8.3; the
+  conjugacy classes of `Co₀` and its average characteristic polynomial on `Leech ⊗ ℚ`:
+  CFSGBasicProperties §8.5.
 - Finite multiplicities of the discrete spectrum, the residual spectrum, Wallach's tempered
   cuspidality criterion, Euler–Poincaré functions and Arthur's `L²`-Lefschetz trace formula:
   AutomorphicSpectralTheory §§4.4, 4.5, 4.10, 6.9, 6.17, 6.19 and 6.20.
-- Global Arthur parameters, component groups, the epsilon character, local Arthur packets, the
-  multiplicity formula, Adams–Johnson packets and the Mœglin–Renard description of packets with a
-  scalar unitary lowest-weight module, together with the standing premises under which they are
-  stated: ModularityAndLanglandsExtensions, Exact supplier contracts, and §§3.4, 3.8, 3.15, 3.17,
-  3.20, 3.21 and 3.22.
+- Global Arthur parameters, component groups, the epsilon character, the root numbers of self-dual
+  cuspidal pairs of the same type, the multiplicity formula, Adams–Johnson packets and the
+  Mœglin–Renard description of packets with a scalar unitary lowest-weight module, together with the
+  standing premises under which they are stated: ModularityAndLanglandsExtensions, Exact supplier
+  contracts, and §§3.4, 3.8, 3.17, 3.20, 3.21, 3.22 and 3.33.
+- Local Arthur packets of split symplectic and quasi-split special orthogonal groups over a
+  characteristic-zero local field, with their pairings: EndoscopicTransferAndUnitaryTraceComparison
+  §11.0g.
 - Classical automorphic forms on Shimura varieties, their cusp forms, Hecke operators and
   Fourier–Jacobi expansions: AutomorphicBundles §§11.1, 11.2, 11.9, 11.16, 12.10, 12.11, 12.13 and
   12.15.
@@ -79,7 +88,7 @@ It leaves to named roadmaps, by section:
 - Classes of even unimodular lattices of ranks 16 and 24, the uniqueness of the rootless rank-24
   class, the mass of even unimodular lattices and automorphism orders: OrthogonalTamagawaAndLatticeMass
   §§3.1, 4.1 and 4.2. Genus theory and integral spinor norms: GeometryOfNumbersAndQuadraticArithmetic
-  §2.4.
+  §§2.4 and 2.10.
 - Exact interval arithmetic, the closed formulas and rational enclosures of the eight explicit-formula
   scalars, rational Gram witnesses, the multiplicity lift and ellipsoid covers:
   ComputationalNumberTheory §§4.1–4.7, 4.17, 4.17a, 4.18, 4.26 and 4.29–4.34, and §5.1 for the
@@ -93,7 +102,8 @@ It leaves to named roadmaps, by section:
   Ceti's `CliffordAlgebra.orthogonalSpinorNorm` at the pin.
 - Weyl's character and dimension formulas and the highest-weight theory of the classical groups:
   RepresentationTheory/LieHighestWeight Layer 6 and RepresentationTheory/ClassicalGroups Layers
-  3–5. Split Chevalley–Demazure group schemes over `ℤ`: ReductiveGroups Layer 9. Level-one
+  3–5. Split Chevalley–Demazure group schemes over `ℤ` and their identification with the special
+  orthogonal groups of the regular forms: ReductiveGroups Layer 9 and §9B.6. Level-one
   elliptic modular forms, Hecke eigenforms and their simultaneous eigenbasis: ModularForms, Layers
   3–4, with the dimension formula from Mathlib.
 
@@ -216,18 +226,17 @@ sets of classes are counted as natural numbers only after their finiteness is pr
   purity for algebraic cuspidal representations of `GL_n`.
 - §§6.7 and 6.8: holomorphic discrete series and coherent packets of `GSp_{2g}`, and the scalar
   holomorphic discrete series of `Sp_{2n}(ℝ)`.
-- What AutomorphicFormsOnReductiveGroups must provide (gap:sp2g-lowest-weight-modules): for every
-  dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` the irreducible unitary lowest-weight module `ρ_k` of
-  `Sp_{2g}(ℝ)` with lowest `K`-type of highest weight `k`, the Enright–Howe–Wallach criterion that
-  it exists exactly when `k_g ≥ g − u − v/2` (with `u = #{i : k_i = k_g}`, `v = #{i : k_i = k_g + 1}`),
-  its infinitesimal character `0, ±(k_i − i)`, and its identification with the holomorphic discrete
-  series when `k_g > g`.
+- §6.9: for every dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` the irreducible unitary lowest-weight module
+  `ρ_k` of `Sp_{2g}(ℝ)` with lowest `K`-type of highest weight `k`, the Enright–Howe–Wallach
+  criterion that it exists exactly when `k_g ≥ g − u − v/2` (with `u = #{i : k_i = k_g}`,
+  `v = #{i : k_i = k_g + 1}`), its infinitesimal character `0, ±(k_i − i)`, and its identification
+  with the holomorphic discrete series when `k_g > g`.
 - §§7.2 and 7.2a: the `GL₂` adelization of elliptic newforms and the shared adelic-lift predicate.
-- What AutomorphicFormsOnReductiveGroups must provide (gap:siegel-adelic-lift): the `Sp_{2g}`
-  analogue of §7.2a at level one, identifying square-integrable vector-valued Siegel modular forms of
-  weight `k` for `Sp_{2g}(ℤ)` with `(𝔤, K)`-homomorphisms from `ρ_k` into the square-integrable
-  automorphic forms of `Sp_{2g}` fixed by `Sp_{2g}(Ẑ)`, compatibly with Hecke operators and with
-  cusp forms going to cuspidal automorphic forms.
+- §7.8: the `Sp_{2g}` analogue of §7.2a, the adelization `F ↦ φ_F` of vector-valued Siegel modular
+  forms of weight `k`, which at level `Sp_{2g}(Ẑ)` identifies the square-integrable forms for
+  `Sp_{2g}(ℤ)` with `(𝔤, K)`-homomorphisms from `ρ_k` into the square-integrable automorphic forms of
+  `Sp_{2g}` fixed by `Sp_{2g}(Ẑ)`, compatibly with Hecke operators and with cusp forms going to
+  cuspidal automorphic forms.
 - §§7.4–7.5: algebraic modular forms for groups compact at infinity with their coefficient
   action, Hecke operators, finite stabilizers and automorphic realization.
 
@@ -236,6 +245,9 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 - Conventions and §AL.1.4: the factors `Γ_ℝ` and `Γ_ℂ` with the normalization above, and the
   archimedean standard epsilon factor with `ε(1) = 1`, `ε(sgn) = i` and `ε(I_w) = i^{w+1}`
   (§AL.1.4.3).
+- §AL.3.3.8: the Jacquet–Shalika bound `p^{−1/2} < |α| < p^{1/2}` for every unitary-normalized
+  Satake root `α` of a unitary cuspidal representation at an unramified prime `p`; temperedness is not
+  asserted.
 - §AL.3.6: continuation of `Λ(s, π × π′)`, simple poles exactly at `s = 0, 1` when `π′ ≅ π^∨` up to
   a unitary norm twist (§AL.3.6.1), the functional equation (§AL.3.6.2) and boundary nonvanishing
   (§AL.3.6.3); §AL.3.9.2: boundedness in vertical strips; §AL.3.7: strong multiplicity one for
@@ -243,11 +255,12 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartI
 
-- §1.3: the admissible test-function class `weil_test_function(c, F)`; §1.8: Weil's explicit
+- §1.3: the admissible test-function class `WeilTestFunction c F`; §1.8: Weil's explicit
   formula in Mestre's formalism for two completed functions with finitely many poles, finite-order
-  growth in strips, gamma factors `∏ Γ(a_i s + b_i)` and Euler products with
+  growth in strips, gamma factors `A^s ∏ Γ(a_i s + b_i)` and Euler products with
   `|α_i(p)| ≤ p^c`, with zeros summed by symmetric heights. The Rankin–Selberg application in
-  §2.6 is a specialization of that statement with `c = 0`.
+  §2.6 is that statement with `c = 1`: the roots `α_i(p)α′_j(p)` have modulus less than `p` by
+  AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
 
 ### From TauCetiRoadmap.SmallRamificationAndAbelianVarietyBaseCases
 
@@ -269,27 +282,28 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 - §§6.9, 6.17, 6.19 and 6.20: invariant orbital integrals, the trace formula for compact
   quotients with centralizer volumes, Euler–Poincaré test functions and Arthur's `L²`-Lefschetz
   formula for Hecke operators, with residual spectrum included.
-- What AutomorphicSpectralTheory must provide (gap:gross-volume-rationality): for the centralizer
-  `H` of a semisimple element of finite order in a split classical group over `ℚ`, with Euler–Poincaré
-  measure at infinity and the measures giving `H(ℤ_p)`-type maximal compact subgroups volume one at
-  finite places, the rationality of the global volume of `H(ℚ)\H(𝔸)` through Gross's motive of `H`
-  and the values of its Artin `L`-functions at non-positive critical integers.
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
 - Exact supplier contracts: the standing premises (the twisted weighted fundamental lemma and the
   trace inputs) under which its Layer 3 is stated; this roadmap carries them as hypotheses.
 - §3.4: the symplectic or orthogonal type of a self-dual cuspidal representation.
-- What ModularityAndLanglandsExtensions must provide (gap:same-type-pair-root-number): for unitary
-  self-dual cuspidal representations `π` of `GL_n(𝔸_ℚ)` and `π′` of `GL_m(𝔸_ℚ)` of the same type
-  (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)` equals `1` (Arthur,
-  Theorem 1.5.3(b)).
+- §3.33: for unitary self-dual cuspidal representations `π` of `GL_n(𝔸_ℚ)` and `π′` of `GL_m(𝔸_ℚ)`
+  of the same type (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)`
+  equals `1` (Arthur, Theorem 1.5.3(b)).
 - §3.8: discrete global Arthur parameters `ψ = ⊞ π_i[d_i]` of `Sp_{2n}`, `SO_{2n+1}` and `SO_{2n}`,
-  their component groups `S_ψ` and the epsilon character `ε_ψ`. §3.15: local Arthur packets with
-  their pairings, under a fixed Whittaker datum. §3.17: Arthur's multiplicity formula. §§3.20–3.21:
+  their component groups `S_ψ` and the epsilon character `ε_ψ`. §3.17: Arthur's multiplicity
+  formula, with the packets of unbounded localizations. §§3.20–3.21:
   Adams–Johnson parameters and the identification of real Arthur packets of cohomological
   parameters with Adams–Johnson packets. §3.22: the Mœglin–Renard criterion for a scalar unitary
   lowest-weight module of `Sp_{2g}(ℝ)` to lie in a real Arthur packet, with multiplicity one.
+
+### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
+
+- §11.0g: for a split symplectic or quasi-split special orthogonal group over a characteristic-zero
+  local field, the local Arthur packets (for even orthogonal groups, modulo the outer automorphism)
+  and their pairings with the component group `S_ψ`, defined by the endoscopic character relations.
+  Local packets are taken under a fixed Whittaker datum.
 
 ### From TauCetiRoadmap.AutomorphicBundles
 
@@ -306,13 +320,8 @@ sets of classes are counted as natural numbers only after their finiteness is pr
   orthogonal–symplectic dual pair; §§3.4–3.5: big and small theta modules; §3.7: Howe duality;
   §3.10: first occurrence in a Witt tower; §3.21: Rallis's unramified computation of the Satake
   parameters of a theta lift; §5.1: the theta kernel; §5.6: the global theta lift.
-- §6.14: the global theta nonvanishing criterion.
-- What MetaplecticAutomorphicForms must provide (gap:boecherer-theta-image): Böcherer's criterion
-  (Böcherer 1989, Theorem 5) that a Siegel cusp eigenform `F` of weight `k = n/2 + ν` for
-  `Sp_{2g}(ℤ)` lies in the image of the theta map with pluriharmonic coefficients of determinant
-  weight `ν` from the even unimodular lattices of rank `n` exactly when
-  `γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F, St) / ω_g(n/2 + 2s)` has a finite nonzero value at
-  `s = 0`, in the normalization of §6.12.
+- §6.14: the global theta nonvanishing criterion, the adelic counterpart of Böcherer's criterion
+  (§6.12).
 
 ### From TauCetiRoadmap.SymplecticReidemeisterTorsionModSquares
 
@@ -332,10 +341,13 @@ sets of classes are counted as natural numbers only after their finiteness is pr
   `R^× K^{×2}`. For `p` odd a regular quadratic form on `ℤ_pⁿ` is unimodular for its polar form
   (`det(c + cᵀ) = ±1` or `±2`, a unit), and in rank one `SO(q)` is trivial, so §2.4.2 supplies the
   odd primes of §4.7.
-- What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:integral-spinor-norm-units): for
-  `p = 2` and every regular quadratic form `q` on `ℤ₂ⁿ` (nondegenerate, or of odd rank with unit
-  half-discriminant), the spinor norm of every element of `SO(q)(ℤ₂)` lies in the image of `ℤ₂^×`
-  in `ℚ₂^×/ℚ₂^{×2}`, proved by lifting to `GSpin(q)(ℤ₂)`.
+- §2.10: for a local domain `A` whose fraction field has characteristic different from `2` and a
+  quadratic form `q` on `Aⁿ` that is nondegenerate as a quadratic module (in even rank the polar Gram
+  determinant is a unit, in odd rank the half-discriminant is), the spinor norm of every element of
+  `SO(q)(A)` lies in the image of `A^×`, proved by lifting to `GSpin(q)(A)`. At `A = ℤ₂` a regular
+  form of §4.7 satisfies this hypothesis, which supplies `p = 2`. The spinor norm there is fixed by
+  its value `q(v)` on the reflection in `v`, as is `CliffordAlgebra.orthogonalSpinorNorm`, and
+  reflections generate the orthogonal group of the generic fibre, so the two agree.
 
 ### From TauCetiRoadmap.OrthogonalTamagawaAndLatticeMass
 
@@ -376,13 +388,16 @@ sets of classes are counted as natural numbers only after their finiteness is pr
 
 ### From TauCetiRoadmap.CFSGBasicProperties
 
-- P2-L: Conway's group `Co₀ = O(Leech)`, the isometry group of the Leech lattice of
-  Rank24LatticeConstructions Layer 6, its Conway generators and the proof that they generate it, its
-  order, and the simplicity of `Co₁ = Co₀/{±1}`.
-- What CFSGBasicProperties must provide (gap:conway-group-average-charpoly): the average
-  characteristic polynomial of Conway's group on `Leech ⊗ ℚ`,
-  `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, from the conjugacy classes
-  of `O(Leech)` and the character of its 24-dimensional representation.
+- §8.1: an explicit equivalence, compatible with the actions on the 24 coordinates, between the `M24`
+  model of SporadicOrders Layer 1 (of order `244823040`) and the permutation automorphism group of
+  the extended binary Golay code of AlgebraicCodingTheory Layer 5.
+- §8.2: Conway's coordinates for the Leech lattice compared, with the scaling of the form, with the
+  Leech lattice of Rank24LatticeConstructions Layer 6; Conway's group `Co₀ = O(Leech)`, its Conway
+  generators and the proof that they generate it, and its order. §8.3: the simplicity of
+  `Co₁ = Co₀/{±1}`.
+- §8.5: the conjugacy classes of `Co₀ = O(Leech)` and its average characteristic polynomial on
+  `Leech ⊗ ℚ`, `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, so that the
+  `Co₀`-invariants in `⋀^j(Leech ⊗ ℚ)` are a line for `j ∈ {0, 8, 12, 16, 24}` and zero otherwise.
 
 ### From TauCetiRoadmap.RepresentationTheory, ReductiveGroups and ModularForms
 
@@ -390,10 +405,11 @@ sets of classes are counted as natural numbers only after their finiteness is pr
   multiplicity formula. ClassicalGroups Layers 3–5: highest weights of `SO_n`, `O_n` and `Sp_{2n}`,
   their characters and dimension formulas.
 - ReductiveGroups Layer 9: pinned Chevalley–Demazure group schemes over `ℤ`.
-- What ReductiveGroups must provide (gap:split-orthogonal-regular-form): the identification of the
-  pinned Chevalley–Demazure groups of types `B_n` and `D_n` over `ℤ` with the special orthogonal
-  group schemes of the regular forms `x₁x_{2n} + ⋯ + x_nx_{n+1}` and
-  `x₁x_{2n+1} + ⋯ + x_nx_{n+2} + x_{n+1}²`, compatible with points over `ℤ_2`.
+- ReductiveGroups §9B.6: the identification of the special orthogonal group schemes over `ℤ` of
+  the regular forms `x₁x_{2n+1} + ⋯ + x_nx_{n+2} + x_{n+1}²` (odd rank `2n + 1`) and
+  `x₁x_{2n} + ⋯ + x_nx_{n+1}` (even rank `2n`, `n ≥ 2`) with the pinned Chevalley–Demazure groups
+  of the adjoint `B_n` datum and of the `D_n` datum respectively; their `ℤ_2`-points follow by
+  base change.
 - ModularForms Layers 3–4: the Petersson product, the simultaneous Hecke eigenbasis of level-one
   cusp forms, normalized eigenforms and their Hecke eigenvalues.
 
@@ -432,11 +448,13 @@ representation.
 - The rank is the common dimension of the Weil parameter `L(π∞)` and of the Satake classes.
 - The contragredient preserves `Π_alg`, the rank and the level, and is an involution on classes.
 - For every prime `p`, `π_p` is spherical, and `c_p(π)` is an unordered multiset of `m` nonzero complex
-  numbers of absolute value one by purity (§1.5), without a chosen order.
+  numbers `α` with `p^{−1/2} < |α| < p^{1/2}` (AutomorphicLFunctionsAndLocalFactors §AL.3.3.8),
+  without a chosen order.
 - The adelic description and the description by level-one cuspidal functions on
   `PGL_m(ℤ)\PGL_m(ℝ)` give the same set.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2 and 5.1.
+*Needs:* AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2 and 5.1; AutomorphicLFunctionsAndLocalFactors
+§AL.3.3.8.
 
 **Checks.**
 
@@ -489,7 +507,7 @@ these models, including `p = 2`.
 
 *Needs:* `TauCeti.Symplectic.groupScheme`, `TauCeti.Symplectic.pointsMulEquiv`,
 `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra`; ReductiveGroups Layer 9 with the
-identification requested there.
+identification of §9B.6.
 
 **Checks.**
 
@@ -592,8 +610,8 @@ even; for self-dual `π, π′` of the same type `ε(π × π′) = 1`; and at l
 number of a pair is `ε(L(π∞) L(π′∞))` (CT20 §2.2 and §5.1). For opposite types the sign is computed,
 and may be `−1`.
 
-*Needs:* §§1.1 and 1.6; ModularityAndLanglandsExtensions §3.4 and the root-number statement
-requested there; AutomorphicLFunctionsAndLocalFactors §AL.3.6.2.
+*Needs:* §§1.1 and 1.6; ModularityAndLanglandsExtensions §§3.4 and 3.33;
+AutomorphicLFunctionsAndLocalFactors §AL.3.6.2.
 
 **Checks.**
 
@@ -634,8 +652,8 @@ weight 22, which is `Sym²Δ₁₁`.
 ### Dependencies
 
 AutomorphicFormsOnReductiveGroups §§2.5, 3.5, 4.2, 5.1, 5.5; AutomorphicLFunctionsAndLocalFactors
-§§AL.1.4, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §3.4;
-ReductiveGroups Layer 9; LieHighestWeight Layer 6; ClassicalGroups Layer 3; Tau Ceti's symplectic
+§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §§3.4,
+3.33; ReductiveGroups Layer 9 and §9B.6; LieHighestWeight Layer 6; ClassicalGroups Layer 3; Tau Ceti's symplectic
 group scheme.
 
 ## Layer 2: Rankin–Selberg positivity and exclusions
@@ -649,7 +667,7 @@ nonnegative unit spheres, whose negative values exclude hypothetical classes.
 ### 2.1 Even test functions and the positivity condition
 
 Work with even real functions `F : ℝ → ℝ` of class `C²` with compact support, which lie in the
-admissible class `weil_test_function(0, F)` of AnalyticNumberTheoryPartI §1.3. Define
+admissible class `WeilTestFunction c F` of AnalyticNumberTheoryPartI §1.3 for every `c ≥ 0`. Define
 `F̂(ξ) = ∫ F(x) exp(−2πixξ) dx` for `ξ ∈ ℂ`; it is entire. Say that `F` satisfies (POS) when
 `F(x) ≥ 0` for real `x` and `Re F̂(ξ) ≥ 0` whenever `|Im ξ| ≤ 1/(4π)` (CT20 §2.3).
 
@@ -665,8 +683,9 @@ admissible class `weil_test_function(0, F)` of AnalyticNumberTheoryPartI §1.3. 
 - A zero `ρ` with `0 ≤ Re ρ ≤ 1` sits at `ξ = (1 − 2ρ)/(4πi)`, whose imaginary part
   `−(1 − 2 Re ρ)/(4π)` lies in `[−1/(4π), 1/(4π)]`.
 - The conjugation identities hold for every even real integrable function: for the triangle
-  function `1_{[−1,1]} ∗ 1_{[−1,1]}` (continuous but not `C²`, so outside the class) the transform
-  `sin²(2πξ)/(πξ)²` is real on `ℝ` and equals `sinh²(2πy)/(πy)² > 0` at `ξ = iy`.
+  function `1_{[−1,1]} ∗ 1_{[−1,1]}` (continuous but not `C²`, so outside the class) the transform is
+  `sin²(2πξ)/(πξ)²` for `ξ ≠ 0` and `4`, the integral `2 · 2`, at `ξ = 0`; it is real on `ℝ`, and at
+  `ξ = iy` it equals `sinh²(2πy)/(πy)² > 0` for `y ≠ 0` and `4 > 0` for `y = 0`.
 - A function whose transform is nonnegative only on `ℝ`, such as `G_ℓ` of §2.2, does not satisfy
   (POS) by definition: `Ĝ_ℓ(ξ)` for `ξ` near `i/(4π)` is not controlled by its real-axis values.
 
@@ -772,13 +791,20 @@ diagonal; and `C^F(π, π′) = A_F δ(π, π′) − J_F(L(π∞)L(π′∞)) �
 ### 2.6 The Rankin–Selberg explicit formula
 
 Prove that for every test function of §2.1, `B_f^F + B∞^F + (1/2) Z^F = A_F δ` as bilinear forms on
-`ℝ[Π_alg]` (CT20 (2.3.5)). Apply AnalyticNumberTheoryPartI §1.8 to `Λ₁(s) = Λ(s, π^∨ × π′)` and
-`Λ₂(s) = Λ(s, π × π′^∨)` with `c = 0`; the poles of `Λ(s, π^∨ × π′)` contribute exactly `δ(π, π′)` at
-`s = 0` and `s = 1`, the norm twists allowed by the pole theorem being excluded by the fixed unitary
-algebraic infinity types; then extend bilinearly.
+`ℝ[Π_alg]` (CT20 (2.3.5)). Apply AnalyticNumberTheoryPartI §1.8 to `Λ₁(s) = κ⁻¹Λ(s, π^∨ × π′)` and
+`Λ₂(s) = κ⁻¹Λ(s, π × π′^∨)` with `c = 1`, which the Satake bound of §1.1 permits: the roots
+`α_i(p)α′_j(p)` have modulus less than `p`. Here `κ` is the product of `π^{−1/2}` over the summands
+`e` and of `2(2π)^{−w/2}` over the summands `I_w` of `L(π∞)L(π′∞)`, since
+`Γ(s, e) = π^{−1/2} · π^{−s/2} Γ(s/2 + 1/2)` and `Γ(s, I_w) = 2(2π)^{−w/2} · (2π)^{−s} Γ(s + w/2)`, while
+the supplier's gamma factor `A^s ∏ Γ(a_i s + b_i)` has no constant; division by `κ` changes no zero,
+pole, logarithmic derivative or functional equation. Every zero of `Λ(s, π^∨ × π′)` lies in
+`0 < Re s < 1`, by the boundary nonvanishing §AL.3.6.3 and the functional equation, so the zeros
+summed there with `−1 ≤ Re ρ ≤ 2` are all of them. The poles of `Λ(s, π^∨ × π′)` contribute exactly
+`δ(π, π′)` at `s = 0` and `s = 1`, the norm twists allowed by the pole theorem being excluded by the
+fixed unitary algebraic infinity types; then extend bilinearly.
 
-*Needs:* §2.5; AnalyticNumberTheoryPartI §1.8; AutomorphicLFunctionsAndLocalFactors §§AL.3.6 and
-AL.3.9.2.
+*Needs:* §§1.1 and 2.5; AnalyticNumberTheoryPartI §1.8; AutomorphicLFunctionsAndLocalFactors
+§§AL.3.3.8, AL.3.6 and AL.3.9.2.
 
 **Checks.**
 
@@ -788,6 +814,12 @@ AL.3.9.2.
   `Λ₁`, once for `Λ₂`, complex conjugate to each other for even `F`), and the poles at `s = 0, 1`
   contribute `Φ_F(0) + Φ_F(1) = 2A_F δ`, while the zeros of `Λ₁` are counted once.
 - `F = 0` makes every term vanish.
+- For `(π, π′) = (1, Δ₁₁)` the gamma factor is `Γ(s, I₁₁) = 2(2π)^{−11/2} · (2π)^{−s} Γ(s + 11/2)`, so
+  `κ = 2(2π)^{−11/2} ≈ 8.15·10⁻⁵`, and `Λ(s, Δ₁₁)` itself is not of the supplier's shape; for
+  `π = π′ = 1`, `κ = 1`.
+- The bound of §1.1 does not give `c = 0`: an unramified unitary complementary-series component with
+  Satake roots `p^{1/4}, p^{−1/4}` satisfies it, and paired with itself gives the root
+  `p^{1/2} > 1 = p⁰`, while `p^{1/2} ≤ p¹`.
 
 ### 2.7 The Stark–Odlyzko cone inequality
 
@@ -834,7 +866,9 @@ An admissible quadruple `Q = (r, U, δ, m)` consists of `r ≥ 1`, `U_i ∈ K∞
 symmetric matrix `β_ij = (A_F/m_i) δ_ij − J_F(U_iU_j) − (B_F/4) δ_iδ_j (1 − ε(U_iU_j))`, let
 `D_r = {t ∈ ℝ^r : t_i ≥ 0, Σ t_i² = 1}` and `μ_F(Q) = min_{t ∈ D_r} tᵀβt` (CT20 (2.4.3)–(2.4.5)).
 
-- The diagonal entry is `A_F/m_i − J_F(U_i²)`, with the factor `1/m_i` and the root coefficient `1/4`.
+- The diagonal entry is `A_F/m_i − J_F(U_i²) − (B_F/4) δ_i (1 − ε(U_i²))`, with the factor `1/m_i` and
+  the root coefficient `1/4`. It is `A_F/m_i − J_F(U_i²)` when `δ_i = 0` or `det U_i = 1`, since
+  `det U_i = 1` forces `ε(U_i²) = 1`.
 - The minimum is attained, since `D_r` is compact and nonempty.
 - `μ_F(Q) < 0` exactly when `tᵀβt < 0` for some nonzero `t ≥ 0`.
 
@@ -844,6 +878,8 @@ symmetric matrix `β_ij = (A_F/m_i) δ_ij − J_F(U_iU_j) − (B_F/4) δ_iδ_j (
 
 - For `r = 1`, `m₁ = 2`, `δ₁ = 0`: `β₁₁ = A_F/2 − J_F(U₁²)`.
 - `U₁ = 1`, `U₂ = e` with `δ₁ = δ₂ = 1` is not admissible, because `ε(e) = i`.
+- `U₁ = I₀ = 1 + e` with `r = m₁ = δ₁ = 1` is admissible: `U₁² = 2 + 2e` and `ε(U₁²) = i² = −1`. Its
+  diagonal entry is `A_F − J_F(U₁²) − B_F/2`, not `A_F − J_F(U₁²)`; here `det U₁ = e ≠ 1`.
 - Vectors on a coordinate face such as `(1, 0)` belong to `D₂`; strict positivity of the coordinates
   is not required.
 
@@ -879,8 +915,9 @@ Proposition 2.5). A minimizer with support `I` is an interior local minimum on t
 - For `β = diag(1, −1)` the minimum `−1` is attained on the face `I = {2}`.
 - For `β = [[1, 2], [2, 1]]` the least eigenvector `(1, −1)` has mixed signs, so `I = {1, 2}` is not
   eligible, and `μ = 1` is attained on a single coordinate.
-- Enumerating all nonempty supports is part of the statement; omitting `I = {1}` in the previous
-  example would give no candidate at all.
+- Enumerating all nonempty supports is part of the statement: for `β = diag(1, −1)`, omitting
+  `I = {2}` leaves only `I = {1}` (the support `{1, 2}` is not eligible, its least eigenvector being
+  `(0, 1)`) and gives `1` instead of `−1`.
 
 ### 2.12 The two-coordinate criterion
 
@@ -998,15 +1035,19 @@ by a rational upper bound for it, and the cover is then a cover at that enlarged
 
 Prove: for `0 ≤ n ≤ 12` no nontrivial `π ∈ Π_alg` has `L(π∞) = I₁ + I₃ + ⋯ + I_{2n+1}`, and none has
 `L(π∞) = e^n + I₂ + I₄ + ⋯ + I_{2n}` (CT20 §2.4.1; Mil02 Theorem 1.6, constant-coefficient cuspidal
-cohomology of `SL_N(ℤ)` vanishes for `1 < N < 27`). For each of these parameters evaluate §2.8 with
-`F_ℓ` at a suitable rational `ℓ` and conclude by §2.16 that `J_{F_ℓ}(U²) > A_{F_ℓ}`.
+cohomology of `SL_N(ℤ)` vanishes for `1 < N < 27`). For each of these parameters of rank at least two,
+the first family for every `n` and the second for `n ≥ 1`, evaluate §2.8 with `F_ℓ` at a suitable
+rational `ℓ` and conclude by §2.16 that `J_{F_ℓ}(U²) > A_{F_ℓ}`. The second family at `n = 0` is the
+rank-one parameter `1`; `PGL₁` is trivial, so its only element of `Π_alg` is the trivial
+representation, and the bound is not applied to it.
 
 *Needs:* §§2.2, 2.4, 2.8, 2.16.
 
 **Checks.**
 
 - For `n = 0` the second parameter is `1`, the trivial representation, which is excluded from the
-  statement and is not ruled out.
+  statement and is not ruled out: §2.8 gives `J_F(1) ≤ A_F` for it, so the strict inequality fails
+  there.
 - The parameters have ranks `2n + 2` and `2n + 1`, so the theorem covers `GL_N` for `2 ≤ N ≤ 26`,
   agreeing with Mil02's range `1 < N < 27`.
 - `e^n + I₂ + ⋯ + I_{2n}` has determinant `e^n · e^n = 1`, as level one requires.
@@ -1056,7 +1097,7 @@ is the smallest case where the normalized minima differ.
 ### Dependencies
 
 AnalyticNumberTheoryPartI §§1.3, 1.8; SmallRamificationAndAbelianVarietyBaseCases §§1.5–1.7;
-AutomorphicLFunctionsAndLocalFactors §§AL.1.4, AL.3.6, AL.3.9.2; AutomorphicFormsOnReductiveGroups
+AutomorphicLFunctionsAndLocalFactors §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.9.2; AutomorphicFormsOnReductiveGroups
 §7.2; ModularForms Layers 3–4; ComputationalNumberTheory §§4.17, 4.17a, 4.26, 4.29–4.34; Mathlib's
 Rayleigh quotient and level-one dimension formula; Layer 1.
 
@@ -1127,7 +1168,8 @@ level-one discrete spectrum of the representation `ρ ⊗ (spherical finite part
 are singletons with trivial character. Local multiplicity one is used only in the holomorphic cases
 of §§3.5 and 3.8.
 
-*Needs:* §3.2; ModularityAndLanglandsExtensions §§3.15 and 3.17 with its standing premises.
+*Needs:* §3.2; EndoscopicTransferAndUnitaryTraceComparison §11.0g; ModularityAndLanglandsExtensions
+§3.17 with its standing premises.
 
 **Checks.**
 
@@ -1140,7 +1182,7 @@ of §§3.5 and 3.8.
 ### 3.4 Holomorphic lowest-weight modules
 
 For dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` let `ρ_k` be the unitary lowest-weight module of `Sp_{2g}(ℝ)` of
-AutomorphicFormsOnReductiveGroups (with the extension requested there): it exists exactly when
+AutomorphicFormsOnReductiveGroups §6.9: it exists exactly when
 `k_g ≥ g − u − v/2`, where `u = #{i : k_i = k_g}` and `v = #{i : k_i = k_g + 1}`; it is unique; its
 infinitesimal character has eigenvalues `0, ±(k_i − i)`. With `a_i = k_i − i`, prove that this
 character is regular exactly when `a_i ≠ 0` for all `i` and `a_i + a_j ≠ 0` for `i < j`; the
@@ -1150,8 +1192,7 @@ holomorphic discrete series range is the separate condition `k_g > g` (CT20 §5.
 - Regularity of the infinitesimal character is the stated condition on the `a_i`.
 - For `k_g > g`, `ρ_k` is a holomorphic discrete series and the infinitesimal character is regular.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §§6.7–6.8 with the extension requested there;
-ModularityAndLanglandsExtensions §3.22.
+*Needs:* AutomorphicFormsOnReductiveGroups §§6.7–6.9; ModularityAndLanglandsExtensions §3.22.
 
 **Checks.**
 
@@ -1279,8 +1320,8 @@ Remark 5.3).
 ### 3.11 The even generators in case (H)
 
 Define `e_s(π)` in (H1) by positions in the list `(k − 1, k − 2, …, 1)`, and in (H2) by positions in the
-same list with `g − k + 1` omitted, renumbered `1, …, k′ − 1`. Prove `r(π) + 2e₁(π) + 2e_{−1}(π) = n_π`, and
-(CT20 §5.2.2, (5.2.5)–(5.2.8)): for `i ∈ I_even \ I₀`, `χ(s_i) = (−1)^{n_id_i/4}` for even `d_i` and
+same list with `g − k + 1` omitted, renumbered `1, …, k′ − 1`. Prove `r(π) + 2e₁(π) + 2e_{−1}(π) = n_π`
+(CT20 §5.2.2, (5.2.4)), and (CT20 §5.2.2, (5.2.5)–(5.2.7)): for `i ∈ I_even \ I₀`, `χ(s_i) = (−1)^{n_id_i/4}` for even `d_i` and
 `(−1)^{e_δ(π_i)}` for odd `d_i`; for `i ∈ I₀ ∩ I_even`, `i ≠ i₀`, necessarily `d_i = 1`, `r_i = 2` and
 `χ(s_i) = (−1)^{e_δ(π_i)} δ(−1)^{k′−1}`; if `i₀ ∈ I_even` then (H1) holds and `χ(s_{i₀}) = (−1)^{e_δ(π_{i₀})}`
 times `δ(−1)^{k−1}` when `n_{i₀} ≡ 0 mod 4`, and times `1` otherwise.
@@ -1295,7 +1336,8 @@ times `δ(−1)^{k−1}` when `n_{i₀} ≡ 0 mod 4`, and times `1` otherwise.
 
 ### 3.12 The odd generators in case (H)
 
-Prove (CT20 §5.2.2, (5.2.9)–(5.2.12)): if `I_odd` is a singleton there are no odd-pair generators;
+Prove (CT20 §5.2.2, (5.2.8) and (5.2.10), with the congruence (5.2.9)): if `I_odd` is a singleton there
+are no odd-pair generators;
 otherwise `I_odd = {i₀, i₁, i₂}` with `d_{i₁} = 1` and `d_{i₂} = 2a − 1`, `a ≥ 1`. Let `P` be the condition
 that `L(π_{i₀},∞) + L(π_{i₂},∞)` contains both `1` and `e`. Then
 `χ(s_{i₁}s_{i₂}) = (−1)^{e_δ(π_{i₁}) + e_δ(π_{i₂}) + ⌊δ(−1)^{k′−a}a/2⌋}`, and `χ(s_{i₀}s_{i₂})` is
@@ -1331,7 +1373,7 @@ well-defined finite test.
 
 For a permitted `G` and dominant `λ`, let `A²` be the `K`-finite square-integrable automorphic forms on
 `G(ℚ)\G(𝔸)` fixed by `G(Ẑ)`, with `K` the full maximal compact subgroup of `G(ℝ)`, and define
-`EP(G; λ) = Σ_q (−1)^q dim H^q(𝔤, K; A² ⊗ V_λ^∨)` (CT20 §1.4, (1.4.1)). The space `A²` includes the
+`EP(G; λ) = Σ_q (−1)^q dim H^q(𝔤, K; A² ⊗ V_λ^∨)` (CT20 §1.4, p. 8). The space `A²` includes the
 residual spectrum.
 
 - `EP(G; λ) = Σ_π m_disc(π) EP(π∞ ⊗ V_λ^∨)`, a finite sum.
@@ -1398,8 +1440,9 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22 with its standing premises;
-AutomorphicFormsOnReductiveGroups §§2.2, 6.7–6.8; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
+ModularityAndLanglandsExtensions §§3.4, 3.8, 3.17, 3.20–3.22 with its standing premises;
+EndoscopicTransferAndUnitaryTraceComparison §11.0g; AutomorphicFormsOnReductiveGroups §§2.2,
+6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
 Layer 1.
 
 ## Layer 4: geometric torsion classes and exact mass recovery
@@ -1439,17 +1482,25 @@ characteristic function of `G(Ẑ)`, with `vol(G(ℤ_p)) = 1` and the Euler–Po
 
 ### 4.2 Rationality of the masses
 
-Prove that every `m_c` is rational (CT20 §1.4 after (1.4.5); Tai17 §3.2). The centralizer volumes are
-products of rational local factors and special values of Artin `L`-functions of the Gross motive of the
-centralizer at non-positive critical integers, which are rational. No sign or positivity is asserted.
+Prove that every `m_c` is rational (CT20 §1.4 after (1.4.5); Tai17 §3.2), by induction on the rank of
+`G`. For each dominant `λ`, `EP(G; λ)` is an integer, the Euler characteristic of the finite-dimensional
+`L²` cohomology of AutomorphicSpectralTheory §6.20, and equals `T_geom(G; λ)`; by §4.3 its proper Levi
+terms are rational combinations of `T_ell(G′; λ′)` for groups `G′` of smaller rank, rational by
+induction (and zero when `G′(ℝ)` has no discrete series), so `T_ell(G; λ) = Σ_{c ∈ C(G)} m_c tr(c | V_λ)`
+is rational. Each `tr(c | V_λ)` is rational, as `c` meets `G(ℚ)` and `V_λ` is defined over `ℚ`, and the
+characters of the `V_λ` span the regular class functions on `G`, which separate the finitely many
+semisimple classes of `C(G)`. So the `m_c` are the unique solution of a linear system with rational
+coefficients. No sign or positivity is asserted.
 
-*Needs:* §4.1; AutomorphicSpectralTheory §6.17 with the rationality requested there.
+*Needs:* §§4.1, 4.3; AutomorphicSpectralTheory §6.20; LieHighestWeight Layer 6 and ClassicalGroups
+Layers 3–5 for the characters of the `V_λ`.
 
 **Checks.**
 
 - The normalization reproduces `m = −1/12` for the identity of `SO₃`, which equals `ζ(−1)`.
-- The special values used are at non-positive integers: `ζ(−1) = −1/12` is rational while `ζ(2) = π²/6`
-  is not, so a statement at positive integers would be false.
+- All `λ` are needed: in `SO₃` the identity and an element of order `2` have traces `2j + 1` and `(−1)^j`
+  on the representation of dimension `2j + 1`, independent functions of `j`, while `λ = 0` alone gives
+  only the sum of their masses.
 - Rationality says nothing about nonvanishing: the masses of `SO₃` at orders `4` and `6` are `0`.
 
 ### 4.3 The trace formula and the proper Levi terms
@@ -1477,7 +1528,9 @@ exchanges odd `m > 1` with `2m`, and fixes `m ≡ 0 mod 4`.
 
 - `P ∈ P(G)` exactly when it has degree `d_G`, is a product of cyclotomic polynomials, and has an even
   exponent of `Φ₂`; the constant term is then `(−1)^{d_G}`.
-- `P ↦ P^−` is an involution of `P(G)`.
+- For `Sp_{2n}` and `SO_{2n}`, `P ↦ P^−` is an involution of `P(G)`: `φ(m)` is even for `m ≥ 3`, so
+  `a₁ + a₂ ≡ d_G` is even, `a₁` is even with `a₂`, and negation exchanges `a₁` and `a₂`. For
+  `SO_{2n+1}` it leaves `P(G)`: there `a₁` is odd, so `P^−` has odd `a₂`.
 - `P(G)` is finite, since `φ(m) ≤ d_G` bounds the indices.
 
 *Needs:* §§1.3, 1.9.
@@ -1487,6 +1540,8 @@ exchanges odd `m > 1` with `2m`, and fixes `m ≡ 0 mod 4`.
 - `P(Sp₂)/∼` has three elements: `{Φ₁², Φ₂²}`, `{Φ₃, Φ₆}` and `{Φ₄}`.
 - `P(SO₃)` has five elements `Φ₁³, Φ₁Φ₂², Φ₁Φ₃, Φ₁Φ₄, Φ₁Φ₆`, not three: `−I` is not in odd `SO`, so no
   quotient is taken.
+- `(X − 1)³ ∈ P(SO₃)` has `P^− = (X + 1)³ = Φ₂³`, with `a₂ = 3` odd, which is not in `P(SO₃)`; in
+  `Sp₂`, `Φ₁²` has `P^− = Φ₂²`, with `a₂ = 2`, which is.
 - A polynomial of degree `17` is not an index for `Sp₁₆`, whose `d_G = 16`; `m_G = 17` is the dual
   dimension.
 
@@ -1555,9 +1610,8 @@ unit class; §4.6 then gives even valuations.
   `GL_n(R)`.
 - `spinor_charpoly_obstruction` uses all primes, `p = 2` included.
 
-*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and the unit property
-requested there (gap:integral-spinor-norm-units) for `p = 2`; Mathlib `Matrix.toQuadraticForm'`,
-`Matrix.charpoly`, `PadicInt`.
+*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and §2.10 for `p = 2`;
+Mathlib `Matrix.toQuadraticForm'`, `Matrix.charpoly`, `PadicInt`.
 
 **Checks.**
 
@@ -1565,9 +1619,10 @@ requested there (gap:integral-spinor-norm-units) for `p = 2`; Mathlib `Matrix.to
   local integral points everywhere; its mass is `0`, as the `SO₃` table of §4.12 confirms.
 - `P = Φ₁Φ₃`: `a = 1`, `b = 0`, `Q(−1) = Φ₃(−1) = 1`, a square; the obstruction is silent.
 - The hyperbolic plane `c = [[0, 1], [0, 0]]` is regular (`det(c + cᵀ) = −1`). For
-  `γ = diag(t, t⁻¹)` with `t ∈ ℤ_p^×` the polynomial is `X² − (t + t⁻¹)X + 1`, and
-  `Q(−1) = (1 + t)²/t` and `Q(1) = −(1 − t)²/t` have even `p`-adic valuation: this is the local
-  content of the statement at `p`.
+  `γ = diag(t, t⁻¹)` with `t ∈ ℤ_p^×` the polynomial is `X² − (t + t⁻¹)X + 1`. For `t ≠ ±1`, `a = b = 0`,
+  and `Q(−1) = (1 + t)²/t` and `Q(1) = −(1 − t)²/t` have even `p`-adic valuation: this is the local
+  content of the statement at `p`. For `t = 1`, `P = (X − 1)²` and `(a, b, Q) = (2, 0, 1)`; for
+  `t = −1`, `P = (X + 1)²` and `(a, b, Q) = (0, 1, 1)`; in both the residual values are `1`.
 - The odd-rank form `x₁x₃ + x₂²` (`det(c + cᵀ) = −2`) satisfies `IsRegularIntegralForm`, while
   `x₁² + x₂²` (`det(c + cᵀ) = 4`) does not.
 
@@ -1779,7 +1834,7 @@ For `SO₃` the recovered masses give
 
 AutomorphicSpectralTheory §§6.9, 6.17, 6.19–6.20; SymplecticReidemeisterTorsionModSquares §4.1;
 OrthogonalSpinGroups Layer 1 and Tau Ceti's `CliffordAlgebra.orthogonalSpinorNorm`;
-GeometryOfNumbersAndQuadraticArithmetic §2.4; LieHighestWeight Layer 6; ClassicalGroups Layers 4–5;
+GeometryOfNumbersAndQuadraticArithmetic §§2.4 and 2.10; LieHighestWeight Layer 6; ClassicalGroups Layers 3–5;
 Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic integers; Layers 1–3.
 
 ## Layer 5: cuspidal classifications through motivic weight twenty-four
@@ -1790,24 +1845,30 @@ dictionary of §2.20; exhaustion from Layer 2.
 
 ### 5.1 Covers and exclusions
 
-Prove the interpretation theorem used by every classification below: let `D` be a set of effective
-parameters in `K∞^{≤w}` cut out by parity and determinant conditions, `C ⊂ D` a finite set containing
-every represented parameter of `D` with `J_{F_ℓ}(U²) ≤ c` (§2.18), and for each `U ∈ C` outside a
-residual list `R` let a triple `(ℓ, S′, t)` satisfy §2.16 for the quadruple of §2.17 attached to
-`(U, δ, m)` and the known set `S′`. Then every `π ∈ Π_alg` with `L(π∞) ∈ D` and `π ∉ S` has `L(π∞) ∈ R`,
-under the stated `(δ, m)` hypothesis (CT20 §§2.4.3–2.4.5 and §§4.1–4.3). The finite verification is
+Prove the interpretation theorem used by every classification below (CT20 §§2.4.3–2.4.5 and
+§§4.1–4.3). Fix an integer `w ≥ 0`, `δ ∈ {0, 1}`, an integer `m ≥ 1`, `ℓ₀ > 0` and a real
+`c ≥ A_{F_{ℓ₀}}/m`. Let `D` be a set of effective parameters in `K∞^{≤w}` cut out by parity and
+determinant conditions, `C ⊂ D` a finite set containing every `U ∈ D` with `J_{F_{ℓ₀}}(U²) ≤ c`
+(§2.18), `S ⊂ Π_alg` a finite set of known classes, and `R ⊂ C`. Suppose that for each `U ∈ C ∖ R`
+some triple `(ℓ, S′, t)` with `S′ ⊂ S` satisfies §2.16 for the quadruple of §2.17 attached to
+`(U, δ, m)` and `S′`. If `π₁, …, π_m` are distinct elements of `Π_alg ∖ S` with a common parameter
+`U ∈ D`, each self-dual when `δ = 1`, then `U ∈ R`: §2.8 gives `J_{F_{ℓ₀}}(U²) ≤ A_{F_{ℓ₀}}/m ≤ c`, so
+`U ∈ C`, and a triple at a `U ∉ R` would contradict §2.17. The finite verification is
 ComputationalNumberTheory §5.1.
 
-- Every represented parameter in the range lies in `C`.
+- A parameter `U ∈ D` of `m` distinct classes of `Π_alg` lies in `C`, by §2.8 and `c ≥ A_{F_{ℓ₀}}/m`.
 - Each excluded `U` excludes exactly the `(U, δ, m)` hypothesis of its triple, for classes outside `S`.
 - The residual list is `C` minus the excluded parameters; known classes are subtracted only when they
   are proved distinct.
 
-*Needs:* §§2.16–2.18; ComputationalNumberTheory §5.1.
+*Needs:* §§2.8, 2.16–2.18; ComputationalNumberTheory §5.1.
 
 **Checks.**
 
 - A cover that omits a parameter of `D` satisfying the bound is not a cover, whatever its exclusions.
+- For `w = 0`, `D = {1}`, `S = ∅`, `m = 1` and a real `c < J_{F_{ℓ₀}}(1)`, the empty cover and `R = ∅`
+  would meet the other hypotheses and exclude the trivial class; `c ≥ A_{F_{ℓ₀}}` forbids this, since
+  §2.8 gives `J_{F_{ℓ₀}}(1) ≤ A_{F_{ℓ₀}}`.
 - Replacing the two `I₂₃` classes by one changes the diagonal `A_F/m` of the Gram matrices that use them,
   and invalidates the corresponding triples.
 - A cover at an enlarged bound `1.001c` is a cover at `c`; its cardinality is not the number of
@@ -1940,7 +2001,9 @@ Prove (CT20 Theorem 4 and §4.3): assume the generalized Riemann hypothesis of t
 `π ∈ Π_alg` has motivic weight 23 and the weight `23/2` with multiplicity greater than one, then
 `L(π∞) = I₁ + I₇ + I₁₁ + I₁₅ + I₁₉ + I₂₁ + 2I₂₃`, `π` has rank 16, and it is the only element of `Π_alg` with
 these weights. Use `G_ℓ` in place of `F_ℓ`: first exclude the dual pair at `U_exc` with `δ = 0`, `m = 2`,
-then every element of `V` with `δ = m = 1`.
+then every element of `V` other than `A = I₁ + I₇ + I₁₁ + I₁₅ + I₁₉ + I₂₁ + 2I₂₃` with `δ = m = 1`, the
+last of them being `I₁ + I₉ + I₁₅ + I₁₉ + 2I₂₃` at `ℓ = 6.36`. The parameter `A` is not excluded; by
+§5.7 it carries at most one class. The conclusion is that at most one such `π` exists, at `A`.
 
 *Needs:* §§2.2, 2.4, 2.17, 5.1, 5.7.
 
@@ -1948,7 +2011,9 @@ then every element of `V` with `δ = m = 1`.
 
 - The flag for a dual pair is `δ = 0` with `m = 2`; `δ` takes only the values `0` and `1`.
 - The hypothesis is part of the statement; no existence follows.
-- The surviving parameter has `8` summands of dimension two, so rank `16`.
+- The surviving parameter has `8` summands of dimension two, so rank `16`: `dim A = 6 · 2 + 2 · 2 = 16`.
+- `A ∈ V` is retained: excluding every element of `V`, `A` included, would prove that no such `π`
+  exists, which is not claimed.
 
 ### 5.9 The rank bound in weight 24
 
@@ -2039,8 +2104,8 @@ Prove the following statements, each attributed and located in CT20:
 - Freitag: for `g > 2k`, `M_k(Γ_g)` is spanned by theta series of even unimodular lattices of rank `2k` when
   `k ≡ 0 mod 4`, and is `0` otherwise (CT20 (5.5.2)).
 
-*Needs:* §6.1; AutomorphicSpectralTheory §4.10; AutomorphicFormsOnReductiveGroups §7.2a with the
-extension requested there; §6.4 for the theta series in the last item.
+*Needs:* §6.1; AutomorphicSpectralTheory §4.10; AutomorphicFormsOnReductiveGroups §7.8; §6.4 for the
+theta series in the last item.
 
 **Checks.**
 
@@ -2061,9 +2126,12 @@ IntegralLattices §4G (`[L : L ∩ L′] = [L′ : L ∩ L′] = p`), identified
 characteristic function of the corresponding double coset (CL14 III and V §1). Import
 `|X₈| = 1`, `|X₁₆| = 2` and `|X₂₄| = 24` from OrthogonalTamagawaAndLatticeMass §§4.1–4.2.
 
-- `ℂ[X_n]` is dual to the level-one algebraic modular forms with trivial coefficients, and the basis is
-  unweighted; the mass-weighted pairing is used only for the duality.
-- `T_p` commutes with `T_q` and is self-adjoint for the mass-weighted inner product.
+- `ℂ[X_n]` is dual to the level-one algebraic modular forms with trivial coefficients, the functions
+  on `X_n`, through `⟨f, [L]⟩ = f(L)`, and the basis is unweighted.
+- `T_p` commutes with `T_q`. On `ℂ[X_n]` it is self-adjoint for `([L] | [M]) = |O(L)| δ_{LM}` (CL14 III
+  Proposition 2.3, p. 61). Its transpose on functions, `(T_p f)(L) = Σ f(L′)` over the `p`-neighbours,
+  is self-adjoint for the mass-weighted product `Σ_L f(L) overline(f′(L))/|O(L)|`, the image of the
+  first under `[L] ↦ |O(L)| 1_L`.
 - `|X₈| = 1`, `|X₁₆| = 2`, `|X₂₄| = 24`.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§7.4–7.5; OrthogonalTamagawaAndLatticeMass §§3.1, 4.1–4.2;
@@ -2073,8 +2141,12 @@ Completed/IntegralLattices Layer 1; IntegralLattices §4G.
 
 - On `ℂ[X₈]`, `T_p[E₈]` is the number of `p`-neighbours of `E₈` times `[E₈]`, the number of isotropic
   lines of the quadratic space `E₈/pE₈`; for `p = 2` it is `(2⁴ − 1)(2³ + 1) = 135`.
-- The mass-weighted pairing on `ℂ[X₁₆]` has weights `1/|O(E₈ ⊕ E₈)|` and `1/|O(D₁₆⁺)|`, whose sum is the
-  rank-16 mass of OrthogonalTamagawaAndLatticeMass §3.1.
+- On `ℂ[X₁₆]`, `T₂[E₈ ⊕ E₈]` has `18225` neighbours of class `D₁₆⁺` and `T₂[D₁₆⁺]` has `12870` of class
+  `E₈ ⊕ E₈` (CL14 III §3), and `|O(E₈ ⊕ E₈)| : |O(D₁₆⁺)| = 405 : 286`. With the weights `|O(L)|` the two
+  cross terms are proportional to `18225 · 286 = 5212350` and `12870 · 405 = 5212350`, equal; reciprocal
+  weights on `ℂ[X₁₆]` would give `18225/286 ≈ 63.7` and `12870/405 = 286/9 ≈ 31.8`, unequal.
+- On functions on `X₁₆` the mass-weighted product has weights `1/|O(E₈ ⊕ E₈)|` and `1/|O(D₁₆⁺)|`, whose
+  sum is the rank-16 mass of OrthogonalTamagawaAndLatticeMass §3.1.
 - Dividing `[L]` by `|O(L)|` changes the basis but not the space; the theta map of §6.4 is defined on the
   unweighted basis.
 
@@ -2102,8 +2174,9 @@ MetaplecticAutomorphicForms §3.21 (CT20 §5.3.2; CL14 V and VII §1).
 
 - Every `θ_g[L]` has constant coefficient `1`.
 - `θ₁[E₈] = E₄` (ThetaSeries Layer 8).
-- Replacing `[L]` by `[L]/|O(L)|` gives constant coefficient `1/|O(L)|` and breaks `Φ θ_g = θ_{g−1}` on the
-  unweighted basis.
+- Rescaling every `θ_g[L]` to `θ′_g[L] = θ_g[L]/|O(L)|` keeps `Φ θ′_g = θ′_{g−1}`, by linearity, but gives
+  constant coefficient `1/|O(L)|` and `θ′₀[L] ≠ 1`; for `E₈` that is `1/696729600`. The normalization
+  `θ₀[L] = 1` excludes it.
 
 ### 6.5 First occurrence
 
@@ -2255,16 +2328,20 @@ and `1` otherwise, and `ε(π) = −1` exactly for `Δ₁₇` and `Δ₂₁`).
 
 ### 6.12 Böcherer's criterion in five cases
 
-For a weight-13 cusp eigenform `F_g` of genus `g` with parameter as in §7.10, and
-`(g, n, ν) ∈ {(8, 16, 5), (8, 24, 1), (12, 24, 1), (16, 24, 1), (24, 24, 1)}`, put
+Let `n ≡ 0 mod 8`, `g ≥ 1`, `ν ≥ 1`, `k = n/2 + ν`, and let `F ∈ S_k(Γ_g)` be a Hecke eigenform. Put
 `Γ_g(s) = ∏_{i=0}^{g−1} Γ(s − i/2)`, `γ_g^k(s) = 4^{−gs} Γ_g(k + s − (g + 1)/2)/Γ_g(k + s)`,
 `ω_g(s) = ζ(s) ∏_{i=1}^{g} ζ(2s − 2i)`, `C_g(s) = ∏_{i=0}^{g−1} (s + i/2)` and `C_g(s, ν) = ∏_{i=0}^{ν−1} C_g(−s − i)`,
-each up to a nonzero constant. Then `F_g` lies in the image of `θ_{ν,g,n}` exactly when
-`R(s) = γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F_g, St)/ω_g(n/2 + 2s)` has a finite nonzero value at `s = 0`
-(BoechererNote p. 1; CT20 Proposition 5.12). This is the specialization of the criterion requested from
-MetaplecticAutomorphicForms; the five cases are the ones used in §8.8.
+each up to a nonzero constant. Prove Böcherer's criterion: `F` lies in the image of the harmonic theta map
+`θ_{ν,g,n}` of §6.7 exactly when
+`R(s) = γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F, St)/ω_g(n/2 + 2s)` has a finite nonzero value at `s = 0`
+(BoechererNote p. 1, which states Böcherer's Theorem 5; CT20 Proposition 5.12 and its proof). Its
+adelic counterpart is the global theta nonvanishing criterion of MetaplecticAutomorphicForms §6.14 for
+the dual pair `(O_n, Sp_{2g})`. Section 8.8 uses it for the weight-13 cusp eigenforms `F_g` of genus `g`
+with parameter as in §7.10, in the five cases
+`(g, n, ν) ∈ {(8, 16, 5), (8, 24, 1), (12, 24, 1), (16, 24, 1), (24, 24, 1)}`.
 
-*Needs:* §6.7; MetaplecticAutomorphicForms §6.14 with the criterion requested there.
+*Needs:* §§6.1, 6.7; MetaplecticAutomorphicForms §6.14 only for the adelic comparison (the criterion
+itself is Böcherer's Theorem 5).
 
 **Checks.**
 
@@ -2282,7 +2359,7 @@ MetaplecticAutomorphicForms; the five cases are the ones used in §8.8.
 ### Dependencies
 
 AutomorphicBundles §§11.1–11.2, 11.9, 11.16, 12.10–12.11, 12.15; AutomorphicSpectralTheory §4.10;
-AutomorphicFormsOnReductiveGroups §§7.2a, 7.4–7.5; MetaplecticAutomorphicForms §§3.1, 3.10, 3.21, 5.1, 6.14;
+AutomorphicFormsOnReductiveGroups §§7.4–7.5, 7.8; MetaplecticAutomorphicForms §§3.1, 3.10, 3.21, 5.1, 6.14;
 OrthogonalTamagawaAndLatticeMass §§3.1, 4.1–4.2; ThetaSeries Layers 1, 5, 8; Completed/IntegralLattices
 Layer 1; IntegralLattices §4G; AutomorphicLFunctionsAndLocalFactors §AL.3.7; Layers 3 and 5.
 
@@ -2298,8 +2375,8 @@ which do not depend on this layer.
 
 Prove: for dominant `k` with `ρ_k` existing (§3.4), `dim L²_k(Γ_g)` equals the number of discrete automorphic
 representations of `Sp_{2g}` unramified at every prime with archimedean component `ρ_k`, counted with
-multiplicity, and `dim S_k(Γ_g)` the number of cuspidal ones (AutomorphicFormsOnReductiveGroups §7.2a with
-the extension requested there). In the range `k_g > g` and in the scalar case, every realized level-one
+multiplicity, and `dim S_k(Γ_g)` the number of cuspidal ones (AutomorphicFormsOnReductiveGroups §7.8). In
+the range `k_g > g` and in the scalar case, every realized level-one
 parameter contributes exactly one eigenline, by §§3.3, 3.5 and 3.8, and Hecke eigenforms with the same
 eigenvalues are proportional. For `k_g > g`, `L²_k = S_k` (§6.2, Wallach); for odd scalar `k`,
 `M_k = S_k` (§6.2) (CT20 §5.2 and §5.3).
@@ -2309,7 +2386,7 @@ eigenvalues are proportional. For `k_g > g`, `L²_k = S_k` (§6.2, Wallach); for
 - Equal standard parameters imply proportional eigenforms.
 - For `k_g > g` no residual eigenline has to be subtracted.
 
-*Needs:* §§3.3–3.5, 3.8, 6.1–6.2; AutomorphicFormsOnReductiveGroups §7.2a.
+*Needs:* §§3.3–3.5, 3.8, 6.1–6.2; AutomorphicFormsOnReductiveGroups §7.8.
 
 **Checks.**
 
@@ -2414,8 +2491,9 @@ for `k = 4, 8, 12`, and by §6.10 every realized lift is noncuspidal except `g =
 
 Prove (CT20 §5.3.2, case (H2), Lemmas 5.8–5.9): for `1 ≤ k ≤ 13` and `g ≥ k`, a realized case-(H2) parameter
 has `π_{i₀} = 1`, `k` odd and `g` even; if another zero-weight block is nontrivial it is `Sym²Δ₁₁` with
-`d = 1`, `k = 13`, `g = 24` and a third trivial block of length at least five. The sign test at the
-odd-pair generator forces a summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`, and exactly two parameters remain:
+`d = 1`, `k = 13`, `g = 24` and a third trivial block of length at least five. If `Δ₁₁[12]` is a summand,
+then `ψ = Δ₁₁[12] ⊕ [25]`, which passes by (5.2.5); otherwise the sign test at the odd-pair generator
+`s_{i₀i₂}` forces a summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`. Exactly two parameters remain:
 `(g, k) = (16, 13)` with `ψ = Δ₁₇[8] ⊕ [9] ⊕ [7] ⊕ [1]`, and `(g, k) = (24, 13)` with `ψ = Δ₁₁[12] ⊕ [25]`.
 Both pass, with multiplicity one, and are cuspidal by odd weight.
 
@@ -2424,6 +2502,8 @@ Both pass, with multiplicity one, and are cuspidal by odd weight.
 **Checks.**
 
 - The genus-16 parameter uses the trivial class at `d = 9, 7, 1`; forbidding a repeated class would lose it.
+- `Δ₁₁[12] ⊕ [25]` has dimension `24 + 25 = 49` and no summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`:
+  it is separated before the sign test, whose conclusion holds only on the remaining branch.
 - The rejected shapes `Δ₂₁[4] ⊕ Δ₁₁[6] ⊕ [5] ⊕ [3] ⊕ [1]` and `Δ₂₃,₇[2] ⊕ Δ₁₇[4] ⊕ Δ₁₁[2] ⊕ [5] ⊕ [3] ⊕ [1]`
   fail at the `Δ₁₁` generator: `χ = (−1)^{d/2} = −1` against `ε_ψ = 1`.
 - In (H2) the weight `g − k + 1` is omitted from the remainder; for `(16, 13)` it is `4`, and the
@@ -2431,7 +2511,7 @@ Both pass, with multiplicity one, and are cuspidal by odd weight.
 
 ### 7.8 The twenty-nine nonscalar spaces
 
-Prove (CT20 Theorem 2 and Table 5): for nonscalar dominant `k` with `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`,
+Prove (CT20 Theorem 2 and Table 6): for nonscalar dominant `k` with `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`,
 `dim S_k(Γ_g)` is `1` at the 29 weights below, with the stated standard parameter, and `0` at every other
 such weight.
 
@@ -2477,7 +2557,7 @@ such weight.
 
 ### 7.9 All scalar cusp dimensions through weight thirteen
 
-Prove (CT20 Theorem 2 and Table 6): for every `g ≥ 1` and integer `0 ≤ k ≤ 13`, `dim S_k(Γ_g)` is the number of
+Prove (CT20 Theorem 2 and Table 5): for every `g ≥ 1` and integer `0 ≤ k ≤ 13`, `dim S_k(Γ_g)` is the number of
 rows of the table below with that `(g, k)`, and `0` when there is none. The rows are the 29 regular scalar
 eigenparameters of §7.4 and the three singular ones of §§7.5 and 7.7. For `k < 0` there are no forms (§6.2).
 
@@ -2551,7 +2631,7 @@ lattice (§8.6).
 
 ### Dependencies
 
-Layers 3–6 (§§3.3–3.16, 4.13–4.17, 5.3–5.10, 6.1–6.2, 6.8, 6.10); AutomorphicFormsOnReductiveGroups §7.2a.
+Layers 3–6 (§§3.3–3.16, 4.13–4.17, 5.3–5.10, 6.1–6.2, 6.8, 6.10); AutomorphicFormsOnReductiveGroups §7.8.
 
 ## Layer 8: harmonic theta realizations and the stable range
 
@@ -2617,12 +2697,14 @@ stabilizer acts on `S` by even permutations. For each orbit of orientable `g`-su
 ### 8.4 The Mathieu forms on the Leech lattice
 
 Let `Ω` be a 24-element set and `G₂₄` the extended binary Golay code on `Ω` (AlgebraicCodingTheory Layer 5,
-`TauCeti.BinaryGolay.code`); define `M₂₄` as the group of permutations of `Ω` preserving `G₂₄`. Prove: its
-order is `244823040`, matching SporadicOrders Layer 1; `(1/|M₂₄|) Σ_{γ ∈ M₂₄} det(t − γ)` is
+`TauCeti.BinaryGolay.code`); define `M₂₄` as the group of permutations of `Ω` preserving `G₂₄`; by
+CFSGBasicProperties §8.1 it is the group `M24` of SporadicOrders Layer 1, of order `244823040`. Prove:
+`(1/|M₂₄|) Σ_{γ ∈ M₂₄} det(t − γ)` is
 `t²⁴ − t²³ − t¹⁷ + 2t¹⁶ − t¹⁵ − t¹³ + 2t¹² − t¹¹ − t⁹ + 2t⁸ − t⁷ − t + 1` (CT19a Fact 1.1); a subset of `Ω` is
 `M₂₄`-orientable exactly when it is `C + P` with `C ∈ G₂₄` and `|P| ≤ 1`, or `|P| = 2` and `|P ∩ C| = 1` (CT19a
-Lemma 1.3). In Conway's coordinates for the Leech lattice (compared with Rank24LatticeConstructions
-Layer 6), `M₂₄` and the sign changes `G₂₄` generate a subgroup `N = 2¹²M₂₄` of `O(Leech)`. For `C ∈ G₂₄` with
+Lemma 1.3). In Conway's coordinates for the Leech lattice, compared with the model of
+Rank24LatticeConstructions Layer 6 by CFSGBasicProperties §8.2, `M₂₄` and the sign changes `G₂₄` generate a
+subgroup `N = 2¹²M₂₄` of `O(Leech)`. For `C ∈ G₂₄` with
 `|C| = g ∈ {0, 8, 12, 16, 24}` define `ω_g` as the alternating form corresponding to `σ_C` under the inner
 product (CT19a Definition 1.5).
 
@@ -2632,8 +2714,8 @@ product (CT19a Definition 1.5).
 - The `N`-invariants of `⋀^g ℚ^Ω` are `ℚσ_C` for `g ∈ {0, 8, 12, 16, 24}` and `0` otherwise (CT19a
   Proposition 1.4, proof).
 
-*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; Rank24LatticeConstructions Layer 6;
-`TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`.
+*Needs:* §8.3; CFSGBasicProperties §§8.1–8.2; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1;
+Rank24LatticeConstructions Layer 6; `TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`.
 
 **Checks.**
 
@@ -2659,11 +2741,11 @@ Prove:
   the multiplicity of the trivial representation of `O(Leech)` in `⋀^g(Leech ⊗ ℚ)`, which is `(−1)^g`
   times the coefficient of `t^{24−g}` in the average characteristic polynomial
   `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ)`; that average is `t²⁴ + t¹⁶ + t¹² + t⁸ + 1` (CT19a formula
-  (1)), imported from CFSGBasicProperties P2-L (gap:conway-group-average-charpoly). The `N`-invariants
+  (1)), imported from CFSGBasicProperties §8.5. The `N`-invariants
   of §8.4 bound the dimension above by `1` for `g ∈ {0, 8, 12, 16, 24}` and by `0` otherwise, so the
   `O(Leech)`-invariants are `ℚω_g` in those degrees: `ω_g` is `O(Leech)`-invariant, and for `g = 24`
   every element of `O(Leech)` has determinant `1`, which also follows from the simplicity of
-  `Co₁ = O(Leech)/{±1}` (CFSGBasicProperties P2-L), as the determinant factors through it. Under the
+  `Co₁ = O(Leech)/{±1}` (CFSGBasicProperties §8.3), as the determinant factors through it. Under the
   premises of Layer 7, §8.8's first route gives a second proof of the lower bound in genera `8, 12, 16`
   and `24`. The uniqueness of the rootless class (OrthogonalTamagawaAndLatticeMass §4.2) transports the
   result from Conway's model to every such `L`.
@@ -2676,7 +2758,7 @@ The definition is a submodule: invariance is preserved by sums and scalar multip
 - The invariant forms for `L` and for an isometric lattice correspond under the isometry.
 - Every element of `O(Leech)` has determinant `1`, the case `g = 24`.
 
-*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties P2-L (gap:conway-group-average-charpoly);
+*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties §§8.2, 8.3 and 8.5;
 OrthogonalTamagawaAndLatticeMass §4.2; Rank24LatticeConstructions Layer 6; `TauCeti.IntegralLattice`,
 `TauCeti.IntegralLattice.Isometry`, `TauCeti.IntegralLattice.vectorsOfNorm`; Mathlib `AlternatingMap`.
 
@@ -2860,7 +2942,7 @@ form `F₈` is realized both on the Leech lattice (`ν = 1`) and on the rank-16 
 
 ### Dependencies
 
-Layers 6–7 (§§6.1–6.12, 7.9–7.10); CFSGBasicProperties P2-L; OrthogonalTamagawaAndLatticeMass §§4.1–4.2;
+Layers 6–7 (§§6.1–6.12, 7.9–7.10); CFSGBasicProperties §§8.1–8.3 and 8.5; OrthogonalTamagawaAndLatticeMass §§4.1–4.2;
 Rank24LatticeConstructions Layer 6; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1;
 AutomorphicLFunctionsAndLocalFactors §AL.1.4; Tau Ceti's lattice carrier and Golay code.
 
