@@ -1,0 +1,699 @@
+{
+ "roadmap": "PositiveHermiteInterpolation",
+ "title": "Positive Hermite interpolation, part I: smooth functions with exponential weight, sparse multiplicities, corkscrews on large scales and smooth majorants",
+ "parent": null,
+ "summary": "Supplier roadmap serving the leading-term theorem for L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties) through PositiveHermiteInterpolationPartII, which proves positive Hermite interpolation: the spaces E_a of smooth maps and families with weight e^(a|x|), their seminorms, cutoffs, bilateral Laplace transforms, normal summability and Frechet structure; logarithmically sparse multiplicities and the kernel bound; the interior corkscrew condition on large scales with banks; matching of transform derivatives with offsets and cluster sums; smooth majorants by mollification of a local supremum; the strip of absolute convergence through exponential moments.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Weighted smooth spaces, sparse multiplicities, corkscrews and matching",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "PositiveHermiteInterpolation.ExpDecayBounded",
+     "statement": "A family f : J -> R -> V is bounded in E_a if every f_j is smooth and for every k some c has e^(a|x|) ||f_j^(k)(x)|| <= c for all j, x. Such families form the space E_a(J; V) with seminorms ||f||_(a,k) = sup of 0 and e^(a|x|)||f_j^(l)(x)|| (l <= k), equal to Seminorm.weightedSup of f |-> f_j^(l)(x) with weights e^(-a|x|); E_a(V) is the one-label case; von Neumann description of bounded families; translates tau_t; the bilateral transform fhat(z) = int e^(zx) f(x) dx (HasLaplace at -z); the open strip of absolute convergence (e^(wx) f integrable for w near z).",
+     "hypotheses": [
+      "a real",
+      "J any set of labels, possibly empty or infinite",
+      "V a real normed space"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Decay.lean (HasDecay, decayNorm, laplace; I/Match.lean shift, realPart, complexify, jetC; P1/Laplace.lean LaplaceAt)"
+     },
+     "prerequisites": [
+      "tauceti:Seminorm.weightedSup",
+      "tauceti:Seminorm.weightedSup_apply",
+      "tauceti:TauCeti.HasLaplace",
+      "mathlib:WithSeminorms.isVonNBounded_iff_seminorm_bounded",
+      "mathlib:iteratedDeriv",
+      "roadmap:ProbabilisticAndMetricNumberTheoryPartII §2.5"
+     ],
+     "api": [
+      {
+       "name": "PositiveHermiteInterpolation.expDecayNorm",
+       "role": "seminorm",
+       "statement": "||f||_(a,k) is a seminorm on E_a(J;V), nondecreasing in k, zero only at f = 0, zero for empty J"
+      },
+      {
+       "name": "PositiveHermiteInterpolation.ExpDecayBounded.iff_isVonNBounded",
+       "role": "characterisation",
+       "statement": "f is bounded in E_a iff every f_j is in E_a(V) and {f_j} is von Neumann bounded"
+      },
+      {
+       "name": "PositiveHermiteInterpolation.laplace_eq_of_integrable",
+       "role": "compatibility",
+       "statement": "if e^(zx) f is integrable, HasLaplace f (-z) (fhat z) volume"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sech_mem",
+       "kind": "computation",
+       "statement": "1/cosh x lies in E_a exactly for a <= 1 and ||1/cosh||_(1,0) = 2, not attained"
+      },
+      {
+       "name": "one_sided_weight",
+       "kind": "non-example",
+       "statement": "1 - s(x) is bounded for the weight e^x but lies in no E_a with a > 0; its transform diverges for Re z <= 0"
+      },
+      {
+       "name": "incomplete_target",
+       "kind": "non-example",
+       "statement": "for incomplete V, constant functions along a nonconvergent Cauchy sequence are Cauchy in E_0(V) with no limit"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.weightedSup_bilinear_le",
+     "statement": "Rules for p_(w,k) (continuous weight w > 0): derivative, sum, continuous linear map, bilinear with factor 2^k ||beta||, support-weight, affine substitution with factor N max(1,|c|)^k; int ||f|| <= (2/a) sup e^(a|x|)||f(x)|| for a > 0; (1/cosh(ax))^(n) = a^n P_n(tanh(ax))/cosh(ax). Instances in E_a: monotone in a, sums, scalars, linear maps, reindexing, reflection, translation (factor e^(|a||t|)), derivative (k+1), dilation into E_(a|c|) (factor (1+|c|)^k), products into E_(a+a') (factor 2^k), integrability for a > 0, weight rule; examples (constants, e^(cx), 1/cosh(ax), compact support).",
+     "hypotheses": [
+      "w, w' continuous and positive",
+      "families smooth",
+      "f bounded in E_a for the instances"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/DecayBasic.lean (decayNorm_le, norm_mono, norm_add, norm_const_smul, norm_clm, norm_reflect, norm_shift, norm_deriv, norm_smul, norm_weight, norm_eq_zero; P1/DecayExp.lean norm_exp, hasDecay_sech, integral_norm_le, norm_ofReal, norm_dilate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear",
+      "mathlib:MeasureTheory.eLpNorm_smul_le_mul_eLpNorm",
+      "mathlib:iteratedDeriv_comp_const_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "translation_factor_sharp",
+       "kind": "computation",
+       "statement": "e^x in E_(-1) has norm 1 and tau_t of it has norm e^(-t) = e^(|t|) for t <= 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.norm_sub_cutoff_le",
+     "statement": "Cutoffs: s = Real.smoothTransition, sigma_i = max(1, sup|s^(i)|), s_(p,q), plateaus pi_(p,q,p',q') with independent widths (zero if reversed; in [0,1]; 1 on [q,p']; 0 off (p,q'); equal to s_(p,q) - s_(p',q') with the derivative bound when q <= p'); ||s_(p,q)||_(0,k) <= c(k,(q-p)^-1), plateau bound 2^k c c; chi_T even, in [0,1], 1 on [-T,T], 0 for |x| >= T+1, monotone in T; ||chi_T f||_(a,k) <= kappa_k ||f||_(a,k) and ||f - chi_T f||_(b,k) <= e^((b-a)T) kappa_k ||f||_(a,k) for b <= a, tending to 0 for b < a; kappa_k = 1 + 4^k c(k,1)^2.",
+     "hypotheses": [
+      "f bounded in E_a",
+      "b <= a",
+      "T real"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Window.lean (stepCost, plateauCost, cutoff, cutCost, cutSignal, norm_cut, norm_tail, tendsto_tail; CommonStep.lean trStep, trPlateau)"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "mathlib:Real.smoothTransition",
+      "tauceti:Real.smoothTransition.iteratedDeriv_eq_zero_of_notMem_Ioo",
+      "tauceti:Real.smoothTransition.exists_forall_norm_iteratedDeriv_le",
+      "tauceti:Real.smoothTransition.one_sub",
+      "mathlib:norm_iteratedFDeriv_mul_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chi_small_T",
+       "kind": "computation",
+       "statement": "chi_(-1/2)(0) = s(1/2)^2 = 1/4; chi_T is nonzero exactly for T > -1"
+      },
+      {
+       "name": "difference_formula_needs_order",
+       "kind": "non-example",
+       "statement": "for (p,q,p',q') = (-1/2,1/2,-1/2,1/2) the difference s_(p,q) - s_(p',q') is 0 while the plateau is 1/4 at 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.norm_laplace_le",
+     "statement": "Transforms: unconditional rules for translation (e^(cz)), conjugation, reflection, exponential shift, |fhat(z)| <= int e^(Re z x)|f|, constant multiples of derivatives; derivative rule (-z)^l fhat(z) and (A+|z|)^k bound for C^k f with e^(sigma x) f^(l) integrable; holomorphy and fhat^(k)(z) = int x^k e^(zx) f on the strip (cited); sum, shift and conjugation rules for derivatives; for complex families bounded in E_a (a > 0, |Re z| <= b < a): holomorphy on |Re z| < a, |fhat_j| <= 2/(a-b) ||f||_(a,0), (2+|z|)^k |fhat_j| <= 2/(a-b) 3^k ||f||_(a,k), |fhat_j^(k)(iy)| <= 2 k! a^(-k-1) ||f||_(a,0); Riemann-Lebesgue and inversion on Re z = 0.",
+     "hypotheses": [
+      "a > 0 and |Re z| <= b < a for the family bounds",
+      "absolute convergence near z where stated"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Laplace.lean (HolomorphicIntegralAt, LaplaceAt, laplace_shift, laplace_conj, laplace_reflect, laplace_mul_exp, iterated_shift, iterated_conj; P1/Continuous.lean laplace_kernel_le, norm_laplace, laplace_deriv, laplace_rapid, norm_laplace_jet; P1/Inversion.lean laplace_inversion, tendsto_laplace_cocompact)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ProbabilisticAndMetricNumberTheoryPartII §2.5",
+      "roadmap:MellinTransformOnWeightedSpaces §1.2",
+      "tauceti:TauCeti.integral_laplace_conj",
+      "tauceti:TauCeti.hasLaplace_cexp_mul_smul_iff",
+      "tauceti:TauCeti.analyticOnNhd_integral_of_dominated",
+      "tauceti:TauCeti.hasDerivAt_integral_of_dominated_of_differentiableOn",
+      "mathlib:MeasureTheory.integral_sub_right_eq_self",
+      "mathlib:MeasureTheory.integral_neg_eq_self",
+      "mathlib:integral_conj",
+      "mathlib:deriv_conj_conj",
+      "mathlib:iteratedDeriv_const_mul_field",
+      "mathlib:MeasureTheory.integral_mul_deriv_eq_deriv_mul_of_integrable",
+      "mathlib:MeasureTheory.norm_integral_le_integral_norm",
+      "mathlib:Complex.norm_exp",
+      "mathlib:Real.zero_at_infty_fourier",
+      "mathlib:MeasureTheory.Integrable.fourierInv_fourier_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sech_transform",
+       "kind": "computation",
+       "statement": "for 1/cosh: fhat(0) = pi <= 4, fhat''(0) = pi^3/4 <= 8, 2 pi <= 12"
+      },
+      {
+       "name": "sech_inversion",
+       "kind": "computation",
+       "statement": "(2 pi)^-1 int pi/cosh(pi y/2) dy = 1 = 1/cosh(0)"
+      },
+      {
+       "name": "translation_sign",
+       "kind": "computation",
+       "statement": "the transform of the indicator of [1,2] is e^z (e^z - 1)/z, e^(cz) times that of [0,1]"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.tsum_mem_of_normallySummable",
+     "statement": "Convergence in E_a is convergence in every seminorm; pointwise limits, norms, passage to E_b, sums and linear maps. Normal summability (a >= 0, terms bounded, sum of seminorms finite): for complete V the pointwise sum is bounded in E_a, ||sum u_i||_(a,k) <= sum ||u_i||_(a,k), finite partial sums converge (instance of AutomorphicSpectralTheory 0.12 in E_a(J;V)); telescoping sequences converge; for a > 0, f |-> fhat_j^(k)(iy) is continuous and commutes with normally summable sums.",
+     "hypotheses": [
+      "V complete for the sums",
+      "a >= 0 in the definition of normal summability",
+      "a > 0 for the transform statements"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Continuous.lean (DecayLimit, DecaySeries, DecaySeries.summable, eval, decay, norm, limit, laplace_jet, seq, exists_limit)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.1f",
+      "roadmap:AutomorphicSpectralTheory §0.12",
+      "mathlib:WithSeminorms.tendsto_nhds",
+      "mathlib:contDiff_tsum",
+      "mathlib:iteratedFDeriv_tsum_apply"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.expDecaySpace_completeSpace",
+     "statement": "General form of the completeness used in 1.1(e): for complete V, every real a and every label set J, E_a(J; V) is a Frechet space (Hausdorff, locally convex, metrizable, complete); the conclusions of 1.1(e) hold for every real a, without a >= 0.",
+     "hypotheses": [
+      "V complete",
+      "a any real"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Continuous.lean (DecaySeries (the case a >= 0, through contDiff_tsum))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:WithSeminorms.toLocallyConvexSpace",
+      "mathlib:WithSeminorms.firstCountableTopology",
+      "mathlib:UniformSpace.metrizableSpace",
+      "mathlib:hasDerivAt_of_tendstoLocallyUniformlyOn"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "PositiveHermiteInterpolation.LogSparse",
+     "statement": "m : R -> N is logarithmically sparse with constant D if D > 0 and sum over finite s in [u,u+1] of m(y) <= D log W(u), W(t) = 2+|t|; m has gap delta from zero if delta > 0 and |y| >= delta at every nonzero node.",
+     "hypotheses": [
+      "m any multiplicity function"
+     ],
+     "locator": {
+      "source": "OAI26AHPI",
+      "where": "Definition 6.2 and (6.1), p. 22"
+     },
+     "prerequisites": [
+      "mathlib:Real.log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integers_sparse",
+       "kind": "computation",
+       "statement": "the indicator of Z is logarithmically sparse with D = 2/log 2 and gap 1"
+      },
+      {
+       "name": "accumulating_nodes",
+       "kind": "non-example",
+       "statement": "the indicator of {1/n} is logarithmically sparse with no constant"
+      },
+      {
+       "name": "zero_multiplicity",
+       "kind": "degenerate",
+       "statement": "m = 0 is sparse with every D > 0 and has every gap"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.LogSparse.tsum_kernel_le",
+     "statement": "For m logarithmically sparse with constant D: monotone in m and in D; finitely many nodes in each bounded interval, countable nodes, some gap; the weighted amalgam convolution estimate on R^d (general statement); kappa = 16 sum log W(n)/W(n)^2 in (0, infinity) and sum_y m(y)/W(t-y)^2 <= kappa D log W(t) for every real t.",
+     "hypotheses": [
+      "m logarithmically sparse with constant D",
+      "for the estimate: mu(x+Q) <= D v(x), v(x+u) <= C v(x) w(u), K measurable"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Sparse.lean (W, log_W_add, summable_log_W, mono, kernelC, sum_kernel, summable_kernel, tsum_kernel, countable, finite, exists_zeroGap)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Real.summable_abs_int_rpow",
+      "mathlib:MeasureTheory.Measure.finite_const_le_meas_of_disjoint_iUnion"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integers_kernel",
+       "kind": "computation",
+       "statement": "for the indicator of Z at t = 0 the kernel sum is about 1.0399 <= 2 kappa, kappa about 27.23"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "PositiveHermiteInterpolation.LargeScaleCorkscrew",
+     "statement": "E in R satisfies the interior corkscrew condition at T on large scales with constant C if for every L >= 1 some u has |u - T| <= C L and [u - L/2, u + L/2] in E; for C >= 0 equivalent to: for every R >= C + 1/2, E meet [T-R, T+R] contains a closed interval of radius R/(2C+1).",
+     "hypotheses": [
+      "T, C real",
+      "C >= 0 for the ball form"
+     ],
+     "locator": {
+      "source": "OAI26AHPI",
+      "where": "Definition 6.3 and (6.2), p. 22"
+     },
+     "prerequisites": [
+      "mathlib:Set.Icc"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "manuscript_example",
+       "kind": "computation",
+       "statement": "the union of [4^m, 2 4^m] satisfies it at 0 with constant 9/2 and no smaller constant"
+      },
+      {
+       "name": "negative_constant",
+       "kind": "non-example",
+       "statement": "no set satisfies it with C < 0; for C = -1/2 the junk ball form holds for E = {T}"
+      },
+      {
+       "name": "bounded_sets",
+       "kind": "degenerate",
+       "statement": "a bounded set satisfies it with no constant; R satisfies it with constant 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.LargeScaleCorkscrew.shift",
+     "statement": "Half-lines at T and R satisfy it with constant 1; monotone in E and C; translation: {x : x + t in E} at T - t with constant C.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Room.lean (Room.Ici, Room.Iic, Room.mono, Room.univ, Room.shift)"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.corkscrew_bank",
+     "statement": "Banks of (T, i, side) for n >= 1, 0 <= i < n: points of banks with different i are at distance >= 1; every bank satisfies the condition at T with constant 2 16^(3n).",
+     "hypotheses": [
+      "n >= 1",
+      "0 <= i < n"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Room.lean (bank, bank_near, bank_sep, bankConst, room_bank)"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bank_n1",
+       "kind": "computation",
+       "statement": "for n = 1, T = 0 the right bank is the union of [16^m, 2 16^m], best constant 33/2 <= 8192"
+      }
+     ]
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.Metric.LargeScaleCorkscrew",
+     "statement": "General form in a pseudometric space X: dist(u,T) <= C L and closedBall(u, L/2) in E for every L >= 1; monotone in E and C; for C >= 0 implies the ball form; equivalent to it in a real seminormed space; translation in a seminormed additive group; 1.3(a)-(b) are the case of R (closedBall = Icc).",
+     "hypotheses": [
+      "X a pseudometric space",
+      "real seminormed space for the converse",
+      "seminormed additive group for translation"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Room.lean (Room (the case of R))"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "mathlib:Real.closedBall_eq_Icc"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "PositiveHermiteInterpolation.MatchesAlong",
+     "statement": "Real families f, g on J match along m if for every real y and k < m(y): fhat_j^(k)(iy) = ghat_j^(k)(iy) for all j when y != 0, and fhat_i^(k)(iy) - fhat_j^(k)(iy) = ghat_i^(k)(iy) - ghat_j^(k)(iy) for all i, j.",
+     "hypotheses": [
+      "m any multiplicity function",
+      "families read as complex"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Match.lean (jet, SameJet, JetMatch)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "common_offset",
+       "kind": "non-example",
+       "statement": "J = {1,2}, m = indicator of {0}: (1/cosh, 1/cosh) matches (0,0) with offset pi, (1/cosh, 0) does not"
+      }
+     ]
+    },
+    {
+     "id": "1.4b",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.MatchesAlong.add",
+     "statement": "Matching is reflexive, symmetric, transitive, stable under real multiples (no hypothesis); for families bounded in E_a, a > 0: sums, finite sums, translates and limits along a nontrivial filter.",
+     "hypotheses": [
+      "a > 0 and families bounded in E_a for sums, translates and limits"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Match.lean (JetMatch.refl, symm, trans, add, smul, shift, sum, limit)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.1d",
+      "target:1.1e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4c",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.MatchesAlong.exists_offsets",
+     "statement": "Offsets: a > 0, f, g bounded in E_a, f matching g along m: real c_0, c_1, ... with (fhat_j - ghat_j)^(k)(iy) = c_k at y = 0 and 0 at y != 0, for every k < m(y) and every j.",
+     "hypotheses": [
+      "a > 0",
+      "f, g bounded in E_a",
+      "f matches g along m"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Match.lean (JetMatch.jets)"
+     },
+     "prerequisites": [
+      "target:1.4e",
+      "mathlib:iteratedDeriv_sub"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4d",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.MatchesAlong.tsum_clusters",
+     "statement": "Sums over clusters: a, b > 0, m even, f real bounded in E_a; (p_i) real and (v_i) complex normally summable in E_b, p_i matching Re v_i; for every (y, k < m(y)) one i reproduces fhat^(k)(iy) and all other v_l vanish there: then sum p_i matches f.",
+     "hypotheses": [
+      "a > 0",
+      "b > 0",
+      "m even",
+      "normal summability in E_b"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Match.lean (JetMatch.clusters)"
+     },
+     "prerequisites": [
+      "target:1.4b",
+      "target:1.1e",
+      "target:1.1d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4e",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.MatchesAlong.exists_offsets_of_real",
+     "statement": "General form with no decay: for any real families f matching g along m there are real c_k with fhat_j^(k)(iy) - ghat_j^(k)(iy) = c_k at y = 0 and 0 at y != 0; sums and translates preserve matching for families whose transforms converge absolutely near every node.",
+     "hypotheses": [
+      "f, g any real families",
+      "absolute convergence near the nodes for the sum and translate rules"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Match.lean (JetMatch.jets (the case with decay))"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.1d",
+      "mathlib:integral_conj",
+      "mathlib:deriv_conj_conj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_decay",
+       "kind": "computation",
+       "statement": "for 1/(1+x^2): fhat = pi e^(-|Im z|) on the imaginary axis and 0 off it, fhat(conj z) = conj fhat(z), fhat(0) = pi real"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Smooth majorants",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.le_mollify_localSup",
+     "statement": "General statement on R^d (d >= 1): f locally bounded, s > 0, S_s f(x) = sup of f on the open s-ball (lower semicontinuous, locally bounded), rho smooth, >= 0, unit mass, supported in the closed s-ball; h = rho * S_s f is smooth, f <= h <= sup of f on the open 2s-ball, |D^alpha h(x)| <= ||D^alpha rho||_1 sup of |f| on that ball.",
+     "hypotheses": [
+      "f locally bounded",
+      "s > 0",
+      "rho smooth, nonnegative, unit mass, support in the closed s-ball"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/InterpolationUpper.lean (the unit-scale construction from phi to rescale_bd (a bounded one-dimensional case))"
+     },
+     "prerequisites": [
+      "target:2.5c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_indicator",
+       "kind": "computation",
+       "statement": "f = indicator of {0}: h(0) = 1 = f(0), h > 0 exactly on |x| < 2s; radius s would be wrong at x = 3s/2"
+      }
+     ]
+    },
+    {
+     "id": "2.5b",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.smoothHull",
+     "statement": "Instance on R: psi = ContDiffBump.normed at 0 with radii 1/8, 1/4; S(t) = sup f(rs) over |s - t| < 1/4; h(x) = (psi * S)(x/r); for bounded f, h is smooth; for r > 0 it is 2.5(a) with s = r/4; f <= h, h <= N where f <= N on (x-r,x+r); |h^(n)(x)| <= c_k r^(-n) N; support; weighted families with e^(a|x|)|f_j| <= N, a >= 0: h bounded in E_a with ||h||_(a,k) <= c_k max(1,1/r)^k e^(ar) N.",
+     "hypotheses": [
+      "f bounded",
+      "r > 0 for the bounds",
+      "a >= 0, N >= 0 for the weighted case"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/InterpolationUpper.lean (smoothHull, hullCost, contDiff_smoothHull, le_smoothHull, smoothHull_le, smoothHull_iteratedDeriv_le, smoothHull_support, decay_smoothHull)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:1.1",
+      "mathlib:ContDiffBump.normed",
+      "mathlib:ContDiffBump.integral_normed",
+      "mathlib:ContDiffBump.support_normed_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weighted_one_label",
+       "kind": "computation",
+       "statement": "f = e^(-a|x|), N = 1: ||h||_(a,0) <= e^(ar), and directly e^(a|x|) h(x) <= e^(ar/2)"
+      }
+     ]
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.iteratedFDeriv_mollify_localSup_le",
+     "statement": "General form on a finite-dimensional real normed space with additive Haar measure: h smooth, f <= h <= sup on the 2s-ball, D^n h = D^n rho * S_s f, |D^n h(x)(v_1..v_n)| <= int |D^n rho(v_1..v_n)| sup|f|, ||D^n h(x)|| <= int ||D^n rho|| sup|f|; 2.5(a) is the Euclidean case with coordinate vectors.",
+     "hypotheses": [
+      "E finite-dimensional real normed space",
+      "mu an additive Haar measure"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/InterpolationUpper.lean (iter_hull, iter_le (the case of R at unit scale))"
+     },
+     "prerequisites": [
+      "mathlib:HasCompactSupport.contDiff_convolution_left",
+      "tauceti:HasCompactSupport.iteratedFDeriv_convolution_left",
+      "mathlib:MeasureTheory.Measure.addHaar_sphere",
+      "mathlib:tsupport_iteratedFDeriv_subset",
+      "mathlib:LowerSemicontinuous.measurable",
+      "mathlib:IsOpen.mul_left"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The strip of absolute convergence",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "PositiveHermiteInterpolation.mem_absConvStrip_iff",
+     "statement": "z lies in the open strip of absolute convergence of fhat iff f is a.e. strongly measurable and Re z lies in the interior of ProbabilityTheory.integrableExpSet for the identity and the measure with density ||f||; that set is an interval, so the strip is {Re z in I} for an open interval I.",
+     "hypotheses": [
+      "f : R -> C any function"
+     ],
+     "locator": {
+      "source": "OAI26AHPIlib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Laplace.lean (LaplaceAt)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:ProbabilityTheory.integrableExpSet",
+      "mathlib:ProbabilityTheory.convex_integrableExpSet"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sech_strip",
+       "kind": "computation",
+       "statement": "for 1/cosh the interval is (-1,1): the strip |Re z| < 1, poles of pi/cos(pi z/2) at +-1"
+      },
+      {
+       "name": "empty_strip",
+       "kind": "non-example",
+       "statement": "for 1/(1+x^2) the interval is {0}: the strip is empty though the integrand is integrable on Re z = 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ProbabilisticAndMetricNumberTheoryPartII",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "the two-sided Laplace transform as HasLaplace f s z volume, holomorphy on strips, the Mellin adapter and translation"
+  },
+  {
+   "roadmap": "MellinTransformOnWeightedSpaces",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the logarithm rule for derivatives of Mellin transforms, giving fhat^(k)(z) = int x^k e^(zx) f(x) dx on the strip"
+  },
+  {
+   "roadmap": "AutomorphicSpectralTheory",
+   "sections": [
+    "§0.12"
+   ],
+   "what": "unordered sums of absolutely seminorm-summable families in quasi-complete locally convex spaces, applied to E_a(J;V)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PositiveHermiteInterpolationPartII",
+   "what": "1.1 (seminorms, translates, transform bounds, inversion, plateau cutoffs, normal summability), 1.2(b), 1.3(b), 1.4(b)-(d)"
+  },
+  {
+   "roadmap": "ContactAndRecoveryOnCharts",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "WidthsOfTwistsAndNumericalRiemannRochPartIII",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "WidthsOfTwistsAndNumericalRiemannRochPartIV",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "DisplacementAndTestsForFramesAndSharpPairsPartII",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartIII",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVI",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "SystemsOfRelationsAndRecoveryFromShortEdgesPartIII",
+   "what": "family part named in the filing"
+  },
+  {
+   "roadmap": "DepthCutoffsAndFaceCohomologyPartIII",
+   "what": "family part named in the filing"
+  }
+ ],
+ "gaps": []
+}
