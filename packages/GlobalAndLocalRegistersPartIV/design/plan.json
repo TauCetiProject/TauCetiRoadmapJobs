@@ -1,0 +1,1264 @@
+{
+ "roadmap": "GlobalAndLocalRegistersPartIV",
+ "title": "Global and local registers, part iv: the forge",
+ "parent": "GlobalAndLocalRegisters",
+ "summary": "Part IV of the GlobalAndLocalRegisters family, serving the source collection's assemblies of the rank identity of RankAndOrderOfVanishing, the zeros of ZerosOfEllipticLFunctions and TateShafarevichFiniteness through the delivery that GlobalAndLocalRegistersPartV constructs. For an input z it reads the engine's alphabet in the frame, builds the stock and layout, prices guards by their charge on free firings, proves the market laws (shear for every two sockets) and constructs the market and motor of every lab (with the general form for averaged jointly legal markets), then treats plans and their zones, scenes that depict plans and determine their zones, batches, the cold depiction of every plan and smelting.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The alphabet of a frame",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.ping",
+     "statement": "For a frame F: tags (a, lot, r), targets (a, r), coefficients C(k, t) = Hom(k.a, t.a) × (N_k.r →+ N_t.r), sensors the commands for t.r; Amp(t) = Label(t.a) × N_t.r; port(a), eye(a) (exact read at depth 0 of id at every place); amp(c)(n) = (φ̄(cast n), ψ(n)), additive in c; route(f) and wire(f) = f̄ × f̄. δ_v = 0 at cold, id at a place; hurdle(cold) = 1, hurdle(hot i) = D; ping(s, d, cold) = ex(1, fst), ping(s, d, hot i) = (s(i) shifted by D + d)∘snd. (b) ping(s, d + e, v) = ping(s, d, v) shifted by δ_v(e); d ≤ e gives ping(s, d, v) ≤ ping(s, e, v). (c) For valid s: ping additive, qualified for admits(book, v), bounded by hurdle(v) + δ_v(d); ping(eye a, d, hot i) = ex(D + d, snd); ping(eye b, d, v)∘wire(f) ≤ ping(eye a, d, v). (d) seed(k, d), the variable with the context of k's bundle, group N_k.r, code, peel = cast, starts d, additive dawn test; temper(v, j) = seed(tag j, δ_v(time j)).",
+     "hypotheses": [
+      "F a frame (GlobalAndLocalRegisters §1.3(c))",
+      "s valid (a valid command) in (c)",
+      "f ∈ Hom(a, b) for the wire clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Letters.lean (letters, amp, route, wire, δ, hurdle, ping, ping_shift, ping_mono, SensorOk, SensorOk.additive, SensorOk.qualified, SensorOk.bounded, ping_eye_some, ping_wire, seed, temper)"
+     },
+     "prerequisites": [
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "ping_shift",
+       "role": "evaluation",
+       "statement": "ping(s, d + e, v) = ping(s, d, v) shifted by δ_v(e)"
+      },
+      {
+       "name": "ping_mono",
+       "role": "monotonicity",
+       "statement": "d ≤ e gives ping(s, d, v) ≤ ping(s, e, v)"
+      },
+      {
+       "name": "ping_wire",
+       "role": "compatibility",
+       "statement": "ping(eye b, d, v)∘wire(f) ≤ ping(eye a, d, v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cold reading",
+       "kind": "degenerate",
+       "statement": "ping(s, d, cold) = ex(1, fst) for all s, d; the shift law needs δ_cold = 0"
+      },
+      {
+       "name": "bound at a place",
+       "kind": "computation",
+       "statement": "D = 2, s(i) = ex(0, id), d = 1: ping = ex(3, snd), bound 3 attained; hurdle 1 at a place would give 2 < 3"
+      },
+      {
+       "name": "wire one-sided",
+       "kind": "non-example",
+       "statement": "f = 0: ping(eye b)∘wire(0) is a constant read, ≤ everything; ex(1, fst) ≤ ex(1, const) fails"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.panel",
+     "statement": "Assignments p of a variable X: p(j) : A_X →+ N of the tag of j; pre, cut, inner(p, i, d)(j) = p(ren(i, d)j), outer(p, i, d)(ren(i, d)j) = p(j) and 0 off range i; inner∘outer = id. render(p)(x) = Σ_j amp(x(j))∘p(j): additive in x and p, depends on p only on support(x); render(pre(p, f))x = render(p)x∘f; render(p)(route(f)x) = wire(f)∘render(p)x; render(p)(post(i, d)x) = render(inner(p, i, d))x; render(p)(cut(U)x) = render(cut(p, U))x; render(p)(peek(i)x) = render(outer(p, i, 0))x. roots(g); probe(p, v, ⟨s, d, x⟩) = ping(s, d, v)∘render(p)(x); panel(p, v, g) = Σ_c probe(c) with panel(∅) = 0, panel({c}) = probe(c), panel(g) ≤ T iff each probe ≤ T, monotone, panel(g ∪ h) ≈ panel(g) + panel(h), panel(pre(p, f), g) = panel(p, g)∘f, agreement on roots, panel(p, u ▷ g) ≈ panel(q, g) when render(p)∘u = render(q), and the cut, post, shift and move cases.",
+     "hypotheses": [
+      "X a variable over the token catalog of F",
+      "i a socket (injective)",
+      "v a mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Render.lean (Assign, render, render_pre, render_map, render_post, render_cut, render_peek, inner_outer); EllipticRank/FQ/Forge/Panel.lean (Ties, roots, probe, panel, panel_union, panel_pre, panel_agree, panel_load, panel_move)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "mathlib:DFinsupp",
+      "mathlib:DFinsupp.single",
+      "mathlib:DFinsupp.sumAddHom",
+      "mathlib:DFinsupp.sumAddHom_single",
+      "mathlib:DFinsupp.induction",
+      "mathlib:AddMonoidHom",
+      "mathlib:Finset.sum",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "inner_outer",
+       "role": "characterisation",
+       "statement": "inner(outer(p, i, d), i, d) = p"
+      },
+      {
+       "name": "render_peek",
+       "role": "evaluation",
+       "statement": "render(p)(peek(i)x) = render(outer(p, i, 0))(x)"
+      },
+      {
+       "name": "panel_union",
+       "role": "structure",
+       "statement": "panel(g ∪ h) ≈ panel(g) + panel(h)"
+      },
+      {
+       "name": "panel_move",
+       "role": "compatibility",
+       "statement": "panel(p, move(g, i, d)) ≈ panel(inner(p, i, d), g) shifted by δ_v(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "outer right inverse only",
+       "kind": "non-example",
+       "statement": "range of i misses the store of j with p(j) ≠ 0: outer(inner p)(j) = 0 ≠ p(j)"
+      },
+      {
+       "name": "peek through outer, not inner",
+       "kind": "non-example",
+       "statement": "p = identity at k, x = single(ren(i,0)k, c), i(i(σ)) ≠ σ: outer renders amp(c) ≠ 0, inner renders 0"
+      },
+      {
+       "name": "union is ≈ not =",
+       "kind": "computation",
+       "statement": "g = h = {c}: probe(c) versus probe(c) + probe(c)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The stock, firings and the charge",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "GlobalAndLocalRegistersPartIV.exists_layout",
+     "statement": "abc(z) = ★(alphabet of f); rawShape, raw(k, d) = ★seed(k, d), safe sensors. The stock: the budget at G for abc(z) with k a source iff rawShape(k) is a register and raw(k, d) is flat at every eye for every moderate d; s sensed iff the target's shape is a register and s safe; every pool whole; so open = source tag and moderate time, good = support fits. The layout for sig(z): socket = ★port, seeAll = ★eye, patch = ★route; fields: seeAll sensed, pools preserved, legal, patch(id) = id, patch(g∘f) = patch(g)∘patch(f), patch(f + g) = patch f + patch g, faithful over small index types.",
+     "hypotheses": [
+      "z an input (GlobalAndLocalRegisters §2.5)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Stock.lean (abc, rawShape, raw, Safe, stock, socket, seeAll, patch, layout)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartII §2.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategories §4.12"
+     ],
+     "api": [
+      {
+       "name": "stock",
+       "role": "construction",
+       "statement": "the budget with source, sensed and pool predicates as stated"
+      },
+      {
+       "name": "layout",
+       "role": "construction",
+       "statement": "the layout with port = socket, eye = seeAll, route = patch and its fields"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "I empty: every coefficient of socket(Π W) is 0; faithfulness vacuous"
+      },
+      {
+       "name": "shape of volume Γ",
+       "kind": "non-example",
+       "statement": "not a register, so its tag is no source and no key of it is open"
+      },
+      {
+       "name": "pools whole",
+       "kind": "characterisation",
+       "statement": "good iff support fits"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.Free",
+     "statement": "gap(v, d) = ★δ_v(d) with |gap| ≤ |d| and gap ≥ 0 for d ≥ 0; bar(v) ∈ {1, D} moderate; fuel(v, j) = raw(tag j, gap(v, time j)), flat at every eye for open j; root(g) fits for admissible g. Firings of a bed (internal assignments), send(p, v, j) : x → fuel(v, j), pre, panel(p, v, g) (a test on x at v) with panel(pre(p, f)) = panel(p)∘f, good for ready x and admissible g; Agree(s, p, q) with root(g) ⊆ s gives equal panels. Admissible: x ready and every send at an open key admissible. Free on s: x flat, p admissible, every admissible q of any y lifts along an admissible f : y → x with Agree(s, pre(p, f), q).",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "g admissible where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Firing.lean (gap, bar, gap_cases, bar_mod, fuel, mirror_fuel, root, fits_root, Firing, send, panel, good_panel, Agree, panel_agree, Ok, Free)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "roadmap:GlobalAndLocalRegisters §1.2",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.12",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.13",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "good_panel",
+       "role": "structure",
+       "statement": "x ready and g admissible give panel(p, v, g) good"
+      },
+      {
+       "name": "panel_agree",
+       "role": "characterisation",
+       "statement": "Agree(s, p, q) and root(g) ⊆ s give equal panels"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gap at negative time",
+       "kind": "computation",
+       "statement": "gap(hot i, −3) = −3, gap(cold, −3) = 0"
+      },
+      {
+       "name": "fuel at cold",
+       "kind": "degenerate",
+       "statement": "fuel(cold, j) = raw(tag j, 0)"
+      },
+      {
+       "name": "empty guard",
+       "kind": "degenerate",
+       "statement": "panel(p, v, ∅) = 0, good with bound 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.Free.price_le",
+     "statement": "(a) room(v, s) = Π_(j∈s) fuel(v, j); rack(v, s) sends j ∈ s to its coordinate projection and others to 0; free on s if s fits. (b) back(v, g) = rack(v, root g); charge_ω(v, g) = price_ω(panel(back(v, g), v, g)); invoice(v, g) reads it for admissible g; legal in (v, g, admissibility) and in v for fixed admissible g. (c) Free maximum: p free on s ⊇ root(g), q admissible, g admissible ⇒ price(panel(q, v, g)) ≤ price(panel(p, v, g)); hence ≤ charge(v, g), with equality for q free on a superset of root(g). (d) panel comparison for every bed and firing gives charge(g) ≤ charge(h); charge(⊥) = 0; g ⊆ h admissible gives charge(g) ≤ charge(h); good t ≈ u have equal prices.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "g, h admissible guards",
+      "s a hyperfinite set of keys that fits (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Rack.lean (room, rack, free_rack); EllipticRank/FQ/Forge/Charge.lean (back, charge, invoice, Free.max, Free.charge_eq, compare, empty, mono, price_eq); EllipticRank/FQ/Forge/Method.lean (legal_charge)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.12",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.13",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.14",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "charge",
+       "role": "definition",
+       "statement": "charge_ω(v, g) = price of panel(back(v, g), v, g)"
+      },
+      {
+       "name": "Free.charge_eq",
+       "role": "characterisation",
+       "statement": "the charge equals the price of the panel of any firing free on a superset of the roots"
+      },
+      {
+       "name": "compare",
+       "role": "monotonicity",
+       "statement": "panel comparison gives charge comparison"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty guard",
+       "kind": "degenerate",
+       "statement": "back(v, ⊥) = 0 and charge(v, ⊥) = price(0) = 0"
+      },
+      {
+       "name": "zero firing",
+       "kind": "non-example",
+       "statement": "admissible, panel ≈ 0, prices 0 ≤ charge: freeness, not admissibility, attains the charge"
+      },
+      {
+       "name": "nonnegativity",
+       "kind": "characterisation",
+       "statement": "charge(v, g) ≥ charge(v, ⊥) = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The laws of the charge and the market of a lab",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.charge_move",
+     "statement": "(a) f : x → y admissible, a, b ready, stage(b) = stage(y), mix(g) marginal to mix(f), f timely ⇒ g timely: then g : a → b is admissible. (b) dawn(temper(v, ren(i, d)j)) = dawn(temper(v, j)) shifted by δ_v(d); stepIn(p, i, d) = ★inner, a firing of late(x, −gap(v, d)), stepOut(p, i, d) = ★outer, a firing of late(x, gap(v, d)), admissible if p is (d moderate). (c) charge(v, move(g, i, d)) = charge(v, g) for admissible g, every socket i and moderate d.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "d moderate",
+      "g admissible"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Slide.lean (dawn_rename, like, stepIn, stepOut, Ok.stepIn, Ok.stepOut, move)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.8",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.12",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.15",
+      "roadmap:GlobalAndLocalRegistersPartII §2.5"
+     ],
+     "api": [
+      {
+       "name": "Ok.stepIn",
+       "role": "structure",
+       "statement": "stepIn of an admissible firing is admissible"
+      },
+      {
+       "name": "Ok.stepOut",
+       "role": "structure",
+       "statement": "stepOut of an admissible firing is admissible"
+      }
+     ],
+     "tests": [
+      {
+       "name": "plug law",
+       "kind": "computation",
+       "statement": "d = 0: charge(plug(i) ▷ g) = charge(g)"
+      },
+      {
+       "name": "cold mode",
+       "kind": "degenerate",
+       "statement": "gap = 0 and late(x, 0) = x"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.charge_shear",
+     "statement": "(a) zero firing and p − q + r by transfer; 0 admissible for ready x; price(panel(p − q + r, v, g)) ≤ charge(v, g) for admissible g, p, q, r. (b) cross(p, f, i, d) = ★outer(inner(p, i, d), f, 0), admissible for admissible p, moderate d ≥ 0 and any f, i. (c) (1 ± post(i, d)·peek(f)) ▷ g admissible for admissible g and moderate d; for d ≥ 0 both have charge ≤ charge(v, g); f, i need not be apart.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "g admissible",
+      "d moderate, d ≥ 0 for the inequalities"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Exchange.lean (ok_zero, tern, tern_le, cross, Ok.cross, ok_plus, shear_plus, ok_minus, shear_minus)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.12",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "tern_le",
+       "role": "inequality",
+       "statement": "three-input bound by the charge"
+      },
+      {
+       "name": "Ok.cross",
+       "role": "structure",
+       "statement": "cross of an admissible firing is admissible"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two inputs equal",
+       "kind": "degenerate",
+       "statement": "q = r or q = p reduces (a) to the free maximum"
+      },
+      {
+       "name": "one socket",
+       "kind": "computation",
+       "statement": "f = i, d = 0: (1 − cut(range i)) ▷ {⟨s,0,x⟩} = {⟨s,0,0⟩}, charge 0"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.charge_separate",
+     "statement": "(a) join(U, p, q)(j) = p(j)∘fst for store in U, q(j)∘snd otherwise; pre(join, (id, 0)) = cut(p, U); admissible if p, q are; free on r if p free on s, q on t and keys of r split accordingly; panels ≈ panel(p)∘fst for g on U and panel(q)∘snd for g on Uᶜ. (b) Triangle: g on Uᶜ ⇒ charge(g) + charge(cut(U) ▷ h) ≤ charge(g ⊔ h). (c) Separation: g on U, h on Uᶜ ⇒ charge(g ⊔ h) = charge(g) + charge(h).",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "U a region",
+      "g, h admissible"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Join.lean (join, pre_join, Ok.join, Free.join, join_panel, triangle, separate)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.12",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.13",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.14",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "Free.join",
+       "role": "structure",
+       "statement": "joins of free firings are free on split sets"
+      }
+     ],
+     "tests": [
+      {
+       "name": "triangle meets separation",
+       "kind": "compatibility",
+       "statement": "g on Uᶜ, h on U: (b) becomes ≤ and (c) gives equality"
+      },
+      {
+       "name": "separation needs complementary regions",
+       "kind": "non-example",
+       "statement": "g = h on U with charge ≠ 0: charge(g ⊔ g) = charge(g) ≠ 2 charge(g)"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.Lab.cost",
+     "statement": "(a) cloud(z) = ★(Σ_i wt(i)·δ_i), moderate mass (0 ≤ Σ wt ≤ l ≤ L), slim; the modes are testable: |modes| = |places| + 1 ≤ horizonN^n + 1 ≤ horizonN^(n+1). (b) Methods single(v), all; apply(single v, φ) = φ(v), apply(all, φ) = ∫ φ(hot i) dcloud(i); apply(0) = 0, monotone and additive on legal φ, ψ; source(τ) and readers. (c) Labs (ω, τ); cold lab, hot lab; cost_L(g) = apply(τ, v ↦ charge_ω(v, g)); bill reads cost for admissible g; cost legal; comparison of charges at every mode gives comparison of costs; cost(g) + cost(h) = apply of the sum.",
+     "hypotheses": [
+      "z an input with testable places",
+      "legal φ, ψ in (b)",
+      "g, h admissible in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Method.lean (cloud, Method, Method.apply, Method.mono, Method.add, Method.source, Method.reads, Lab, Lab.cost, Method.bill, Lab.legal_cost, Lab.compare, Lab.cost_add)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.4"
+     ],
+     "api": [
+      {
+       "name": "Method.apply",
+       "role": "definition",
+       "statement": "evaluation or residue integral over the places"
+      },
+      {
+       "name": "Lab.cost_add",
+       "role": "structure",
+       "statement": "cost(g) + cost(h) = apply(v ↦ charge(v, g) + charge(v, h))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "count of modes",
+       "kind": "computation",
+       "statement": "H ≥ 2: H^(n+1) − H^n − 1 ≥ 0; H = 1, one place: 2 > 1"
+      },
+      {
+       "name": "weights not counts",
+       "kind": "computation",
+       "statement": "two places of weight 1/2: apply(all, c) = c, not 2c"
+      },
+      {
+       "name": "hot lab ignores cold",
+       "kind": "non-example",
+       "statement": "φ = 1 at cold, 0 at places: apply(all) = 0, apply(single cold) = 1"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "construction",
+     "name": "GlobalAndLocalRegistersPartIV.Lab.exists_motor",
+     "statement": "(a) Close: sensed s, tiny d, good x ⇒ charge(v, {⟨s, 0, x⟩}) ≤ charge(v, {⟨s, d, x⟩}). (b) For every lab L, cost_L is a market on the stock: legality and laws (1)–(10) of GlobalAndLocalRegistersPartII §2.4(a), the shear law (10) for every two sockets. (c) With the layout of z it is a motor: (11) wiring, cost(g ⊔ {⟨seeAll b, 0, patch(f)x⟩}) ≤ cost(g) when ⟨seeAll a, 0, x⟩ ∈ g.",
+     "hypotheses": [
+      "L a lab",
+      "g admissible",
+      "f ∈ Map(a, b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Motor.lean (Assign.add_claim, Firing.close, Lab.market, Lab.motor)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "roadmap:GlobalAndLocalRegistersPartII §2.4",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.15",
+      "roadmap:GlobalAndLocalRegistersPartIII Conventions",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11"
+     ],
+     "api": [
+      {
+       "name": "Lab.market",
+       "role": "construction",
+       "statement": "the market of a lab"
+      },
+      {
+       "name": "Lab.motor",
+       "role": "construction",
+       "statement": "the motor of a lab"
+      }
+     ],
+     "tests": [
+      {
+       "name": "close at negative offset",
+       "kind": "computation",
+       "statement": "tiny d < 0: d + |d| = 0; with (5) the charges are equal"
+      },
+      {
+       "name": "shear for one socket",
+       "kind": "computation",
+       "statement": "f = i allowed, by 3.7(c)"
+      }
+     ]
+    },
+    {
+     "id": "3.10d",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.market_average",
+     "statement": "General form: for a family (M_v) of markets on the stock of z, indexed by the modes, with prices legal jointly in (v, g, admissibility), and an internal finite-support measure μ of moderate mass on the modes, g ↦ ∫ M_v(g) dμ(v) is a market; if each M_v with the layout of z is a motor, so is the average. single(v) is the Dirac measure at v and all the image of cloud(z) under hot; (b)–(c) of 3.10 are this applied to the charges.",
+     "hypotheses": [
+      "(M_v) jointly legal markets on the stock of z",
+      "μ internal, finite support, moderate mass"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Motor.lean (Lab.market proves the laws for the two methods); the general form is written here"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single mode",
+       "kind": "degenerate",
+       "statement": "μ = δ_v returns M_v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Plans and their zones",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.Lab.zone_pre",
+     "statement": "The model of L = M(motor of L), a length category with signature sig(z). Plans of a = cards of target socket(a); nil, map = image, ker = cut, pair = product, either = map(pair, add), both = map(ker(pair, sub), fst), run = move, lost = kernel, pre(E, d, F) = both(E, either(H, lost(either(E, H), d))) with H = move(F, −d), planPi = stack; layout only, legal. zone_L(E): legal, every (legal family of) zone(s) presented by plans, dim zone_L(E) = cost_L(full(E, seeAll)) − cost_L(E.g). Rules: nil ↦ ⊥, image, ker, ×, ⊔, ⊓, push(·, res d), ker(d, ·), pull(·, res d, ·), Π.",
+     "hypotheses": [
+      "L a lab",
+      "d a tick",
+      "I small at G for planPi"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Plan.lean (Plan, Plan.nil, Plan.map, Plan.ker, Plan.pair, Plan.either, Plan.both, Plan.run, Plan.lost, Plan.pre, Lab.zone, Lab.present, Lab.rep, Lab.length_eq, Lab.zone_map, Lab.zone_ker, Lab.zone_pair, Lab.zone_either, Lab.zone_both, Lab.zone_run, Lab.zone_lost, Lab.zone_pre, Lab.zone_nil, planPi, Lab.zone_planPi)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:GlobalAndLocalRegisters §3.8",
+      "roadmap:RestrictionSpacesOfStations §2.8",
+      "roadmap:GlobalAndLocalRegistersPartII §4.10",
+      "roadmap:GlobalAndLocalRegistersPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §4.13",
+      "roadmap:GlobalAndLocalRegistersPartII §5.14",
+      "roadmap:GlobalAndLocalRegistersPartII §5.15",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6"
+     ],
+     "api": [
+      {
+       "name": "Lab.zone_both",
+       "role": "evaluation",
+       "statement": "zone(both(E, F)) = zone(E) ⊓ zone(F)"
+      },
+      {
+       "name": "Lab.zone_pre",
+       "role": "evaluation",
+       "statement": "zone(pre(E, d, F)) = pull(zone E, res d, zone F)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "either with itself",
+       "kind": "degenerate",
+       "statement": "zone(either(E, E)) = zone(E)"
+      },
+      {
+       "name": "pre at tick 0",
+       "kind": "computation",
+       "statement": "pull(U, 0, V) = U ⊓ V = U ⊓ (V ⊔ ker(0, U ⊔ V))"
+      },
+      {
+       "name": "length of nil",
+       "kind": "computation",
+       "statement": "cost({⟨seeAll,0,0⟩}) − cost(⊥) = 0 by (3) and (2)"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.ambient_le",
+     "statement": "(a) lockup(E) = full(E, seeAll a), admissible; lengthRead_τ(E) = bill(lockup E) − bill(E.g), legal, reads dim zone_L(E). (b) length_ω(v, E) = charge_ω(v, lockup E) − charge_ω(v, E.g) = dim zone_single(ω,v)(E), legal. (c) dim zone_L(E) = apply(τ, v ↦ length_ω(v, E)); leak(zone_L E, zone_L F) = apply(τ, v ↦ local leakage). (d) localAt(i) = single(master, hot i), ambient = hot lab: dim zone_ambient(E) = ∫ length_master(hot i, E) dcloud(i); local ≤ at every place gives ambient ≤; local equality gives equality.",
+     "hypotheses": [
+      "L = (ω, τ) a lab",
+      "E, F plans of a register a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Collect.lean (Plan.lockup, Method.lengthRead, Lab.length, Lab.integrate, Lab.integrate_leak, localAt, ambient, ambient_dim, ambient_le, ambient_eq)"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "target:4.11",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.8"
+     ],
+     "api": [
+      {
+       "name": "Lab.integrate",
+       "role": "evaluation",
+       "statement": "dim zone_L(E) = apply(τ, v ↦ length_ω(v, E))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "single mode",
+       "kind": "degenerate",
+       "statement": "L = single(ω, v): (c) is (b)"
+      },
+      {
+       "name": "constant local lengths",
+       "kind": "computation",
+       "statement": "ambient dim = res(Σ wt)·c, not (number of places)·c"
+      },
+      {
+       "name": "direction of leak",
+       "kind": "non-example",
+       "statement": "leak(⊥, W) = 0 but leak(W, ⊥) = dim W > 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Scenes",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Firing.Free.stitch",
+     "statement": "(a) print(i, s) = image of s under ren(i, 0): monotone, stores in range(i); root(g ⊔ h) = root g ∪ root h; root({⟨s, d, x⟩}) = support x; support(plug(i)x) ⊆ print(i, support x); root(plug(i) ▷ g) ⊆ print(i, root g). (b) free on s ⇒ free on t ⊆ s; inside(p, i) = ★inner(p, i, 0), outside(p, i) = ★outer(p, i, 0) admissible for admissible p; outside(p, i) free on print(i, s) when p free on s. (c) stitch(i, j, p, q) = join(range i, outside(p, i), outside(q, j)) is free on print(i, s) ∪ print(j, t) for p free on s, q free on t, i, j apart.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "i, j apart sockets in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Roots.lean (printFoot, root_sup, root_see, support_plug, root_plug, Free.down, inside, outside, Ok.inside, Ok.outside, Free.outside, stitch, Free.stitch)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.7",
+      "target:3.8",
+      "roadmap:GlobalAndLocalRegistersPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "Free.outside",
+       "role": "structure",
+       "statement": "outside(p, i) is free on print(i, s)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity socket",
+       "kind": "degenerate",
+       "statement": "print(id, s) = s and inside = outside = p"
+      },
+      {
+       "name": "apartness",
+       "kind": "non-example",
+       "statement": "i = j: the stitch is outside(p, i) on both prints"
+      }
+     ]
+    },
+    {
+     "id": "5.14",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.mold_ker",
+     "statement": "Molds m = (block (c, s, t), out : Ω_c → Label(a)); map, pair, stamp, ker(m, f) = stamp(m, ex(hurdle v, f̄)), lock(m) = block of stamp(m, ex(hurdle v, id)); m ~ n by a reindexing with equal starts, test_m ≈ test_n∘β, out_m = out_n∘β: reflexive, transitive, gives Same blocks, kept by map, stamp, ker, lock, pair. printOut(v) = fst at cold, snd at a place; printOut(wire f u) = f̄(printOut u); ping(eye a, 0, v) = ex(hurdle v, printOut v). mold(p, v, g, x) = ((c_X, s_X, panel∘code), printOut∘render(p)(x)∘code): map identity, ker identity up to ~, lock identity; molds of stitched pairs ~ pair of molds.",
+     "hypotheses": [
+      "v a mode",
+      "i, j sockets with disjoint ranges in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Mold.lean (Mold, Mold.stamp, Mold.ker, Mold.lock, Mold.Same, printOut, printOut_wire, ping_eye, Assign.mold, mold_map, mold_ker, mold_lock); EllipticRank/FQ/Forge/MoldPair.lean (mold_pair)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.8",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "Mold.Same.trans",
+       "role": "structure",
+       "statement": "~ is transitive"
+      },
+      {
+       "name": "mold_lock",
+       "role": "characterisation",
+       "statement": "block of the mold with the eye claim added is Same as the lock"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ker by zero",
+       "kind": "degenerate",
+       "statement": "ker(m, 0) ~ m"
+      },
+      {
+       "name": "lock is ker by id",
+       "kind": "compatibility",
+       "statement": "lock(m) = block of ker(m, id)"
+      },
+      {
+       "name": "printOut channels",
+       "kind": "computation",
+       "statement": "coefficient (0, cast): cold printOut 0, hot cast n"
+      }
+     ]
+    },
+    {
+     "id": "5.15",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.Depicts",
+     "statement": "invoice of a mold: w ↦ cost(v, lock m) − cost(v, block m); scenes = internal molds; rawShoot(p, v, g, u) = ★mold; foot(E) = root(E.g) ∪ support(E.x), fits; shoot(E, p, v); m depicts E if some free firing on foot(E) has shoot ~ m. Shoots of free firings depict; depiction passes along ~, to map, ker and pair.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "E, F plans"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Picture.lean (Mold.invoice, Scene, rawShoot, Plan.foot, Plan.shoot, Depicts, Depicts.shoot, Depicts.same, Depicts.map, Depicts.ker, Depicts.pair)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "target:4.11",
+      "target:5.13",
+      "target:5.14",
+      "roadmap:GlobalAndLocalRegisters §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:GlobalAndLocalRegistersPartII §1.3",
+      "roadmap:GlobalAndLocalRegistersPartII §2.5"
+     ],
+     "api": [
+      {
+       "name": "Depicts.pair",
+       "role": "structure",
+       "statement": "pair(m, n) depicts pair(E, F)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nil",
+       "kind": "degenerate",
+       "statement": "the rack on ∅ gives the scene (empty context, 0, 0) depicting nil"
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Shows.eq",
+     "statement": "(a) If m depicts E, the invoice of m reads length_ω(v, E). (b) m shows U if it depicts some E with zone(E) = U (the projected observation, OAI26TSF Definition 10.18): invoice reads dim U; showing two zones gives equal dims; passes along ~, to image, ker, × and, for one register, map(pair(m, n), add) shows U ⊔ V. (c) If m shows U and W then U = W.",
+     "hypotheses": [
+      "ω an eye, v a mode",
+      "m a scene of a register a at v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Unique.lean (Depicts.reads, Shows, Shows.reads, Shows.dim_eq, Shows.sup, Shows.eq)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:4.11",
+      "target:4.12",
+      "target:5.14",
+      "target:5.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartIII §3.9",
+      "roadmap:GlobalAndLocalRegistersPartIII §4.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.22"
+     ],
+     "api": [
+      {
+       "name": "Depicts.reads",
+       "role": "characterisation",
+       "statement": "the invoice of a depicting scene reads the length"
+      }
+     ],
+     "tests": [
+      {
+       "name": "equal lengths, distinct zones",
+       "kind": "non-example",
+       "statement": "two lines of K²: dims 1 = 1 but dim(U ⊔ W) = 2 ≠ dim(W ⊔ W) = 1"
+      },
+      {
+       "name": "scene of nil",
+       "kind": "computation",
+       "statement": "its invoice reads dim ⊥ = 0"
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.sparks_knows",
+     "statement": "spark(v, j) = identity at j, 0 elsewhere, an assignment of temper(v, j); coal(v, j) = ★spark. (a) For open j, coal is free on {j} at every (ω, v); a single term at j has support ⊆ {j} and is good. (b) For open j, admissible g, k with roots in {j} and panel(spark, v, k)∘code ≤ panel(spark, v, g)∘code internally: K_o(g, k) at every precision for the motor of single(ω, v).",
+     "hypotheses": [
+      "j an open key",
+      "ω an eye, v a mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Spark.lean (spark, coal, free_coal, single_support, good_single, sparks, sparks_knows)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "target:3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §2.6",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.6"
+     ],
+     "api": [
+      {
+       "name": "free_coal",
+       "role": "structure",
+       "statement": "coal(v, j) is free on {j}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "subguards known",
+       "kind": "compatibility",
+       "statement": "k ⊆ g gives K_o(g, k)"
+      },
+      {
+       "name": "empty guard",
+       "kind": "degenerate",
+       "statement": "k = ∅"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Batches and smelting",
+   "targets": [
+    {
+     "id": "6.18",
+     "kind": "definition",
+     "name": "GlobalAndLocalRegistersPartIV.Batch.depicts_lost",
+     "statement": "glass(x, v, T) = ((x.ctx, 0, T), id); slot(x, r) the key with tag (a, x, r), time 0 and store of zeros; rod (coefficient (id, cast_r)), cord (coefficient (id, id)), line(x, r, t, d) = {⟨t, d, cord⟩}; hear(x, r, v, g) = panel(spark(v, slot), v, g)∘code_r with printOut(render(spark)(rod)(code u)) = u, hear(∅) = 0, hear(g ∪ h) ≈ hear g + hear h, hear({⟨eye a, d, rod⟩}) = ex(hurdle v + δ_v d, id), hear(line) = melted = (t(i) shifted by D + d)∘code_r, and hear(g) ≈ T ⇒ mold ~ glass(x, v, T). Batches = internal bundles; scene(x, v) = ★glass(x, v, 0); sings = slot open; rawPlan = (⊥, rod); glazed = plus(rawPlan, g). Depictions: by glasses with test ≈ hear(g) when root(g) ⊆ {slot}; scene depicts rawPlan; after(x, v, d) = ★glass(x, v, ex(hurdle v − δ_v d, id)) depicts lost(rawPlan, d).",
+     "hypotheses": [
+      "x a batch on a register a, r an internal naming, x singing for r",
+      "d a tick"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Batch.lean (glass, slot, rod, hear, melted, hear_mold, Batch, scene, Sings, rawPlan, glazed, depicts_single, depicts_raw, after, depicts_lost)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:4.11",
+      "target:5.14",
+      "target:5.15",
+      "target:5.17",
+      "roadmap:GlobalAndLocalRegisters §3.9",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §1.1",
+      "roadmap:GlobalAndLocalRegistersPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §5.15"
+     ],
+     "api": [
+      {
+       "name": "hear_eye",
+       "role": "evaluation",
+       "statement": "hear({⟨eye a, d, rod⟩}) = ex(hurdle(v) + δ_v(d), id)"
+      },
+      {
+       "name": "depicts_raw",
+       "role": "characterisation",
+       "statement": "scene(x, v) depicts rawPlan"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-additive code",
+       "kind": "computation",
+       "statement": "naming of ℤ/2 by ℤ: printOut returns u at both modes"
+      },
+      {
+       "name": "cold forgets delay",
+       "kind": "computation",
+       "statement": "after(x, cold, d) = glass(x, cold, ex(1, id)) for every d; ex(D − d, id) at a place"
+      },
+      {
+       "name": "glazing by ⊥",
+       "kind": "degenerate",
+       "statement": "glazed(x, ⊥) = rawPlan"
+      }
+     ]
+    },
+    {
+     "id": "6.19",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Plan.depicts_cold",
+     "statement": "(a) For a finite enumerated set s of keys: src(s), load(s), view(s), select(s, j), dataMap(s)(x) = Σ_j x(j)₁∘select(s, j), testMap(s, g); with racked: the first component of render(racked)(x)(code u) is dataMap(s)(x) applied to view(u); panel(racked, cold, g)∘code ≈ ex(1, testMap applied to view); mold(racked, cold, g, x) ~ map(ker(glass(load s, cold, 0), testMap(s, g)), dataMap(s)(x)). (b) stage of a batch = ★x.ctx, ready = sound; input(E), query(E) registers, load(E), probe(E) ∈ Map(input E, query E), read(E) ∈ Map(input E, a), legal; load(E) is ready, and map(ker(scene(load E, cold), probe E), read E) depicts E at the cold mode for every eye.",
+     "hypotheses": [
+      "E a plan of a register a",
+      "s a finite set of keys with a fixed enumeration"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Parcel.lean (load, view, select, dataMap, testMap, label, ties, represent); EllipticRank/FQ/Forge/Split.lean (Batch.stage, Batch.Ready, active_src, active_test, input, query, load, probe, read, ready_load, depicts)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "target:4.11",
+      "target:5.14",
+      "target:5.15",
+      "target:6.18",
+      "roadmap:GlobalAndLocalRegisters §3.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:GlobalAndLocalRegistersPartIII §1.2",
+      "roadmap:GlobalAndLocalRegistersPartIII §2.8"
+     ],
+     "api": [
+      {
+       "name": "Plan.ready_load",
+       "role": "structure",
+       "statement": "load(E) is ready"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty footprint",
+       "kind": "degenerate",
+       "statement": "nil: empty product, zero probe and read"
+      },
+      {
+       "name": "coordinates determine tuples",
+       "kind": "computation",
+       "statement": "ex(1, e) + ex(1, e) ≈ ex(1, (e, e)) ≈ ex(1, e)"
+      }
+     ]
+    },
+    {
+     "id": "6.20",
+     "kind": "theorem",
+     "name": "GlobalAndLocalRegistersPartIV.Batch.molten_add",
+     "statement": "(a) For a lab L, a plan E and admissible g, k with K_o(lockup E, g) at every precision: zone(plus(E, g ⊔ k)) = zone(plus(E, g)) ⊓ zone(plus(E, k)); zone(plus(E, shift(g, −d))) = pull(zone E, res d, zone(plus(E, g))) for a tick d. (b) medium(r) = ★(a, r), heat(t) = ★t, line(x, t) = {⟨heat t, 0, cord⟩}; for valid t: admissible, smelt(x, t) = (line(x, t), rod) a plan, charm(x, t, i) = ★glass(x, hot i, melted(r, t, i, 0)) depicts smelt at hot(i). (c) For valid t: K_o(lockup(rawPlan), line(x, t)) for the motor of single(ω, hot i); molten(t) = zone(smelt(x, t)) ≤ zone(rawPlan); molten(t + u) = molten(t) ⊓ molten(u); molten(wait(t, d)) = pull(zone(rawPlan), res d, molten(t)).",
+     "hypotheses": [
+      "x a batch singing for r",
+      "ω an eye, i a place",
+      "t, u valid commands",
+      "d a tick"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/FQ/Forge/Smelt.lean (plus_inf, plus_pre, medium, heat, line, line_ok, smelt, charm, depicts_smelt, lock, molten, molten_le, molten_add, molten_pre)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.11",
+      "target:4.12",
+      "target:5.16",
+      "target:5.17",
+      "target:6.18",
+      "roadmap:GlobalAndLocalRegisters §3.10",
+      "roadmap:GlobalAndLocalRegistersPartII §3.9",
+      "roadmap:GlobalAndLocalRegistersPartII §4.12",
+      "roadmap:GlobalAndLocalRegistersPartII §5.14",
+      "roadmap:GlobalAndLocalRegistersPartII §5.16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7"
+     ],
+     "api": [
+      {
+       "name": "molten_le",
+       "role": "inequality",
+       "statement": "molten(t) ≤ zone(rawPlan)"
+      },
+      {
+       "name": "molten_pre",
+       "role": "evaluation",
+       "statement": "molten(wait(t, d)) = pull(zone(rawPlan), res d, molten(t))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero command",
+       "kind": "computation",
+       "statement": "molten(0) = zone(rawPlan): charge of line(x, 0) at hot(i) is 0"
+      },
+      {
+       "name": "tick 0",
+       "kind": "degenerate",
+       "statement": "wait(t, 0) = t and pull(U, 0, V) = U ⊓ V"
+      },
+      {
+       "name": "cold excluded",
+       "kind": "non-example",
+       "statement": "at the cold mode the claim test ignores t"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§2.5",
+    "§3.7",
+    "§3.8",
+    "§3.9",
+    "§3.10"
+   ],
+   "what": "qualified tests and admits; frames; inputs; registers and products; sig(z); bundles and Ore(a); namings, commands, validity, wait (content pull request)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§3.9",
+    "§4.10",
+    "§4.12",
+    "§4.13",
+    "§5.14",
+    "§5.15",
+    "§5.16"
+   ],
+   "what": "syntax, internal syntax, budgets; markets, layouts, motors; channels and plug; K_o; playing and silence; cards, locked tests, image, cut, product, stack; the model, ticks, rolls (filed target with its triage, which fixes the ids: filed §§1–3, 4–7, 8–9, 10–13 and 14–16 in Layers 1–5; its design not yet written)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIII",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.8",
+    "§3.9",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "derived rules of tests; reads and blends; stages; records; marginals; variables; beds, links, admissible, flat; prices, shifts, deleting an input, substitution (board design, under review; every id cited here is a section of it)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§3.8",
+    "§4.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "transfer; testable types; legality; std(n) < horizonN (board design)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.2",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "moderate and tiny; slim measures; residue integrals (board design)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.22"
+   ],
+   "what": "length categories, ⊓ and ⊔, leakage and modularity (2.8, 2.22 in Checks) (board design)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "blends and evaluation (board design)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§1.6",
+    "§1.7",
+    "§2.9"
+   ],
+   "what": "shapes, contexts, clocks; reindexings; blocks and bundles; weights; Blanket; Same blocks (content pull request)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "reads, tests, ≤ (content pull request)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "bounded and additive tests, the calculus of ≤ (content pull request)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§2.8"
+   ],
+   "what": "rolling actions with push and pull (content pull request)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GlobalAndLocalRegistersPartV",
+   "what": "1.1(b), 2.3(b), 3.9, 3.10, 4.11(a)–(c), 4.12(d), 5.15, 5.16(b)–(c), 6.18(a)–(c), 6.19(b), 6.20(b)–(c): the delivery"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "what": "3.6(c), 3.7(c), 3.8(b), 3.10(b) named as the instance of its market laws (comparison)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "3.10(b)–(c) in its scope"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartIII",
+   "what": "3.10(b)–(c) in its scope"
+  }
+ ],
+ "gaps": []
+}
