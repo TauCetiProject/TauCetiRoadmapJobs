@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of openai/math at commit 0364b3e, Apache-2.0; paper.pdf is the same blob at the head a2bbc6f of 2026-12-31. Printed page numbers equal the page positions (checked at pp. 277, 278). Compared only (the comparison section); no statement rests on it."
-cited_for = ["12"]
+cited_for = ["2.14", "Comparison with the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4: WideBasic.lean (SES, BandData, Band, Data, Exact, raise, lower, exists_detect, read_ext); Wide/Fee.lean (Toll, Fee); Wide/TreeWireFill.lean; Wide/Inc.lean (mono_inc, detect); Wide/Frame.lean; Wide/Height.lean (height_triangle, height_add); Wide/FeeTame.lean (Tame.of_local); Wide/Dilation.lean (rescale)"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4: WideBasic.lean (SES, BandData, Band, Data, Bump, Data.Exact, Data.IsSplit, Wide, raise, lower, short_read, exists_detect, read_ext); Wide/Fee.lean (Toll, Toll.edge, Toll.shift, Fee, Fee.pay, Fee.shift); Wide/TreeWireFill.lean (Shape.Laws, Shape.Fill, laws_zero); Wide/Inc.lean (bump_induction, mono_inc, inc_constraint, inc_kernel, detect, epi_read, anchor, Fee.anchor_pay, anchor_epi, exists_epi_read, anchor_ses); Wide/Frame.lean (BandData.Basis, Data.Basis, Splitting.adjust, BandData.Basis.suffix, BandData.Basis.prefix); Wide/Height.lean (placeHeight, height, height_triangle, height_add, SmallSet, SmallPole); Wide/FeeTame.lean (Toll.back, Fee.back, Toll.Test, Fee.Test, Toll.Tame, Fee.Tame, Toll.moderate_back, Fee.small_back, Fee.Tame.of_local); Wide/Dilation.lean (Dilation, Toll.rescale, Fee.rescale)"
 url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4/WideBasic.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P4/WideBasic.lean"
 fetched_at = "2027-01-02T09:54:31Z"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit 0364b3e of openai/math, Apache-2.0; the same key as OAI26lib in the other packages of this collection. Keyed by BSD/P4/WideBasic.lean; Wide/Fee, Wide/TreeWireFill, Wide/Inc, Wide/Frame, Wide/Height, Wide/FeeTame and Wide/Dilation were read at the same commit through the same service, and all eight files are the same blobs at the head a2bbc6f of 2026-12-31. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2", "3", "4", "5"]
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "3.7", "3.13", "4.8", "4.9", "4.10", "5.11"]

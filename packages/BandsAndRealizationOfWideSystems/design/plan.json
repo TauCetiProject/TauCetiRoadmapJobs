@@ -1,0 +1,1308 @@
+{
+ "roadmap": "BandsAndRealizationOfWideSystems",
+ "title": "bands and realization of wide systems",
+ "parent": null,
+ "summary": "Part I of a seven-part roadmap serving, through its later parts and the family, the leading terms of L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties). It builds tolls and fees (monotone self-maps of R with coinitial and cofinal image, and their restricted products), bands (exact interval diagrams over real depths) and wide systems over any preadditive category and any set of places, proves that increases from poles of high degree are monic and are the common kernel of restrictions, joint detection, epimorphic restrictions, the equivalence of frames and splitness, the general form over any linearly ordered abelian group, weighted sizes of poles with the triangle inequality, small families, the calculus of tame tolls and fees with back-payment and the local criterion, and dilations.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Tolls and fees",
+   "targets": [
+    {
+     "id": "1.1_a",
+     "kind": "theorem",
+     "name": "isSubmonoid_coinitialCofinal",
+     "statement": "For a lattice L, the order endomorphisms of L with coinitial and cofinal image form a submonoid of (L →o L) under composition and a sublattice for the pointwise order; composition is monotone in each argument. A toll is the case L = ℝ.",
+     "hypotheses": [
+      "L a lattice"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Toll, its Monoid, Lattice, MulLeftMono and MulRightMono instances"
+     },
+     "prerequisites": [
+      "mathlib:OrderHom",
+      "mathlib:OrderHom.comp_mono",
+      "mathlib:OrderHom.mul_eq_comp",
+      "mathlib:OrderHom.one_eq_id",
+      "mathlib:IsCoinitial",
+      "mathlib:IsCofinal"
+     ],
+     "api": [
+      {
+       "name": "Toll",
+       "role": "structure",
+       "statement": "a monotone map ℝ → ℝ with coinitial and cofinal range"
+      },
+      {
+       "name": "Toll.instMonoid",
+       "role": "instance",
+       "statement": "product = composition, unit = identity"
+      },
+      {
+       "name": "Toll.instLattice",
+       "role": "instance",
+       "statement": "pointwise max and min"
+      },
+      {
+       "name": "Toll.ext",
+       "role": "ext",
+       "statement": "tolls equal when equal pointwise"
+      }
+     ],
+     "tests": [
+      {
+       "name": "floor is a toll",
+       "kind": "computation",
+       "statement": "x ↦ ⌊x⌋ is a toll, not injective nor surjective, so tolls form no group"
+      },
+      {
+       "name": "arctan is not",
+       "kind": "non-example",
+       "statement": "arctan is monotone with bounded image"
+      }
+     ]
+    },
+    {
+     "id": "1.1_b",
+     "kind": "theorem",
+     "name": "Toll.reflect",
+     "statement": "For an order anti-isomorphism d : L → M of lattices, f ↦ d∘f∘d⁻¹ (OrderIso.arrowCongr d d followed by the inverse of OrderHom.dualIso) is an order anti-isomorphism between order endomorphisms preserving identity and composition, exchanging max and min and exchanging cofinal and coinitial image. The reflection f°(x) = −f(−x) of a toll is a toll with 1° = 1, (f·g)° = f°·g°, (f⊔g)° = f°⊓g°, (f⊓g)° = f°⊔g°, f°(−x) = −f(x), and g ≤ f, x ≤ y give f°(x) ≤ g°(y).",
+     "hypotheses": [
+      "d an order anti-isomorphism of lattices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Toll.edge and its lemmas"
+     },
+     "prerequisites": [
+      "target:1.1_a",
+      "mathlib:OrderIso.arrowCongr",
+      "mathlib:OrderHom.dualIso",
+      "mathlib:OrderHom.dual_comp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reflection of floor",
+       "kind": "computation",
+       "statement": "⌊·⌋°(x) = ⌈x⌉; value 1 at 1/2"
+      },
+      {
+       "name": "wrong reflection",
+       "kind": "non-example",
+       "statement": "x ↦ f(−x) is antitone"
+      }
+     ]
+    },
+    {
+     "id": "1.1_c",
+     "kind": "theorem",
+     "name": "Toll.shift",
+     "statement": "For an ordered abelian group G, t ↦ σ_t, σ_t(x) = x + t, is an injective homomorphism into order automorphisms, σ_s ≤ σ_t iff s ≤ t, and negation-conjugation sends σ_t to σ_(−t); over ℝ the shifts are tolls with σ_0 = 1, σ_(s+t) = σ_s·σ_t, σ_t°(s) = s − t.",
+     "hypotheses": [
+      "G an ordered abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Toll.shift and its lemmas"
+     },
+     "prerequisites": [
+      "mathlib:OrderIso.addRight",
+      "target:1.1_b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reflection of σ_1",
+       "kind": "computation",
+       "statement": "σ_1°(0) = −1"
+      }
+     ]
+    },
+    {
+     "id": "1.2_a",
+     "kind": "theorem",
+     "name": "Fee",
+     "statement": "Restricted products (cofinite filter) of lattice-ordered monoids relative to submonoids closed under max and min are closed under pointwise max and min, with monotone multiplication when the factors have it. A fee is a family of tolls fixing 0 off a finite set.",
+     "hypotheses": [
+      "M_v monoids with lattice orders",
+      "N_v submonoids closed under ⊔, ⊓"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Fee and its Monoid and Lattice instances"
+     },
+     "prerequisites": [
+      "target:1.1_a",
+      "mathlib:RestrictedProduct",
+      "mathlib:Filter.cofinite",
+      "mathlib:Finsupp"
+     ],
+     "api": [
+      {
+       "name": "Fee",
+       "role": "structure",
+       "statement": "family of tolls with finitely many f_v(0) ≠ 0"
+      },
+      {
+       "name": "Fee.instMonoid",
+       "role": "instance",
+       "statement": "coordinatewise"
+      },
+      {
+       "name": "Fee.instLattice",
+       "role": "instance",
+       "statement": "coordinatewise"
+      }
+     ],
+     "tests": [
+      {
+       "name": "V empty",
+       "kind": "degenerate",
+       "statement": "the only fee is the empty family"
+      },
+      {
+       "name": "constant σ_1 on infinite V",
+       "kind": "non-example",
+       "statement": "moves 0 at infinitely many places; not a fee"
+      }
+     ]
+    },
+    {
+     "id": "1.2_b",
+     "kind": "theorem",
+     "name": "Fee.pay",
+     "statement": "Restricted products act coordinatewise on families equal to base points off a finite set, with the lattice laws coordinatewise. pay_f(a) = (v ↦ f_v(a(v))) is a pole; pay_1 = id, pay_(f·g) = pay_f∘pay_g, pay_(f⊔g)(a) = pay_f(a) ⊔ pay_g(a), pay_(f⊓g)(a) = pay_f(a) ⊓ pay_g(a), and pay_f(a) ≤ pay_g(b) for f ≤ g, a ≤ b.",
+     "hypotheses": [
+      "f, g fees",
+      "a, b poles"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Fee.pay, Fee.pay_mono"
+     },
+     "prerequisites": [
+      "target:1.2_a",
+      "mathlib:Finsupp"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2_c",
+     "kind": "definition",
+     "name": "Fee.shift",
+     "statement": "The shift fee σ_a of a pole a has (σ_a)_v = σ_(a(v)); pay_(σ_a)(b) = b + a, σ_0 = 1, σ_(a+b) = σ_a·σ_b, σ_a ≤ σ_b iff a ≤ b.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Fee.lean: Fee.shift and its lemmas"
+     },
+     "prerequisites": [
+      "target:1.2_b",
+      "target:1.1_c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "payment computed",
+       "kind": "computation",
+       "statement": "pay_(σ_(δ_v(1)+δ_w(−2)))(δ_w(3)) = δ_v(1) + δ_w(1)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Exact interval diagrams and wide systems",
+   "targets": [
+    {
+     "id": "2.3_a",
+     "kind": "definition",
+     "name": "IntervalDiagram",
+     "statement": "A diagram with zero reversed intervals: a functor B : ℝᵒᵈ × ℝᵒᵈ ⥤ C with B[k, l) a zero object for l ≤ k; transitions τ lower both endpoints.",
+     "hypotheses": [
+      "C preadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: BandData"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Functor",
+      "mathlib:CategoryTheory.Limits.IsZero"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3_b",
+     "kind": "definition",
+     "name": "IntervalDiagram.IsExact",
+     "statement": "A band: for k ≤ l ≤ m, B[l, m) → B[k, m) → B[k, l) is a TauCeti.IsKernelCokernelPair (composite through B[l, l) = 0). Deductions: the five-clause form is equivalent; restricted to k ≤ l it is the case P = ℝ, A(i, j) = B[−j, −i), of GeneralAlgebraicKTheory §5.15, and B is recovered by extension by zero.",
+     "hypotheses": [
+      "C preadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: SES, BandData.Exact, Band"
+     },
+     "prerequisites": [
+      "target:2.3_a",
+      "tauceti:TauCeti.IsKernelCokernelPair",
+      "tauceti:TauCeti.IsKernelCokernelPair.mono_f",
+      "tauceti:TauCeti.IsKernelCokernelPair.epi_g",
+      "tauceti:TauCeti.IsKernelCokernelPair.lift",
+      "tauceti:TauCeti.IsKernelCokernelPair.desc",
+      "mathlib:CategoryTheory.Limits.KernelFork.IsLimit.ofι",
+      "mathlib:CategoryTheory.Limits.CokernelCofork.IsColimit.ofπ",
+      "gap:exact-interval-diagrams-linear-order"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "filtration band",
+       "kind": "computation",
+       "statement": "B[k,l) = F^k/F^max(k,l) for F^s = t^⌈s⌉K[[t]]: dim B[0,1/2) = 1, B[1/2,1) = 0, B[−1/2,3/2) = 2"
+      },
+      {
+       "name": "reversed intervals",
+       "kind": "non-example",
+       "statement": "a nonzero summand at one [k0,l0) with l0 < k0 keeps exactness but violates zero reversed intervals"
+      },
+      {
+       "name": "monicity clause",
+       "kind": "non-example",
+       "statement": "i : ℚ → 0, p : 0 → 0 satisfy the other four clauses"
+      }
+     ]
+    },
+    {
+     "id": "2.3_c",
+     "kind": "theorem",
+     "name": "IntervalDiagram.IsExact.mono_tr",
+     "statement": "In a band, B[k,l) → B[k′,l) is monic for k′ ≤ k and B[k,l) → B[k,l′) epic for l′ ≤ l.",
+     "hypotheses": [
+      "B a band"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: Band.mono_tr, Band.epi_tr"
+     },
+     "prerequisites": [
+      "target:2.3_b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4_a",
+     "kind": "definition",
+     "name": "WideData",
+     "statement": "Wide data over (V, C): reals c⁺, c⁻; diagrams B_v; objects E(a) for all poles; increases inc_(a,b) for deg a ≥ c⁺, a ≤ b; restrictions ρ_v[a; k, l) for deg a ≥ c⁺, k ≤ −a(v); laws inc_(a,a) = 1, inc_(b,c)∘inc_(a,b) = inc_(a,c), ρ_v[b;k,l)∘inc_(a,b) = ρ_v[a;k,l) for k ≤ −b(v), τ∘ρ_v[a;k,l) = ρ_v[a;k′,l′).",
+     "hypotheses": [
+      "C preadditive",
+      "V any set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: Data"
+     },
+     "prerequisites": [
+      "target:2.3_a",
+      "mathlib:Finsupp.degree",
+      "mathlib:Finsupp.sum_le_sum_index"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4_b",
+     "kind": "definition",
+     "name": "SingleIncrease",
+     "statement": "b is a single-coordinate increase of a at v iff a ≤ b and a(w) = b(w) for w ≠ v, iff b = a[v ↦ y] with y ≥ a(v); reflexive, transitive, with the update facts.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: Bump, Bump.refl, Bump.trans, Bump.update, Bump.of_update, Bump.updates"
+     },
+     "prerequisites": [
+      "mathlib:Finsupp.update",
+      "mathlib:update_le_update_iff"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4_c",
+     "kind": "definition",
+     "name": "WideSystem",
+     "statement": "Exact wide data: bands; the increase pair E(a) → E(b) → B_v[−b(v), −a(v)) is a kernel–cokernel pair for deg a ≥ c⁺ and b a single-coordinate increase; ρ_v[b; −a(v)) is monic for deg a ≤ c⁻, deg b ≥ c⁺.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: Data.Exact, Wide"
+     },
+     "prerequisites": [
+      "target:2.4_a",
+      "target:2.4_b",
+      "target:2.4_f",
+      "tauceti:TauCeti.IsKernelCokernelPair"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "V empty",
+       "kind": "degenerate",
+       "statement": "conditions empty, E(0) arbitrary"
+      },
+      {
+       "name": "dead data",
+       "kind": "characterisation",
+       "statement": "E(a) with deg a < c⁺ may be replaced arbitrarily"
+      },
+      {
+       "name": "c⁺ ≤ c⁻",
+       "kind": "characterisation",
+       "statement": "V ≠ ∅ and c⁺ ≤ deg a ≤ c⁻ force E(a) = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4_d",
+     "kind": "theorem",
+     "name": "WideData.IsSplit.isExact",
+     "statement": "Split wide data (splittings of band sequences and increase pairs, split monic detections) are exact; data with all objects zero are split for every choice of maps.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: Data.IsSplit, Data.IsSplit.exact; P4/Wide/TreeWireFill.lean: Shape.Fill, laws_zero"
+     },
+     "prerequisites": [
+      "target:2.4_c",
+      "tauceti:TauCeti.IsKernelCokernelPair.of_splitting",
+      "mathlib:CategoryTheory.ShortComplex.Splitting",
+      "mathlib:CategoryTheory.ShortComplex.Splitting.ofIsZero",
+      "mathlib:CategoryTheory.IsSplitMono.mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4_e",
+     "kind": "theorem",
+     "name": "WideData.raise",
+     "statement": "a[v ↦ max(c⁺ − deg a + a(v), a(v))] has degree ≥ c⁺ and is a single-coordinate increase of a; a is one of a[v ↦ min(c⁻ − deg a + a(v), a(v))], of degree ≤ c⁻; if V ≠ ∅ every pole lies below one of degree ≥ c⁺; with two places, b ≥ a, deg b ≥ c⁺, b(v) = a(v).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: raise, lower, exists_high_ge, raise_away"
+     },
+     "prerequisites": [
+      "target:2.4_b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "raise computed",
+       "kind": "computation",
+       "statement": "c⁺ = 0, a = δ_v(1) + δ_w(−3) raises to δ_v(3) + δ_w(−3)"
+      }
+     ]
+    },
+    {
+     "id": "2.4_f",
+     "kind": "theorem",
+     "name": "WideData.short_read",
+     "statement": "For deg a ≥ c⁺, k ≤ −a(v), l ≤ −a(v): ρ_v[a; k, l) = 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: short_read"
+     },
+     "prerequisites": [
+      "target:2.4_a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4_g",
+     "kind": "theorem",
+     "name": "WideSystem.exists_detect",
+     "statement": "In a wide system, for deg a ≥ c⁺ and v ∈ V some ρ_v[a; l) is monic; maps agreeing after all ρ_v[a; l) are equal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: exists_detect, read_ext"
+     },
+     "prerequisites": [
+      "target:2.4_c",
+      "target:2.4_e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5_a",
+     "kind": "theorem",
+     "name": "single_increase_induction",
+     "statement": "General statement: Q a partial order, a : V → Q, P a property of functions differing from a at finitely many places with P(a) and P(c) ⇒ P(c[v ↦ y]) for a ≤ c, c(v) ≤ y; then P(b) for every such b ≥ a.",
+     "hypotheses": [
+      "Q a partial order"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: bump_induction"
+     },
+     "prerequisites": [
+      "mathlib:Finset.induction_on"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5_b",
+     "kind": "theorem",
+     "name": "WideSystem.mono_inc",
+     "statement": "(1) For deg a ≥ c⁺ and a ≤ b, inc_(a,b) is a monomorphism.",
+     "hypotheses": [
+      "X a wide system",
+      "deg a ≥ c⁺",
+      "a ≤ b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: mono_inc"
+     },
+     "prerequisites": [
+      "target:2.5_a",
+      "target:2.4_c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5_c",
+     "kind": "theorem",
+     "name": "WideSystem.inc_constraint",
+     "statement": "For deg a ≥ c⁺, a ≤ b, x : Z → E(a): ρ_v[b; l)∘inc_(a,b)∘x = 0 iff ρ_v[a; l)∘x = 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: inc_constraint"
+     },
+     "prerequisites": [
+      "target:2.4_a",
+      "target:2.3_c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5_d",
+     "kind": "theorem",
+     "name": "WideSystem.inc_kernel",
+     "statement": "(2) For deg a ≥ c⁺, a ≤ b, x : Z → E(b) with ρ_v[b; −a(v))∘x = 0 for all v, x = inc_(a,b)∘y for a unique y; conversely ρ_v[b; −a(v))∘inc_(a,b) = 0.",
+     "hypotheses": [
+      "X a wide system",
+      "deg a ≥ c⁺",
+      "a ≤ b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: inc_kernel"
+     },
+     "prerequisites": [
+      "target:2.5_a",
+      "target:2.5_b",
+      "target:2.5_c",
+      "target:2.4_f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a = b",
+       "kind": "degenerate",
+       "statement": "all targets zero, y = x"
+      },
+      {
+       "name": "projective line",
+       "kind": "computation",
+       "statement": "E(0) = ⟨1⟩ → E(δ_∞(2)) = ⟨1,x,x²⟩ → B_∞[−2,0) = ⟨t^−2,t^−1⟩, dims 1,3,2"
+      }
+     ]
+    },
+    {
+     "id": "2.5_e",
+     "kind": "theorem",
+     "name": "WideSystem.detect",
+     "statement": "(3) V ≠ ∅, deg a ≤ c⁻, deg b ≥ c⁺ (no order), x : Z → E(b) with ρ_v[b; −a(v))∘x = 0 for all v: x = 0.",
+     "hypotheses": [
+      "V nonempty",
+      "deg a ≤ c⁻",
+      "deg b ≥ c⁺"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: detect"
+     },
+     "prerequisites": [
+      "target:2.5_d",
+      "target:2.5_b",
+      "target:2.4_e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "V empty",
+       "kind": "non-example",
+       "statement": "E(0) arbitrary nonzero, hypothesis vacuous"
+      },
+      {
+       "name": "projective line, unordered poles",
+       "kind": "computation",
+       "statement": "a = δ_0(−1) + δ_∞(1/4), b = 0: detection at 0 alone"
+      }
+     ]
+    },
+    {
+     "id": "2.5_f",
+     "kind": "theorem",
+     "name": "WideSystem.epi_read",
+     "statement": "For deg a ≥ c⁺ and deg a[v ↦ −l] ≥ c⁺, ρ_v[a; l) is an epimorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: epi_read"
+     },
+     "prerequisites": [
+      "target:2.4_c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6_a",
+     "kind": "theorem",
+     "name": "anchor",
+     "statement": "Update facts at negated depths: a[v ↦ a(v)] = a, a[v ↦ −k][v ↦ −l] = a[v ↦ −l], order facts, single-coordinate increase for k ≤ l.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: anchor and its lemmas"
+     },
+     "prerequisites": [
+      "mathlib:Finsupp.update",
+      "mathlib:Finsupp.update_idem",
+      "mathlib:update_le_update_iff"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6_b",
+     "kind": "theorem",
+     "name": "Fee.anchor_pay",
+     "statement": "pay_f(a) ≤ b and k′ ≤ f_v°(k) give pay_f(a[v ↦ −k]) ≤ b[v ↦ −k′].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: Fee.anchor_pay"
+     },
+     "prerequisites": [
+      "target:1.2_b",
+      "target:1.1_b",
+      "target:2.6_a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift fee",
+       "kind": "computation",
+       "statement": "f = σ_(δ_v(1)), a = 0, b = δ_v(1), k = 2, k′ = 1: δ_v(−1) ≤ δ_v(−1)"
+      }
+     ]
+    },
+    {
+     "id": "2.6_c",
+     "kind": "theorem",
+     "name": "WideData.anchor_high",
+     "statement": "With at least two places: a pole b with deg b ≥ c⁺, a[v ↦ x] ≤ b, b(v) = x; and b ≥ a with deg b[v ↦ −k] ≥ c⁺.",
+     "hypotheses": [
+      "V has two elements"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: Data.at_pole, Data.anchor_high"
+     },
+     "prerequisites": [
+      "target:2.4_e",
+      "target:2.6_a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6_d",
+     "kind": "theorem",
+     "name": "WideSystem.exists_epi_read",
+     "statement": "(4) deg a[v ↦ −k], deg a[v ↦ −l] ≥ c⁺ give ρ_v[a[v ↦ −k]; l) epi onto B_v[k, l); with two places, for all v, k, l some a with deg a ≥ c⁺, −a(v) = k and ρ_v[a; l) epi.",
+     "hypotheses": [
+      "X a wide system"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: anchor_epi, exists_epi_read"
+     },
+     "prerequisites": [
+      "target:2.5_f",
+      "target:2.6_c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one place",
+       "kind": "non-example",
+       "statement": "V = {v}: no pole of degree ≥ c⁺ with −a(v) = k > −c⁺"
+      },
+      {
+       "name": "projective line",
+       "kind": "computation",
+       "statement": "v = ∞, k = 5, l = 7: a = δ_0(7) + δ_∞(−5), epi onto ⟨t⁵, t⁶⟩"
+      }
+     ]
+    },
+    {
+     "id": "2.6_e",
+     "kind": "theorem",
+     "name": "WideSystem.anchor_ses",
+     "statement": "For k ≤ l and deg a[v ↦ −l] ≥ c⁺, E(a[v ↦ −l]) → E(a[v ↦ −k]) → B_v[k, l) is the increase kernel–cokernel pair.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Inc.lean: ses_read, anchor_ses"
+     },
+     "prerequisites": [
+      "target:2.4_c",
+      "target:2.6_a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "WideSystem.general_pole_group",
+     "statement": "General statement (G): for a linearly ordered abelian group Γ, Γ-poles, Γ-bands and Γ-wide data defined by the clauses of 2.3(a)–(b), 2.4(a)–(d); then 2.3(b),(c), 2.4(b),(e)–(g), 2.5 with (1)–(3), 2.6(a),(c)–(e) with (4) hold over Γ; 2.3–2.6 are Γ = ℝ; Γ = ℤ covers the manuscript's integral poles.",
+     "hypotheses": [
+      "Γ linearly ordered abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean and P4/Wide/Inc.lean (the case Γ = ℝ)"
+     },
+     "prerequisites": [
+      "target:2.3_b",
+      "target:2.4_c",
+      "target:2.5_e",
+      "target:2.6_d",
+      "mathlib:IsOrderedAddMonoid",
+      "mathlib:Finsupp.degree",
+      "gap:exact-interval-diagrams-linear-order"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integral projective line",
+       "kind": "computation",
+       "statement": "Γ = ℤ, V ⊆ {0, ∞}: dim E(a) = max(deg a + 1, 0), c⁺ = c⁻ = −1"
+      },
+      {
+       "name": "linearity needed",
+       "kind": "non-example",
+       "statement": "ℤ² with product order: summand at incomparable (k0, l0) breaks 2.3(c)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Frames",
+   "targets": [
+    {
+     "id": "3.7_a",
+     "kind": "definition",
+     "name": "WideData.Frame",
+     "statement": "A frame of a diagram: splittings of all band sequences; of wide data: frames of all B_v, splittings of all increase pairs, retractions of all detecting restrictions. (5): framed diagram is a band; framed data are split hence a wide system; split data admit a frame.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Frame.lean: BandData.Basis, Data.Basis, BandData.Basis.exact, Data.Basis.isSplit, Data.IsSplit.basis"
+     },
+     "prerequisites": [
+      "target:2.4_d",
+      "mathlib:CategoryTheory.ShortComplex.Splitting",
+      "mathlib:CategoryTheory.SplitMono",
+      "tauceti:TauCeti.IsKernelCokernelPair.of_splitting"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero frame",
+       "kind": "degenerate",
+       "statement": "zero objects split by Splitting.ofIsZero"
+      }
+     ]
+    },
+    {
+     "id": "3.7_b",
+     "kind": "theorem",
+     "name": "ShortComplex.Splitting.factor",
+     "statement": "i∘r + s∘p = 1, r∘s = 0; a map killed by p factors as i∘(r∘f), a map killing i as (f∘s)∘p.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Frame.lean: Splitting.into, Splitting.out, Splitting.factor_i, Splitting.factor_p, Splitting.s_r"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.ShortComplex.Splitting.id",
+      "mathlib:CategoryTheory.ShortComplex.Splitting.s_r"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7_c",
+     "kind": "theorem",
+     "name": "splitting_of_retraction_section",
+     "statement": "p∘i = 0, r retracts i, s sections p, every map killed by p factors through i: (i, p) is a kernel–cokernel pair and (r∘(1 − s∘p), s) is a splitting, the one of TauCeti.IsKernelCokernelPair.splittingOfSection.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Frame.lean: Splitting.adjust"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.isBilimitBinaryBiconeOfIsSplitEpiOfKernel",
+      "tauceti:TauCeti.IsKernelCokernelPair.splittingOfSection",
+      "tauceti:TauCeti.IsKernelCokernelPair.of_splitting"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "correction in ℚ²",
+       "kind": "non-example",
+       "statement": "i x = (x,0), p(x,y) = y, r(x,y) = x, s y = (y,y): i r + s p ≠ 1 at (0,1); g(x,y) = x − y corrects"
+      }
+     ]
+    },
+    {
+     "id": "3.7_d",
+     "kind": "definition",
+     "name": "IntervalDiagram.Frame.suffix",
+     "statement": "Retractions of B[k,l) → B[k′,l) and sections of B[k,l) → B[k,l′) from a frame, zero in the degenerate cases.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Frame.lean: BandData.Basis.suffix, BandData.Basis.prefix"
+     },
+     "prerequisites": [
+      "target:3.7_a",
+      "target:2.3_a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7_e",
+     "kind": "theorem",
+     "name": "WideData.Frame.general_pole_group",
+     "statement": "General statement: frames over a linearly ordered abelian group Γ, with (5), (b)–(d).",
+     "hypotheses": [
+      "Γ linearly ordered abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Frame.lean (the case Γ = ℝ)"
+     },
+     "prerequisites": [
+      "target:2.14",
+      "target:3.7_a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "index",
+     "statement": "Index (a)–(m): kernel–cokernel pair (Tau Ceti), splitting (Mathlib), splits (TauCeti.ConflationClass.split), and pointers to 2.3, 2.4; (k) the band of a wide system at v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/WideBasic.lean: SES, Splitting, Splits, Wide.band, Bump.trans, Data.raise, Data.lower"
+     },
+     "prerequisites": [
+      "target:2.3_b",
+      "target:2.4_c",
+      "target:3.7_a",
+      "tauceti:TauCeti.ConflationClass.split",
+      "mathlib:LE.le.trans",
+      "mathlib:Set.EqOn.trans"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Sizes and tameness",
+   "targets": [
+    {
+     "id": "4.8_a",
+     "kind": "definition",
+     "name": "poleSize",
+     "statement": "H_h(S) = Σ_(v∈S)(1 + |h(v)|); ht_h(a) = H_h(supp a) + Σ_(v∈supp a)|a(v)| = Σ_v φ_v(|a(v)|); general statement: d(a,b) = Σ_v(w_v[a(v) ≠ b(v)] + |a(v) − b(v)|) is a metric for w_v ≥ 0, equal to ht_h(a − b) for w_v = 1 + |h(v)|.",
+     "hypotheses": [
+      "h : V → ℝ arbitrary",
+      "w_v ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Height.lean: placeHeight, height"
+     },
+     "prerequisites": [
+      "mathlib:Finsupp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "h(v) = 2, h(w) = −3: H({v,w}) = 7, ht(δ_v(1/2) + δ_w(−1)) = 17/2"
+      },
+      {
+       "name": "not homogeneous",
+       "kind": "non-example",
+       "statement": "h = 0: ht(δ_v(1)) = 2, ht(δ_v(2)) = 3"
+      }
+     ]
+    },
+    {
+     "id": "4.8_b",
+     "kind": "theorem",
+     "name": "poleSize_basic",
+     "statement": "Nonnegativity, values at ∅, {v}, 0; #S ≤ H; monotone; |h(v)| ≤ H(S); union bound; H(supp a) ≤ ht; |deg a| ≤ ht; |a(v)| ≤ ht; ht(δ_v(x)) ≤ 1 + |h(v)| + |x|; ht(−a) = ht(a).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Height.lean: lemmas of placeHeight and height"
+     },
+     "prerequisites": [
+      "target:4.8_a",
+      "mathlib:Finset.card_nsmul_le_sum",
+      "mathlib:Finset.single_le_sum",
+      "mathlib:Finset.sum_le_sum_of_subset_of_nonneg",
+      "mathlib:Finset.sum_union_inter",
+      "mathlib:Finset.abs_sum_le_sum_abs"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.8_6",
+     "kind": "theorem",
+     "name": "poleSize_triangle",
+     "statement": "(6) |c(v)| ≤ |a(v)| + |b(v)| for all v gives ht_h(c) ≤ ht_h(a) + ht_h(b); hence ht_h(a + b) ≤ ht_h(a) + ht_h(b).",
+     "hypotheses": [
+      "h arbitrary"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Height.lean: height_triangle, height_add"
+     },
+     "prerequisites": [
+      "target:4.8_a",
+      "mathlib:Finsupp.sum_le_sum_index",
+      "tauceti:Finsupp.sum_add_index_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp",
+       "kind": "computation",
+       "statement": "h = 0: ht(δ_v(1) + δ_w(1)) = 4 = 2 + 2"
+      }
+     ]
+    },
+    {
+     "id": "4.9",
+     "kind": "definition",
+     "name": "SmallPoles",
+     "statement": "Small families of finite sets (H_h moderate in u) and of poles (ht_h moderate in u), with the closure properties (b)–(c) and the criteria (d).",
+     "hypotheses": [
+      "h arbitrary",
+      "u : I → ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Height.lean: SmallSet, SmallPole and their lemmas, SmallSet.mk, SmallPole.mk"
+     },
+     "prerequisites": [
+      "target:4.8_b",
+      "target:4.8_6",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "u = 0",
+       "kind": "degenerate",
+       "statement": "small iff bounded sizes"
+      },
+      {
+       "name": "double exponential",
+       "kind": "non-example",
+       "statement": "δ_v(exp(exp(i))) not small at u_i = i"
+      }
+     ]
+    },
+    {
+     "id": "4.10_a",
+     "kind": "definition",
+     "name": "Toll.back",
+     "statement": "n_f(y) = least n ∈ ℕ with f(−n) ≤ y, characterised by n_f(y) ≤ m iff f(−m) ≤ y; back_f(y) = −n_f(y) with f(back_f(y)) ≤ y, back_f(y) = 0 if f(0) ≤ y, |back_f(y)| ≤ |x| + 1 if f(x) ≤ y; far_f(l) = −back_f(−l) with l ≤ f°(far_f(l)); fee back-payment pole with pay_f(back_f(a)) ≤ a.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Toll.back, Toll.back_le, Toll.back_of, Toll.abs_back_le, Toll.far, Toll.le_far, Fee.back, Fee.back_le"
+     },
+     "prerequisites": [
+      "target:1.1_b",
+      "target:1.2_b",
+      "mathlib:Nat.find",
+      "mathlib:Nat.find_spec",
+      "mathlib:Nat.find_min'",
+      "mathlib:Nat.find_le_iff",
+      "mathlib:Nat.ceil_lt_add_one",
+      "tauceti:TauCeti.leastENatBound_le_iff_of_monotone"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift",
+       "kind": "computation",
+       "statement": "back_(σ_(1/2))(−1) = −2; back_(σ_t)(y) = −max(⌈t − y⌉, 0)"
+      }
+     ]
+    },
+    {
+     "id": "4.10_b",
+     "kind": "definition",
+     "name": "Fee.IsTame",
+     "statement": "Tests and tameness of families of tolls (at u) and fees (at (h, u)): tame = passes the test after every reindexing r : J → I and parameter w with u∘r ≼ w.",
+     "hypotheses": [
+      "J ranges over the universe of I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Toll.Test, Fee.Test, Toll.Tame, Fee.Tame"
+     },
+     "prerequisites": [
+      "target:4.10_a",
+      "target:4.9",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sinh",
+       "kind": "non-example",
+       "statement": "constant sinh at u_i = i fails at x_i = 2^i"
+      },
+      {
+       "name": "cube",
+       "kind": "computation",
+       "statement": "constant x ↦ x³ is tame"
+      }
+     ]
+    },
+    {
+     "id": "4.10_c",
+     "kind": "theorem",
+     "name": "Fee.IsTame.reindex",
+     "statement": "Tame passes the test; tameness passes to reindexings and to larger parameters; passing tolls keep f°(x) and far(x) moderate.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Toll.Tame.here, reindex, mono, Fee.Tame.here, reindex, mono, Toll.Test.edge, Toll.Test.far"
+     },
+     "prerequisites": [
+      "target:4.10_b",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10_7",
+     "kind": "theorem",
+     "name": "Fee.small_back",
+     "statement": "(7) Tolls: x moderate, f_i(x_i) ≤ y_i ⇒ back_(f_i)(y_i) moderate. Fees: (a_i) small, pay_(f_i)(a_i) ≤ b_i ⇒ (back_(f_i)(b_i)) small.",
+     "hypotheses": [
+      "(f_i) any family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Toll.moderate_back, Fee.small_back"
+     },
+     "prerequisites": [
+      "target:4.10_a",
+      "target:4.9",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10_d",
+     "kind": "theorem",
+     "name": "Fee.IsTame.mul",
+     "statement": "Closure: unit, shifts by moderate reals / small poles, products and suprema of tame families are tame.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Toll.Tame.one, shift, mul, sup, Fee.Tame.one, shift, mul, sup"
+     },
+     "prerequisites": [
+      "target:4.10_7",
+      "target:4.10_c",
+      "target:1.2_c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponential shifts",
+       "kind": "computation",
+       "statement": "(σ_(2^i)) is tame at u_i = i"
+      }
+     ]
+    },
+    {
+     "id": "4.10_e",
+     "kind": "theorem",
+     "name": "Fee.IsTame.toll",
+     "statement": "From fees to tolls at places v_i with h(v_i) moderate.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Fee.Test.toll, Fee.Tame.toll"
+     },
+     "prerequisites": [
+      "target:4.10_b",
+      "target:4.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10_8",
+     "kind": "theorem",
+     "name": "Fee.IsTame.of_local",
+     "statement": "(8) Supports of pay_(f_i)(0) small and tolls at places of moderate weight pass the test after every reindexing ⇒ (f_i) tame at (h, u).",
+     "hypotheses": [
+      "(f_i) fees on V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean: Fee.Tame.of_local"
+     },
+     "prerequisites": [
+      "target:4.10_b",
+      "target:4.9",
+      "target:4.10_a",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "support hypothesis",
+       "kind": "non-example",
+       "statement": "f_i = σ_(a_i), #supp a_i = ⌈exp(exp(i))⌉: tolls tame, family not"
+      }
+     ]
+    },
+    {
+     "id": "4.10_f",
+     "kind": "theorem",
+     "name": "Fee.IsTame.inf",
+     "statement": "Infima of tame families of tolls and of fees are tame; tame families form a submonoid and a sublattice.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/FeeTame.lean, Tame.sup (the route of the supremum case, read for infima)"
+     },
+     "prerequisites": [
+      "target:4.10_d",
+      "target:4.10_7"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Dilations",
+   "targets": [
+    {
+     "id": "5.11_a",
+     "kind": "definition",
+     "name": "Dilation",
+     "statement": "A dilation s > 0 acts on ℝ by μ_s (OrderIso.mulLeft₀) and on poles by a ↦ s·a; deg(s·a) = s·deg a; monotone; x ≤ −a(v) ⇒ s·x ≤ −(s·a)(v).",
+     "hypotheses": [
+      "s > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Dilation.lean: Dilation, Dilation.ofPos, Dilation.deg_pole, Dilation.read_le"
+     },
+     "prerequisites": [
+      "mathlib:OrderIso.mulLeft₀",
+      "mathlib:Finsupp.sum_smul_index'",
+      "mathlib:Finsupp.instPosSMulMono",
+      "mathlib:smul_le_smul_of_nonneg_left"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree",
+       "kind": "computation",
+       "statement": "deg((1/2)(δ_v(1) + δ_w(−3))) = −1"
+      }
+     ]
+    },
+    {
+     "id": "5.11_b",
+     "kind": "theorem",
+     "name": "Dilation.toll",
+     "statement": "μ_s, μ_s⁻¹ are mutually inverse self-reflecting tolls; their constant families are fees paying s·a and s⁻¹·a.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Dilation.lean: Dilation.toll, invToll, fee, invFee"
+     },
+     "prerequisites": [
+      "target:5.11_a",
+      "target:1.2_b",
+      "mathlib:OrderIso.divRight₀"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.11_c",
+     "kind": "definition",
+     "name": "Toll.rescale",
+     "statement": "t^(d,e) = μ_e⁻¹·t·μ_d, x ↦ t(d·x)/e, the image under OrderIso.arrowCongr μ_d⁻¹ μ_e⁻¹; reflection x ↦ t°(d·x)/e; 1^(d,d) = 1; (σ_x)^(d,d) = σ_(x/d); fees place by place, (σ_a)^(d,d) = σ_(d⁻¹·a).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P4/Wide/Dilation.lean: Toll.rescale, Fee.rescale and lemmas"
+     },
+     "prerequisites": [
+      "target:5.11_b",
+      "target:1.1_b",
+      "mathlib:OrderIso.arrowCongr",
+      "mathlib:Equiv.arrowCongr_comp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order of dilations",
+       "kind": "computation",
+       "statement": "σ_1, d = 2, e = 3: value 1 at 1; reversed convention gives 9/2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GeneralAlgebraicKTheory",
+   "sections": [
+    "Layer 5",
+    "§5.2",
+    "§5.15 (added by this roadmap's package)"
+   ],
+   "what": "exact interval diagrams over a linearly ordered set (the addition), compared with the bands at P = ℝ and P = Γ; the S-diagrams of §5.2 for the comparison"
+  },
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+   "sections": [
+    "§1.1 (its filed §1(a), (b)(i)–(v))",
+    "§1.3 (its filed §3(a))"
+   ],
+   "what": "allowances, polynomial bounds and moderate size with their rules (G1)–(G3), and sums over finite fibres (G4); a triaged board target, cited in the bare form"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartII",
+   "what": "bands as a preadditive category, toll-bounded morphisms, matrices"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartIII",
+   "what": "the Laurent functor, recovery from sections at large poles"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartIV",
+   "what": "tameness tests for systems, rescaling, transport, global elements"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartV",
+   "what": "jets, Laurent objects, meromorphic sections and principal parts"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartVI",
+   "what": "approximation, excision, completeness, Laurent coordinates from frames"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartVII",
+   "what": "images of idempotents, lifts to coefficient subrings, tameness of sums"
+  },
+  {
+   "roadmap": "ResidualQuotientsAndLaurentModels",
+   "what": "family user named by the filing"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal of the family"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "exact-interval-diagrams-linear-order",
+   "title": "Exact interval diagrams over a linearly ordered set",
+   "neededBy": [
+    "2.3_b",
+    "2.14"
+   ],
+   "detail": "GeneralAlgebraicKTheory §5.15 (end of Layer 5). For a linearly ordered set P and a preadditive category C, with the pairs i ≤ j of P ordered componentwise, an exact interval diagram is a functor A from these pairs to C with every A(i, i) a zero object and, for i ≤ j ≤ k, A(i, j) → A(i, k) → A(j, k) a kernel-cokernel pair (TauCeti.IsKernelCokernelPair; composite through A(j, j) = 0). These are the diagrams of Waldhausen's S-construction indexed by P with kernel-cokernel pairs as the short exact sequences (for P = [n], the diagrams of §5.2 with pairs in place of cofibrations with chosen quotients). Morphisms: natural transformations. API: restriction along order embeddings; A(i,j) → A(i,k) monic and A(i,k) → A(j,k) epic; additive functors preserving pairs preserve exact interval diagrams. Checks: P = {0 < 1}: a single object; P = {0 < 1 < 2} in vector spaces: dim A(0,2) = dim A(0,1) + dim A(1,2), determined by the mono A(0,1) → A(0,2). Filed as an addition to GeneralAlgebraicKTheory by the filing of this roadmap.",
+   "needs": "GeneralAlgebraicKTheory states S-diagrams for Waldhausen categories over [n] (§5.2) but no exact interval diagrams over a linearly ordered set in a preadditive category with kernel-cokernel pairs as the exact sequences.",
+   "supplier": "GeneralAlgebraicKTheory",
+   "section": "Layer 5: Waldhausen filtrations and deloopings (a new section 5.15 at its end, after 5.14)"
+  }
+ ]
+}
