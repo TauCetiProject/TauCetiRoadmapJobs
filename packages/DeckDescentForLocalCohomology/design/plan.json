@@ -1,0 +1,1248 @@
+{
+ "roadmap": "DeckDescentForLocalCohomology",
+ "title": "Deck descent for local Galois cohomology",
+ "parent": null,
+ "summary": "A supplier roadmap for the Birch and Swinnerton-Dyer formula for abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through the local comparison away from the coefficients. For compact D, G with iota : D -> G and deg : D -> Zhat and a Hausdorff continuous representation M, the deck comparison theorem deduces isomorphisms H^i(Phi(C(G; D, M))) -> H^i(X) for i <= N from source conditions on cover complexes (integral or Laurent mode) and a system of lifts to termwise coinduced complexes, by descent through a finite inertia quotient and a Frobenius element. The source conditions are proved in the integral mode for embedded profinite integers and in the Laurent mode for absolute Galois groups of nonarchimedean local fields with coefficients of order prime to p.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Continuous cochains relative to a group action",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "relativeCochains",
+     "statement": "For a group K carrying a topology acting on the right on a topological space S and M in TopRep R K, the cochain complex C(S; K, M): zero in negative degrees; in degree n the continuous f : S^(n+1) -> M with f(x.k) = rho(k)^-1 f(x); differential the alternating sum of the deletions. For nonempty S its H^0 is M^K.",
+     "hypotheses": [
+      "K a group with a topology (no continuity of operations)",
+      "S a topological space with a right K-action",
+      "M an object of TopRep R K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/Common/CRep/Ambient.lean (ambient complex); P3/Deck/Defs.lean"
+     },
+     "prerequisites": [
+      "mathlib:TopRep",
+      "mathlib:ContinuousMap",
+      "mathlib:Subgroup"
+     ],
+     "api": [
+      {
+       "name": "relativeCochains.pullback",
+       "role": "functoriality",
+       "statement": "a continuous K-equivariant a : S -> S' induces a* : C(S'; K, M) -> C(S; K, M), contravariantly functorial"
+      },
+      {
+       "name": "relativeCochains.restrictSubgroup",
+       "role": "functoriality",
+       "statement": "for K' <= K, C(S; K, M) is a subcomplex of C(S; K', M)"
+      },
+      {
+       "name": "relativeCochains.map",
+       "role": "functoriality",
+       "statement": "an equivariant continuous linear M -> M' induces a chain map"
+      },
+      {
+       "name": "relativeCochains.H0Iso",
+       "role": "evaluation",
+       "statement": "for nonempty S, the 0-cocycles are the constants with value in M^K and H^0 = M^K; no continuity needed"
+      }
+     ],
+     "tests": [
+      {
+       "name": "delta_zero",
+       "kind": "computation",
+       "statement": "delta f (x0, x1) = f(x1) - f(x0)"
+      },
+      {
+       "name": "empty_space",
+       "kind": "degenerate",
+       "statement": "S empty: every term is 0, H^0 = 0 although M^K = M may be nonzero"
+      },
+      {
+       "name": "right_not_left",
+       "kind": "non-example",
+       "statement": "S = S3 with H = {e,(12)} acting on the right, M = Z trivial: the indicator of (13)H = {(13),(123)} is a 0-cochain; the left-equivariant variant would need constancy on H(13) = {(13),(132)}"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "relativeCochains.homotopyEquivOfRetraction",
+     "statement": "For continuous K-equivariant a, b : S -> S', the prism (hf)(x0..x_{n-1}) = sum_j (-1)^j f(a x0,..,a xj, b xj,..,b x_{n-1}) maps C(S'; K, M) to C(S; K, M) and satisfies delta h + h delta = b* - a*. Hence for equivariant i : S -> S', r : S' -> S with r i = id, i* is a chain homotopy equivalence with homotopy inverse r* (filed case S = K).",
+     "hypotheses": [
+      "a, b, i, r continuous and K-equivariant",
+      "r i = id"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Defs.lean and the route of the filed section 1 (general statement drawn here)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:TauCeti.AlexanderSpanier.prism"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree_one",
+       "kind": "computation",
+       "statement": "(delta h f + h delta f)(x0,x1) = f(b x0, b x1) - f(a x0, a x1) for f of degree 1"
+      },
+      {
+       "name": "point_nonexample",
+       "kind": "non-example",
+       "statement": "S' = point, K = Z/2: no retraction; C(pt; Z/2, F2) has H^1 = 0 while H^1(Z/2, F2) = F2"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "relativeCochains.homologyIsoContinuousCohomology",
+     "statement": "For K locally compact, M a continuous representation with jointly continuous action, and equivariant continuous i : K -> S, r : S -> K with r i = id, H^n(C(S; K, M)) is isomorphic to the underlying R-module of continuousCohomology n M for every n, naturally in M. Instances: K closed in a profinite S (r from a continuous right coset factorization); a continuous injective homomorphism iota : D -> G from a compact group into a profinite group gives H^n(C(G; D, M)) = H^n(D, M).",
+     "hypotheses": [
+      "K locally compact topological group",
+      "M jointly continuous",
+      "i, r continuous equivariant, r i = id"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Defs.lean; P3/Source.lean (general statement drawn here; exponential law Fust2022 Lemma 2.1)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:continuousCohomology",
+      "mathlib:TopRep.homogeneousCochains",
+      "tauceti:TopRep.homogeneousCochainsLinearEquiv",
+      "tauceti:TopRep.continuousInhomogeneousCochainsIso",
+      "tauceti:TopRep.continuousInhomogeneousCochainsHomologyIso",
+      "tauceti:TauCeti.exists_continuous_rightCosetFactorization"
+     ],
+     "api": [
+      {
+       "name": "relativeCochains.homologyIsoOfClosedSubgroup",
+       "role": "instance",
+       "statement": "K closed in a profinite S, i the inclusion"
+      },
+      {
+       "name": "relativeCochains.homologyIsoOfClosedEmbedding",
+       "role": "instance",
+       "statement": "iota : D -> G injective continuous, D compact, G profinite: H^n(C(G; D, M)) = H^n(D, M)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zhat_trivial",
+       "kind": "computation",
+       "statement": "K = S = Zhat, M = Z/m trivial: H^1 = Hom_cont(Zhat, Z/m) = Z/m"
+      },
+      {
+       "name": "identity_retraction",
+       "kind": "degenerate",
+       "statement": "K = S, i = r = id: the comparison needs no homotopy"
+      },
+      {
+       "name": "shapiro_known_case",
+       "kind": "compatibility",
+       "statement": "for K closed in profinite S and smooth discrete M the isomorphism is Shapiro's lemma (ProfiniteCohomology 10.4)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "relativeCochains.H1EquivCrossedHom",
+     "statement": "A 1-cocycle f gives the continuous crossed homomorphism c_f(k) = f(i(1), i(k^-1)); coboundaries give principal ones; f -> c_f induces H^1(C(S; K, M)) = continuous crossed homomorphisms modulo principal. For trivial action k -> f(i(1), i(k)) is -c_f and identifies H^1 with Hom_cont(K, M).",
+     "hypotheses": [
+      "K, S, M as in 1.1",
+      "equivariant i : K -> S, r : S -> K, r i = id"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Defs.lean (general statement drawn here)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ProfiniteCohomology §3.2",
+      "tauceti:TauCeti.ContCohomology.cochainEquiv1",
+      "tauceti:TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_Z3",
+       "kind": "computation",
+       "statement": "K = S = Z/3, M = F3 trivial, f(x0,x1) = x1 - x0: k -> f(0,k) sends 1 to 1, c_f sends 1 to 2"
+      },
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "K trivial: H^1 = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "relativeCochains.normalizerAction",
+     "statement": "For S a topological group, K <= L <= N_S(K), the action of K on M extended to L by continuous linear maps, (d.f)(x) = rho(d) f(x.d) is an action of L on C(S; K, M), trivial for d in K, and under 1.3 it corresponds on cohomology to conjugation by d with coefficient action (ContinuousCohomology.resMap of k -> d^-1 k d, m -> rho(d) m), factoring through L/K.",
+     "hypotheses": [
+      "K locally compact for the comparison",
+      "L a subgroup of the normalizer containing K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Defs.lean (general statement drawn here)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "mathlib:ContinuousCohomology.cochainsResMap",
+      "mathlib:ContinuousCohomology.resMap",
+      "tauceti:TauCeti.ContinuousCohomology.map_eq_id_of_inner"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "S3_A3",
+       "kind": "computation",
+       "statement": "S = L = S3, K = A3, M = F3 trivial: a transposition acts on H^1 = F3 by -1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Cover cochains, the deck action and the source conditions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "levelKernel",
+     "statement": "For a level F (open normal subgroup of G), K_F = ker(deg) meet iota^-1(F), normal in D, antitone in F; M factors through the quotient at F if rho(d) = 1 whenever iota(d) in F; then rho descends to D/iota^-1(F), smaller levels inherit the property, and K_F acts trivially on M.",
+     "hypotheses": [
+      "D, G groups with topologies",
+      "iota, deg continuous homomorphisms"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (K, K_normal, K_mono, Splits, Splits.mono)"
+     },
+     "prerequisites": [
+      "mathlib:QuotientGroup.lift",
+      "mathlib:Subgroup.Normal",
+      "mathlib:OpenNormalSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C2_sign",
+       "kind": "non-example",
+       "statement": "D = G = C2, iota = id, deg trivial, M = Z sign: F = C2 gives K_F = C2 and M does not factor; F = 1 factors"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "coverCochains",
+     "statement": "Cov_F = C(G; K_F, M); inc : C(G; D, M) -> Cov_F and res : Cov_F -> Cov_F' (F' <= F) are the inclusions, chain maps with res inc = inc and res res = res; Cov_F vanishes in negative degrees.",
+     "hypotheses": [
+      "F a level"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (Cover, inc, res, cover_neg)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "deckAction",
+     "statement": "For topological groups D, G, (d.f)(x) = rho(d) f(x.iota(d)) is an action of D on Cov_F by R-linear chain maps, commuting with res, trivial on K_F; Cov_F^n = V^(K_F) and C(G; D, M)^n = V^D for V the continuous maps G^(n+1) -> M; the D-fixed cochains of Cov_F are the image of inc.",
+     "hypotheses": [
+      "D, G topological groups"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (actHom, act); P3/Deck/Source.lean (closing step of the source lemma)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "tauceti:FixedPoints.subgroup_quotient_map_subtype",
+      "mathlib:Rep.quotientToInvariants"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "S3_left_action",
+       "kind": "non-example",
+       "statement": "D = G = S3, F = 1, d = (12), e = (23): d.(e.delta_1) = delta_((de)^-1) = (de).delta_1; the inverse-translation variant gives delta_(ed)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "construction",
+     "name": "constCover",
+     "statement": "At a level through whose quotient M factors, const : M -> Cov_F^0 (constant functions) is R-linear, commutes with res, is fixed by d with rho(d) = 1, and is an isomorphism onto Z^0(Cov_F) = H^0(Cov_F).",
+     "hypotheses": [
+      "M factors through the quotient at F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (const); P3/Deck/Compare.lean (const_d, constLift_iso)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_factoring",
+       "kind": "non-example",
+       "statement": "example of 2.1 with F = C2: H^0(Cov_F) = 0 while M = Z"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "SourceConditions",
+     "statement": "For a mode (integral or Laurent), at every level F through whose quotient M factors: (S1) H^n(Cov_F) = 0 for n >= 1 (integral), n >= 2 (Laurent); (S2) Laurent only: R-linear z : M -> Z^1(Cov_F) inducing M = H^1(Cov_F), a level F' <= F, R-linear y : M -> Cov_F'^0 and k in K_F with delta y(a) = res z(a) and k.y(a) - y(a) = const(a); (S3) for phi with deg phi = 1, every ker(deg)-fixed x in Cov_F^n is phi.y - y for a ker(deg)-fixed y.",
+     "hypotheses": [
+      "a mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (SourceGood)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "modes_differ",
+       "kind": "non-example",
+       "statement": "G_Qp, M = Z/l, l != p: H^1(Cov_F) = Z/l, so integral (S1) fails, Laurent holds"
+      },
+      {
+       "name": "zero_module",
+       "kind": "degenerate",
+       "statement": "M = 0: all conditions hold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Descent data for a finite group in an abelian category",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "DescentData",
+     "statement": "Descent data (rho, phi, i) for a group J on A over B: rho an action, phi with rho(j) phi = phi rho(k) for some k, i : B -> A. Fixed maps; phi preserves fixed maps. For finite J in an abelian category: a cut t (sum_j rho(j) t rho(j)^-1 = 1, t rho(j) t = 0 for j != 1); a stage (fixed mono a : U -> A, p with a p = (sum rho(j)) t); every cut has a stage, a stage represents the fixed part, p a = 1.",
+     "hypotheses": [
+      "J finite",
+      "abelian category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Datum.lean (Datum, Fixed, IsCut, Stage, stage, Stage.lift)"
+     },
+     "prerequisites": [
+      "gap:split-coinduction-abelian-category",
+      "mathlib:CategoryTheory.Limits.image",
+      "mathlib:CategoryTheory.Preadditive"
+     ],
+     "api": [
+      {
+       "name": "DescentData.map",
+       "role": "functoriality",
+       "statement": "an additive functor carries descent data to descent data"
+      },
+      {
+       "name": "DescentData.term",
+       "role": "construction",
+       "statement": "descent data of complexes give descent data in each degree"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap_cut",
+       "kind": "computation",
+       "statement": "J = C2 swapping A = B + B: the first projection is a cut, the stage the diagonal"
+      },
+      {
+       "name": "trivial_no_cut",
+       "kind": "non-example",
+       "statement": "J = C2 acting trivially on A != 0: 2t = 1 and t^2 = 0 give 1 = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "DescentData.good_of_solve_of_factor",
+     "statement": "Good data: i fixed and a stage with 0 -> B -> U -> U -> 0 exact via p i and p phi a - 1. Criterion: a cut exists, i a fixed mono with phi i = i, every fixed f is phi g - g with g fixed, every fixed f with phi f = f factors through i => good. Exact functors (additive, preserving finite limits and colimits) preserve goodness; zero data are good.",
+     "hypotheses": [
+      "J finite",
+      "abelian category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Datum.lean (Good, Good.map, good_hom, good_zero, good_mod)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:CategoryTheory.Limits.KernelFork.IsLimit.ofι",
+      "mathlib:CategoryTheory.SplitEpi",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.map",
+      "mathlib:CategoryTheory.Limits.PreservesFiniteLimits",
+      "mathlib:CategoryTheory.Limits.PreservesFiniteColimits"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift_good",
+       "kind": "computation",
+       "statement": "J trivial, A = prod_Z B, phi the shift, i the diagonal: good, section sigma(h)_n = partial sums"
+      },
+      {
+       "name": "finite_cycle_not_good",
+       "kind": "non-example",
+       "statement": "A = prod_(Z/n) B with the cyclic shift: phi - 1 has image the sum-zero tuples"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "DescentData.descend",
+     "statement": "X, Y complexes vanishing in negative degrees with descent data over complexes A, B, good in every degree; f : X -> Y, g : A -> B chain maps commuting with rho, phi, i. If H^n(f) is an isomorphism for n <= N then H^n(g) is for n <= N.",
+     "hypotheses": [
+      "good in every degree",
+      "X, Y vanish in negative degrees"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Datum/Descent.lean (Ready, restrict_iso, descend); P3/Datum/Nerve.lean; P3/Total/Total.lean; P3/Pair/Pair.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "gap:split-coinduction-abelian-category",
+      "gap:comparison-of-totals-in-range",
+      "mathlib:HomologicalComplex₂.total"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "range_sharp",
+       "kind": "compatibility",
+       "statement": "J trivial, X = prod_Z of copies of A with the shift, f the product of g: the conclusion stops where g does"
+      },
+      {
+       "name": "negative_N",
+       "kind": "degenerate",
+       "statement": "N < 0: every negative-degree term is zero, nothing to prove"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Termwise coinduced complexes, lifts and systems of lifts",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "CoinductionCoordinates",
+     "statement": "For W, H <= W, u : A -> Y and endomorphisms rho(x): p : Y -> A with p u = 1, c_x = p rho(x) jointly monic, every H-invariant family z_x = c_x g. For an action trivial on H: Y is a product of copies of A over H\\W with W translating the index; if rho(x) u = u then u is the diagonal; in an abelian category A = 0 forces Y = 0.",
+     "hypotheses": [
+      "rho an action trivial on H for the product description"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (IsCoinduced)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.Fan.IsLimit.mk",
+      "mathlib:Representation.coind",
+      "tauceti:TauCeti.Rep.coindSubtypeEquivPi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift_product",
+       "kind": "computation",
+       "statement": "W = Z, H = 0, Y = prod_Z A: projection at 0 gives coordinates; W = H: u is an isomorphism"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "LiftAt",
+     "statement": "A lift at a level F (M factoring): a complex Y in the abelian category with a W-action trivial on w^-1(K_F), chain maps u : X -> Y, c : Phi(Cov_F) -> Y with (L1) rho(x) u = u and coinduction coordinates in each degree for H = w^-1(K_F); (L2) c Phi(inc) = u eval, c Phi(w(x).) = rho(x) c; (L3) c^0 Phi(const) an isomorphism onto Z^0(Y); (L4) H^n(Y) = 0 for 1 <= n <= N except n = 1 in the Laurent mode; (L5) Laurent, N >= 1: every mono Phi(M) -> H^1(Y) is iso. Length form of (L5).",
+     "hypotheses": [
+      "Phi additive",
+      "mode, N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (LiftAt); P3/Deck/Compare.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:4.1",
+      "tauceti:CategoryTheory.length",
+      "tauceti:CategoryTheory.length_eq_add_length_cokernel",
+      "tauceti:CategoryTheory.isIso_of_mono_of_length_eq"
+     ],
+     "api": [
+      {
+       "name": "LiftAt.upgrade_of_length",
+       "role": "construction",
+       "statement": "(L5) from finite length of Phi(M) and length H^1(Y) <= length Phi(M)"
+      },
+      {
+       "name": "LiftAt.isZero_of_isZero",
+       "role": "evaluation",
+       "statement": "Y vanishes where X does"
+      }
+     ],
+     "tests": [
+      {
+       "name": "length_needed",
+       "kind": "non-example",
+       "statement": "a mono Z/l -> (Z/l)^2 is not iso; lengths 1 < 2"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "SystemOfLifts",
+     "statement": "A lift has refinements if for every F' <= F there are a lift at F' and r : Y -> Y' with r rho(x) = rho'(x) r and r c = c' Phi(res); a system of lifts is a level through whose quotient M factors with a lift there that has refinements.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Defs.lean (HasLifts); P3/Deck/Compare.lean (HasRefinements)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The finite inertia quotient and the descent data of source and target",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "construction",
+     "name": "finiteInertiaQuotient",
+     "statement": "J_F = image of ker(deg) in G/F. If deg is surjective and w(W) = deg^-1(Z): ker(deg) <= w(W); a degree homomorphism s : W -> Z with deg w(x) = s(x), unique; phi with s(phi) = 1 and r_j with s(r_j) = 0, iota(w(r_j))F = j. The image of w(W) in D/K_F is an extension of Z by ker(deg)/K_F = J_F. J_F finite for compact G.",
+     "hypotheses": [
+      "deg surjective",
+      "w(W) = deg^-1(Z)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Group.lean (J, Choices, choices, slope lemmas)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "tauceti:TauCeti.zHat.ofInt_injective",
+      "mathlib:Subgroup.quotient_finite_of_isOpen"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Zhat_times_Z3",
+       "kind": "computation",
+       "statement": "D = G = Zhat x Z/3, deg projection, F = Zhat x 0, W = Z x Z/3: K_F = 1, J_F = Z/3"
+      },
+      {
+       "name": "no_frobenius",
+       "kind": "non-example",
+       "statement": "deg with image 2 Zhat: no phi with s(phi) = 1"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "inducedDescentData",
+     "statement": "For an action of W on A trivial on w^-1(K_F) and i : B -> A: x -> (s(x), iota(w(x))F) has kernel w^-1(K_F); rho(x) depends only on s(x) and the class; (j -> rho(r_j), rho(phi), i) are descent data for J_F.",
+     "hypotheses": [
+      "choices of 5.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Group.lean (act_eq, act_rep, datum)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.1",
+      "mathlib:MonoidHom.ker_prod",
+      "mathlib:QuotientGroup.lift",
+      "mathlib:QuotientGroup.quotientKerEquivRange"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "source_good",
+     "statement": "D compact, M Hausdorff, F a level factoring M, source conditions (only S3 at F): the induced data on Cov_F over C(G; D, M), i = inc, are good in every degree, and so are their images under every exact Phi.",
+     "hypotheses": [
+      "D compact",
+      "M Hausdorff",
+      "(S3) at F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Source.lean (source data, source_good)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:3.2",
+      "target:5.2",
+      "tauceti:TauCeti.zHat.denseRange_zpow_gen"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_inertia",
+       "kind": "degenerate",
+       "statement": "J_F trivial: cut = identity; goodness is (S3) plus w(phi)-fixed cochains in the image of inc"
+      },
+      {
+       "name": "closed_stabilizer",
+       "kind": "computation",
+       "statement": "D = G = Zhat, trivial M, f(v+1) = f(v): closed stabilizer containing Z is Zhat"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "target_good",
+     "statement": "For a lift at F, the induced data on Y over X, i = u, are good in every degree (via coinduction over Q = W/w^-1(K_F) with finite normal J and Q/J = Z).",
+     "hypotheses": [
+      "a lift at F",
+      "choices of 5.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Target.lean (target data, target_good)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1",
+      "target:4.2",
+      "target:5.2",
+      "gap:coinduced-infinite-cyclic-quotient",
+      "tauceti:Rep.quotientToInvariantsCoindBotIso"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Comparison on covers and the deck comparison theorem",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "LiftAt.detect",
+     "statement": "L' a lift at F' (M factoring), y : M -> Cov_F'^0, x in W with w(x) trivial on M and w(x).y(a) - y(a) = const(a): if d(c' Phi(y) g) = d v and rho'(x) v = v then g = 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Compare.lean (detect)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "LiftAt.isIso_homologyMap",
+     "statement": "Phi exact, X^-1 = 0, source conditions, L a lift with refinements at F (M factoring), choices at F: H^i(c) is an isomorphism for 0 <= i <= N.",
+     "hypotheses": [
+      "Phi preserves finite limits and colimits",
+      "X^-1 = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Compare.lean (test, iso_zero, iso_one, iso, pb_exact)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "target:4.2",
+      "target:4.3",
+      "target:5.1",
+      "target:6.1",
+      "mathlib:CategoryTheory.ShortComplex.mapHomologyIso",
+      "mathlib:CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "deck_comparison",
+     "statement": "D, G compact, iota, deg continuous, M Hausdorff continuous representation over R, W -> D, Phi : R-modules -> abelian category additive and exact, N, X with X^i = 0 for i < 0, eval : Phi(C(G; D, M)) -> X. For a mode, if (1) deg is surjective, (2) w(W) = deg^-1(Z), (3) the source conditions hold, (4) a system of lifts exists, then H^i(eval) is an isomorphism for every i <= N.",
+     "hypotheses": [
+      "D, G compact",
+      "M Hausdorff, jointly continuous",
+      "Phi preserves finite limits and finite colimits",
+      "X vanishes in negative degrees",
+      "(1)-(4)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Compare.lean, theorem compare"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:5.1",
+      "target:5.3",
+      "target:5.4",
+      "target:6.2",
+      "mathlib:CategoryTheory.ShortComplex.mapHomologyIso"
+     ],
+     "api": [
+      {
+       "name": "deck_comparison.mapHomology",
+       "role": "compatibility",
+       "statement": "H^i(Phi(C(G; D, M))) = Phi(H^i(C(G; D, M))) canonically"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zhat_integral_example",
+       "kind": "computation",
+       "statement": "D = G = Zhat, iota = deg = id, trivial finite M, W = Z, X = (M -0-> M), Y^n = prod_Z X^n with d = shift - 1: a system of lifts; H^i(eval) iso"
+      },
+      {
+       "name": "zero_module",
+       "kind": "degenerate",
+       "statement": "M = 0 with zero lifts: both sides vanish"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "deck_comparison_continuousCohomology",
+     "statement": "Under 6.3 with iota injective and G profinite, Phi of the underlying R-module of continuousCohomology i M is isomorphic to H^i(X) for 0 <= i <= N.",
+     "hypotheses": [
+      "iota injective",
+      "G profinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/Deck/Compare.lean (consequence drawn here)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:6.3",
+      "mathlib:continuousCohomology",
+      "mathlib:CategoryTheory.ShortComplex.mapHomologyIso"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zhat_values",
+       "kind": "computation",
+       "statement": "example of 6.3: Phi(H^i(Zhat, M)) = M, M, 0 in degrees 0, 1, 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The integral mode: embedded profinite integers",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "coinductionOfTrivializedFreeSpace",
+     "statement": "D profinite, K closed normal, M discrete torsion, S = U x D equivariantly with U compact Hausdorff: f -> ((u, dK) -> rho(d) f(u, d)) is an isomorphism of D-modules from the continuous K-equivariant f : S -> M onto Coind from 1 to D/K of C(U, M); if D/K = Zhat, gamma - 1 is surjective for every gamma generating D/K.",
+     "hypotheses": [
+      "D profinite",
+      "K closed normal",
+      "M discrete torsion",
+      "U compact Hausdorff"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/SourceImpl/Cover.lean (general statement drawn here)"
+     },
+     "prerequisites": [
+      "roadmap:ProfiniteCohomology §7.4",
+      "roadmap:PadicPeriodRings §0.1",
+      "tauceti:TauCeti.ContCohomology.subsingleton_H1_discreteCoind_bot"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_U",
+       "kind": "computation",
+       "statement": "U a point, K trivial, D = Zhat, M = Z/2, x = 1: y(v) = v mod 2"
+      },
+      {
+       "name": "discrete_coefficients",
+       "kind": "compatibility",
+       "statement": "C(U, M) is discrete for compact U"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "frobeniusDifferences",
+     "statement": "D compact, iota : D -> G injective continuous into a profinite G, deg continuous, M finite discrete: (S3) holds at every level. When deg is onto it is also an instance of 7.1.",
+     "hypotheses": [
+      "D compact",
+      "iota injective",
+      "G profinite",
+      "M finite discrete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/SourceImpl/Cover.lean, P3/SourceImpl/Rows.lean, P3/SourceImpl/Impl.lean; BSD/Common/Slice.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "target:2.5",
+      "tauceti:TauCeti.exists_continuous_rightCosetFactorization",
+      "tauceti:TauCeti.zHat.toZMod",
+      "tauceti:TauCeti.zHat.continuous_toZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zhat_Z2",
+       "kind": "computation",
+       "statement": "D = G = Zhat, M = Z/2, x = 1: y(v) = v mod 2"
+      },
+      {
+       "name": "infinite_M",
+       "kind": "non-example",
+       "statement": "M = Z, x = 1: a continuous y : Zhat -> Z is bounded, while y(v+k) = y(v)+k"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "sourceConditions_integral_zHat",
+     "statement": "M finite discrete continuous representation of Zhat over R, iota : Zhat -> G injective continuous into a profinite G: for D = Zhat and deg = id the source conditions hold in the integral mode.",
+     "hypotheses": [
+      "G compact Hausdorff totally disconnected",
+      "iota injective",
+      "M finite discrete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/API.lean, theorem sourceGood_disc (with second countable G); general form drawn here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.5",
+      "target:7.2",
+      "mathlib:CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy",
+      "tauceti:CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "contraction_degree_one",
+       "kind": "computation",
+       "statement": "h(f)(x0) = f(1, x0): (delta h f + h delta f)(x0,x1) = f(x0,x1)"
+      },
+      {
+       "name": "not_for_Qp",
+       "kind": "non-example",
+       "statement": "for G_Qp the integral mode fails (2.5)"
+      }
+     ]
+    },
+    {
+     "id": "7.3.b",
+     "kind": "theorem",
+     "name": "sourceConditions_integral_zHat_secondCountable",
+     "statement": "The filed form: as 7.3 with G also second countable; it follows from 7.3.",
+     "hypotheses": [
+      "G second countable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/API.lean, theorem sourceGood_disc"
+     },
+     "prerequisites": [
+      "target:7.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "The Laurent mode: local Galois groups away from the residue characteristic",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "openSubgroup_pi_padicInt",
+     "statement": "For a set S of primes every open subgroup of prod_(l in S) Z_l is prod l^(a_l) Z_l with a_l >= 0, almost all zero, hence topologically isomorphic to prod_(l in S) Z_l.",
+     "hypotheses": [
+      "S a set of primes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/SourceImpl/Tame.lean (used for the tame quotient of K_F); general statement drawn here"
+     },
+     "prerequisites": [
+      "mathlib:PadicInt.ideal_eq_span_pow_p",
+      "mathlib:Subgroup.quotient_finite_of_isOpen",
+      "gap:open-subgroups-prod-padic"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "index_six",
+       "kind": "computation",
+       "statement": "S = {2,3}: the subgroup of index 6 is 2Z_2 x 3Z_3"
+      },
+      {
+       "name": "infinite_S",
+       "kind": "non-example",
+       "statement": "S infinite: prod l Z_l is closed of infinite index, not open"
+      },
+      {
+       "name": "empty_S",
+       "kind": "degenerate",
+       "statement": "S empty: trivial group"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "cohomologicalDimensionAt_inertia_le_one",
+     "statement": "K a nonarchimedean local field of residue characteristic p, I its inertia group: every closed subgroup H of I has cd_l(H) <= 1 for l != p; hence H^i(H, M) = 0 for i >= 2 and every discrete torsion H-module M of order prime to p.",
+     "hypotheses": [
+      "IsNonarchimedeanLocalField K",
+      "l prime, l != p",
+      "H closed in I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/SourceImpl/Rows.lean (higher vanishing in the Laurent route); general statement drawn here"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.isProP_wildInertiaSubgroup",
+      "tauceti:TauCeti.nonempty_continuousMulEquiv_piPadicInt",
+      "tauceti:TauCeti.ContCohomology.continuousFiniteQuotientColimit",
+      "tauceti:TopRep.natCard_nsmul_continuousCohomology_eq_zero",
+      "tauceti:TauCeti.cohomologicalDimensionAt_le_of_isClosed",
+      "tauceti:TauCeti.cohomologicalDimensionAt_le_of_continuousMulEquiv",
+      "tauceti:TauCeti.zHat.ringEquivPiPadicInt",
+      "tauceti:TauCeti.zHat.cohomologicalDimensionAt_eq_one",
+      "tauceti:TauCeti.cohomologicalDimensionAt_le_add_quotient",
+      "tauceti:TauCeti.cohomologicalDimensionAt_le_iff_torsion",
+      "tauceti:TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology",
+      "gap:cd-inertia-prime-to-p"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "H^1(I, Z/l) = Hom(I/P, Z/l) = Z/l, so cd_l I = 1"
+      },
+      {
+       "name": "wild",
+       "kind": "degenerate",
+       "statement": "H = P: cd_l P = 0"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "tameCharacter_H1_and_S2",
+     "statement": "M finite discrete of order m prime to p, iota injective, F a level factoring M: K_F meet P pro-p, T = K_F/(K_F meet P) = prod_(l != p) Z_l; f -> f(1, iota(tau)) is an isomorphism H^1(Cov_F) -> M for every tau generating T; chi : K_F -> Z/m the preimage of 1. For every such (tau, chi) and continuous s : G -> K_F with s(g iota(k)) = s(g) k, h(g) = chi(s(g)) - chi(s(1)), F' <= F with h constant on F'-cosets: (S2) holds with z(a)(g0,g1) = (h(g1) - h(g0)) a, y(a)(g0) = h(g0) a, k = tau.",
+     "hypotheses": [
+      "p does not divide |M|",
+      "iota injective",
+      "M factors through F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/SourceImpl/Tame.lean, P3/SourceImpl/Tower/Means.lean, P3/SourceImpl/Impl.lean; BSD/Modular/TameRoot.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.4",
+      "target:2.5",
+      "target:8.1",
+      "gap:open-subgroups-prod-padic",
+      "tauceti:TauCeti.isProP_wildInertiaSubgroup",
+      "tauceti:TauCeti.nonempty_continuousMulEquiv_piPadicInt",
+      "tauceti:TauCeti.exists_continuous_rightCosetFactorization",
+      "tauceti:TauCeti.ContCohomology.exists_openNormalSubgroup_descendContinuous"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Fp_fails",
+       "kind": "non-example",
+       "statement": "M = F_p: Hom(T, F_p) = 0, evaluation not onto"
+      },
+      {
+       "name": "m_one",
+       "kind": "degenerate",
+       "statement": "m = 1: chi = 0, z = y = 0"
+      },
+      {
+       "name": "Qp_Zl",
+       "kind": "computation",
+       "statement": "K = Qp, M = Z/l: H^1(Cov_F) = Z/l, z(1) has value 1 at (1, iota(tau))"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "sourceConditions_laurent",
+     "statement": "K a nonarchimedean local field of residue characteristic p, D = G_K, deg = unramified degree, M finite discrete of order prime to p, iota : D -> G injective continuous into a profinite G: the source conditions hold in the Laurent mode.",
+     "hypotheses": [
+      "IsNonarchimedeanLocalField K",
+      "p does not divide |M|",
+      "G profinite",
+      "iota injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/API.lean, theorem sourceGood_laur (K = Qp, second countable G); BSD/LocalDegree.lean; general form drawn here"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:7.2",
+      "target:8.2",
+      "target:8.3",
+      "gap:cd-inertia-prime-to-p",
+      "tauceti:TauCeti.unramifiedZHatHom",
+      "tauceti:TauCeti.unramifiedZHatHom_surjective",
+      "tauceti:TauCeti.ker_unramifiedZHatHom",
+      "tauceti:TauCeti.unramifiedZHatHom_eq_gen_iff",
+      "tauceti:TauCeti.ContCohomology.restrictScalarsIntIso"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Zl",
+       "kind": "computation",
+       "statement": "M = Z/l, l != p: H^1(Cov_F) = Z/l, H^n = 0 for n >= 2; integral mode fails"
+      },
+      {
+       "name": "Fp",
+       "kind": "non-example",
+       "statement": "M = F_p: not asserted; 8.3 fails"
+      }
+     ]
+    },
+    {
+     "id": "8.4.b",
+     "kind": "theorem",
+     "name": "sourceConditions_laurent_Qp",
+     "statement": "The filed form: K = Qp and G also second countable; follows from 8.4 (Qp is a nonarchimedean local field).",
+     "hypotheses": [
+      "p prime",
+      "G second countable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P3/API.lean, theorem sourceGood_laur"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "mathlib:IsNonarchimedeanLocalField"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ProfiniteCohomology",
+   "sections": [
+    "§3.2",
+    "§7.4",
+    "§10.4",
+    "Layer 11"
+   ],
+   "what": "degree-one comparison; acyclicity of coinduction from the trivial subgroup; all-degree Shapiro (compared); cohomological dimension (its Tau Ceti declarations)"
+  },
+  {
+   "roadmap": "CohomologyOfGroups",
+   "sections": [
+    "§2.1",
+    "§1.6 (added)",
+    "§1.7 (added)"
+   ],
+   "what": "hypercohomology bicomplex (module case); split coinduction in an abelian category; coinduced objects over an infinite cyclic quotient"
+  },
+  {
+   "roadmap": "SpectralSequencesAndConvergencePartII",
+   "sections": [
+    "§1.4",
+    "§1.6 (added)"
+   ],
+   "what": "comparison of totals; its degree-bounded form"
+  },
+  {
+   "roadmap": "PadicPeriodRings",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "H^1 of a procyclic group as coinvariants"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LocalComparisonAndStableLengths",
+   "what": "builds lifts from the synthetic complexes and applies 6.3, 6.4, 7.3, 8.4"
+  },
+  {
+   "roadmap": "LocalComparisonAndStableLengthsPartVII",
+   "what": "the same local comparison, later part"
+  },
+  {
+   "roadmap": "CohomologyOfDiagramsAndExactnessInALength",
+   "what": "descent in a range (3.3) and the length form of (L5)"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal, through the roadmaps above"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "split-coinduction-abelian-category",
+   "title": "Split coinduction in an abelian category",
+   "neededBy": [
+    "3.1",
+    "3.3"
+   ],
+   "detail": "For a finite group J acting by rho on an object A of an abelian category: the cochain complex C(J, A) (q-th term the product of copies of A over J^q, inhomogeneous differential; natural, so complexes give first-quadrant double complexes). A cut t (sum_j rho(j) t rho(j)^-1 = 1, t rho(j) t = 0 for j != 1) is idempotent, its conjugates are orthogonal idempotents summing to 1, A is coinduced from im t at the trivial subgroup with t the projection at 1; the fixed part is the image of the norm; H^0(J, A) is the fixed part; C(J, A) augmented by the fixed part is contractible. Modules: groupCohomology.coindIso, H0Iso.",
+   "needs": "A statement that a cut for a finite group action on an object of an abelian category exhibits it as coinduced from the trivial subgroup, with contractible augmented cochain complex.",
+   "supplier": "CohomologyOfGroups",
+   "section": "Layer 1: conjugation, quotient actions and permutation modules (new §1.6 at its end)"
+  },
+  {
+   "slug": "coinduced-infinite-cyclic-quotient",
+   "title": "Coinduced objects over an infinite cyclic quotient",
+   "neededBy": [
+    "5.4"
+   ],
+   "detail": "Q a group, J finite normal with Q/J infinite cyclic generated by the class of phi, P the product of copies of A over Q with Q translating the index on the right: the projection onto the factors at coset representatives of xJ is a cut for J; the J-fixed part is the product over Q/J; on it rho(phi) - 1 is a split epimorphism with kernel the diagonal A. Modules: Rep.quotientToInvariantsCoindBotIso.",
+   "needs": "A statement that on the J-fixed part of an object coinduced from the trivial subgroup of Q, with Q/J infinite cyclic, the generator minus one is split epi with diagonal kernel.",
+   "supplier": "CohomologyOfGroups",
+   "section": "Layer 1: conjugation, quotient actions and permutation modules (new §1.7 at its end)"
+  },
+  {
+   "slug": "comparison-of-totals-in-range",
+   "title": "Comparison of totals in a range of degrees",
+   "neededBy": [
+    "3.3"
+   ],
+   "detail": "A map of first-quadrant double cochain complexes in an abelian category inducing isomorphisms on cohomology in degrees <= N on each row induces them on totals through N; if the columns are exact resolutions of complexes A and B compatibly with a chain map g : A -> B, g induces isomorphisms through N; both with rows and columns exchanged. Route: row truncations, the finite-antidiagonal case of 1.4, the long exact sequence, Stacks Tag 0133.",
+   "needs": "A degree-bounded form of the comparison of total complexes and of its augmented version.",
+   "supplier": "SpectralSequencesAndConvergencePartII",
+   "section": "Layer 1: double complexes and their two spectral sequences (new §1.6 at its end)"
+  },
+  {
+   "slug": "open-subgroups-prod-padic",
+   "title": "Open subgroups of products of l-adic integers",
+   "neededBy": [
+    "8.1",
+    "8.3"
+   ],
+   "detail": "For a set S of primes every open subgroup of prod_(l in S) Z_l is prod l^(a_l) Z_l with almost all a_l = 0, hence isomorphic to prod_(l in S) Z_l. Its home ProfiniteProPGroups (Layer 1, supernatural order and index) is completed, so it is section 8.1 of this roadmap.",
+   "needs": "A classification of the open subgroups of a product of l-adic integers over a set of primes.",
+   "supplier": "DeckDescentForLocalCohomology",
+   "section": "Layer 8: the Laurent mode: local Galois groups away from the residue characteristic (§8.1)"
+  },
+  {
+   "slug": "cd-inertia-prime-to-p",
+   "title": "Prime-to-p cohomological dimension of inertia",
+   "neededBy": [
+    "8.2",
+    "8.4"
+   ],
+   "detail": "For a nonarchimedean local field of residue characteristic p with inertia group I, every closed subgroup H of I has cd_l(H) <= 1 for l != p, so H^i(H, M) = 0 for i >= 2 and discrete torsion M of order prime to p. Its home LocalGaloisGroups is completed, so it is section 8.2 of this roadmap.",
+   "needs": "A bound cd_l <= 1 for closed subgroups of the inertia group of a local field, l different from the residue characteristic.",
+   "supplier": "DeckDescentForLocalCohomology",
+   "section": "Layer 8: the Laurent mode: local Galois groups away from the residue characteristic (§8.2)"
+  }
+ ]
+}
