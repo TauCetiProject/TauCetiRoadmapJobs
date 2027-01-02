@@ -1,0 +1,1643 @@
+{
+ "roadmap": "RestrictionToSynchronizedIntervalsPartVIII",
+ "title": "Restriction to synchronized intervals, part VIII: transport along a chute, the request to the flux theorem, the station built from an answer, and the family's headlines",
+ "parent": "RestrictionToSynchronizedIntervals",
+ "summary": "Supplier roadmap serving zeros on the central line and rank equal to analytic order for elliptic curves over ℚ (ZerosOfEllipticLFunctions, RankAndOrderOfVanishing) and finite Tate–Shafarevich groups (TateShafarevichFiniteness), whose formal proofs apply the arrangement theorem and closing statement proved here. It builds transport along a chute, a valid request with a setup from the plates of a roost, the station built from an answer of the flux theorem, and proves RebaseDone, the arrangement from five hypotheses, and the closing statement.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Transport of subobjects and maps along a chute; the calculus of links",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "Chute.Cable",
+     "statement": "A cable from a register A of the high input z′ to a register a of z, for a chute ch of a zoom from a mill m′ to a mill m, is a pair of arrows out : A → up(a), back : up(a) → A with back(out(u)) = u for every pin u of A at ⊤; zip(U) = drop(out(U)). (a) zip is legal, keeps ⊥, ⊔ and ⊓, and is monotone. (b) w(out(U)) = w(U) for every weight w of the cold category of m′. (c) val dim U =ₐ_G val dim zip(U) and val ht′(U) =ₐ_G val ht(zip U). (d) product cables, the plain cable on up(a) (zip = drop) and power cables over G-small I (out = fold∘block(out), back = block(back)∘spread) with zip(U × V) = zip U × zip V and zip(Π_i U_i) = Π_i zip(U_i).",
+     "hypotheses": [
+      "z an input with scale G; ζ a zoom with scale G′ ≥ G and high input z′",
+      "m a mill of z, m′ a mill of z′, ch a chute of ζ from m′ to m",
+      "I small at G and U legal for the power clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Shuttle/Cable.lean: Cable, zip, legal_zip, zip_bot, zip_sup, zip_inf, mono, equal_weight, dim_zip, ht_zip, prod, zip_prod, plain, zip_plain, pow, zip_pow"
+     },
+     "prerequisites": [
+      "roadmap:GlobalAndLocalRegisters §2.5",
+      "roadmap:GlobalAndLocalRegisters §5.13",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:RestrictionSpacesOfStations §5.17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11"
+     ],
+     "api": [
+      {
+       "name": "zip",
+       "role": "definition",
+       "statement": "zip(U) = drop(out(U)), a zone of a in the cold category of m."
+      },
+      {
+       "name": "product, plain and power cables",
+       "role": "constructors",
+       "statement": "Cables are closed under products and powers over G-small index types; the plain cable on up(a) has zip = drop."
+      }
+     ],
+     "tests": [
+      {
+       "name": "retraction needed for meets",
+       "kind": "non-example",
+       "statement": "For the projection k² → k (no retraction), U = span(1,0), V = span(1,1): out(U ⊓ V) = 0 but out U ⊓ out V = k."
+      },
+      {
+       "name": "weights need the retraction",
+       "kind": "non-example",
+       "statement": "For the projection and U = k², dim out(U) = 1 < 2."
+      },
+      {
+       "name": "trivial zoom",
+       "kind": "degenerate",
+       "statement": "G′ = G, identity chute: the plain cable has zip = id."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "Chute.Shuttle.run",
+     "statement": "A shuttle p from an object X of the cold category of m′ to an object x of that of m is a cable from the wire of X to the wire of x with zip(num X) = num x and zip(den X) = den x; p.send(U) has zone zip(zone U). (a) send is legal, keeps ⊤, ⊥, ⊓, ⊔, is monotone, and compares heights and dimensions up to tiny errors at G; product and power shuttles. (b) knots (f, g): spellings with q.out∘spell(f) = up(spell g)∘p.out on pins; (id, id), (0, 0), (fst, fst), (snd, snd), composites, pairs, sums, (eval_i, eval_i); a knot gives q.send(f U) = g(p.send U). (c) (p × q).send(graph f) is a graph at ⊤ and run(f) : x → y is its map; q.send(f U) = run(f)(p.send U), p.send(f⁻¹V) = run(f)⁻¹(q.send V), knots give run(f) = g, run(g∘f) = run(g)∘run(f), run keeps identities, 0, fst, snd, eval_i, pairs and sums.",
+     "hypotheses": [
+      "ch as in 1.1",
+      "p : X → x, q : Y → y shuttles; f : X → Y, g : x → y maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Shuttle/Send.lean and Shuttle/Run.lean: Shuttle, send, send_top, send_bot, send_inf, send_sup, send_mono, ht_send, dim_send, prod, pow, Knot (id, zero, fst, snd, comp, pair, add, image, eval), graph_ok, run, send_image, send_preimage, Knot.run, send_after, run_comp, run_id, run_zero, run_fst, run_snd, run_eval, run_pair, run_add"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12"
+     ],
+     "api": [
+      {
+       "name": "send",
+       "role": "definition",
+       "statement": "p.send(U) is the subobject of x with zone zip(zone U)."
+      },
+      {
+       "name": "knot",
+       "role": "definition",
+       "statement": "A knot (f, g) from p to q is a pair of spellings intertwining p.out and q.out on pins."
+      },
+      {
+       "name": "run",
+       "role": "definition",
+       "statement": "run(f) is the map x → y whose graph is (p × q).send(graph f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "correspondence is no graph",
+       "kind": "non-example",
+       "statement": "R = {(u, v) : v − f(u) ∈ W}, W ≠ 0, has vert R = W ≠ 0, so it is not a graph; send carries vert."
+      },
+      {
+       "name": "knot identity at every pin",
+       "kind": "non-example",
+       "statement": "On the trivial zoom with the plain cable on the line k, X = x with num = ⊤ and den = ⊥: every spelling of id acts as id and every spelling of 0 as 0, so (id, 0) is no knot (at u = 1 the sides are 1 and 0). On the zero object id = 0 and (id, 0) is a knot."
+      },
+      {
+       "name": "run of the identity",
+       "kind": "computation",
+       "statement": "(p × p).send(graph id) is the diagonal, so run(id) = id."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "Chute.Relay.Runs",
+     "statement": "(a) Spelled isomorphisms X ≅ Y (bijections with spellings of f and f⁻¹) keep every weight on lucid objects; identities, composites, mutually inverse spelled maps, products, powers and the exchanges (X × Y)^I ≅ X^I × Y^I, (X^I)^J ≅ (X^J)^I are spelled isomorphisms; powers of lucid objects are lucid. (b) A relay P from lucid X to x with amplification E (small at G): a lucid D_P, a spelled isomorphism e_P : X^E ≅ D_P and a shuttle h_P : D_P → x; P.send(U) = h_P.send(e_P U); patch(f) = e_Q∘f^E∘e_P⁻¹, run(f) = run of patch(f); Runs(P, Q, f, g) means run(f) = g. (1) send laws with heights and dimensions; (2) Q.send(f^E U) = run(f)(P.send U), preimages, run(id) = id, run(g∘f) = run(g)∘run(f), run additive; (3) lift(a) = (X^E, id, a) with run(lift a, lift b)(f) = run_(a,b)(f^E); product and power relays with run(fst), run(snd), run(pair), run(eval_i), run(single_i) and P^I.send(sw⁻¹(U^I)) = P.send(U)^I; (4) P.send((sw∘f^E)⁻¹(V^I)) = run_(P,Q^I)(f)⁻¹(Q.send(V)^I); (5) Runs holds for (id, id) and (eval_i, eval_i) and is closed under composites, negatives, products, copairs, legal copairings and inverses (Runs(P, Q, f, g), f∘f′ = id, g′∘g = id give Runs(Q, P, f′, g′)).",
+     "hypotheses": [
+      "ch as in 1.1; E an internal type small at G",
+      "X, Y lucid objects of the cold category of m′"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Shuttle/Fold.lean and Shuttle/Relay.lean: Fold, weight, refl, trans, combine, prod, pow, prodPow, powSwap, Obj.Lucid.pow; Relay, send, ht_send, dim_send, patch, run, send_image, send_preimage, run_id, run_comp, run_add, run_neg, run_sub, lift, lift_run, prod, pow, run_fst, run_snd, run_eval, run_pair, send_pow, send_probe, run_single, Runs (id, eval, comp, neg, prod, copair, copi, inverse)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ExtractionOfGaussianFlags §1.1",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:RestrictionSpacesOfStations §3.13",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "spelled isomorphism",
+       "role": "definition",
+       "statement": "A bijective map with spellings of it and of its inverse."
+      },
+      {
+       "name": "relay",
+       "role": "definition",
+       "statement": "(D_P, e_P, h_P) with e_P : X^E ≅ D_P spelled and h_P : D_P → x a shuttle."
+      },
+      {
+       "name": "Runs",
+       "role": "definition",
+       "statement": "Runs(P, Q, f, g) means run_(P,Q)(f) = g."
+      },
+      {
+       "name": "lift, product and power relays",
+       "role": "constructors",
+       "statement": "lift(a) = (X^E, id, a); products via the exchange; powers via the swap (X^I)^E ≅ (X^E)^I."
+      }
+     ],
+     "tests": [
+      {
+       "name": "additivity from f^E",
+       "kind": "non-example",
+       "statement": "run(id + id) = 2·id; for X ≠ 0, patching by f × id instead of f^E would not be additive ((id + id) × id and 2·(id × id) differ by 0 × (−id_X)), and when val dim X is not tiny at G its run of 2·id is not 2·id_x (1.2(a), (c)). On X = 0 both patches are 0 and the variant is additive."
+      },
+      {
+       "name": "inverse needs f∘f′ = id",
+       "kind": "non-example",
+       "statement": "P = Q, f = g = id, f′ = 0, g′ = id, on a target x ≠ 0 (the identity relay on the line over ℚ, say): g′∘g = id but Runs(P, P, 0, id) fails since run(0) = 0 ≠ id (at 1 the sides are 0 and 1). On the zero object 0 = id and Runs(P, P, 0, id) holds."
+      },
+      {
+       "name": "product relay commutes with fst",
+       "kind": "computation",
+       "statement": "run(fst)(a, b) = a: the exchange sends (x_e, y_e)_e to ((x_e)_e, (y_e)_e)."
+      }
+     ]
+    },
+    {
+     "id": "1.23",
+     "kind": "theorem",
+     "name": "Hom.Links.copair",
+     "statement": "In a length category at a scale G, for endomorphisms a of X, b of Y and c of Z: (a) the maps X → Y linking a to b (f∘a = b∘f) contain 0 and are closed under sums, negatives and differences, and id links a to a; (b) if f : X → Y links a to b and g : Z → Y links c to b, then [f, g] : X × Z → Y links a × c to b; (c) eval_i : X^I → X links a^I to a, and a legal family g_i : X → Y each linking a to b gives [g_i]_i : X^I → Y linking a^I to b (I small at G); (d) if f links a to b and f is bijective, f⁻¹ links b to a. This section belongs with the calculus of links of InterpolationAtRetainedPlacesPartIII §2.4.",
+     "hypotheses": [
+      "C a length category at a scale G",
+      "I an internal type small at G for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Style.lean: link_copair, link_neg, link_copi, link_eval, link_id, link_inv (the sum clause written here)"
+     },
+     "prerequisites": [
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.16"
+     ],
+     "api": [
+      {
+       "name": "links form a subgroup",
+       "role": "lemma",
+       "statement": "The maps linking a to b form an additive subgroup containing 0."
+      },
+      {
+       "name": "copair and copairing",
+       "role": "lemma",
+       "statement": "Copairs and legal copairings of linking maps link the product, resp. the power, endomorphism."
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed instance",
+       "kind": "computation",
+       "statement": "On k², a = b = diag(1, 2): f = diag(1, 0), −f, f + id link a to b; f does not link a to diag(2, 1) (at (1, 0): (1, 0) vs (2, 0))."
+      },
+      {
+       "name": "no one-sided inverse in (d)",
+       "kind": "non-example",
+       "statement": "Over ℚ, f(u) = (u, 0) links a = 0 to b = diag(0, 1) and h(u, w) = u + w has h∘f = id, but h(b(0, 1)) = 1 ≠ 0 = a(h(0, 1)). On the zero object 0 = id is its own inverse."
+      },
+      {
+       "name": "one target endomorphism",
+       "kind": "non-example",
+       "statement": "On k with a = b = 1, c = b′ = 2: [id, id] links a × c to neither b nor b′ ((u, w) ↦ u + 2w vs u + w and 2u + 2w)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The plates of a roost at two scales: guards, relays from the high solo to the middle chorus, carried residues and the transfer of charges",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "construction",
+     "name": "Roost.guard",
+     "statement": "A roost is a playhouse z with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv); H, S, M are the plates of b at (high, solo), (mid, solo), (mid, big); k = SlackN_630000000, N = EjN_18; marquee(v, r), upper = marquee(high, solo), lit = marquee(mid, big). (a) log|L_M|ₕ ≤ Slack_640000000; log dg ≤ k·log 2; depth of M moderate at SlackS_630000000; slotCap(M) < bar(M); ports(M) moderate at EjS_14; SlackS_630000000 is a pocket scale. (b) some ribbon of M fits k, and for every fitting ribbon f, (lit, f, k, N) is a rig. (c) Guards = Guards(k, N) is small at EjS_18; guard(i) (upper's guard map) is an endomorphism of H.V(1), shadow(i) (lit's) of M.V(1); both legal. (d) U ∈ Sub M.V(1) with height(zone U) = 0 and shadow(i)(U) ≤ U for every i is attuned for lit.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f) for (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Roost.lean: Roost, notches, rowCount, H, M, marquee, upper, lit, log_volume, degree, depth_mod, slot_bound, ports_mod, pocket, ribbon, rig, Guards, guards_small, guard, shadow, legal_guard, play"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §2.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §5.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionToSynchronizedIntervals §4.12",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "roost",
+       "role": "definition",
+       "statement": "A structure with four fields: playhouse, showpiece, readiness, souvenirs with Signed."
+      },
+      {
+       "name": "guard and shadow",
+       "role": "definition",
+       "statement": "The guard maps of upper and lit at (f, k, N), indexed by the common guard index Guards(k, N)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth bound computed",
+       "kind": "computation",
+       "statement": "log|L| = 3, log dg = 1: depth ≤ 4/log 2 ≈ 5.77 ≤ 8 = 2·4."
+      },
+      {
+       "name": "guard count",
+       "kind": "computation",
+       "statement": "depth = 2, k = 3, N = 1, ports = 11: 4·24·3·8·121 = 278784; at the roost's values the index is small at EjS_18, not at EjS_17."
+      },
+      {
+       "name": "extreme cuts attuned",
+       "kind": "degenerate",
+       "statement": "⊥ and M.V(1) have zones of height 0 and are kept by every shadow(i)."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "construction",
+     "name": "Roost.chorusRelay",
+     "statement": "For a roost and widths x, y of M: (a) drop(traceMask(high, κ)) = traceMask(mid, κ), drop(pegs(high, κ)) = pegs(mid, κ), drop(peg(high, κ)) = peg(mid, κ); (b) solo(x) : H.V(x) → S.V(x) the shuttle of the plain cable, choir(x) : H.V(x)^Chorus → M.V(x) its power, ρ(x) = lift(choir(x)) the chorus relay (amplification Chorus), ρ₁ = ρ(1), ρ_P = ρ(ports); (c) listen_i(x) : M.V(x) → S.V(x) induced by ear_i, and run_(choir, solo)(eval_i) = listen_i(x); (d) if run_(solo x, solo y)(f) = g and listen_i(y)∘h = g∘listen_i(x) for all i, then Runs(ρ(x), ρ(y), f, h), in particular under the graph conditions with pegs(high, κ), pegs(mid, κ) and the ears; (e) Runs for ev(s, x) (plus s; μ_s is a width of M, lit being a marquee), br(s, A) (s live, CheapB A), the maps induced by strut and bank, vx under Pass (Pass_H gives Pass_M), and ad(e) from ρ₁ to ρ_P for every paddle e.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "x, y widths of M"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Connection.lean: solo, choir, link, heard, link_pin, link_ev, link_strut, link_vx, link_ad"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:GlobalAndLocalRegisters §5.15",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §4.15",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.15",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1"
+     ],
+     "api": [
+      {
+       "name": "chorus relay",
+       "role": "definition",
+       "statement": "ρ(x) = lift(choir(x)), from H.V(x) to M.V(x) with amplification Chorus."
+      },
+      {
+       "name": "listen",
+       "role": "definition",
+       "statement": "listen_i(x) : M.V(x) → S.V(x), the coordinate i of the chorus."
+      }
+     ],
+     "tests": [
+      {
+       "name": "listening is a coordinate",
+       "kind": "computation",
+       "statement": "Chorus of two elements: listen_0 is the first projection. At x = 1, where dim S.V(1) = res 1 = 1 (section page, solo unit 1), the swap fails the hypothesis of (d) with g = id (at (u, 0) with u ≠ 0 the sides are 0 and u); at the width 0, dim S.V(0) = 0, so S.V(0) is zero, the swap is the identity and satisfies it."
+      },
+      {
+       "name": "chorus factor of dimensions",
+       "kind": "compatibility",
+       "statement": "dim H.V(x)^Chorus = Ej_12·dim H.V(x) and dim M.V(x) = res(Ej_12)·dim S.V(x) agree up to tiny errors."
+      },
+      {
+       "name": "ad runs from width 1 to ports",
+       "kind": "characterisation",
+       "statement": "ad(e) : V(1) → V(ports), so its run is from ρ₁ to ρ_P."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Roost.runs_tube",
+     "statement": "For a roost, with sockets = ρ₁^Ports: (a) Runs(ρ₁, ρ_P) carries the jingles, Runs(sockets, ρ_P) the parcel, Runs(ρ_P, sockets) its inverse, Runs(ρ_P, ρ(μ_s)) the branch choice (plus s), Runs(ρ₁, ρ_P) pick and select, and Runs(ρ₁, ρ₁, guard(i), shadow(i)) for every guard index i. (b) For a client c of M, columnRel = ρ(c.x)^Quota × ρ(c.y) from H.V(c.x)^Quota × H.V(c.y) to M.V(c.x)^Quota × M.V(c.y), center = ρ(μ_(c.s)) from H.V(μ_(c.s)) to M.V(μ_(c.s)), extra = ρ(cuff c) from H.V(cuff c) to M.V(cuff c), and loadRel = columnRel × extra from H.Src(c) to M.Src(c): Runs(center × extra, ρ_P) for the link maps link(μ_s, cuff c, ports); for f filled at c, Runs(columnRel, center) for emitCols and Runs(loadRel, sockets, tube_upper(c, f), tube_lit(c, f)).",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "c a client of M; f filled at c in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Pair.lean: runs_guard, loadRel, runs_tube"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.17",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.18",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "inverse runs",
+       "kind": "characterisation",
+       "statement": "parcel is bijective on both sides, so 1.3(b)(5) gives the run of parcel⁻¹."
+      },
+      {
+       "name": "zero cart",
+       "kind": "degenerate",
+       "statement": "emitCols(c, 0) is ev(s, c.y) on the second factor; its run is that of ev."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Carry",
+     "statement": "For scales G, G′, x ∈ R_(G′) carries to a ∈ R_G, Carry(x, a), if val x =ₐ_G val a. Carry(x, a), Carry(y, b) give Carry(x ± y, a ± b), Carry(xy, ab) and, for b ≠ 0, Carry(x/y, a/b); Carry(1, 1), Carry(0, 0), Carry(n, n) for naturals n ≥ 2; for G ≤ G′ and r moderate at G, Carry(res_(G′) r, res_G r); val x tiny at G gives a = 0; x ≤ y gives a ≤ b; for G″ ≤ G and c ∈ R_(G″), Carry(x, a), Carry(a, c) give Carry(x, c).",
+     "hypotheses": [
+      "G, G′ scales; G ≤ G′ for the residue clause; G″ ≤ G for transitivity; b ≠ 0 for division"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Carry.lean: Carry, Carry.add, Carry.sub, Carry.mul, Carry.div, Carry.res, Carry.one, Carry.zero, Carry.ofNat, Carry.tiny, Carry.mono, Carry.transit"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {
+       "name": "Carry",
+       "role": "definition",
+       "statement": "Carry(x, a) :⇔ val x =ₐ_G val a for x ∈ R_(G′), a ∈ R_G."
+      },
+      {
+       "name": "comparison with residue places",
+       "role": "compatibility",
+       "statement": "For G ≤ G′, Carry(x, a) says x lies in the image of the G-moderate ring and has residue a (ValuationsOfOrderedFields §2.2(d))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "division needs b ≠ 0",
+       "kind": "non-example",
+       "statement": "y = res_(EjS_50)(1/Ej_20) carries to 0; x = 1: x/y = res(Ej_20) does not carry to 1/0 = 0."
+      },
+      {
+       "name": "residue needs moderate at G",
+       "kind": "non-example",
+       "statement": "r = Ej_20: res_(EjS_17)(r) = 0 but val res_(EjS_50)(r) ≈ Ej_20."
+      },
+      {
+       "name": "transitivity runs downwards",
+       "kind": "non-example",
+       "statement": "1/Ej_20 is tiny at EjS_17, not at EjS_50."
+      },
+      {
+       "name": "not injective",
+       "kind": "characterisation",
+       "statement": "res_(EjS_50)(1/Ej_20) ≠ 0 carries to 0."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Roost.transfer_cash",
+     "statement": "For a roost, Hc = H.V(1)^Chorus, duct(c, f) = tube_upper(c, f), toll(c, f, Y) = charge of the pullback of Y through duct with I = Chorus, Y↓ = ρ₁.send(Y). For a client c of M: (a) toll(c, f, ⊥) = res(Ej_12)·costCart_H(c, f, ⊥) for every cart f; for f filled at c: (b) val toll(c, f, Y) =ₐ_(EjS_17) val charge_mid(tube_lit(c, f)⁻¹((Y↓)^Ports)); (c) val toll(c, f, ⊥) =ₐ_(EjS_17) val costCart_M(c, f, ⊥) and Ej_12·val costCart_H(c, f, ⊥) =ₐ_(EjS_17) val costCart_M(c, f, ⊥).",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "c a client of M; f filled at c for (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Charge.lean: toll, toll_floor, toll_corr, transfer_cash"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.6",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §2.4",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.14",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "toll",
+       "role": "definition",
+       "statement": "toll(c, f, Y) = charge(pull of Y through duct(c, f)) in the mill high."
+      },
+      {
+       "name": "middle image",
+       "role": "definition",
+       "statement": "Y↓ = ρ₁.send(Y) ∈ Sub M.V(1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "toll at the top",
+       "kind": "degenerate",
+       "statement": "H.Src(c) is bare, so toll(c, f, ⊤) = 0."
+      },
+      {
+       "name": "chorus factor once",
+       "kind": "non-example",
+       "statement": "Without the power over Chorus the toll would be costCart_H, off by the factor Ej_12 from costCart_M."
+      },
+      {
+       "name": "second clause from the first",
+       "kind": "compatibility",
+       "statement": "res(Ej_12)·costCart_H and Ej_12·val costCart_H differ by tiny·moderate at EjS_50."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "A request to the flux theorem: prices from saturated carts, synchronized cuts, validity and a setup",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "construction",
+     "name": "Playhouse.pool",
+     "statement": "For a playhouse: (a) input(high) has a regime: scale EjS_50, l = Ej_15, L moderate at EjS_16, |Ω|ₕ = EjN_30, Slack_680000000 ≼ A; Ω is small at its scale. (b) pool: the pool of input(high) with book the transfer of the eligibility predicate of the script and the richness of its frame. (c) paint(κ) with src = trap = the pair wire, batch = note(mask κ), out = pick_0 × pick_0, lock = 0 is legal and yields pegs(high, κ).",
+     "hypotheses": [
+      "z a playhouse; κ in the menu of showing(high)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Ambient/Pool.lean: regime, pool, paint, read_paint"
+     },
+     "prerequisites": [
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlaces §6.20",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.3",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.7",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14"
+     ],
+     "api": [
+      {
+       "name": "pool",
+       "role": "definition",
+       "statement": "The pool of input(high) of the playhouse."
+      },
+      {
+       "name": "paint",
+       "role": "definition",
+       "statement": "The paint of a mask κ reading pegs(high, κ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "roll count",
+       "kind": "computation",
+       "statement": "bits + 1 = e^31 gives |Ω|ₕ = Ej_30, moderate at EjS_50, not at EjS_17."
+      },
+      {
+       "name": "lock = 0 needed",
+       "kind": "non-example",
+       "statement": "With lock = id the kernel and the yield are ⊥."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Roost.exists_bargain",
+     "statement": "For a roost and a client c of M: (a) the mesh law holds for M; cashBound(c) ≤ 2·Slack_580000000 and abs(cashBound c) ≤ 2·Slack_580000000; costCart_H(c, f, ⊥) ≤ res(cashBound c) and val costCart_H(c, f, ⊥) moderate at EjS_1 for filled f. (b) stencil(κ) = paint(κ) with the souvenirs' out; its yield is out(traceMask(high, κ)), and costCart_H(c, f, ⊥) is the height of the yield of stencil(cart(c, f)) for filled f. (c) For a predictor pr of Prediction(high, pool): guess(c, f) = ★pr at stencil(cart(c, f)), bid = Ej_12·guess; for filled f: guess moderate at EjS_50, costCart_H ≤ res guess ≤ (1 + δ)·costCart_H (δ = res(1/Ej_15)), guess =ₐ_(Ej_13) val costCart_H(c, f, ⊥), bid =ₐ_(Ej_12) val costCart_M(c, f, ⊥), abs(bid) ≤ Ej_13. (d) Bargain(c, f): f filled and some i with f(i) = 0 and bid(c, replace(f, i, A)) ≤ bid(c, f) + 1/Ej_13 for every A bought at c; some f has Bargain; replace keeps filled carts filled; Bargain implies saturated. (e) 𝔑 a net of quotes of M from the mesh law, index type Tests, quotes quote(j); an internal order with Bargain(quote j, order j); order(j) is saturated, hence filled.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "c a client of M",
+      "pr a predictor of Prediction(high, pool), 𝔑 a net of quotes (parameters)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Order.lean: mesh, cash_bound, cash_abs, upper_sale, upper_size, stencil, read_stencil, mask_cost, chart, guess, guess_quality, guess_close, bid, bid_close, bid_bound, market, Best, exists_best, replace_filled, best_sat, sheet, net, Tests, quote, order"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.9",
+      "gap:approximate-improvement-paths",
+      "roadmap:RestrictionToSynchronizedIntervalsPartVII §4.21",
+      "roadmap:RestrictionSpacesOfStations §1.6",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:InterpolationAtRetainedPlaces §6.21",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:VerticalFluxReductionPartII §2.8",
+      "roadmap:HyperfiniteLengthCategories §2.5",
+      "roadmap:HyperfiniteLengthCategories §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:PotentialGamesAndPriceOfAnarchy §1.1"
+     ],
+     "api": [
+      {
+       "name": "bid",
+       "role": "definition",
+       "statement": "bid(c, f) = Ej_12·guess(c, f), an internal function of the cart."
+      },
+      {
+       "name": "Bargain",
+       "role": "definition",
+       "statement": "Near-best carts: no replacement at the spare column raises the bid by more than 1/Ej_13."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gap needs e ≥ 3",
+       "kind": "computation",
+       "statement": "e = 3: 9565939 < 14348907; e = 2: 32769 > 32768."
+      },
+      {
+       "name": "bid scaled by the chorus",
+       "kind": "non-example",
+       "statement": "Without the factor Ej_12 the bid approximates costCart_H, which differs from costCart_M by the factor Ej_12 (2.8(c)); it fails to approximate costCart_M exactly where val costCart_M is not ≺_(Ej_12) 1, and at a cart of cost 0 both bids are ≺_(Ej_12) 1."
+      },
+      {
+       "name": "small gains only",
+       "kind": "computation",
+       "statement": "Replacement bids 5 + 1/Ej_13 pass, 5 + 2/Ej_13 fail the Bargain clause."
+      },
+      {
+       "name": "cash bound",
+       "kind": "computation",
+       "statement": "floor = target = Slack_580000000 allow cashBound ≤ (1 + 10^-4)·Slack_580000000 < 2·Slack_580000000."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "construction",
+     "name": "Roost.req",
+     "statement": "req is the request on the mill high with V = H.V(1), keepers Guards with keep = guard, K = Ports, tests Tests, src_j = H.Src(quote j), tube_j = duct(quote j, order j), rate_j = res(floor(quote j)), target_j = res(target(quote j)); its total is Hc. (a) every H.V(x) and H.Src(c) is bare; dim H.V(1) = 1; dim Hc = res(Ej_12). (b) price_j(Y) = toll(⊥) − toll(Y) − rate_j·dim Y. (c) 0 < target_j, target_j moderate and not tiny at EjS_5, rate_j moderate at EjS_14, res(cashBound(quote j)) ≤ rate_j + target_j/1000. (d) price_j(⊤) ≤ (target_j/1000)·dim Hc.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "pr and 𝔑 as in 3.10"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Request.lean: ask, numerics, target_ok, top_bound"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.8",
+      "target:3.10",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §2.4",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.10",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17"
+     ],
+     "api": [
+      {
+       "name": "req",
+       "role": "definition",
+       "statement": "The request of a roost, fields as listed."
+      }
+     ],
+     "tests": [
+      {
+       "name": "prices at the ends",
+       "kind": "degenerate",
+       "statement": "price_j(⊥) = 0; price_j(⊤) = toll(⊥) − rate_j·res(Ej_12)."
+      },
+      {
+       "name": "lower bound of the target",
+       "kind": "non-example",
+       "statement": "A target allowed to be 0 would fail 'not tiny at EjS_5'."
+      },
+      {
+       "name": "core inequality",
+       "kind": "computation",
+       "statement": "R = 4, s = 1, c = 3, r = 2, t = 1000: 3 ≤ 4; R = −1, c = 2, s = 0: 0 ≤ −1 fails, so R ≥ 0 is needed."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Roost.valid_of_dressed",
+     "statement": "For a roost and Y, Y′ ∈ Sub Hc, Carry from R_(EjS_50) to R_(EjS_17): (a) Carry(dim Y, dim Y↓), Carry(D(Y, Y′), D(Y↓, Y′↓)); (b) Y synchronized for req gives Y↓ attuned for lit; (c) extend(Y) = zone of lit's spread of Y↓, legal and monotone; radix-synchronized for synchronized Y; Carry(dim Y, mass_M(extend Y)), Carry(toll(c_j, f_j, Y), costCart_M(c_j, f_j, extend Y)), Carry(target_j, res(target(c_j))); (d) for synchronized Y ≤ Y′, span(Y, Y′) = (extend Y, extend Y′) is stable, Carry(dim Y′ − dim Y, amount), Carry(price_j(Y′) − price_j(Y), gain(c_j, f_j)), val price_j(Y) ≤ₐ_(EjS_10) val price_j(Y′); (e) with 1 ≤ dim Y′ − dim Y and price increments ≤ 10·target_j·(dim Y′ − dim Y), span(Y, Y′) mints 𝔑; (f) Dressed (V plain; legal paints reading den(src_j), the graphs of guard(i) and of tube_j) implies req valid for pool.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "Y, Y′ ∈ Sub Hc; synchronized where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Threshold.lean: enter_attuned, extend, toll_carry, span, gain_carry, price_mono, mint, Dressed, valid"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.13",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §4.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartVII §4.22",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.9",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9"
+     ],
+     "api": [
+      {
+       "name": "extend",
+       "role": "definition",
+       "statement": "extend(Y) = zone of lit's spread of Y↓."
+      },
+      {
+       "name": "span",
+       "role": "definition",
+       "statement": "span(Y, Y′) = (extend Y, extend Y′), a span of M."
+      },
+      {
+       "name": "Dressed",
+       "role": "definition",
+       "statement": "V plain and legal paint families for den(src_j), graph guard(i), graph tube_j."
+      }
+     ],
+     "tests": [
+      {
+       "name": "monotonicity core",
+       "kind": "computation",
+       "statement": "x = 3, y = 2, g = −1/2: 1 ≤ 1/2 + 1/2; without max(−g, 0) the bound fails."
+      },
+      {
+       "name": "ends synchronized",
+       "kind": "degenerate",
+       "statement": "⊥, ⊤ of Hc synchronized; amount(span(⊥, ⊤)) = res(Ej_12) at EjS_17, the unit of M."
+      },
+      {
+       "name": "leakage carried",
+       "kind": "non-example",
+       "statement": "Comparing dimensions only would accept a shadow moving Y↓ to another subobject of the same dimension."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Roost.dressed",
+     "statement": "A dress of f : X → Y is a canvas of X, a canvas of Y and a coating of graph f; dresses are built from canvases and spellings, for identities, meets of coatings, composites, products, copairs, negatives, inverses of bijections, blocks and copairings. For a roost the canvases of H.V(x) and the souvenirs' paints give dresses of ev(s, x) for a plus slot s and a width x (live slots are plus slots), of br(s, A) for s live and CheapB A, and of vx(x, y, A) under Pass(x, y, A); spellings give dresses of paddle maps; and the steps of 2.6, which use ev, br and vx only under these conditions, give dresses of guard(i) and tube_upper(c, f). Statement: Dressed holds; hence req is valid for pool.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "for the recipes: s a plus slot and x a width (ev); s live and CheapB A (br); Pass(x, y, A) (vx)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Dress.lean, Desk/Curtain.lean and Desk/Box.lean: dresses and their constructions; velvet, velvetAlarm; velvetTube, robe, dressed, valid_ask"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:3.9",
+      "target:3.12",
+      "roadmap:VerticalFluxReductionPartII §2.7",
+      "roadmap:VerticalFluxReduction §2.3",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3"
+     ],
+     "api": [
+      {
+       "name": "dress",
+       "role": "definition",
+       "statement": "A canvas of the source, a canvas of the target and a coating of the graph."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dress of the identity",
+       "kind": "computation",
+       "statement": "A canvas of X gives a coating of graph id = image of ⊤ under (id, id)."
+      },
+      {
+       "name": "plain means coated top and bottom",
+       "kind": "characterisation",
+       "statement": "H.V(1) is plain via the canvas at width 1 (pegs of cube 1, blank paint for ⊥)."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "construction",
+     "name": "Plates.Jam",
+     "statement": "(a) A jam of plain plates z for a grid action g: legal endomorphisms op(x) of V(x) with graphs of height 0, linked by the induced maps of struts, by ev(s, x) (s live or plus, with x and μ_s widths) and by br(s, A) (s live, CheapB A); first = op(1); μ_s is a width for live s, so ev links op(x) to op(μ_s) for live s and every width x; vx(x, y, A) links op(x) to op(y) under the section page and Pass. (b) For a playhouse, rec(v, r), the recital action on home(v, r), beat(v, r, κ) = atKey(rec)(κ): beat(v, big, κ) is the block map of act(κ); its graph has height 0; Ready(tol, a) gives dim ker beat(v, r, a) ≤ res(tol)·dim home(v, r); byMap(bank) links beat(κ) to itself; eval_i links beat(v, big, κ) to act(κ). (c) sub(α, U), the pullback along the inclusion of a stable U: inclusion links, kernel bound, legality, weight 0, links of restrictions. (d) for Sharp u, subobjects with zones pegs(v, u), peg(v, u) are kept by act(κ) × act(κ), act(κ). (e) for Signed(b, sv): pit(v, x) is stable under rec(v, solo); session(v, x) the restricted action; the kernel bound at signed cell tables; jam(v, κ) is a jam of plates_b(v, solo) for grid(v, solo).",
+     "hypotheses": [
+      "z plain plates with a grid action (a); a playhouse with a view and a rack (b), (d); an action of a stock with stable subobjects (c); a showpiece with Signed (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Arrow/Jam.lean, Arrow/AtHome.lean, Arrow/Little.lean, Arrow/Keeps.lean, Arrow/Session.lean: Jam, first, live_ev, vx; band, beat_active; sub, links_of_map; session, spark, jam"
+     },
+     "prerequisites": [
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.2",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.4",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.10",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §4.19",
+      "roadmap:ObstructionToMixingPartII §1.1",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.2",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.8",
+      "roadmap:RestrictionSpacesOfStationsPartII §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §4.17",
+      "roadmap:RestrictionSpacesOfStations §5.19",
+      "roadmap:RestrictionSpacesOfStationsPartII §1.1",
+      "roadmap:RestrictionSpacesOfStations §1.6"
+     ],
+     "api": [
+      {
+       "name": "jam",
+       "role": "definition",
+       "statement": "A legal family of height-0 endomorphisms of the sections linked by the plate maps."
+      },
+      {
+       "name": "rec and beat",
+       "role": "definition",
+       "statement": "The recital action on home(v, r) and its maps at keys."
+      },
+      {
+       "name": "session",
+       "role": "definition",
+       "statement": "The restriction of rec(v, solo) to plates_b(v, solo).V(x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity and zero jams",
+       "kind": "degenerate",
+       "statement": "Under the section page (height v(x) = 0), op = id and op = 0 are jams (graphs of height 0); plainness alone does not give height v(x) = 0."
+      },
+      {
+       "name": "kernel bound scales",
+       "kind": "compatibility",
+       "statement": "At big the bound is Ej_12 times that at solo, the block map having Ej_12 copies of the kernel."
+      },
+      {
+       "name": "evaluation needs the width of μ_s",
+       "kind": "non-example",
+       "statement": "Not roomy (d = basic): the slot with band (1, 2) and thickness loft is plus, μ_s = loft·log 2 is not moderate at basic, so x = 1 is a width but μ_s is not and op(μ_s) is undefined; for live s, μ_s is a width (band (1, 2), thickness 1: μ_s = log 2)."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "Roost.setup",
+     "statement": "(a) For plates with the section page, plain or not, id + id on V(x) is injective. (b) opener = session(high, 1); Ready(1/Ej_20, a) makes val dim ker of its gate map at a tiny at EjS_8. (c) If Premiere(b), a is a request on high with V = H.V(1), and first(j) is good for a for every jam j of plates_b(high, solo), then a has a setup (environment and stock of showing(high), L′ = Ej_20, the veto, the action opener). (d) For a roost and a jam j of H: every guard(i) links first(j) to itself; tube_upper(c, f) links base(c) = ((op c.x)^Quota × op c.y) × op(cuff c) to first(j)^Ports, base(c) clean; first(j) is good for req; Premiere(b) gives a setup of req.",
+     "hypotheses": [
+      "plates (plain or not) with the section page (a); a showpiece with Signed (b); Premiere(b) (c), (d)",
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv) for (d)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f) for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Arrow/Activate.lean, Arrow/SetList.lean, Desk/Style.lean: double, opener, start; Premiere.setup; link_choice, link_jingle, link_pick, link_unsay, link_alarm, baseLine, link_tube, base_clean, good, setup"
+     },
+     "prerequisites": [
+      "target:1.23",
+      "target:2.4",
+      "target:2.6",
+      "target:3.11",
+      "target:3.14",
+      "gap:link-calculus",
+      "roadmap:VerticalFluxReductionPartII §1.1",
+      "roadmap:VerticalFluxReductionPartII §1.2",
+      "roadmap:VerticalFluxReductionPartII §2.4",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.4",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §2.6",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:RestrictionSpacesOfStations §1.7",
+      "roadmap:RestrictionSpacesOfStationsPartIII §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "doubling not automatic",
+       "kind": "non-example",
+       "statement": "In characteristic 2, id + id = 0; injectivity comes from vx(x, x, natMat 2) with logSize(2) tiny at sharp, and needs no plainness: on ℚ²/ℚe₁, id + id has kernel 0."
+      },
+      {
+       "name": "activation exponents",
+       "kind": "computation",
+       "statement": "e = 10, n = 5: 10 − 10^21 < −5·10^9."
+      },
+      {
+       "name": "goodness of first",
+       "kind": "degenerate",
+       "statement": "The identity jam gives first = id, good for every request."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "From an answer of the flux theorem to a station with an album and a history",
+   "targets": [
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "Roost.hit",
+     "statement": "(a) extend keeps meets; for rooted plain plates and a span b = (L, U): the rebased liner at 1 is (U ⊓ v(1)) ⊔ L; restrict_b(L, 1) = ⊥, restrict_b(U, 1) = ⊤; restrict_b keeps meets above L; dim restrict_b(U′, 1) = mass(U′) − mass(L) for L ≤ U′ ≤ U; dim V_b(1) = amount(b). (b) A hit for a concert p: a template t of the cold category of H reading p; a sector σ of Hc with synchronized ends, 1 ≤ dim obj(σ), price increments ≤ 10·target_j·dim obj(σ); a legal x : I_t → Sub obj(σ) with up_σ(emit(x)(i)) synchronized and penalty(x) ≤ dim obj(σ)/100. (c) The stackable test and Answer(req, t) for every template t give a hit for every concert. (d) For a hit d: sp(d) = span(σ.lo, σ.hi) mints 𝔑; raise_d(T) = extend(up_σ T) between L and U; menu cuts mc(i) = raise_d(emit(x)(i)); Carry(dim obj(σ), amount); sp(d) stable; seat(T) = restrict_(sp d)(raise_d T, 1) keeps ⊥, ⊤, order and meets with Carry(dim T, dim seat T).",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "p a concert"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Hit.lean: reb_restrict_dim, Hit, hit, b, pass, seat, seat_dim"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:3.12",
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:VerticalFluxReductionPartII §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §4.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIII §5.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.10",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §2.7",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [
+      {
+       "name": "hit",
+       "role": "definition",
+       "statement": "A template reading p with a sector and a family as listed."
+      },
+      {
+       "name": "seat",
+       "role": "definition",
+       "statement": "seat(T) = restrict_(sp d)(raise_d T, 1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "modular law needs L ≤ U′",
+       "kind": "non-example",
+       "statement": "k² with v = span(1,0), U = k², L = span(0,1), U′ = span(1,1): U′ ⊓ ((U ⊓ v) ⊔ L) = U′ but (U′ ⊓ v) ⊔ L = L."
+      },
+      {
+       "name": "seats at the ends",
+       "kind": "degenerate",
+       "statement": "seat(⊥) = restrict(L, 1) = ⊥ and seat(⊤) = restrict(U, 1) = ⊤."
+      },
+      {
+       "name": "a unit of room",
+       "kind": "non-example",
+       "statement": "dim obj(σ) = 0 would make ⊥ = ⊤ in the rebased section."
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "construction",
+     "name": "Roost.trialAsk",
+     "statement": "For a roost, a hit d and a rolling family r of M: (a) log|L_M|ₕ moderate at receipt; 1 ≺_receipt A of the cold compiler of pairing(mid); val rate_M ≺_h 1. (b) scope = (receipt, receipt ≤ EjS_17, h < receipt); Tr the trial of r at sp(d); axis the grid action of r from lit's grid. (c) If r is sound, the trial ask is the ask of (Tr, scope) with axis, the pages and totality of r, W = rolls, top = U, boundedness, unit = amount > 0, the rate and compiler clauses of (a), receipt < EjS_17, thinness, receipt low, the compiler pairing(mid) and the menu cuts mc(i) of 4.16(d); each mc(i) is a good cut and MeshSale(Tr, 𝔑) holds.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "d a hit; r a rolling family of M, sound for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Ask.lean: scope, file, good_menu, meshSale"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.10",
+      "target:3.12",
+      "target:4.16",
+      "roadmap:RestrictionToSynchronizedIntervals §5.15",
+      "roadmap:RestrictionToSynchronizedIntervals §5.16",
+      "roadmap:RestrictionToSynchronizedIntervalsPartIV §5.16",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.11",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §1.2",
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.1"
+     ],
+     "api": [
+      {
+       "name": "trial ask",
+       "role": "definition",
+       "statement": "The ask of RestrictionToSynchronizedIntervals §5.16(a) for (Tr, scope) with the fields listed."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scales in order",
+       "kind": "computation",
+       "statement": "h = QS_400000000 < receipt < EjS_17 < EjS_50; a scope at EjS_50 fails L ≤ G."
+      },
+      {
+       "name": "menu between the ends",
+       "kind": "characterisation",
+       "statement": "L ≤ mc(i) ≤ U since σ.lo ≤ up_σ(·) ≤ σ.hi."
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "Roost.redeemed",
+     "statement": "For r sound and an outcome o of the trial ask: (a) the rendered V(1) has dim 1; cut(i) the restriction at 1 of o's menu cut i; o's portal matches seat(emit(x)(i)) with cut(i). (b) matching seat(T) with u gives Carry(dim T/dim obj(σ), dim u). (c) emit(x) forwards to cut. (d) the rendered plates satisfy the price page (upgrade with 𝔑 and the carried mesh sale). (e) under anchorage of the factories: dock(o) on the finish parameters, the album (book and selector) and the history. (f) Given the rendering contract, r sound with SoundScan(r) and Gauges(M), there is a dock on the finish parameters of z whose station has an album for p and whose trial has a history.",
+     "hypotheses": [
+      "z a roost: a playhouse with a showpiece b, Ready(b), souvenirs sv and Signed(b, sv)",
+      "f a ribbon of M fitting k (fixed; every statement holds for each such f)",
+      "d a hit for p; r sound; o an outcome",
+      "the rendering contract, SoundScan(r), Gauges(M) for (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Redeem.lean: ratio, forwards, price, dock, album, history, redeemed"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:4.16",
+      "target:4.17",
+      "roadmap:RestrictionToSynchronizedIntervals §4.12",
+      "roadmap:RestrictionToSynchronizedIntervals §5.13",
+      "roadmap:RestrictionToSynchronizedIntervals §5.15",
+      "roadmap:RestrictionToSynchronizedIntervals §5.16",
+      "roadmap:RestrictionToSynchronizedIntervals §6.17",
+      "roadmap:RestrictionToSynchronizedIntervals §6.18",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §3.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §4.12",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §4.14",
+      "roadmap:RestrictionToSynchronizedIntervalsPartVII §4.24",
+      "roadmap:RestrictionSpacesOfStationsPartII §3.13",
+      "roadmap:RestrictionSpacesOfStationsPartII §4.18",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:ExtractionOfGaussianFlags §2.9"
+     ],
+     "api": [
+      {
+       "name": "dock(o)",
+       "role": "construction",
+       "statement": "The dock on the finish parameters built from the outcome."
+      },
+      {
+       "name": "album and history",
+       "role": "construction",
+       "statement": "From the hit, the outcome and the rolling family."
+      }
+     ],
+     "tests": [
+      {
+       "name": "normalised by the room",
+       "kind": "computation",
+       "statement": "T = ⊤: ratio 1 and the whole rendered V(1) of dimension 1; T = ⊥: both 0."
+      },
+      {
+       "name": "dock on finish",
+       "kind": "characterisation",
+       "statement": "finish = params(SlackS_600000000, EjS_54, false): G = receipt, sharp = EjS_54."
+      },
+      {
+       "name": "contract used once",
+       "kind": "characterisation",
+       "statement": "Only (f) uses the rendering contract, at the one trial ask."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The headlines: soundness of the rolling, the arrangement, the closing statement",
+   "targets": [
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "RebaseDone",
+     "statement": "RebaseDone: every rooted plain plate system has a rolling family that is sound and passes the sound scan. RebaseDone holds; proved in the collection's Lean development (a closed term).",
+     "hypotheses": [
+      "none beyond the definitions"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Finale.lean and Desk/Exit.lean: RebaseDone, rebase_done"
+     },
+     "prerequisites": [
+      "roadmap:RestrictionToSynchronizedIntervalsPartVII §5.25",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §4.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.12",
+      "roadmap:RestrictionSpacesOfStationsPartIII §2.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "∀z ∃r",
+       "kind": "characterisation",
+       "statement": "The family depends on z; nothing is asserted for plates that are not rooted."
+      },
+      {
+       "name": "both conclusions used",
+       "kind": "characterisation",
+       "statement": "Soundness feeds 4.17(c), the sound scan the history of 4.18(e)."
+      }
+     ]
+    },
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "arranges",
+     "statement": "Arranges (RestrictionToSynchronizedIntervalsPartII §4.14(b)): some real k ≥ 10^12 such that for every filing z with K0 = ★k and every concert p there is a dock on the parameters of z whose station has an album for p and whose trial has a history. Theorem: (i) the flux theorem, (ii) the stackable test, (iii) the rendering contract, (iv) RebaseDone and (v) Delivered imply Arranges; proved in the collection's Lean development (closed term under (i)–(v)).",
+     "hypotheses": [
+      "(i) the flux theorem",
+      "(ii) the stackable test",
+      "(iii) the rendering contract",
+      "(iv) RebaseDone",
+      "(v) Delivered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Desk/Finale.lean: at_roost, at_playhouse, arranges; located: Desk/Result.lean (Arranges)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.9",
+      "target:3.13",
+      "target:3.15",
+      "target:4.16",
+      "target:4.18",
+      "target:5.19",
+      "roadmap:VerticalFluxReductionPartII §1.3",
+      "roadmap:ExtractionOfGaussianFlags §2.9",
+      "roadmap:RestrictionToSynchronizedIntervals §6.17",
+      "roadmap:RestrictionToSynchronizedIntervals §6.18",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.1",
+      "roadmap:InterpolationAtRetainedPlacesPartII §1.8",
+      "roadmap:InterpolationAtRetainedPlacesPartIII §3.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §3.8",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §3.10",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §3.11",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §4.13",
+      "roadmap:RestrictionToSynchronizedIntervalsPartII §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one constant",
+       "kind": "characterisation",
+       "statement": "∃k ∀z ∀p ∃d with k from Delivered (∃K0 ∀s ∃z ∃b), not ∀z ∃k."
+      },
+      {
+       "name": "least constant",
+       "kind": "degenerate",
+       "statement": "k = 10^12: K0 = 10^12 standard, within the stage limit 10^12 ≤ K0 ≼ 1."
+      },
+      {
+       "name": "each hypothesis once",
+       "kind": "characterisation",
+       "statement": "(v) at the stage, (i) at the request, (ii) at the hit, (iv) at M, (iii) at the trial ask."
+      }
+     ]
+    },
+    {
+     "id": "5.21",
+     "kind": "theorem",
+     "name": "production",
+     "statement": "(a) Given the rendering contract, P(1/2) (RankAndOrderOfVanishing §4.1 at σ = 1/2) and Arranges hold; proved in the collection's Lean development as a term with that one hypothesis. (b) Given the rendering contract, PrismAPI and WAPI, P(1/2) and Arranges hold (written here). Route: Audience, Hospitality from modular prices of the star scene, Uniform(K0) and P(1/2) from SimultaneousArithmeticRealization §4.17(c), the goal of the mixing obstruction, Delivered, the flux theorem, the stackable test, RebaseDone, then 5.20; (a) from (b) with PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9(c)–(d).",
+     "hypotheses": [
+      "the rendering contract",
+      "PrismAPI and WAPI for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/EllipticRank/Production.lean: production; located: Desk/Premium.lean (luxury), Main.lean (arithmetic)"
+     },
+     "prerequisites": [
+      "target:5.19",
+      "target:5.20",
+      "roadmap:RestrictionToSynchronizedIntervals §6.17",
+      "roadmap:RankAndOrderOfVanishing §4.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:SimultaneousArithmeticRealization §3.15",
+      "roadmap:SimultaneousArithmeticRealization §4.16",
+      "roadmap:SimultaneousArithmeticRealization §4.17",
+      "roadmap:SimultaneousArithmeticRealizationPartV §5.24",
+      "roadmap:ArithmeticTensorProductFormulaPartX §4.2",
+      "roadmap:ObstructionToMixingPartIII §6.21",
+      "roadmap:SamplingFromExpandingNetsPartII §4.19",
+      "roadmap:InterpolationAtRetainedPlacesPartV §5.27",
+      "roadmap:SimultaneousNearMinimizers §4.21",
+      "roadmap:HyperfiniteLengthCategoriesPartV §1.2",
+      "roadmap:GlobalAndLocalRegistersPartV §6.16",
+      "roadmap:VerticalFluxReductionPartIII §4.18",
+      "roadmap:VerticalFluxReduction §3.7",
+      "roadmap:ExtractionOfGaussianFlagsPartVI §5.17",
+      "roadmap:ExtractionOfGaussianFlags §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P(1/2) at small y",
+       "kind": "computation",
+       "statement": "y = 1: 1 ≤ C; y = 2: 2 − log 2 ≈ 1.3069 ≤ C·√2·(1 + log 2)² ≈ 4.0542·C."
+      },
+      {
+       "name": "(a) from (b)",
+       "kind": "characterisation",
+       "statement": "(b) has two more hypotheses, discharged by PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9(c)."
+      },
+      {
+       "name": "Arranges does not read primes",
+       "kind": "characterisation",
+       "statement": "P(1/2) enters only as the second output of SimultaneousArithmeticRealization §4.17(c)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§2.5",
+    "§4.9",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "transfer (with choice), legality and its closure rules, packing"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§5.14"
+   ],
+   "what": "comparison relations, scales, moderate and tiny elements, residue fields, small types, the sequences of scales"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "length categories, zones, modularity, objects, maps, graphs, products, copairings, weights"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "low scales, thin elements, readiness of the selection oracle"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "sectors"
+  },
+  {
+   "roadmap": "VerticalFluxReduction",
+   "sections": [
+    "§2.3",
+    "§3.7"
+   ],
+   "what": "spellings; the strictification theorem"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.4",
+    "§2.7",
+    "§2.8"
+   ],
+   "what": "requests, validity, setups, answers, the flux theorem, charge, paints and coatings, Prediction"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartIII",
+   "sections": [
+    "§4.18"
+   ],
+   "what": "the proof of the flux theorem"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "sections": [
+    "§2.5",
+    "§5.13",
+    "§5.15"
+   ],
+   "what": "inputs, mills, zooms, chutes, deliveries"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartV",
+   "sections": [
+    "§6.16"
+   ],
+   "what": "a delivery"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "sections": [
+    "§1.6",
+    "§1.7",
+    "§3.13",
+    "§5.17",
+    "§5.19"
+   ],
+   "what": "slots, station parameters, lucid objects, gauges, heights"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.7",
+    "§3.8",
+    "§3.13",
+    "§4.18",
+    "§5.19"
+   ],
+   "what": "widths, matrices, Pass, sheets, plates, the section and price pages, Gauges, plus slots"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStationsPartIII",
+   "sections": [
+    "§1.3",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§2.12",
+    "§2.13"
+   ],
+   "what": "section maps, grids, quotes, carts, synchronized cuts, good cuts, rooted and watered plates, spans, rolling families, the mesh law"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "sections": [
+    "§6.20",
+    "§6.21"
+   ],
+   "what": "dyadic rolls; pools, paints, Prediction"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartII",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.7",
+    "§1.8"
+   ],
+   "what": "views, soundstages, parameters, frames, notes, playhouses"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartIII",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§2.6",
+    "§2.10",
+    "§3.11",
+    "§4.19"
+   ],
+   "what": "Chorus, banks, links and pullbacks of actions, booths, the recital, homes, showpieces, Signed, Premiere, Delivered, Sharp masks"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "sections": [
+    "§5.27"
+   ],
+   "what": "Delivered from its hypotheses"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "sections": [
+    "§1.1",
+    "§2.8",
+    "§2.9",
+    "§3.14"
+   ],
+   "what": "powers and exchanges, templates, concerts, the stackable test"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartVI",
+   "sections": [
+    "§5.17"
+   ],
+   "what": "the extraction theorem"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartII",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "actions of a stock"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "sections": [
+    "§6.21"
+   ],
+   "what": "the goal of the mixing obstruction"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§3.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "Audience, Hospitality, Uniform(K0) and P(1/2) under PrismAPI and WAPI"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "sections": [
+    "§5.24"
+   ],
+   "what": "Audience"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNetsPartII",
+   "sections": [
+    "§4.19"
+   ],
+   "what": "the sampling theorem"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "sections": [
+    "§4.21"
+   ],
+   "what": "readiness of the selection oracle"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "the star scene has modular prices"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "WAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§3.7",
+    "§3.8",
+    "§4.9"
+   ],
+   "what": "PrismAPI, its proof, WAPI"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the statement P(σ)"
+  },
+  {
+   "roadmap": "PotentialGamesAndPriceOfAnarchy",
+   "sections": [
+    "§1.1",
+    "§1.4 (added)"
+   ],
+   "what": "exact potentials; the added section on approximate improvement paths"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "sections": [
+    "§4.12",
+    "§5.13",
+    "§5.15",
+    "§5.16",
+    "§6.17",
+    "§6.18"
+   ],
+   "what": "pocket scales, stations, portals, scopes, renders, asks, outcomes, the rendering contract, albums"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartII",
+   "sections": [
+    "§3.8",
+    "§3.10",
+    "§3.11",
+    "§4.12",
+    "§4.13",
+    "§4.14"
+   ],
+   "what": "filings, docks, the camp, the sound scan, the stage, histories, Arranges"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIII",
+   "sections": [
+    "§4.15",
+    "§5.16",
+    "§5.17",
+    "§5.18"
+   ],
+   "what": "paddles, marquees, spreads, links of widths, parcels, ports"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.4",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§4.14",
+    "§5.15",
+    "§5.16"
+   ],
+   "what": "jingles, ribbons, the guard menu, the guard theorem, radix synchronization, the probe law, budgets"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartVII",
+   "sections": [
+    "§4.21",
+    "§4.22",
+    "§4.24",
+    "§5.25"
+   ],
+   "what": "the mesh law, the gain law, the upgrade, roll(z)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "what": "names the headlines 5.19–5.21 in prose (no needs edge; earlier in the merge order)"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervalsPartIV",
+   "what": "names 3.12(b) in its comparison with the manuscripts (prose)"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "what": "end goal: its §5.3 takes the arithmetic joint statement as a hypothesis, which the collection's library proves from 5.21(a)"
+  },
+  {
+   "roadmap": "ZerosOfEllipticLFunctions",
+   "what": "end goal reached through 5.20 and 5.21 in the collection's formal proofs"
+  },
+  {
+   "roadmap": "TateShafarevichFiniteness",
+   "what": "end goal; the collection's finiteness proof assembles a variant from lemmas of this part"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "approximate-improvement-paths",
+   "title": "Approximate improvement paths in games with a bounded exact potential",
+   "neededBy": [
+    "3.10"
+   ],
+   "detail": "For a cost game on a finite player set with arbitrary strategy sets and an exact potential Φ with |Φ| ≤ L: (a)(i) a path of k ≥ 1 unilateral deviations each lowering the deviator's cost by more than δ > 0 has kδ < 2L; (ii) for a profile o with 2L < |N|δ some profile a and player i have a_i = o_i and no deviation of i lowers its cost by more than δ. (b) the single-function case (every cost equal to Φ), with base points o_i, as filed. (c) with nonempty strategy sets and δ > 0, a δ-equilibrium exists. Route complete (telescoping; greedy visit of the players).",
+   "needs": "A theorem bounding δ-improvement paths and giving near-equilibria with a fixed coordinate in cost games with a bounded exact potential over arbitrary strategy sets.",
+   "supplier": "PotentialGamesAndPriceOfAnarchy",
+   "section": "Layer 1: potential games (a new section 1.4, Approximate improvement paths, after 1.3)"
+  },
+  {
+   "slug": "link-calculus",
+   "title": "Sums, copairs, evaluations, copairings and inverses of maps that link two endomorphisms",
+   "neededBy": [
+    "3.15"
+   ],
+   "detail": "In a length category at a scale: maps linking a to b form an additive subgroup; copairs of maps linking a to b and c to b link a × c to b; eval_i links a^I to a and legal copairings of maps linking a to b link a^I to b; the inverse of a bijective linking map links back. InterpolationAtRetainedPlacesPartIII §2.4, its natural home, is in an open pull request and states composition, products and tuples only; so the statement is planned here as section 1.23.",
+   "needs": "The closure of the maps linking two endomorphisms under sums, negatives, copairs, evaluations, legal copairings and inverses of bijections.",
+   "supplier": "RestrictionToSynchronizedIntervalsPartVIII",
+   "section": "Layer 1: Transport of subobjects and maps along a chute; the calculus of links (section 1.23, which belongs with InterpolationAtRetainedPlacesPartIII Layer 2, §2.4)"
+  }
+ ]
+}

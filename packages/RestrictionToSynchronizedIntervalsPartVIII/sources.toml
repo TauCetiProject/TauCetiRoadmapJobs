@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 472, 476, 477 and 484). Same key as the manifests of the other parts of this family. Cited as M2, in the comparison section only (its lines on the relays of section 5, the synchronization of section 12(b) and the carts of section 10); never an input of a route."
-cited_for = ["22"]
+version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 472, 476, 477 and 484). Same key as the manifests of the other parts of this family. Cited as M2, in What the manuscripts state only (its items on the chorus relays of 2.5, the synchronization of 3.12(b) and the carts of 3.10); never an input of a route."
+cited_for = ["What the manuscripts state"]
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 88, 96, 102 and 107). Same key as in the other packages of this family. Cited as M1, in the comparison section only; never an input of a route."
-cited_for = ["22"]
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 88, 96, 102 and 107). Same key as in the other packages of this family. Cited as M1, in What the manuscripts state only; never an input of a route."
+cited_for = ["What the manuscripts state"]
 
 [[source]]
 id = "OAI26lib"
@@ -53,4 +53,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by EllipticRank/Desk/Finale.lean (sections 19-20); the 32 other restated or located files were read at the same commit through the same service. Consulted as text, nothing built; cited by file path and declaration name. Same work as the key OAI26lib of the other manifests of this family."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
+cited_for = ["1.1", "1.2", "1.3", "1.23", "2.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "4.16", "4.17", "4.18", "5.19", "5.20", "5.21"]
