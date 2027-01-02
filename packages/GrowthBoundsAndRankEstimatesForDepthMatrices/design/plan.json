@@ -1,0 +1,989 @@
+{
+ "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+ "title": "Growth bounds and rank estimates for depth matrices",
+ "parent": null,
+ "summary": "Part I of a four-part roadmap serving the leading-term theorem for L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties) through Parts II-IV: allowances and uniform growth classes, scaled and fibrewise bounds, countably tested requirements and the pointwise selector, tame systems and their pullback; uniform partitions, uniform equivalence relations, integration of locally constant functions, roots of submultiplicative functions, tail integrals and moment balls; gradings, stretched decay and sums over a grading.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Growth classes, requirements and tame systems",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "GrowthBounds.Allowance",
+     "statement": "An allowance is P : R -> R nonnegative, nondecreasing, with P(x) <= (2+x)^n for x >= 0 for some n. Uniformly over an index set I with parameter u : I -> R, f : I -> R is linearly bounded (|f| <= C(1+|u|), C >= 0), polynomially bounded (|f| <= P(|u|)), of exponential-linear size (l(f) linearly bounded) or of moderate size (l(f) polynomially bounded), l(x) = log(1+|x|). Closure of allowances; exp bounds; log+ comparison; linear => polynomial => exponential-linear => moderate; Landau form along the top filter.",
+     "hypotheses": [
+      "I any index type, possibly empty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Defs.lean (ell, Growth, Lin, Poly, ExpLin, Moderate; BSD/Bound/Growth.lean)"
+     },
+     "prerequisites": [
+      "mathlib:Asymptotics.IsBigO",
+      "mathlib:Asymptotics.isBigO_top",
+      "mathlib:Real.posLog_le_log_one_add",
+      "mathlib:Real.log_one_add_le_posLog"
+     ],
+     "api": [
+      {
+       "name": "GrowthBounds.Allowance.comp",
+       "role": "closure",
+       "statement": "allowances are closed under sums, products, powers and composition; |c| and x+ are allowances"
+      },
+      {
+       "name": "GrowthBounds.Allowance.ell_le",
+       "role": "bound",
+       "statement": "for every allowance P some C >= 0 has l(P(x)) <= C(1+l(x))"
+      },
+      {
+       "name": "GrowthBounds.PolyBounded.iff_isBigO",
+       "role": "compatibility",
+       "statement": "polynomially bounded iff f = O((1+|u|)^n) along the top filter for some n; linear iff f = O(1+|u|)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classes_distinct",
+       "kind": "non-example",
+       "statement": "on N with u_i = i: i^2, 2^i, 2^(i^2), 2^(2^i) separate the four classes"
+      },
+      {
+       "name": "ell_not_log",
+       "kind": "non-example",
+       "statement": "exp(-exp i) is linearly bounded while |log| of it is not polynomially bounded"
+      },
+      {
+       "name": "allowance_examples",
+       "kind": "computation",
+       "statement": "x+ is an allowance; x and e^x are not; the classes see only |u|"
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "on the empty index set every family is in every class"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "GrowthBounds.PolyBounded.add",
+     "statement": "Rules (i)-(vii): constants and u; reindexing; domination, negation, |.|; closure under +, -, max, min, binary cases, multiplication/division by constants, and (except linear) products and powers; change of parameter; allowances, exp and l; transitivity through exponential-linear or moderate parameters.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Basic.lean (Lin.*, Poly.*, ExpLin.*, Moderate.*)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "GrowthBounds.PolyBounded.eventually_lt_pow",
+     "statement": "If v -> +infinity along a filter: l(v) -> infinity; f polynomially bounded in v gives eventually |f| < v^k, f exp(-cv) -> 0 and |f| < exp(cv) for c > 0; f polynomially bounded in l(v) gives eventually |f| < sqrt v and |f| < eps v.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Eventually.lean (tendsto_ell_atTop, eventually_lt_pow, eventually_lt_exp, eventually_lt_exp_mul, eventually_lt_mul, eventually_lt_sqrt; BSD/Bound/ExpDecay.lean)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero",
+      "mathlib:isLittleO_log_rpow_rpow_atTop"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "GrowthBounds.ScaledModerate",
+     "statement": "f is of moderate size in u at scale T if l(f_i)/sc(T_i) is polynomially bounded in u, sc(T) = max(1,T); equivalently |f_i| <= exp(sc(T_i) P(|u_i|)). (a) moderate families are moderate at every scale, agreement for T <= 1; (b) closure rules and exponentials; (c) change of parameter and scale.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/ScaledModerate.lean (ScaledModerate; BSD/Bound/Scale.lean scale; BSD/Bound/ScaledModerateAPI.lean)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scale_weakens",
+       "kind": "non-example",
+       "statement": "u = 0, T_i = i, f_i = exp(i) is moderate at scale T but not moderate"
+      },
+      {
+       "name": "negative_scale",
+       "kind": "degenerate",
+       "statement": "T = -5 gives sc = 1 and the unscaled class"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "GrowthBounds.Moderate.fiberSum",
+     "statement": "Over finite fibres J_i: |sum_j f(i,j)| <= #J_i B_i and |prod_j f(i,j)| <= B_i^#J_i; sums are polynomial/moderate/scaled-moderate when f and #J are; products are moderate when f is moderate and #J polynomial; cardinalities of sigma and pi types.",
+     "hypotheses": [
+      "J_i finite, possibly empty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Fiber.lean (Poly.fiberSum, Moderate.fiberSum, Moderate.fiberProd, fiberCardSigma, fiberCardPi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:norm_sum_le",
+      "mathlib:Finset.prod_le_pow_card",
+      "mathlib:Finset.le_prod_of_submultiplicative_of_nonneg",
+      "tauceti:Finset.prod_le_prod_of_nonneg_of_le",
+      "mathlib:Nat.card_sigma",
+      "mathlib:Nat.card_pi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "moderate_card_not_enough",
+       "kind": "non-example",
+       "statement": "u_i = i, f = 2, #J_i = ceil(exp i): product not moderate"
+      },
+      {
+       "name": "empty_fibre",
+       "kind": "degenerate",
+       "statement": "empty fibres: sum 0, product 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "Asymptotics.isBigO_finsetSup",
+     "statement": "For finitely many filters F_a on X, f = O(g) along sup_a F_a iff along each F_a (empty sup = bottom); covers by finitely many reindexings or subsets transfer polynomial and moderate bounds, also at a scale; finite sums of scaled-moderate families.",
+     "hypotheses": [
+      "f with values in a normed type, g in a seminormed additive commutative group, A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Fiber.lean (Poly.fiberCover, Moderate.fiberCover; BSD/Bound/ScaledModerateAPI.lean cover, finiteSum)"
+     },
+     "prerequisites": [
+      "mathlib:Asymptotics.isBigO_sup",
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "GrowthBounds.Requirement.CountablyTested",
+     "statement": "A requirement on alpha assigns G(u, x) to small index sets I, u : I -> R, x : I -> alpha; countably tested if stable under polynomial change of parameter and characterised by increasing tests ok_n(t, a) monotone in n and |t|. Bornology comparison; (a) polynomial and moderate bounds are countably tested; (b) closure under pullback, equivalence, conjunction, restriction, entries; (c) dependent form.",
+     "hypotheses": [
+      "index sets of a fixed universe w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Rating.lean (Requirement, Counted, comp, congr, and, entries, restrict, poly, moderate, DepRequirement, DepCounted)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Bornology.ofBounded",
+      "mathlib:Filter.IsCountablyGenerated"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tests_not_enough",
+       "kind": "non-example",
+       "statement": "ok_n(t,a) = |a| <= |t| satisfies (ii) but not (i)"
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "countably tested requirements hold on the empty index set; 'false' is not countably tested"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "GrowthBounds.Requirement.exists_selector",
+     "statement": "Headline (1): for scores R_n on alpha and a countably tested dependent requirement G on (alpha, beta) there is sel, depending on R and G only, with sel(a) in beta(a) when beta(a) is nonempty, such that G(u, x, sel o x) holds whenever (H1) each R_n o x is polynomially bounded in u, (H2) along every r : N -> I and v with each R_n o x o r linearly bounded in v some y solves G(v, x o r, y), and (H3) every beta(x_i) is nonempty.",
+     "hypotheses": [
+      "G countably tested dependent requirement",
+      "index sets small (universe w); N lifted to universe w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Rating.lean (Rating, Rating.select, Rating.select_spec)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "choice_matters",
+       "kind": "non-example",
+       "statement": "G = |y| >= x and y polynomially bounded: a -> e^a lies in beta but fails; the selector's choice has a <= |sel a| <= a+2"
+      },
+      {
+       "name": "H3_needed",
+       "kind": "degenerate",
+       "statement": "an empty beta(x_i) admits no family"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "GrowthBounds.TameSystem",
+     "statement": "A tame system marks object and morphism families over small index sets as good at u; lawful (C preadditive) if (O), (M1)-(M4) hold; differences of good families are good; the system of all families is lawful; preserving functors, identities and composites.",
+     "hypotheses": [
+      "C, D categories; C preadditive for lawfulness"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/TameSys.lean (TameSys, TameSys.Law, GoodMap.sub; BSD/TameSys/Preserves.lean Preserves, PreservesAll)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:CategoryTheory.ComposableArrows.mkOfObjOfMapSucc"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_system_not_lawful",
+       "kind": "non-example",
+       "statement": "no good families, or only empty ones, is not lawful"
+      }
+     ]
+    },
+    {
+     "id": "1.6c",
+     "kind": "theorem",
+     "name": "GrowthBounds.TameSystem.pullback_lawful",
+     "statement": "Headline (2): the pullback F*S of a tame system S on D along F : C -> D marks X (f) good when F o X (F f) is S-good; F preserves all for (F*S, S); if C and D are preadditive, F additive and S lawful, then F*S is lawful.",
+     "hypotheses": [
+      "F additive, S lawful, C and D preadditive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/TameSys/Preserves.lean (pull, PreservesAll.pull, the Law instance for pull)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "mathlib:CategoryTheory.Functor.mapAddHom",
+      "mathlib:CategoryTheory.Functor.map_sum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pullback_identity",
+       "kind": "computation",
+       "statement": "pullback along the identity is the system; along a full inclusion its restriction"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Interval partitions, uniform relations, integration and spectral radii",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "GrowthBounds.uniformNode_cells",
+     "statement": "For a <= b, nodes t_k = uniformNode a b n k: monotone, t_0 = a, t_n = b for n > 0, cells in [a,b] of length L/n, separation by parity; covering for n > 0; additivity of interval-additive functions over the cells; mesh count m = max(1, ceil(L/delta)) with m <= L/delta + 1, cells of length <= delta, L/delta <= m.",
+     "hypotheses": [
+      "a <= b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/NonemptyInterval/Mesh.lean (joint, cell, cell_le, length_cell, cell_disj, sum_cells, cell_cover, mesh, mesh_bound, cell_gap)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.uniformNode",
+      "tauceti:TauCeti.uniformNode_self",
+      "tauceti:TauCeti.uniformNode_succ_sub",
+      "tauceti:TauCeti.uniformNode_monotone",
+      "tauceti:TauCeti.exists_lt_mem_Icc_add_natCast_mul",
+      "mathlib:Finset.sum_range_sub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four_cells",
+       "kind": "computation",
+       "statement": "[0,1], n = 4: nodes 0,1/4,1/2,3/4,1; parity separation 1/4+1/4 <= 1/2"
+      },
+      {
+       "name": "degenerate_interval",
+       "kind": "degenerate",
+       "statement": "a = b gives m = 1; L = 1, delta = 1/3 gives m = 3"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "GrowthBounds.UniformSetoid",
+     "statement": "Uniform equivalence relations (classes of one natural cardinality), Out(o), h(o) = log #Out(o), digits in base q, conditional support size at most d (finitely many, at most d, values on each nonempty fibre) with its rules.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Obs.lean (uniform equivalence relations and conditional support; BSD/Obs/Digits.lean)"
+     },
+     "prerequisites": [
+      "mathlib:Set.ncard_image_le",
+      "mathlib:Set.prodMap_image_prod",
+      "mathlib:Set.ncard_prod",
+      "mathlib:Nat.card_prod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "parity",
+       "kind": "computation",
+       "statement": "parity on 4 letters: h = log 2, one binary digit"
+      },
+      {
+       "name": "not_uniform",
+       "kind": "non-example",
+       "statement": "classes {0},{1,2}; on N classes {0} and N\\{0}"
+      },
+      {
+       "name": "support_infinite",
+       "kind": "non-example",
+       "statement": "equality over the universal relation on N has no finite support size; ncard would accept 0"
+      }
+     ]
+    },
+    {
+     "id": "2.8b",
+     "kind": "theorem",
+     "name": "GrowthBounds.UniformSetoid.card_out_mul",
+     "statement": "On a finite nonempty alphabet #Out(o) c = #alpha, h(o) = k log q for k digits, h is the label entropy of the quotient label under uniform probability, 0 <= h <= log #alpha, invariance and additivity; descent along a surjection (general statement) and the instance on alpha x beta.",
+     "hypotheses": [
+      "alpha finite nonempty for the entropy statements; beta finite nonempty for pullbacks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Obs/BitSpace.lean (bit spaces; BSD/Obs/BitLemmas.lean)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "mathlib:Setoid.correspondence",
+      "mathlib:Setoid.quotientKerEquivOfSurjective",
+      "mathlib:Equiv.sigmaFiberEquiv",
+      "mathlib:Equiv.sigmaEquivProdOfEquiv",
+      "tauceti:TauCeti.labelEntropy"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_beta",
+       "kind": "degenerate",
+       "statement": "beta empty: h(o o pi1) = 0 differs from h(o)"
+      }
+     ]
+    },
+    {
+     "id": "2.8c",
+     "kind": "definition",
+     "name": "GrowthBounds.DigitEncoded",
+     "statement": "q-ary coordinatizations, time functions and digit-encoded uniform relations; for finite iota each class is in bijection with functions iota \\ S -> {0..q-1}, #S digits, classes of size q^(#iota - #S).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Obs/BitSpace.lean (coordinatizations and encodings)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "mathlib:Equiv.piEquivPiSubtypeProd",
+      "mathlib:Fintype.card_pi"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9",
+     "kind": "construction",
+     "name": "GrowthBounds.clopenIntegral",
+     "statement": "For X compact, R a semiring, M a left R-module and mu a finitely additive clopen measure in M, the integral of locally constant X -> R against mu (the supplier section with V = R, W = N = M, beta(r,m) = r m): range formula, fibre expansion, induction principles, R-linearity, multiplicativity and unital algebra map under mu(K cap L) = mu(K) mu(L) and mu(X) = 1; contents push forward along additive maps.",
+     "hypotheses": [
+      "X compact",
+      "R semiring, M left R-module"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/LC/LCDefs.lean (Measure, integral, integral_refine, integrate, integrate_mul, algebra, algebraUnital)"
+     },
+     "prerequisites": [
+      "gap:content-integration-ring-of-sets",
+      "roadmap:SmoothRepresentationsOfLocalGroups §SR.1.1",
+      "mathlib:MeasureTheory.AddContent",
+      "mathlib:MeasureTheory.IsSetRing.addContent_of_union",
+      "mathlib:IsClosed.isCompact",
+      "mathlib:LocallyConstant.range_finite",
+      "tauceti:LocallyConstant.eq_sum_indicator_fiberClopens_of_finite_range"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "X = {0,1}, mu = (2,3), f = (5,-1): integral 7, integral of 1 = 5"
+      },
+      {
+       "name": "orientation",
+       "kind": "compatibility",
+       "statement": "scalar functions against a module-valued content; the other orientation is CompactOpensAddContent.integral"
+      },
+      {
+       "name": "counting_not_multiplicative",
+       "kind": "non-example",
+       "statement": "counting content: integral of 1_X 1_X = 2 != 4"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "definition",
+     "name": "GrowthBounds.specRadius",
+     "statement": "For M a commutative monoid and q >= 0 submultiplicative with q(1) = 1: rho(x) = inf_{n>=1} q(x^n)^(1/n), the supplier's r for p = q; equals smoothingFun for ring seminorms; monotone comparisons and the lower bound/equality criteria. (c) sigma(x) = inf_n q(x u^n)/q(u)^n, the supplier's modification for q(u) > 0; equals seminormFromConst; comparisons; sigma(u) = q(u) and sigma(xu) = sigma(x) sigma(u) under q(u^n) = q(u)^n.",
+     "hypotheses": [
+      "M commutative monoid",
+      "q(u) > 0 for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Growth/Refine.lean (Scale, root, sat, root_*, sat_*)"
+     },
+     "prerequisites": [
+      "gap:submultiplicative-spectral-radius",
+      "mathlib:Submultiplicative.tendsto_lim",
+      "mathlib:tendsto_atTop_ciInf",
+      "mathlib:smoothingFun",
+      "mathlib:seminormFromConst",
+      "mathlib:tendsto_seminormFromConst"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "polynomial_factor",
+       "kind": "computation",
+       "statement": "on (N,+), q(x) = 3^x (x+1): rho(x) = 3^x"
+      }
+     ]
+    },
+    {
+     "id": "2.10b",
+     "kind": "theorem",
+     "name": "GrowthBounds.specRadius_le_of_homogeneous",
+     "statement": "Headline (3): for f : R^2 -> R continuous, monotone on nonnegative arguments and 1-homogeneous for c >= 0, and x, y, z with q(zw) <= f(q(xw), q(yw)) for all w = x^i y^j z^n, rho(z) <= f(rho(x), rho(y)); instances a + b and K max(a, b), K >= 0; both instances for sigma with any real K.",
+     "hypotheses": [
+      "M commutative monoid",
+      "f continuous, monotone on [0,inf)^2, homogeneous of degree 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Growth/Refine.lean (root_triangle, root_add, root_max, sat_add, sat_max)"
+     },
+     "prerequisites": [
+      "target:2.10",
+      "gap:submultiplicative-spectral-radius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monomials_needed",
+       "kind": "non-example",
+       "statement": "free monoid on x,y,z, q = 1 on powers of z and on x, y: q(z) <= q(x)+q(y) but rho(z) = 1 > 0"
+      },
+      {
+       "name": "negative_K",
+       "kind": "degenerate",
+       "statement": "K < 0: not claimed for rho; for sigma all values vanish"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "definition",
+     "name": "GrowthBounds.Fading",
+     "statement": "Tf(z) = integral over (z, inf) of f, E(z) = exp(-z); f fading if nonnegative, nonincreasing and <= cE. (a) closure; T preserves fading functions, T^n additive and monotone on them, T^n(cE) = cE, commutes with scalars, T^n f is the iterated tail integral.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Cascade/Cascade.lean (decay, B, iter, Fade, fade_B, B_decay, iter_decay, iter_mul, iter_add)"
+     },
+     "prerequisites": [
+      "mathlib:MeasureTheory.integral_smul",
+      "mathlib:integral_exp_neg_Ioi",
+      "tauceti:TauCeti.iteratedTailIntegral_succ_eq_integral_Ioi",
+      "tauceti:TauCeti.iteratedTailIntegral_exp_neg_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tail_of_indicator",
+       "kind": "computation",
+       "statement": "T(E) = E; T(1_(-inf,0]) = (-z)+, T^2 = ((-z)+)^2/2"
+      }
+     ]
+    },
+    {
+     "id": "2.11b",
+     "kind": "theorem",
+     "name": "GrowthBounds.ae_eq_of_integral_eq_on_interval",
+     "statement": "General statement: locally integrable f, g on an open interval U with equal integrals over compact subintervals agree a.e. on U, and everywhere if f is monotone and g continuous on U. Headline (4): fading f, g with g continuous and Tf = Tg are equal; T^n f = cE with f fading and c >= 0 gives f = cE.",
+     "hypotheses": [
+      "U open interval",
+      "f monotone and g continuous on U for pointwise equality"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Cascade/Cascade.lean (of_B_eq, of_iter_eq_decay)"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "tauceti:MeasureTheory.LocallyIntegrable.ae_eq_zero_of_forall_intervalIntegral_eq_zero",
+      "tauceti:MonotoneOn.eqOn_of_ae_eq",
+      "tauceti:AntitoneOn.eqOn_of_ae_eq",
+      "mathlib:MeasureTheory.Measure.eqOn_of_ae_eq",
+      "mathlib:intervalIntegral.integral_Ioi_sub_Ioi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "continuity_needed",
+       "kind": "non-example",
+       "statement": "1_(-inf,0] E and 1_(-inf,0) E: same tails, differ at 0"
+      },
+      {
+       "name": "ae_only",
+       "kind": "non-example",
+       "statement": "on (0,1), 1_[1/2,1) and 1_(1/2,1) differ at 1/2"
+      }
+     ]
+    },
+    {
+     "id": "2.11c",
+     "kind": "theorem",
+     "name": "GrowthBounds.rightSum_bounds",
+     "statement": "Right-endpoint sums R(a,h,n;f): linear, constants, limits, order; error in [0, h(f(a) - f(a+hn))] for nonincreasing f, <= 0 for nondecreasing; integral bound from uniform sum bounds; tail bound Tf(a) <= C for fading f; families of fading functions and T^k.",
+     "hypotheses": [
+      "h >= 0 where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Cascade/Cascade.lean (right, right_bounds, right_lower, right_upper, integral_le_of_right, B_le_of_right, fade_right, iter_right)"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "mathlib:tendsto_finsetSum",
+      "mathlib:AntitoneOn.integral_le_sum",
+      "mathlib:AntitoneOn.sum_le_integral",
+      "mathlib:MeasureTheory.intervalIntegral_tendsto_integral_Ioi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_steps",
+       "kind": "computation",
+       "statement": "h = 1, n = 2, f = E: R = 0.503, integral 0.865, difference in [0, 0.865]"
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "definition",
+     "name": "GrowthBounds.momentBall",
+     "statement": "Ball(g, B) = probability measures integrating g with expectation <= B; sublinear growth relative to g; -f, integrability, the Young criterion and the call example.",
+     "hypotheses": [
+      "X metric space with Borel sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Ad/Moments.lean (momentBall, Mild, Mild.neg, Mild.integrable, Mild.square, Mild.call)"
+     },
+     "prerequisites": [
+      "mathlib:MeasureTheory.Integrable.mono'",
+      "mathlib:MeasureTheory.integrable_const",
+      "tauceti:Real.mul_le_mul_rpow_add_div_mul_rpow"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12ab",
+     "kind": "theorem",
+     "name": "GrowthBounds.isCompact_momentBall",
+     "statement": "For g continuous and nonnegative: the ball is weakly closed (empty for B < 0), limits of eventually-in-ball or expectation-convergent families lie in it; compact when every sublevel set of g is compact.",
+     "hypotheses": [
+      "g continuous, g >= 0",
+      "sublevel sets compact for compactness"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Ad/Moments.lean (isClosed_momentBall, isCompact_momentBall, moment_closed, moment_closed_lim)"
+     },
+     "prerequisites": [
+      "target:2.12",
+      "tauceti:TauCeti.isClosed_setOfPred_lintegral_le_probabilityMeasure",
+      "tauceti:TauCeti.le_liminf_lintegral_of_tendsto_probabilityMeasure",
+      "mathlib:MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
+      "mathlib:isCompact_closure_of_isTightMeasureSet"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_cost",
+       "kind": "non-example",
+       "statement": "g = 0 on R: Ball(0,0) is all probability measures, not compact"
+      },
+      {
+       "name": "negative_B",
+       "kind": "degenerate",
+       "statement": "B < 0: empty ball, while the lintegral set at 0 contains Dirac masses at zeros of g"
+      }
+     ]
+    },
+    {
+     "id": "2.12c",
+     "kind": "theorem",
+     "name": "GrowthBounds.continuousOn_integral_momentBall",
+     "statement": "Headline (5): for continuous f growing sublinearly relative to g, mu -> integral f d mu is weakly continuous on Ball(g, B); expectations converge under eventual membership.",
+     "hypotheses": [
+      "g continuous, g >= 0",
+      "f continuous with |f| <= C_eps + eps g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Ad/Moments.lean (Mild.continuousOn, Mild.tendsto)"
+     },
+     "prerequisites": [
+      "target:2.12ab"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "first_moment",
+       "kind": "computation",
+       "statement": "(1-1/n^2) delta_0 + (1/n^2) delta_n in Ball(x^2,1): first moments 1/n -> 0, second moments stay 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Gradings and stretched decay",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "definition",
+     "name": "GrowthBounds.Grading",
+     "statement": "A grading of J over u: deg_i : J_i -> N with finite sublevel sets and #{deg_i <= n} of moderate size in |u_i| + l(n); parameter par(i,j) = |u_i| + l(deg_i j).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Grading.lean (Grading, Grading.param, Grading.decay, moderate_deg, poly_base)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integers",
+       "kind": "computation",
+       "statement": "Z graded by |j|: #{deg <= n} = 2n+1; N with deg = 0 is not a grading"
+      },
+      {
+       "name": "binary_words",
+       "kind": "non-example",
+       "statement": "binary words by length: not a grading; the parameter |u|+n would accept them"
+      }
+     ]
+    },
+    {
+     "id": "3.13b",
+     "kind": "theorem",
+     "name": "GrowthBounds.Grading.iff_exists_code",
+     "statement": "Headline (6): maps d_i form a grading over u iff there are injective c_i : J_i -> N with c of moderate size in |u_i| + l(d_i(j)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Grading.lean (exists_code, code_aux, ofCode)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "mathlib:Nat.pair_eq_pair",
+      "mathlib:Nat.pair_lt_max_add_one_sq"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13c",
+     "kind": "theorem",
+     "name": "GrowthBounds.Grading.sigma",
+     "statement": "Operations: regrading, reindexing, change of parameter, injections and subsets, N by identity and finite sets by degree 0, sigma and product gradings.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Grading.lean (regrade, reindex, mono, inject, subtype, nat, ofFinite, sigma, prod)"
+     },
+     "prerequisites": [
+      "target:3.13b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14",
+     "kind": "definition",
+     "name": "GrowthBounds.Stretched",
+     "statement": "f : I -> [0,inf] is stretched in (u, w) if some allowance Q gives f_i <= exp(-t) for all t >= 1 with |u_i| <= t and Q(t) <= w_i.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Stretched.lean (Stretched)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "root_decay",
+       "kind": "computation",
+       "statement": "exp(-sqrt w) is stretched; 1/(1+w+) is not"
+      },
+      {
+       "name": "moderate_needed",
+       "kind": "non-example",
+       "statement": "u = 0, w_i = i: exp(-i) stretched, exp(i) exp(-i) = 1 not"
+      }
+     ]
+    },
+    {
+     "id": "3.14b",
+     "kind": "theorem",
+     "name": "GrowthBounds.stretched_iff",
+     "statement": "Headline (7): f is stretched in (u, w) iff for some delta > 0 and allowance Q, f_i <= exp(-w_i^delta) whenever Q(|u_i|) <= w_i.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Stretched.lean (stretched_iff, Growth.threshold)"
+     },
+     "prerequisites": [
+      "target:3.14",
+      "target:1.1c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14c",
+     "kind": "theorem",
+     "name": "GrowthBounds.Stretched.mul_moderate",
+     "statement": "Rules: 0 and exp(-w); reindexing; domination (also on large w); lowering the coordinate; change of parameter; scalars; max, sum, product; moderate multipliers; padding.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Stretched.lean (zero, exp, reindex, of_le, of_le_of_large, lower, mono, lower_poly, sup, mul_base, mul_const, add, mul, pad, unpad, mul_moderate, mul_poly)"
+     },
+     "prerequisites": [
+      "target:3.14",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14d",
+     "kind": "theorem",
+     "name": "GrowthBounds.Stretched.tendsto",
+     "statement": "Limits: along a filter on which Q(|u o r|) <= w o r eventually for every allowance Q, f o r -> 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Stretched.lean (tendsto)"
+     },
+     "prerequisites": [
+      "target:3.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14e",
+     "kind": "theorem",
+     "name": "GrowthBounds.Stretched.tsum_nat",
+     "statement": "Headline (8): g stretched in parameter u_i and coordinate max(w_i, n) has i -> sum_n g(i,n) stretched in (u, w); stretched sequences: tails, limits, finiteness, summability.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Stretched.lean (tsum_nat, StretchedSeq, tail, tendsto_atTop, tsum_ne_top, summable)"
+     },
+     "prerequisites": [
+      "target:3.14c",
+      "target:3.14d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coordinate_needed",
+       "kind": "non-example",
+       "statement": "g(i,n) = exp(-w_i) for n <= exp(w_i): stretched in w alone, sum >= 1"
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "theorem",
+     "name": "GrowthBounds.Grading.decays_layer",
+     "statement": "For a grading G: countability, finite cuts and layers of moderate size, #{deg_i < n} <= exp(C(|u_i|+n)), fibre decomposition of sums, layer sums and tails of decaying f are stretched sequences, finiteness of fibre sums.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Grading/StretchedSum.lean (countable, cut, layer, moderate_cut, moderate_layer, moderate_cut', Decays.layer, tsum_split, tsum_layer, Decays.tsum_ne_top, Decays.tail)"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:3.14e",
+      "mathlib:ENNReal.tsum_fiberwise",
+      "mathlib:Multipliable.tprod_mul_tprod_compl"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.15b",
+     "kind": "theorem",
+     "name": "GrowthBounds.Grading.decay_sum",
+     "statement": "Headline (9): for F : SigmaJ x R -> [0,inf] nonincreasing in s, with F(.,0) decaying along G and an allowance Q with F(x, Q(t)) <= exp(-t) for t >= 1 and cost(x) <= t, some allowance R gives sum_j F((i,j), R(t)) <= exp(-t) for t >= 1 and |u_i| <= t.",
+     "hypotheses": [
+      "G a grading of J over u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Grading/StretchedSum.lean (decay_sum)"
+     },
+     "prerequisites": [
+      "target:3.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "geometric",
+       "kind": "computation",
+       "statement": "N by identity, F = exp(-n - s+): Q(t) = t, R(t) = t+1, sum = e^-t/(e-1)"
+      },
+      {
+       "name": "decay_needed",
+       "kind": "non-example",
+       "statement": "F = exp(-s+) has infinite fibre sums"
+      },
+      {
+       "name": "empty_fibres",
+       "kind": "degenerate",
+       "statement": "empty J_i: R = 0 works"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SmoothRepresentationsOfLocalGroups",
+   "sections": [
+    "§SR.1.1",
+    "Layer SR.1 (new section SR.1.6)"
+   ],
+   "what": "compactly supported locally constant functions and finite-sum integration; the added section on integration against an additive content on a ring of sets"
+  },
+  {
+   "roadmap": "BanachAlgebras",
+   "sections": [
+    "Layer 1 (new section 1.5)"
+   ],
+   "what": "the added section on the spectral radius of a submultiplicative function on a monoid and its modification at a central element"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartII",
+   "what": "l, 1.1(a),(b), 1.3(a),(c),(d), 3.13(a), 3.13(c)(i)-(v)"
+  },
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartIII",
+   "what": "growth classes, gradings and decay"
+  },
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartIV",
+   "what": "growth classes, gradings and decay"
+  },
+  {
+   "roadmap": "OperatorCostsGaugesAndLogVolume",
+   "what": "l, 1.1(a),(b), 1.2"
+  },
+  {
+   "roadmap": "ControlledMatricesAndLicensedPresentations",
+   "what": "1.1(a),(b), 1.2(a)-(c), 1.3(a),(d)"
+  },
+  {
+   "roadmap": "ControlledMatricesAndLicensedPresentationsPartII",
+   "what": "1.1(a),(b), 1.2"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystems",
+   "what": "1.1(a),(b), 1.3(a)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "content-integration-ring-of-sets",
+   "title": "Integration against an additive content on a ring of sets with a biadditive pairing",
+   "neededBy": [
+    "2.9"
+   ],
+   "detail": "For a ring K of subsets of S (MeasureTheory.IsSetRing), additive commutative monoids V, W, N, a pairing beta : V x W -> N additive in each variable and zero when either argument is zero, and an additive content mu : K -> W (MeasureTheory.AddContent): a unique additive I from the finite sums sum_i v_i 1_(K_i) to N with I(v 1_K) = beta(v, mu K), equal to sum_i beta(v_i, mu K_i) for every expansion (overlaps allowed); R-linear when V, N are R-modules and beta is R-linear in v; for V, N nonunital nonassociative semirings, multiplicative iff beta(v, mu K) beta(w, mu L) = beta(vw, mu(K cap L)). Instances: compact clopens of a space; SR.1.1 finite-sum integration; Tau Ceti CompactOpensAddContent.integral (other orientation). Route: common refinement by Tau Ceti Finpartition.exists_forall_le_or_disjoint in the generalized Boolean algebra of members of K.",
+   "needs": "SmoothRepresentationsOfLocalGroups integrates only against an A-valued Haar measure on a Hausdorff group, with no ring-of-sets form and no general biadditive pairing.",
+   "supplier": "SmoothRepresentationsOfLocalGroups",
+   "section": "Layer SR.1: Hecke algebras over rings (a new section SR.1.6 at its end, after SR.1.5)"
+  },
+  {
+   "slug": "submultiplicative-spectral-radius",
+   "title": "Spectral radius of a submultiplicative function on a monoid and its modification at a central element",
+   "neededBy": [
+    "2.10",
+    "2.10b"
+   ],
+   "detail": "For a monoid M and p : M -> R with p >= 0, p(1) = 1, p(xy) <= p(x)p(y): p(x^n)^(1/n) converges (Fekete, Submultiplicative.tendsto_lim) to r(x) = inf_{n>=1} p(x^n)^(1/n); 0 <= r <= p; r(x^k) = r(x)^k; r(xy) <= r(x)r(y) if xy = yx; maximality; growth constant for a > r(x). For u central with p(u) > 0: p(x u^n)/p(u)^n nonincreasing with limit sigma(x) = its infimum; 0 <= sigma <= p, sigma(xu) = p(u) sigma(x), maximality; sigma(x) p(u) <= p(xu); if p(u^n) = p(u)^n then sigma(1) = 1 and sigma is submultiplicative. Instances gelfandRadius (seminormed rings with norm one class), smoothingFun, seminormFromConst.",
+   "needs": "BanachAlgebras has Mathlib's spectral radius of elements of complex Banach algebras but no spectral radius of a submultiplicative real function on a monoid.",
+   "supplier": "BanachAlgebras",
+   "section": "Layer 1: Constructions, ideals and the radical (a new section 1.5 at its end, after 1.4)"
+  }
+ ]
+}

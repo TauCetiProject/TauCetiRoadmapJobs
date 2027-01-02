@@ -6,7 +6,7 @@ id = "OAI26lib"
 authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
 year = 2026
-version_note = "Commit 0364b3e (the merge that added the December 25 manuscripts and formalizations; the folder BSD/Bound is unchanged at the December 31 head a2bbc6f), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by BSD/Bound/Defs.lean; BSD/Bound/{Growth, Rating, Grading, Stretched, Grading/StretchedSum}.lean, BSD/TameSys.lean, BSD/TameSys/Preserves.lean, BSD/Growth/Refine.lean, BSD/Cascade/Cascade.lean, BSD/Ad/Moments.lean, BSD/LC/LCDefs.lean, BSD/Obs.lean and NonemptyInterval/Mesh.lean read at the same commit. Same key name as the collection's other manifests."
+version_note = "Commit 0364b3e (the merge that added the December 25 manuscripts and formalizations; the folder BSD/Bound is unchanged at the December 31 head a2bbc6f), Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by BSD/Bound/Defs.lean; BSD/Bound/{Growth, Basic, Eventually, ExpDecay, Scale, ScaledModerate, ScaledModerateAPI, Fiber, Rating, Grading, Stretched, Grading/StretchedSum}.lean, BSD/TameSys.lean, BSD/TameSys/Preserves.lean, BSD/Chain.lean, BSD/Growth/Refine.lean, BSD/Cascade/Cascade.lean, BSD/Ad/Moments.lean, BSD/LC/LCDefs.lean, BSD/Obs.lean, BSD/Obs/{Digits, BitSpace, BitLemmas}.lean and NonemptyInterval/Mesh.lean read at the same commit; none contains sorry or axiom. Same key name as the collection's other manifests."
 locator_scheme = "section"
 locator = "folder lean/OAI/NumberTheory/BirchSwinnertonDyer: BSD/Bound/Defs.lean and the files named in the filed Source lines"
 url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Bound/Defs.lean"
@@ -16,7 +16,7 @@ sha256 = "32db34083f4cbf58854e327e973535cbd904e1eb923c2cb22b0ea6f08235cbe6"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["Provenance"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "3.13", "3.14", "3.15"]
 
 [[source]]
 id = "OAI26SAC2"
@@ -33,7 +33,7 @@ sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["16"]
+cited_for = ["What the manuscripts state"]
 
 [[source]]
 id = "OAI26SAC3"
@@ -50,7 +50,7 @@ sha256 = "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["16"]
+cited_for = ["What the manuscripts state"]
 
 [[source]]
 id = "OAI26SAC4"
@@ -67,4 +67,4 @@ sha256 = "17902720d960885cfbbc030cdcfc591b33c1ad3f1a65ef50dca17a8475caadb6"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["16"]
+cited_for = ["What the manuscripts state"]
