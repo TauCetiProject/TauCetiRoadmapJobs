@@ -1,0 +1,821 @@
+{
+ "roadmap": "ContinuousRankLatticesAndFiltrationsPartV",
+ "title": "Continuous rank lattices and their filtrations, part V",
+ "parent": "ContinuousRankLatticesAndFiltrations",
+ "summary": "Real filtrations of a complete lattice without moment conditions: order, reindexing, regularisation and duality onto the order dual; levelwise meets and joins under the sequential upper and lower laws; description through limits; direct images along monotone maps; on a continuous rank lattice, rank measures and joint rank measures, reparametrisation by every increasing map as a pointwise left Kan extension, and the quadrant representation with its isometric closure; the convolution (x ∗ y)_c = ⨅_(a+b<c) (x_a ⊔ y_b) with its extremal properties, law, staircase bound and rules. Section ids L.n follow the family's filed numbering §n (1.1–1.4, 2.5–2.7, 3.8–3.9); plan targets 1.3c and 1.4d are the README's added clauses 1.3(c) and 1.4(d). Served end goal: leading terms of L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through ContinuousRankLatticesAndFiltrationsPartVI and the family's parts.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Real filtrations without moment conditions",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsRealFiltration",
+     "statement": "For a complete lattice K, a real filtration is x : ℝ → K with x_a = ⨅_(b<a) x_b for every a (which forces x decreasing), ⨆_a x_a = ⊤ and ⨅_a x_a = ⊥; ℛ(K) is ordered levelwise, and x_(>a) = ⨆_(b>a) x_b is the right limit. (a) Spectral-family form E_t = x_(−t); 𝔉(L) ⊆ ℛ(L). (b) x ↦ x∘h is an order automorphism of decreasing maps ℝ → P for every increasing bijection h (OrderIso.arrowCongr with h⁻¹ and id of P^op), preserving left-continuity, with (x∘h)_(>a) = x_(>h(a)), const_c∘h = const_(h⁻¹(c)); shift_c, t·x (t > 0), t·x = const_0 (t ≤ 0); order rules; boundedness. (c) Right and left regularisation are inverse order isomorphisms between right- and left-continuous decreasing maps; comparison test for a linear order T and poset P; x ≤ y ⟺ x_(>a) ≤ y_(>a) ∀a ⟺ x_b ≤ y_a ∀a<b; const_l ≤ x ⟺ x_l = ⊤, x ≤ const_u ⟺ x_(>u) = ⊥. (d) s ↦ s̃, s̃_a = ⨅_(b<a) s_b, is a closure operator on decreasing maps with closed elements the left-continuous maps, s̃_(>a) = ⨆_(b>a) s_b, same join and meet; s̃ is the least real filtration above s when ⨆s = ⊤, ⨅s = ⊥. (e) x^op_a = x_(>−a) in P^op for decreasing left-continuous x with right limits: same properties, right limit x_(−a), (x^op)^op = x, order-reversing; x^op ∈ ℛ(K^op); (const_c)^op = const_(−c); (x∘e⁻¹)^op = x^op∘ē⁻¹ for e(t) = kt + d, ē(t) = kt − d, k > 0; (shift_c x)^op = shift_(−c) x^op, (t·x)^op = t·x^op.",
+     "hypotheses": [
+      "K a complete lattice (P a poset, bounded where constants enter; T a linear order in the comparison test)",
+      "h : ℝ → ℝ an increasing bijection",
+      "in (e): x decreasing, left-continuous, all right limits existing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/FlagsCore.lean: Score, strict, le_iff_strict, le_iff_slack, ofAnti, strict_ofAnti, op, op_op, op_le_op, const, op_const, relabel, shift, scale, op_shift, op_scale, const_le_iff, le_const_iff, Bounded"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "mathlib:OrderIso.arrowCongr",
+      "mathlib:ClosureOperator"
+     ],
+     "api": [
+      {
+       "name": "strictLevel",
+       "role": "right limit",
+       "statement": "x_(>a) = ⨆_(b>a) x_b; x_(>a) ≤ x_a and x_a = ⨅_(b<a) x_(>b) for x ∈ ℛ(K)"
+      },
+      {
+       "name": "comp_orderIso",
+       "role": "reindexing",
+       "statement": "x ∘ h ∈ ℛ(K) for x ∈ ℛ(K) and an order automorphism h of ℝ; x ↦ x∘h is an order automorphism with inverse x ↦ x∘h⁻¹"
+      },
+      {
+       "name": "le_iff_strictLevel_le",
+       "role": "extensionality of the order",
+       "statement": "x ≤ y ⟺ ∀ a, x_(>a) ≤ y_(>a) ⟺ ∀ a < b, x_b ≤ y_a"
+      },
+      {
+       "name": "leftReg",
+       "role": "closure operator",
+       "statement": "s ↦ s̃ is a closure operator on decreasing maps whose closed elements are the left-continuous maps"
+      },
+      {
+       "name": "op",
+       "role": "duality",
+       "statement": "x ↦ x^op is an order-reversing involution ℛ(K) → ℛ(K^op), (const_c)^op = const_(−c)"
+      },
+      {
+       "name": "Bounded",
+       "role": "boundedness",
+       "statement": "const_a ≤ x ≤ const_b for some a, b; stable under reindexing, shifts, dilations and op"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cauchy_not_sq_integrable",
+       "kind": "non-example",
+       "statement": "In the measure algebra of a probability measure, [X ≥ a] for X Cauchy is a real filtration that is not square-integrable, so 𝔉(L) ⊊ ℛ(L)."
+      },
+      {
+       "name": "reflection_not_dual",
+       "kind": "non-example",
+       "statement": "a ↦ x_(−a) read in K^op is not left-continuous for x = const_0 when ⊥ ≠ ⊤; the strict levels give (const_0)^op = const_0."
+      },
+      {
+       "name": "one_step_dual",
+       "kind": "computation",
+       "statement": "(1_S)^op is ⊥ (in K) for a ≤ −1, S on (−1, 0], ⊤ for a > 0: shift_(−1) of the one-step filtration of S in K^op."
+      },
+      {
+       "name": "const_test_right_limit",
+       "kind": "computation",
+       "statement": "1_S ≤ const_1 although (1_S)_1 = S ≠ ⊥, as (1_S)_(>1) = ⊥; 1_S is not below const_(1/2)."
+      },
+      {
+       "name": "no_least_element",
+       "kind": "degenerate",
+       "statement": "If ⊥ ≠ ⊤, shift_(−1) x < x for every x ∈ ℛ(K), so ℛ(K) has no least element; the join and meet hypotheses of (d) are needed."
+      },
+      {
+       "name": "finite_length_cornut",
+       "kind": "compatibility",
+       "statement": "For a modular lattice of finite length, ℛ(X) is the set of ℝ-filtrations of Cor18, 2.2.1, with x_(>a) = f⁺(a)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "IsRealFiltration.inf",
+     "statement": "(a) Suprema of LeftOrdContinuous maps A → B (A preorder, B complete) are LeftOrdContinuous; z : ℝ → K is left-continuous iff LeftOrdContinuous into K^op; pointwise meets of any family of left-continuous maps are left-continuous (empty: ⊤); for x, y ∈ ℛ(K), x ⊓ y is decreasing, left-continuous with meet ⊥, x ⊔ y decreasing with join ⊤; both commute with shift_c and t·(−) for real t; const_c ⊓ const_e = const_(min), const_c ⊔ const_e = const_(max). (b) (x ⊔ y)_(>a) = x_(>a) ⊔ y_(>a); under the sequential upper law x ⊓ y ∈ ℛ(K) is the meet, with (x ⊓ y)_(>a) = x_(>a) ⊓ y_(>a); under the sequential lower law x ⊔ y ∈ ℛ(K) is the join; upper and lower continuous lattices satisfy both; under both, ℛ(K) is a lattice, K^op satisfies both, (x ⊓ y)^op = x^op ⊔ y^op, (x ⊔ y)^op = x^op ⊓ y^op; bounds by constants. (c) L is upper and lower continuous; 𝔉(L) is a sublattice of ℛ(L).",
+     "hypotheses": [
+      "K a complete lattice",
+      "(b): the sequential upper law b ⊓ ⨆_n d_n = ⨆_n (b ⊓ d_n) for increasing (d_n), and/or the sequential lower law dually",
+      "(c): L a continuous rank lattice with the complete-lattice structure of base §1.3(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Levels.lean: Min, Max and Lattice instances on Score, level_inf, level_sup, strict_inf, strict_sup, op_inf, op_sup, shift_inf, shift_sup, scale_inf, scale_sup, Bounded.inf, Bounded.sup (for a continuous rank lattice)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §2.3",
+      "mathlib:LeftOrdContinuous"
+     ],
+     "api": [
+      {
+       "name": "SeqUpperLaw",
+       "role": "hypothesis",
+       "statement": "b ⊓ ⨆_n d_n = ⨆_n (b ⊓ d_n) for every b and every increasing sequence (d_n)"
+      },
+      {
+       "name": "SeqLowerLaw",
+       "role": "hypothesis",
+       "statement": "b ⊔ ⨅_n d_n = ⨅_n (b ⊔ d_n) for every b and every decreasing sequence (d_n)"
+      },
+      {
+       "name": "IsRealFiltration.sup",
+       "role": "join",
+       "statement": "under SeqLowerLaw, x ⊔ y ∈ ℛ(K) and it is the join of x and y in ℛ(K)"
+      },
+      {
+       "name": "strictLevel_inf",
+       "role": "right limits",
+       "statement": "under SeqUpperLaw, (x ⊓ y)_(>a) = x_(>a) ⊓ y_(>a)"
+      },
+      {
+       "name": "op_inf",
+       "role": "duality",
+       "statement": "under both laws, (x ⊓ y)^op = x^op ⊔ y^op and (x ⊔ y)^op = x^op ⊓ y^op"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "For distinct lines in K², 1_(ℓ₁) ⊓ 1_(ℓ₂) = const_0 and 1_(ℓ₁) ⊔ 1_(ℓ₂) = const_1."
+      },
+      {
+       "name": "subgroups_of_Z_lower_law",
+       "kind": "non-example",
+       "statement": "In the subgroups of ℤ (upper continuous, lower law fails: ⨅_n (3ℤ + 2ⁿℤ) = ℤ), the levelwise join of the 2ⁿℤ-filtration near 1 and 1_(3ℤ) is not left-continuous at 1; for x′ = 2ⁿℤ and y′ = 3ⁿℤ on (n − 1, n], every upper bound is the constant ℤ, so ℛ(K) is not a lattice."
+      },
+      {
+       "name": "dual_upper_law",
+       "kind": "non-example",
+       "statement": "In the order dual of the subgroups of ℤ, x′^op and y′^op have no meet."
+      },
+      {
+       "name": "finite_length_cornut",
+       "kind": "compatibility",
+       "statement": "For finite length, ℛ(X) with levelwise operations is the lattice of Cor18, 2.2.9."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "isRealFiltration_iff_tendsto",
+     "statement": "(a) For L a continuous rank lattice and s : ℝ → L decreasing, s ∈ ℛ(L) iff s_b → s_a as b ↑ a for every a, s_a → ⊤ at −∞ and s_a → ⊥ at +∞, for rd. (b) For x ∈ ℛ(L), x_b → x_(>a) as b ↓ a and x_(>b) → x_a as b ↑ a; a ↦ val(x_a) is decreasing, left-continuous, tends to val(⊤) at −∞ and 0 at +∞, with right limit val(x_(>a)).",
+     "hypotheses": [
+      "L a continuous rank lattice with its complete-lattice structure and the metric rd",
+      "s decreasing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Levels.lean: tendsto_level_atTop, tendsto_level_atBot, tendsto_level_left, tendsto_level_right, tendsto_strict_left, Valid, valid_of_limits"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.2"
+     ],
+     "api": [
+      {
+       "name": "tendsto_strictLevel",
+       "role": "one-sided limits",
+       "statement": "x_b → x_(>a) as b ↓ a, and x_(>b) → x_a as b ↑ a"
+      },
+      {
+       "name": "rank_profile",
+       "role": "profile",
+       "statement": "a ↦ val(x_a) is decreasing, left-continuous, with limits val(⊤), 0 and right limit val(x_(>a))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "chain_continuous",
+       "kind": "computation",
+       "statement": "On [0, 1], x_a = 1 − a on (0, 1] gives x_(>a) = x_a and profile x."
+      },
+      {
+       "name": "jump",
+       "kind": "computation",
+       "statement": "For [X ≥ a], the one-sided limits [X ≥ a], [X > a] are at distance P(X = a)."
+      },
+      {
+       "name": "not_left_continuous",
+       "kind": "non-example",
+       "statement": "s = 1 for a < 0, 1/2 at 0, 0 for a > 0 on [0, 1] fails the first limit."
+      }
+     ]
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "isRealFiltration_iff_tendsto_of_convergenceClass",
+     "statement": "README 1.3(c). Let K be a complete lattice with a Hausdorff topology with SupConvergenceClass and InfConvergenceClass. A decreasing s : ℝ → K lies in ℛ(K) iff s_b → s_a as b ↑ a for every a, s_a → ⊤ at −∞ and s_a → ⊥ at +∞; for x ∈ ℛ(K), x_b → x_(>a) as b ↓ a and x_(>b) → x_a as b ↑ a. 1.3(a) and the two limits of 1.3(b) are the case K = L.",
+     "hypotheses": [
+      "K a complete lattice",
+      "a T2 topology on K with Mathlib's SupConvergenceClass and InfConvergenceClass"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "general form of P2/Score/Levels.lean valid_of_limits (route of README 1.3)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.2",
+      "mathlib:SupConvergenceClass",
+      "mathlib:InfConvergenceClass",
+      "mathlib:tendsto_atTop_isLUB",
+      "mathlib:tendsto_nhds_unique"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "indiscrete",
+       "kind": "non-example",
+       "statement": "With the indiscrete topology on a lattice with ⊥ ≠ ⊤, the constant ⊤ satisfies the three limit conditions but is not a real filtration: Hausdorffness is needed."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "IsRealFiltration.map",
+     "statement": "(a) For φ : K → K′ monotone with φ(⊥) = ⊥, φ(⊤) = ⊤, preserving joins of increasing and meets of decreasing sequences, φ_*x = φ∘x ∈ ℛ(K′) and (φ_*x)_(>a) = φ(x_(>a)); conversely these two properties for every x force the sequential preservation; directed/codirected preservation and order isomorphisms suffice. (b) With Hausdorff topologies in which monotone nets converge to their bounds, continuous monotone maps preserve directed joins and codirected meets; continuous rank lattices are such; instances: val-preserving maps (Part III §6.1), maps of controlled rank fixing ⊥ and ⊤ (base §3.4), interval maps u ↦ (u ⊓ a) ⊔ b onto [b, a]; a ↦ x_a ⊓ P is a real filtration of [⊥, P]. (c) φ_* monotone, (ψ∘φ)_* = ψ_*∘φ_*, φ_*(const_c) = const_c, commutes with shift_c, t·(−), every reindexing, φ_*(1_S) = 1_(φ(S)), bounded to bounded; for K, K′ upper and lower continuous, φ_*(x ⊓ y) = φ_*x ⊓ φ_*y for φ preserving binary meets, likewise joins.",
+     "hypotheses": [
+      "K, K′, K″ complete lattices",
+      "φ monotone, φ(⊥) = ⊥, φ(⊤) = ⊤, preserving joins of increasing and meets of decreasing sequences",
+      "(b): Hausdorff topologies in which monotone nets converge to their bounds; L, L′ continuous rank lattices with rd"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Levels.lean: IsMap, map, level_map, strict_map, IsMap.of_completeLatticeHom, IsMap.of_orderIso, IsMap.of_continuous, isMap_restrict, isMap_grade, map_mono, map_const, map_relabel, map_shift, map_scale, Bounded.map, IsMap.comp; P2/Score/Add.lean: map_inf_of, map_sup_of"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §6.1"
+     ],
+     "api": [
+      {
+       "name": "map_strictLevel",
+       "role": "right limits",
+       "statement": "(φ_*x)_(>a) = φ(x_(>a))"
+      },
+      {
+       "name": "map_comp",
+       "role": "functoriality",
+       "statement": "(ψ∘φ)_* = ψ_*∘φ_*"
+      },
+      {
+       "name": "map_const",
+       "role": "constants",
+       "statement": "φ_*(const_c) = const_c and φ_*(1_S) = 1_(φ(S))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length_cornut",
+       "kind": "compatibility",
+       "statement": "For bounded modular lattices of finite length, every monotone {⊥,⊤}-map satisfies (a) and φ_* is F(φ) of Cor18, 2.2.5."
+      },
+      {
+       "name": "jump_map",
+       "kind": "non-example",
+       "statement": "On [0, 1], φ(0) = 0, φ(u) = 1 for u > 0 preserves increasing joins but not the meet of (1/n); φ_* of x_a = 1 − a on (0, 1] is not left-continuous at 1."
+      },
+      {
+       "name": "restriction",
+       "kind": "computation",
+       "statement": "a ↦ [X ≥ a] ⊓ [P] is a real filtration of [⊥, [P]]."
+      }
+     ]
+    },
+    {
+     "id": "1.4d",
+     "kind": "theorem",
+     "name": "IsRealFiltration.map_inf_of_seqUpperLaw",
+     "statement": "README 1.4(d). For φ as in 1.4(a) and x, y ∈ ℛ(K): if K and K′ satisfy the sequential upper law and φ preserves binary meets, φ_*(x ⊓ y) = φ_*x ⊓ φ_*y in ℛ(K′); if both satisfy the sequential lower law and φ preserves binary joins, φ_*(x ⊔ y) = φ_*x ⊔ φ_*y. The last statement of 1.4(c) is the case of upper and lower continuous lattices.",
+     "hypotheses": [
+      "φ as in 1.4(a)",
+      "the sequential upper (resp. lower) law in K and K′",
+      "φ preserves binary meets (resp. joins)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "general form of P2/Score/Add.lean map_inf_of and map_sup_of (route of README 1.4)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Laws of real filtrations",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "existsUnique_isJointRankMeasure_of_isRealFiltration",
+     "statement": "(a) For x, y ∈ ℛ(L) there is exactly one finite Borel measure ν_(x,y) on ℝ² with ν(Q(a, b)) = val(x_a ⊓ y_b); its first marginal μ_x is the unique finite measure with μ_x([a, ∞)) = val(x_a); on 𝔉(L) these are the measures of base §4.2. (b) base §4.3(a)–(e) on ℛ(L): total mass val(⊤) and marginals; swap and diagonal images; ν([a, ∞) × (−∞, b)) = rel(x_a, y_b); ν(U × V) = val(⨆_U x ⊓ ⨆_V y) for upper sets U, V; slice measures σ_(x,S), increasing in S, σ_(x,⊤) = μ_x. (c) val′(x′_a) = c·val(x_a) ∀a, c ≥ 0 ⟹ μ_(x′) = c·μ_x. (d) μ_x((a, ∞)) = val(x_(>a)); const_a ≤ x ⟺ μ_x((−∞, a)) = 0; x ≤ const_a ⟺ μ_x((a, ∞)) = 0.",
+     "hypotheses": [
+      "L, L′ continuous rank lattices with their complete-lattice structures",
+      "x, y ∈ ℛ(L), x′ ∈ ℛ(L′)",
+      "(c): c ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Defs.lean: law, pair; P2/Score/LawBase/LawBase.lean: ext_real_Ici, ext_real_rect, law_Ici, pair_rect; P2/Score/LawCore.lean: law_Ici, law_Ioi, law_univ, pair_rect, pair_fst, pair_snd; P2/Score/Laws.lean: pair_swap, pair_univ, pair_self, const_le_iff_ae, le_const_iff_ae, law_restrict_top, law_restrict_bot, law_restrict_mono, law_restrict_le"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "mathlib:MeasureTheory.Measure.ext_of_Ici",
+      "mathlib:MeasureTheory.tendsto_measure_iUnion_atTop"
+     ],
+     "api": [
+      {
+       "name": "rankMeasure_Ioi",
+       "role": "strict tails",
+       "statement": "μ_x((a, ∞)) = val(x_(>a))"
+      },
+      {
+       "name": "sliceMeasure",
+       "role": "slice measures",
+       "statement": "σ_(x,S)([a, ∞)) = val(S ⊓ x_a), increasing in S, σ_(x,⊤) = μ_x"
+      },
+      {
+       "name": "agree_sq_integrable",
+       "role": "compatibility",
+       "statement": "on 𝔉(L) the measures are those of base §4.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "random_variables",
+       "kind": "compatibility",
+       "statement": "For [X ≥ a], [Y ≥ b], ν is the joint law of (X, Y), for any real X, Y, with no moment."
+      },
+      {
+       "name": "one_step_tails",
+       "kind": "computation",
+       "statement": "μ_(1_S) = (val(⊤) − val(S))·δ_0 + val(S)·δ_1; tail criteria give const_0 ≤ 1_S ≤ const_1 and 1_S not below const_(1/2)."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "ν_(1_(ℓ₁), 1_(ℓ₂)) = (δ_(1,0) + δ_(0,1))/2 and ν([1, ∞) × (−∞, 1)) = 1/2 = rel(ℓ₁, ℓ₂)."
+      },
+      {
+       "name": "scaling_zero",
+       "kind": "degenerate",
+       "statement": "c = 0 forces ⊤ = ⊥ in L′, both sides 0; c = 2 with val′ = 2·val gives μ′ = 2μ."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "reparam",
+     "statement": "(a) For complete K, x ∈ ℛ(K) and increasing φ : ℝ → ℝ (no growth condition), (φ∘x)_a = ⨆{x_b : a ≤ φ(b)} lies in ℛ(K); it is the pointwise left Kan extension along φ for the reversed orders; φ∘x ≤ z ⟺ x ≤ z∘φ for decreasing x, z; id∘x = x, ψ∘(φ∘x) = (ψ∘φ)∘x; on L the formula is that of base §3.3. (b) ν_(φ∘x, ψ∘y) = (φ × ψ)_* ν_(x,y) and μ_(φ∘x) = φ_* μ_x on ℛ(L). (c) μ_(const_c) = val(⊤)δ_c; μ_(shift_c x), μ_(t·x) (t ≥ 0) images under s + c, ts; x ⊔ const_c = max(·, c)∘x, x ⊓ const_c = min(·, c)∘x with images under max, min. (d) For L^op ranked by val(⊤) − val, the joint rank measure of x^op, y^op is the image of ν_(x,y) under negation; μ_(x^op) = (−)_* μ_x.",
+     "hypotheses": [
+      "K a complete lattice; L a continuous rank lattice",
+      "φ, ψ : ℝ → ℝ increasing",
+      "(c): c real, t ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Laws.lean: law_const, law_shift, law_scale, law_inf_const, law_sup_const, law_op; P2/Score/Grid.lean: Grid, Grid.law, Grid.pair, exists_of_monotone, pair_fst, pair_snd, pair_op"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.1",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:Monotone.measurable",
+      "mathlib:CategoryTheory.Functor.pointwiseLeftKanExtensionIsPointwiseLeftKanExtension",
+      "mathlib:CategoryTheory.Functor.IsLeftKanExtension",
+      "mathlib:GaloisConnection.compose",
+      "mathlib:GaloisConnection.l_unique"
+     ],
+     "api": [
+      {
+       "name": "reparam_le_iff",
+       "role": "Galois connection",
+       "statement": "φ∘x ≤ z ⟺ x ≤ z∘φ for decreasing x, z"
+      },
+      {
+       "name": "reparam_id",
+       "role": "identity",
+       "statement": "id∘x = x"
+      },
+      {
+       "name": "reparam_comp",
+       "role": "composition",
+       "statement": "ψ∘(φ∘x) = (ψ∘φ)∘x"
+      },
+      {
+       "name": "reparam_orderIso",
+       "role": "compatibility with 1.1(b)",
+       "statement": "h∘x = x∘h⁻¹ for an increasing bijection h"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reindex_vs_reparam",
+       "kind": "compatibility",
+       "statement": "For an increasing bijection h, U_a = [h⁻¹(a), ∞), so h∘x = x∘h⁻¹; shift_c(x) = (s ↦ s + c)∘x."
+      },
+      {
+       "name": "cube_no_growth",
+       "kind": "computation",
+       "statement": "φ∘x is the filtration of φ(X); s ↦ s³ on X with E[X²] < ∞ = E[X⁶] gives a real, non-square-integrable filtration."
+      },
+      {
+       "name": "decreasing_phi",
+       "kind": "non-example",
+       "statement": "φ(s) = −s gives ⊤ at every level, not a real filtration."
+      },
+      {
+       "name": "adjunction_example",
+       "kind": "computation",
+       "statement": "For x = 1_S and φ(s) = 2s, φ∘x = 2·1_S, and x ≤ z∘φ reads 2·1_S ≤ z."
+      },
+      {
+       "name": "dual_one_step",
+       "kind": "computation",
+       "statement": "The rank measure of (1_S)^op is val(S)δ_(−1) + (val(⊤) − val(S))δ_0, the negation image of μ_(1_S)."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "existsUnique_quadrantIsometry",
+     "statement": "(a) For x, y ∈ ℛ(L) and ν = ν_(x,y), E(⋃_k Q(a_k, b_k)) = ⨆_k (x_(a_k) ⊓ y_(b_k)) is well defined on finite unions of quadrants 𝒬, a lattice homomorphism (base §2.2 with P = Q = ℝ), with distributive image and val∘E = ν. (b) In the Borel sets of ℝ² modulo ν-null sets with distance ν(A △ A′), E extends uniquely to an isometry e of the closure 𝒰 of 𝒬 into (L, rd); e preserves finite ∪, ∩; val∘e = ν; 𝒰 is closed under countable ∪, ∩ and e sends them to joins and meets; e(ℝ²) = ⊤, e({s ≥ a}) = x_a, e({t ≥ b}) = y_b; ν(A ∖ A′) = rel(e(A), e(A′)), so e is an order embedding up to null sets; 𝒰 contains countable unions of quadrants, their decreasing intersections (e.g. {s ≥ a, s + t > c}, {s ≥ a, s + t ≥ c}) and every ν-null-measurable upper set; up to null sets 𝒰 is the monotone class generated by 𝒬, with A = ⋂_n ⋃_(k≥n) U_k a.e. when ν(U_n △ A) < 2^(−n).",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "x, y ∈ ℛ(L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Event.lean: corner, cut, zone, corner_cut, measure, zone_union, cut_union, zone_meet, cut_meet, Event and its lemmas measure, union, inter, measure_sdiff, le_iff, eq_iff, iUnion, iInter, corner, fst, snd, univ, exists_compact, exists_of_upper"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.2",
+      "tauceti:HolderOnWith.exists_eqOn_holderOnWith_closure",
+      "tauceti:TauCeti.FiniteMeasuredSets",
+      "tauceti:TauCeti.FiniteMeasuredSets.dist_mk_mk",
+      "tauceti:TauCeti.FiniteMeasuredSets.mk_le_mk_iff",
+      "tauceti:TauCeti.FiniteMeasuredSets.dist_sup_sup_le",
+      "tauceti:TauCeti.FiniteMeasuredSets.dist_inf_inf_le",
+      "mathlib:DenseRange.induction_on",
+      "mathlib:IsClosed.mem_of_tendsto",
+      "mathlib:MeasurableSet.exists_isCompact_sdiff_lt",
+      "mathlib:MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq",
+      "mathlib:MeasureTheory.tendsto_measure_iUnion_atTop",
+      "mathlib:MeasureTheory.tendsto_measure_iInter_atTop"
+     ],
+     "api": [
+      {
+       "name": "quadrantHom_union",
+       "role": "lattice homomorphism",
+       "statement": "E(U ∪ U′) = E(U) ⊔ E(U′), E(U ∩ U′) = E(U) ⊓ E(U′)"
+      },
+      {
+       "name": "val_quadrantIsometry",
+       "role": "measure",
+       "statement": "val(e(A)) = ν(A) for A ∈ 𝒰"
+      },
+      {
+       "name": "quadrantIsometry_iUnion",
+       "role": "countable unions",
+       "statement": "e(⋃ A_n) = ⨆ e(A_n) and e(⋂ A_n) = ⨅ e(A_n)"
+      },
+      {
+       "name": "relRank_quadrantIsometry",
+       "role": "order",
+       "statement": "rel(e(A), e(A′)) = ν(A ∖ A′)"
+      },
+      {
+       "name": "mem_closure_of_isUpperSet",
+       "role": "upper sets",
+       "statement": "every ν-null-measurable upper set has its class in 𝒰"
+      }
+     ],
+     "tests": [
+      {
+       "name": "random_variables",
+       "kind": "compatibility",
+       "statement": "For [X ≥ ·], [Y ≥ ·], e(A) = [(X, Y) ∈ A]."
+      },
+      {
+       "name": "two_lines_boolean",
+       "kind": "computation",
+       "statement": "For 1_(ℓ₁), 1_(ℓ₂) in K², ν = (δ_(1,0) + δ_(0,1))/2, the four classes go to 0, ℓ₁, ℓ₂, K², a Boolean image inside a non-distributive lattice."
+      },
+      {
+       "name": "not_all_borel",
+       "kind": "non-example",
+       "statement": "For X, Y independent uniform, the class of {s < 1/2} is not in 𝒰: an upper set a.e. containing it contains [1/2, 1]², of measure 1/4."
+      },
+      {
+       "name": "sum_sets",
+       "kind": "computation",
+       "statement": "{s ≥ a, s + t ≥ c} ∈ 𝒰, sent to [X ≥ a, X + Y ≥ c]."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Convolution of real filtrations",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "construction",
+     "name": "realConv",
+     "statement": "(a) For complete K and decreasing x, y: M_c = ⨅_a (x_a ⊔ y_(c−a)), N_c = ⨆_b (x_b ⊓ y_(c−b)), (x ∗ y)_c = ⨅_(a+b<c) (x_a ⊔ y_b). x ∗ y is the left regularisation of M; u ≤ (x ∗ y)_t ⟺ u ≤ x_a ⊔ y_b ∀ a + b < t; (x ∗ y)_t ≤ x_a ⊔ y_b for a + b < t; x_a ⊓ y_b ≤ (x ∗ y)_t for t ≤ a + b; N ≤ x ∗ y. Lower law + y left-continuous ⟹ M left-continuous for every x, x ∗ y = M, (x ∗ y)_(a+b) ≤ x_a ⊔ y_b, positive-index form when x_a = y_a = ⊤ for a ≤ 0. Both laws + x, y ∈ ℛ(K) ⟹ x ∗ y ∈ ℛ(K); modular ⟹ (x ∗ y)_c = ⨅_(c′<c) N_(c′), the convolution of base §7.1 on 𝔉(L). C_s = ⨆_(a+b>s) (x_a ⊓ y_b), h_t = ⨅_(s<t) C_s: h_t ≤ C_s (s < t), ⨆_(t>s) h_t = C_s, x_a ⊓ y_b ≤ h_c (c ≤ a + b), h left-continuous, h ≤ x ∗ y, h_c = ⨅_(c′<c) N_(c′). Boundary form (f ⋆ g)(z) = ⨅{f(u) ⊔ g(v) : uv = z} over a semigroup: criterion, monotone, commutative if S is, decreasing for ordered groups and decreasing g, f(a) ⊓ g(b) ≤ (f ⋆ g)(r) for a + b ≥ r in linearly ordered groups. (b) K complete modular with both laws, x, y ∈ ℛ(K): inclusions; least left-continuous z with the lower inclusion; greatest z with the upper; unique in ℛ(K). (c) (x ∗ y)_(>r) = ⨆_(a+b>r) (x_a ⊓ y_b); under the upper law x_(>a) ⊓ y_b, x_a ⊓ y_(>b) ≤ (x ∗ y)_(>t) for t ≤ a + b. (d) On L: val(x_a ⊓ (x ∗ y)_c) = ν_(x,y)({s ≥ a, s + t ≥ c}); μ_(x∗y) = (+)_* ν_(x,y), ν_(x, x∗y) = (s, s + t)_* ν_(x,y). (e) K complete modular, f, g decreasing taking ⊤: f(a) ⊓ g(b) ≤ w ∀ a + b > s, s < t ⟹ (f ⋆ g)(t) ≤ w; hence x ∗ y = h for decreasing x, y taking ⊤, with no law.",
+     "hypotheses": [
+      "K a complete lattice; (a) clauses add the sequential lower law, both laws, modularity as stated",
+      "(b), (c) first part: K complete modular with both sequential laws, x, y ∈ ℛ(K)",
+      "(d): L a continuous rank lattice, x, y ∈ ℛ(L)",
+      "(e): K complete modular, f(p) = g(q) = ⊤"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Add.lean: sumCut, le_sumCut_iff, inf_le_sumCut, sumCut_le_sup, Add instance, level_add, inf_le_level_add, level_add_le_sup, staircase_step, strict_add_le_iff, strict_add, le_add_iff, add_le_iff, add_eq_iff, inf_strict_left_le, inf_strict_right_le; P2/Score/Grid.lean: Grid.fst, Grid.snd, Grid.add, Grid.law, Grid.pair, law_add; P3/Jets/Comparison.lean: combine, combine_le, le_combine_iff, combine_comm, le_combine; P3/Jets/Capture.lean: combine_mono, combine_anti, combine_le_stairs; P2/Homogeneous/Ticket.lean: staircase"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "target:2.7",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §4.3",
+      "mathlib:ClosureOperator.IsClosed.closure_le_iff",
+      "mathlib:le_iInf_iff",
+      "mathlib:iSup_le_iff"
+     ],
+     "api": [
+      {
+       "name": "le_realConv_iff",
+       "role": "criterion",
+       "statement": "u ≤ (x ∗ y)_t ⟺ ∀ a b, a + b < t → u ≤ x_a ⊔ y_b"
+      },
+      {
+       "name": "inf_le_realConv",
+       "role": "lower inclusion",
+       "statement": "x_a ⊓ y_b ≤ (x ∗ y)_t for t ≤ a + b"
+      },
+      {
+       "name": "realConv_eq_iInf_sup",
+       "role": "inf-join form",
+       "statement": "under the lower law and y left-continuous, x ∗ y = M"
+      },
+      {
+       "name": "realConv_eq_supConv",
+       "role": "compatibility",
+       "statement": "for K modular with both laws, x ∗ y = ⨅_(c′<c) N_(c′), the base's sup-convolution"
+      },
+      {
+       "name": "strictLevel_realConv",
+       "role": "right limits",
+       "statement": "(x ∗ y)_(>r) = ⨆_(a+b>r) (x_a ⊓ y_b)"
+      },
+      {
+       "name": "boundaryConv",
+       "role": "boundary form",
+       "statement": "(f ⋆ g)(z) = ⨅{f(u) ⊔ g(v) : uv = z} over a semigroup"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_step",
+       "kind": "computation",
+       "statement": "1_S ∗ 1_T = ⊤, S ⊔ T, S ⊓ T, ⊥ on (−∞, 0], (0, 1], (1, 2], (2, ∞) (Cor18, 2.2.9); const_1 for two lines, 2·1_ℓ for one line."
+      },
+      {
+       "name": "finite_length_cornut",
+       "kind": "compatibility",
+       "statement": "For finite length N is left-continuous and x ∗ y = N, the sum of Cor18, 2.2.3."
+      },
+      {
+       "name": "X_minus_X",
+       "kind": "non-example",
+       "statement": "For X uniform, Y = −X: N_0 = ⊥ but (x ∗ y)_0 = ⊤, so N itself is not the convolution."
+      },
+      {
+       "name": "subgroups_of_Z",
+       "kind": "non-example",
+       "statement": "For x′ = 2ⁿℤ, y′ = 3ⁿℤ on (n − 1, n], x′ ∗ y′ is the constant ℤ: the lower law is needed for x ∗ y ∈ ℛ(K)."
+      },
+      {
+       "name": "pentagon",
+       "kind": "non-example",
+       "statement": "In the pentagon, x = (1, c, a, 0) on (−∞,0], (0,1], (1,2], (2,∞) and y = 1_b: x ∗ y = (1, c, 0) and h = N = (1, a, 0) on (−∞,1], (1,2], (2,∞); two real filtrations with both inclusions, so modularity is needed in (b)."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "realConv_comm",
+     "statement": "(a) For complete K and decreasing maps: x ∗ y = y ∗ x; monotone; x ∗ const_c = shift_c x for left-continuous x; const_a ∗ const_b = const_(a+b); x ∗ const_0 = x; shift_c x ∗ shift_e y = shift_(c+e)(x ∗ y); t·(x ∗ y) = t·x ∗ t·y for real t; bounds by constants; under both laws ℛ(K) is a commutative magma with unit const_0. (b) K complete modular with both laws, x, y ∈ ℛ(K): (x ∗ y)^op = x^op ∗ y^op in ℛ(K^op). (c) φ preserving binary joins, φ(x_a) ≤ u_a, φ(y_a) ≤ v_a ⟹ φ((x ∗ y)_c) ≤ (u ∗ v)_c; for K, K′ complete modular with both laws and φ as in 1.4(a): meet identity ⟹ φ_*x ∗ φ_*y ≤ φ_*(x ∗ y); join identity ⟹ reverse; both ⟹ equality. (d) x ∗ y = const_0 ⟺ x_(>a) ⊓ y_(−a) = ⊥ and x_(>a) ⊔ y_(−a) = ⊤ for every a.",
+     "hypotheses": [
+      "(a): K complete, x, y, x′, y′ decreasing",
+      "(b), (d): K complete modular with both sequential laws, x, y ∈ ℛ(K)",
+      "(c): K′ complete (modular with both laws in the second part), φ as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "P2/Score/Add.lean: add_mono, add_comm_score, add_const, const_add, const_add_const, Bounded.add, add_shift_shift, add_shift, shift_add, scale_add, AddZeroClass and AddCommMagma instances, op_add, map_add_ge, map_add_le, map_add_of; P2/Score/Path.lean: add_eq_zero_iff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "target:3.8",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIV §4.3",
+      "mathlib:Monotone.map_iInf_le"
+     ],
+     "api": [
+      {
+       "name": "realConv_const",
+       "role": "unit",
+       "statement": "x ∗ const_c = shift_c x for left-continuous x"
+      },
+      {
+       "name": "op_realConv",
+       "role": "duality",
+       "statement": "(x ∗ y)^op = x^op ∗ y^op"
+      },
+      {
+       "name": "map_realConv_le",
+       "role": "images",
+       "statement": "φ((x ∗ y)_c) ≤ (u ∗ v)_c for join-preserving φ"
+      },
+      {
+       "name": "realConv_eq_const_zero_iff",
+       "role": "opposed pairs",
+       "statement": "x ∗ y = const_0 iff x_(>a) and y_(−a) are complements for every a"
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_associative",
+       "kind": "non-example",
+       "statement": "For three lines in K², (1_(ℓ₁) ∗ 1_(ℓ₂)) ∗ 1_(ℓ₃) = shift_1 1_(ℓ₃) ≠ shift_1 1_(ℓ₁) = 1_(ℓ₁) ∗ (1_(ℓ₂) ∗ 1_(ℓ₃))."
+      },
+      {
+       "name": "unit_needs_left_continuity",
+       "kind": "non-example",
+       "statement": "For x = ⊤ on a < 0, ⊥ on a ≥ 0, x ∗ const_0 = const_0 ≠ x."
+      },
+      {
+       "name": "duality_one_step",
+       "kind": "computation",
+       "statement": "(1_S ∗ 1_T)^op = ⊥, S ⊓ T, S ⊔ T, ⊤ on (−∞,−2], (−2,−1], (−1,0], (0,∞), equal to x^op ∗ y^op."
+      },
+      {
+       "name": "joins_needed",
+       "kind": "non-example",
+       "statement": "The val-preserving map of K² sending lines to ℓ₁ violates (c) on 1_(ℓ₂), 1_(ℓ₃)."
+      },
+      {
+       "name": "opposed_one_step",
+       "kind": "computation",
+       "statement": "1_S and shift_(−1) 1_T are opposed exactly when T is a complement of S; X and −X are opposed."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§7.1"
+   ],
+   "what": "continuous rank lattices, rd, the complete-lattice structure and distributive laws, intervals; the staircase identity and two-chain meet formula; square-integrable filtrations, constants, reparametrisation and images; the bivariate survival-function theorem and the joint rank measure; the sup-convolution on 𝔉(L)"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.2",
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§6.1"
+   ],
+   "what": "1-Lipschitz val and convergence through val; order duals; metric lattices with complete metric; monotone nets; val-preserving maps"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§4.2",
+    "§4.3"
+   ],
+   "what": "one-sided limits of decreasing families; levelwise operations on 𝔉(L); the meet-of-joins formula and extremal properties of convolution on 𝔉(L)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartVI",
+   "what": "planned: integrated degrees for arbitrary degree functions, L¹ filtrations and trace, integrated rank distance, mixed moments, finite-step filtrations of bounded lattices; builds on 1.1, 1.2, 1.4, 2.5, 2.6, 3.8, 3.9"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "what": "opposite pairs in 𝔉(L) (its §9.1), the square-integrable, measured form of 3.9(d); maps of lattices acting by the direct images of 1.4"
+  },
+  {
+   "roadmap": "GaussianFamiliesOfFlags",
+   "what": "planned maps of lattices and induced maps on 𝔉(L); 1.4(c), 3.9(c) without integrability"
+  },
+  {
+   "roadmap": "PairedComplexesAndTheCapacityDeterminantPartVII",
+   "what": "planned systems of decreasing left-continuous filtrations of subobject lattices, real filtrations in the sense of 1.1(a)"
+  },
+  {
+   "roadmap": "FlagsInLatticesWithLength",
+   "what": "planned: laws (Layer 2) and convolution (Layer 3)"
+  },
+  {
+   "roadmap": "TensorCompatibleDegreesAndLimitsOfBundlesPartIII",
+   "what": "planned: Layers 1 and 3"
+  },
+  {
+   "roadmap": "PrimeGraphsAndEnergyOfDigitReadingsPartIV",
+   "what": "planned: Layers 1–3"
+  },
+  {
+   "roadmap": "LocalValuesEnginesAndTheFullGridPartIV",
+   "what": "planned: Layers 1 and 3"
+  }
+ ],
+ "gaps": []
+}
