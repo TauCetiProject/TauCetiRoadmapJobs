@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["3.7", "5.13"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 136, 137, 334 and 335 checked). Cited by printed number and page, never by build/main.tex line. Comparison only."
+cited_for = ["3.7", "5.13"]
 
 [[source]]
 id = "OAI26BSD"
@@ -34,8 +34,8 @@ sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["3.7"]
 version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head of p. 91 checked). Comparison only."
+cited_for = ["3.7"]
 
 [[source]]
 id = "OAI26lib"
@@ -51,5 +51,23 @@ sha256 = "20debd66e130c3427dde6a654d50bab26f66621f5e78300f4c33495e925643c8"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["0.14", "0.15", "1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "3.7", "4.8", "4.9", "4.10", "4.11", "4.12", "5.13"]
 version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/HX/Plate.lean; the other files of the locator were read at the same commit. Cite by file and declaration name, never by line."
+cited_for = ["0.14", "0.15", "1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "3.7", "4.8", "4.9", "4.10", "4.11", "4.12", "5.13"]
+
+[[source]]
+id = "Loc10"
+authors = "Andreas Lochmann"
+title = "Irreducible Elements in Metric Lattices"
+year = 2010
+arxiv = "1005.5155v1"
+locator_scheme = "theorem"
+locator = "Definition 3 (p. 3)"
+url = "https://arxiv.org/abs/1005.5155v1"
+fetched_from = "https://arxiv.org/pdf/1005.5155v1"
+fetched_at = "2026-12-26T13:28:41Z"
+sha256 = "76895db218de6e9c96a97ef0912a1e2e479167f066b7abff315427f5c0fc8ad5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-26"
+version_note = "arXiv v1; printed page 3 read from the page foot. Classical terminology (valuation, isotone and positive valuation on a lattice) for 0.14."
+cited_for = ["0.14"]
