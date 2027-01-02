@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Folder preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026 of openai/math at commit 0364b3e, Apache-2.0; the same blob (same sha256) as at the head a2bbc6f of 2026-12-31, and the same key as in the base PositiveHermiteInterpolation. Printed page numbers equal the page positions (running heads checked on pp. 22, 23, 24 and 25). Section 6 occupies pp. 22-28."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8"]
 
 [[source]]
 id = "OAI26AHPIlib"
@@ -35,4 +35,19 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit a2bbc6f of openai/math, Apache-2.0; the same key as in the base PositiveHermiteInterpolation (which keys it by BSD/P1/Decay.lean). Keyed here by BSD/P1/Interpolation/Blaschke.lean; BSD/P1/Interpolation/{Cluster, Contours, Inversion, Rademacher, CoinLaw/Average, Majorant, Packets, Step}.lean and BSD/P1/{Vertical, Padding}.lean were read at the same commit through the same service. The P1/Interpolation files are the same blobs at commit 0364b3e. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "2.8"]
+
+[[source]]
+id = "BT1979"
+authors = "Carlos A. Berenstein, B.A. Taylor"
+title = "A new look at interpolation theory for entire functions of one variable"
+year = 1979
+venue = "Advances in Mathematics 33"
+doi = "10.1016/s0001-8708(79)80002-x"
+locator_scheme = "page"
+locator = "p. 132, (44)"
+url = "https://doi.org/10.1016/s0001-8708(79)80002-x"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.3"]

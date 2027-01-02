@@ -1,0 +1,633 @@
+{
+  "roadmap": "PositiveHermiteInterpolationPartII",
+  "title": "Positive Hermite interpolation, part II: the Blaschke product of the nodes, contour isolation of clusters, strip inversion, a positive majorant from random signs, and the iteration",
+  "parent": "PositiveHermiteInterpolation",
+  "summary": "Supplier roadmap for the end goal, stated given named inputs, that the order of vanishing at s = 1 of the L-function of an abelian variety over a number field equals its rank with the predicted leading coefficient (LeadingTermsOfLFunctionsOfAbelianVarieties). On the base PositiveHermiteInterpolation (§§1.1–1.4) it proves positive Hermite interpolation (2.8(c)): nonnegative families bounded in 𝓔_B, vanishing off a set with the interior corkscrew condition, whose transform jets at even logarithmically sparse imaginary nodes match those of a real family bounded in 𝓔_a up to common real offsets at zero, with the gap factor e^{H/δ}; and its general form for 0 < a ≤ B, C > 0 and every logarithmically sparse m (2.8(d)). Layer 1: half-plane Blaschke product of the nodes on a strip, systems of boxes, Gaussian cluster transforms with Hermite's contour formula (general statement, also for Tau Ceti cycles), strip inversion. Layer 2: the Rademacher series theorem for countable index sets, weighted Young inequality and convolution theorem (general statements), positive majorants, packets, steps kept in E, the contracting step and the iteration. One addition: the inverse bilateral transform on a strip with weighted derivative bounds, a section at the end of ProbabilisticAndMetricNumberTheoryPartII Layer 2.",
+  "baseline": {
+    "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+    "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "The Blaschke product of the nodes, contour isolation and strip inversion",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "Blaschke product of the nodes on a strip",
+          "statement": "b real, R = 4(b + 1). (a) ε_0 = 1, ε_y = −(R/2 − iy)/(R/2 + iy) (y ≠ 0), β_y(z) = ε_y(z − iy)/(z − iy + R), B_m(z) = ∏_y β_y(z)^{m(y)} (unconditional; 1 where it fails); |ε_y| = 1, ε_yε_{−y} = 1; for b ≥ 0, β_y is a unimodular multiple of the normalised upper half-plane factor at ζ = i(z + R/2) with zero λ_y = −y + iR/2, and of the disc factor under w = z/(z + R). (b) For b ≥ 0, |Re z| ≤ b + 2: |z − iy + R| ≥ 1, W(Im z − y) ≤ 2|z − iy + R|; |z − iy + R|² = |z − iy|² + R(R + 2 Re z) (all z, b); |β_y| ≤ 1, β_y(z) ≠ 0 off iy; 1/|β_y(z)| ≤ 1 + 2R²/|z − iy|²; 2 + |z| ≤ N ⇒ |β_y(z)^n − 1| ≤ n(8 + 4NR(N + R))/W(y)². (c) b ≥ 0, m logarithmically sparse with constant D: on |Re z| ≤ b + 2 the product converges, |B_m| ≤ 1, B_m(z) ≠ 0 unless z is a node; B_m holomorphic on |Re z| < b + 2 with order exactly m(y) at iy; for b > 0 and |Re z|, |Re w| < b + 1, |ΔB_m(z, w)| ≤ 1.",
+          "hypotheses": [
+            "b ∈ ℝ (b ≥ 0 from (b) on, b > 0 for the divided difference)",
+            "m : ℝ → ℕ logarithmically sparse with constant D > 0 in (c)"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Blaschke.lean (pitch, post, phase, factor, blaschke, norm_phase, denominator_sq, norm_factor_le, factor_inv_le, factor_pow_sub_one, hasProd, ne_zero, norm_le, analytic, order); lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Cluster.lean (norm_deriv, norm_dslope)"
+          },
+          "prerequisites": [
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "roadmap:DiracScatteringAndNonlinearFourierTransform §7.1",
+            "mathlib:multipliable_one_add_of_summable",
+            "mathlib:tprod_one_add_ne_zero_of_summable",
+            "mathlib:TendstoLocallyUniformlyOn.differentiableOn",
+            "mathlib:Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+            "mathlib:Convex.norm_image_sub_le_of_norm_deriv_le",
+            "tauceti:TauCeti.upperHalfPlaneBlaschkeFactor",
+            "tauceti:TauCeti.upperHalfPlaneBlaschkeProduct",
+            "tauceti:TauCeti.hasProdLocallyUniformlyOn_upperHalfPlaneBlaschkeProduct",
+            "tauceti:TauCeti.hasProd_upperHalfPlaneBlaschkeProduct",
+            "tauceti:TauCeti.differentiableOn_upperHalfPlaneBlaschkeProduct",
+            "tauceti:TauCeti.analyticOrderAt_upperHalfPlaneBlaschkeProduct"
+          ],
+          "api": [
+            {
+              "name": "nodeBlaschke",
+              "role": "definition",
+              "statement": "B_m(z) = ∏_y β_y(z)^{m(y)} with the normalised factors β_y."
+            },
+            {
+              "name": "nodeBlaschke_eq_const_mul_upperHalfPlaneBlaschkeProduct",
+              "role": "characterisation",
+              "statement": "On the strip, B_m(z) = c·(Tau Ceti upper half-plane product)(i(z + R/2)) with |c| = 1."
+            },
+            {
+              "name": "norm_factor_pow_sub_one_le",
+              "role": "estimate",
+              "statement": "|β_y(z)^n − 1| ≤ n(8 + 4NR(N + R))/W(y)² for |Re z| ≤ b + 2, 2 + |z| ≤ N."
+            },
+            {
+              "name": "analyticOrderAt_nodeBlaschke",
+              "role": "evaluation",
+              "statement": "B_m has order exactly m(y) at iy for every real y."
+            },
+            {
+              "name": "norm_dslope_nodeBlaschke_le_one",
+              "role": "estimate",
+              "statement": "|ΔB_m(z, w)| ≤ 1 on |Re z|, |Re w| < b + 1 (b > 0)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "eps_two",
+              "kind": "computation",
+              "statement": "b = 0, y = 2: ε_2 = i, ε_{−2} = −i, β_2(0) = 0.4 + 0.2i, |β_2(0)| ≈ 0.447."
+            },
+            {
+              "name": "unnormalised_diverges",
+              "kind": "non-example",
+              "statement": "Nodes at the positive integers: the unnormalised factors at z = 0 have arguments −arctan(R/n), summing to ≈ −34.53 at R = 4, N = 10⁴ (growth −R log N), so the partial products do not converge; with ε_n the defect is O(n⁻²)."
+            },
+            {
+              "name": "single_node",
+              "kind": "degenerate",
+              "statement": "m = 1 at 0, b = 0: B_m = z/(z + 4), |B_m(1)| = 1/5, B_m′(0) = 1/4, |ΔB_m| ≤ 4/9 on |Re| < 1; m = 0 gives B_m = 1."
+            },
+            {
+              "name": "factor_bound_numeric",
+              "kind": "computation",
+              "statement": "b = 0, z = 0.7 + 0.3i, y = 50: |β_50(z) − 1| ≈ 0.00435 against the bound ≈ 0.113."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "Systems of boxes and clusters",
+          "statement": "0 < a ≤ b, D > 0: there is M ∈ ℕ depending only on (a, b, D) such that for every m logarithmically sparse with constant D there are heights h_n (n ∈ ℤ) with (i) n ≤ h_n ≤ n + 1/2, (ii) |B_m| ≥ W(n)^{−M} on ∂Q_n, Q_n = [−a/2, a/2] × [h_n, h_{n+1}], (iii) m(h_n) = 0 and each node in exactly one (h_n, h_{n+1}); every natural M > max(2c_h, 2c_wκD) works, c_h = (36R² + 64I_0)κD, c_w = 2R²(1 + 4/a)². Systems of boxes for (a, b, m, M); n-th cluster.",
+          "hypotheses": [
+            "0 < a ≤ b",
+            "D > 0",
+            "m logarithmically sparse with constant D"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Contours.lean (Boxes, penalty, loss, loss_le, choose_penalty, choose_height, lower, wall, unique_interval, choose_boxes)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "mathlib:MeasureTheory.exists_le_setAverage"
+          ],
+          "api": [
+            {
+              "name": "Boxes",
+              "role": "definition",
+              "statement": "A system of boxes for (a, b, m, M): heights with (i)–(iii)."
+            },
+            {
+              "name": "exists_boxes",
+              "role": "constructor",
+              "statement": "Existence of a system of boxes with M depending only on (a, b, D)."
+            },
+            {
+              "name": "Boxes.unique_cluster",
+              "role": "structure",
+              "statement": "Every node lies in exactly one open interval (h_n, h_{n+1})."
+            }
+          ],
+          "tests": [
+            {
+              "name": "no_nodes",
+              "kind": "degenerate",
+              "statement": "m = 0: h_n = n is a system of boxes for every M."
+            },
+            {
+              "name": "explicit_M",
+              "kind": "computation",
+              "statement": "a = b = D = 1: c_h ≈ 66 221, c_w = 3200, 2c_wκD ≈ 174 265, so M ≥ 174 266 works."
+            },
+            {
+              "name": "height_on_node",
+              "kind": "non-example",
+              "statement": "A height on a node makes B_m vanish on ∂Q_n; integer heights fail (iii) for nodes at the positive integers."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "Gaussian cluster transforms and Hermite's contour formula",
+          "statement": "(a) C_nF(z) = (2πi)⁻¹∮_{∂Q_n} ΔB(z, w)e^{(w−z)²}F(w)/B(w) dw, r_nF with 1/(w − z) in place of ΔB. (b) |Re z| ≤ b, |F| ≤ L on ∂Q_n ⇒ |C_nF(z)| ≤ c_clW(n)^M L e^{−(Im z − n)²/2}, c_cl = 2(b + 2)e^{4(b+1)² + 4}. (c) F holomorphic near Q_n: C_nF holomorphic on |Re z| < b + 1, r_nF off ∂Q_n; C_nF = F − B·r_nF inside, −B·r_nF outside; jets of C_nF − F vanish to order m(y) at nodes of the n-th cluster, jets of C_nF at the others. (d) General statement: Hermite's contour formula for piecewise C¹ cycles Γ in V ⊆ U with winding numbers 0 outside V and 0 or 1 off Γ. (e) The same for Tau Ceti cycles null-homologous in V; (d) follows from (e).",
+          "hypotheses": [
+            "0 < a ≤ b",
+            "(h_n) a system of boxes for (a, b, m, M), B = B_m",
+            "m logarithmically sparse with constant D in (b), (c)",
+            "in (d), (e): V ⊆ U open, B holomorphic on U, nonzero on Γ, F holomorphic on V"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Cluster.lean (cluster, gaussianCost, clusterCost, norm_cluster, cluster_analytic, split, inside_eq, outside_eq, cluster_inside, cluster_outside); lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Vertical.lean (rectIntegral, rectIntegral_cauchy, norm_rectIntegral_le)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "mathlib:Complex.differentiableOn_dslope",
+            "mathlib:Complex.integral_boundary_rect_eq_zero_of_differentiableOn",
+            "mathlib:natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero",
+            "tauceti:TauCeti.Contour.rectangle_boundary_integral_eq_residues",
+            "tauceti:TauCeti.analyticOnNhd_integral_of_dominated",
+            "tauceti:TauCeti.Contour.Cycle",
+            "tauceti:TauCeti.Contour.Cycle.integral",
+            "tauceti:TauCeti.Contour.Cycle.windingNumber",
+            "tauceti:TauCeti.Contour.Cycle.IsNullHomologous",
+            "tauceti:TauCeti.Contour.Cycle.cauchyIntegralFormula_nullHomologous",
+            "tauceti:TauCeti.Contour.Cycle.differentiableOn_integral_div_sub",
+            "tauceti:TauCeti.IsPiecewiseC1On.absolutelyContinuousOnInterval",
+            "tauceti:Polynomial.ordinaryHermiteJet_bijective"
+          ],
+          "api": [
+            {
+              "name": "clusterTransform",
+              "role": "definition",
+              "statement": "C_nF as a four-edge contour integral."
+            },
+            {
+              "name": "norm_clusterTransform_le",
+              "role": "estimate",
+              "statement": "The Gaussian bound (b)."
+            },
+            {
+              "name": "clusterTransform_sub_eq / clusterTransform_eq_outside",
+              "role": "characterisation",
+              "statement": "C_nF = F − B·r_nF inside Q_n and −B·r_nF outside, off ∂Q_n."
+            },
+            {
+              "name": "Cycle.hermite_contour_formula",
+              "role": "general",
+              "statement": "Hermite's contour formula (e) for Tau Ceti cycles; (d) as a corollary for piecewise C¹ cycles."
+            }
+          ],
+          "tests": [
+            {
+              "name": "orientation",
+              "kind": "computation",
+              "statement": "One simple node iy₀ inside, F = 1: C_nF(iy₀) = 1 counterclockwise (−1 clockwise)."
+            },
+            {
+              "name": "constant_B",
+              "kind": "degenerate",
+              "statement": "m = 0: B = 1, C_nF = 0 and r_nF = F inside."
+            },
+            {
+              "name": "polynomial_instance",
+              "kind": "computation",
+              "statement": "B = w², F = e^w, Γ a circle: H = 1 + z, r(z) = −(1 + z)/z² outside, −B·r = H."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "Gaussian bounds on a strip and strip inversion",
+          "statement": "(a) F has Gaussian bound N at height t on |Re z| ≤ b if b > 0, N ≥ 0 and F is holomorphic with |F(z)| ≤ Ne^{−(Im z − t)²/2} there; F^∨(x) = (2π)⁻¹∫e^{−iyx}F(iy)dy. (b) If each G_j has Gaussian bound N at height t, then (G_j^∨) is bounded in 𝓔_b with ‖G^∨‖_{b,k} ≤ e^{kb + (k+1)²/2}W(t)^kN, and the transform of G_j^∨ is G_j on |Re z| < b, with all derivatives.",
+          "hypotheses": [
+            "b > 0, N ≥ 0, t ∈ ℝ",
+            "G_j (j ∈ J) with Gaussian bound N at height t"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Inversion.lean (StripGaussian, inverse, cost, estimate, smooth, shift, iterated_bound, transform, jet, decay_and_norm); lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Vertical.lean (tendsto_rectIntegral, vertical_shift)"
+          },
+          "prerequisites": [
+            "roadmap:PositiveHermiteInterpolation §1.1",
+            "roadmap:ProbabilisticAndMetricNumberTheoryPartII §2.5",
+            "roadmap:MellinTransformOnWeightedSpaces §3.2",
+            "gap:addition-1-inverse-bilateral-transform-on-a-strip",
+            "mathlib:hasDerivAt_integral_of_dominated_loc_of_deriv_le",
+            "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq",
+            "mathlib:Real.contDiff_fourier",
+            "mathlib:Real.iteratedDeriv_fourier",
+            "tauceti:TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le",
+            "tauceti:TauCeti.norm_mellinInv_le",
+            "tauceti:TauCeti.mellin_mellinInv_eq"
+          ],
+          "api": [
+            {
+              "name": "HasGaussianBound",
+              "role": "definition",
+              "statement": "Gaussian bound N at height t on the strip |Re z| ≤ b."
+            },
+            {
+              "name": "stripInverse",
+              "role": "definition",
+              "statement": "F^∨(x) = (2π)⁻¹∫e^{−iyx}F(iy)dy."
+            },
+            {
+              "name": "HasGaussianBound.decayNorm_stripInverse_le",
+              "role": "estimate",
+              "statement": "‖G^∨‖_{b,k} ≤ e^{kb + (k+1)²/2}W(t)^kN."
+            },
+            {
+              "name": "HasGaussianBound.laplace_stripInverse",
+              "role": "characterisation",
+              "statement": "The transform of G^∨ is G on |Re z| < b."
+            }
+          ],
+          "tests": [
+            {
+              "name": "gaussian",
+              "kind": "computation",
+              "statement": "F = e^{z²}: F^∨ = e^{−x²/4}/(2√π), F^∨(0) ≈ 0.282095, ‖F^∨‖_{b,0} = e^{b²}/(2√π) ≤ e^{1/2}e^{b²}."
+            },
+            {
+              "name": "kernel_sign",
+              "kind": "computation",
+              "statement": "F = e^{z² + z}: F^∨ peaks at x = 1, F^∨(1) ≈ 0.282095, F^∨(−1) ≈ 0.103777; the kernel e^{+iyx} would swap them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "The positive correction, packets and the iteration",
+      "targets": [
+        {
+          "id": "2.5",
+          "kind": "definition",
+          "name": "Random signs and the positive majorant",
+          "statement": "(a) General statement: the Rademacher series theorem for a countable index set (L² and almost sure convergence, E X² = Σd_i², E|X| ≤ ‖d‖₂, E e^{zX} = ∏cosh(zd_i) entire, partition factorisation, real mgf = sup of finite products ≤ exp(t²‖d‖₂²/2)); as used: X with E|X| ≤ σ, E e^{tX} ≤ μ(t), E e^{zX} = G_s(z)∏_{i∈s}cosh(zd_i). (b) General statements: weighted Young inequality p_{w,k}(A) ≤ p_{w,k}(φ)∫w dν and the convolution theorem Â = φ̂·∫e^{zξ}dν; instance φ_b(x) = e^{−b√(1+x²)}, A = Eφ_b(· − X), ‖A‖_{b,k} ≤ ‖φ_b‖_{b,k}(μ(b) + μ(−b)), A ≥ e^{−b|x|}e^{−b(1+σ)}, Â = E e^{zX}φ̂_b, zeros of order |s| where cos(yt) = 0. (c) Positive majorant for (b, m). (d) Existence with ‖q‖_{b,k} ≤ C_ke^{H/δ}, H = bc + 9x_0Θ, C_k = 1 + 2‖φ_b‖_{b,k}exp(b(1 + c) + 9x_0²Θ), Θ = κD log 2, x_0 = bπ/2, c = (3π/2)√Θ. (e) p = Re v + Nq is nonnegative, bounded in 𝓔_b, matches Re v along m, ‖p‖_{b,k} ≤ ‖v‖_{b,k} + N‖q‖_{b,k}.",
+          "hypotheses": [
+            "I countable, d square-summable",
+            "b > 0, D > 0",
+            "m even, logarithmically sparse with constant D, gap δ (in (d))",
+            "v complex family bounded in 𝓔_b, N ≥ ‖v‖_{b,0} (in (e))"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Rademacher.lean (CoinLaw, exists_coinLaw, limit, fatou, split, law); lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/CoinLaw/Average.lean (phi, base_decay, average, average_bound, average_lower, average_transform, average_jet); lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Majorant.lean (Majorant, step, variance, coshes, hit, build, exists_majorant, majorize, Majorant.majorize_spec)"
+          },
+          "prerequisites": [
+            "roadmap:PositiveHermiteInterpolation §1.1",
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "roadmap:PositiveHermiteInterpolation §1.4",
+            "roadmap:SeriesOfIndependentRandomVariables §3.4",
+            "mathlib:ProbabilityTheory.exists_iid",
+            "mathlib:MeasureTheory.lintegral_liminf_le",
+            "mathlib:ProbabilityTheory.analyticOnNhd_complexMGF",
+            "mathlib:Real.cosh_le_exp_half_sq",
+            "mathlib:Summable.hasProdLocallyUniformlyOn_one_add",
+            "mathlib:hasDerivAt_integral_of_dominated_loc_of_deriv_le",
+            "mathlib:MeasureTheory.integral_integral_swap",
+            "mathlib:ConvexOn.map_integral_le",
+            "mathlib:analyticOrderAt_mul",
+            "tauceti:TauCeti.Probability.rademacherMeasure",
+            "tauceti:TauCeti.Probability.integral_rademacherMeasure",
+            "tauceti:TauCeti.Probability.mgf_rademacherMeasure",
+            "tauceti:TauCeti.Probability.integral_norm_sum_smul_sq_eq_sum_norm_sq",
+            "tauceti:TauCeti.Probability.ae_exists_tendsto_sum_mul_rademacher_iff",
+            "tauceti:TauCeti.Probability.ae_exists_tendsto_partialSum_of_summable_variance"
+          ],
+          "api": [
+            {
+              "name": "rademacherSeries_hasSum / complexMGF_rademacherSeries",
+              "role": "general",
+              "statement": "The Rademacher series theorem for a countable index set."
+            },
+            {
+              "name": "weighted_young / laplace_convolution_measure",
+              "role": "general",
+              "statement": "Weighted Young inequality and convolution theorem for a function and a measure."
+            },
+            {
+              "name": "IsPositiveMajorant",
+              "role": "definition",
+              "statement": "q bounded in 𝓔_b, q ≥ e^{−b|x|}, q̂^{(k)}(iy) = 0 for y ≠ 0, k < m(y)."
+            },
+            {
+              "name": "exists_positiveMajorant",
+              "role": "constructor",
+              "statement": "Existence with ‖q‖_{b,k} ≤ C_ke^{H/δ}."
+            },
+            {
+              "name": "IsPositiveMajorant.add_re",
+              "role": "structure",
+              "statement": "Adding Nq to Re v gives a nonnegative family matching Re v."
+            }
+          ],
+          "tests": [
+            {
+              "name": "signs_small",
+              "kind": "computation",
+              "statement": "I = ∅: X = 0; one sign: E e^{zX} = cosh z; d = (1, 1): E|X| = 1 ≤ √2, E e^X = cosh²1 ≈ 2.381 ≤ e."
+            },
+            {
+              "name": "step_pi_over_2y",
+              "kind": "non-example",
+              "statement": "m(±1) = 1: cosh(πz/2) vanishes at ±i; the step π/y gives cosh(πz), equal to −1 at z = i."
+            },
+            {
+              "name": "no_nodes_majorant",
+              "kind": "degenerate",
+              "statement": "m = 0: q = e^bφ_b ≥ e^{−b|x|}, equality at 0."
+            },
+            {
+              "name": "constants",
+              "kind": "computation",
+              "statement": "b = D = 1: Θ ≈ 18.874, c ≈ 20.47, H ≈ 287.3."
+            }
+          ]
+        },
+        {
+          "id": "2.6",
+          "kind": "definition",
+          "name": "Lifts, peaks and packets",
+          "statement": "(a) peak_n(g) = sup of 0 and |ĝ_j| on ∂Q_n, lift_n(g)_j = (C_nĝ_j)^∨; peak_n(g) ≤ 2^l(4/a)3^l‖g‖_{a,l}/W(n)^l, peak_n(τ_tg) ≤ e^{a|t|}peak_n(g); C_nĝ_j has Gaussian bound c_clW(n)^M peak_n(g) at height n; ‖lift_n(g)‖_{b,k} ≤ e^{kb + (k+1)²/2}c_clW(n)^{M+k}peak_n(g); jets of the transform of lift_n(g) are those of ĝ on the n-th cluster and 0 elsewhere. (b) Packets (v_n, p_n) for (a, b, h, M, K, m, f, u): (1)–(5). (c) Existence with M, K_{k,l}, H depending only on (a, b, D), h = H/δ.",
+          "hypotheses": [
+            "0 < a ≤ b",
+            "(h_n) a system of boxes for (a, b, m, M)",
+            "m even, logarithmically sparse with constant D, gap δ (in (c))",
+            "f real family on J bounded in 𝓔_a"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Packets.lean (V, lift, values, peak, peak_rapid, peak_shift, amplitude, gaussian, lift_decay, lift_norm, lift_jet, lift_jet_shift, GoodPackets, packets, exists_packets)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.3",
+            "target:1.4",
+            "target:2.5",
+            "roadmap:PositiveHermiteInterpolation §1.1",
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "roadmap:PositiveHermiteInterpolation §1.4"
+          ],
+          "api": [
+            {
+              "name": "peak / lift",
+              "role": "definition",
+              "statement": "peak_n(g) and lift_n(g)."
+            },
+            {
+              "name": "peak_le",
+              "role": "estimate",
+              "statement": "peak_n(g) ≤ 2^l(4/a)3^l‖g‖_{a,l}/W(n)^l."
+            },
+            {
+              "name": "IsPackets",
+              "role": "definition",
+              "statement": "Conditions (1)–(5) of packets."
+            },
+            {
+              "name": "exists_packets",
+              "role": "constructor",
+              "statement": "Maps f ↦ v(f), p(f) giving packets for (a, b, H/δ, M, K, m, f, u)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "zero_input",
+              "kind": "degenerate",
+              "statement": "f = 0 gives v_n = p_n = 0."
+            },
+            {
+              "name": "sech_peak",
+              "kind": "computation",
+              "statement": "g = 1/cosh(ax): ‖g‖_{a,0} = 2, ĝ(z) = (π/a)/cos(πz/(2a)), |ĝ| ≤ √2π/a ≈ 4.443/a on |Re z| ≤ a/2, below 8/a."
+            },
+            {
+              "name": "translation",
+              "kind": "computation",
+              "statement": "The transform of τ_tg is e^{tz}ĝ, within the factor e^{a|t|} on |Re z| ≤ a/2."
+            }
+          ]
+        },
+        {
+          "id": "2.7",
+          "kind": "definition",
+          "name": "Steps kept in E: one step and the contracting step",
+          "statement": "(a) Kept in E in 𝓔_B; steps (f, P, g) with data (a, B, E, m, k, R, S). (b) For 0 < a ≤ B, C > 0, D > 0 there are k, H, R_j, S_j depending only on (a, B, C, D) such that for every even log-sparse m with gap δ, A ≥ 1, E with the corkscrew condition at 0 with constant C and J, maps P, g give steps with data (a, B, E, m, k, (R_je^{H/δ + (a+B)CA}), (S_je^{H/δ − A})). (c) Contracting step: data (a, B, E, m, k, (R_je^{H′/δ}), S) with S_0 ≤ 1/2, H′ = (1 + (a + B)C)H.",
+          "hypotheses": [
+            "0 < a ≤ B, C > 0, D > 0",
+            "m even, logarithmically sparse with constant D, gap δ",
+            "E with the interior corkscrew condition at 0 with constant C",
+            "A ≥ 1 in (b)"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Step.lean (Kept, Kept.series, Step, mask, cut, left, right, left_kept, left_bound, right_bound, length, length_ok, Choice, series, full, make, one_step, contracting)"
+          },
+          "prerequisites": [
+            "target:2.6",
+            "roadmap:PositiveHermiteInterpolation §1.1",
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "roadmap:PositiveHermiteInterpolation §1.3",
+            "roadmap:PositiveHermiteInterpolation §1.4"
+          ],
+          "api": [
+            {
+              "name": "IsKept / IsStep",
+              "role": "definition",
+              "statement": "Kept families and steps."
+            },
+            {
+              "name": "exists_step",
+              "role": "constructor",
+              "statement": "One step (b)."
+            },
+            {
+              "name": "exists_contracting_step",
+              "role": "constructor",
+              "statement": "The contracting step (c) with S_0 ≤ 1/2."
+            }
+          ],
+          "tests": [
+            {
+              "name": "lengths",
+              "kind": "computation",
+              "statement": "A = 1, M = 0: L_0 = 1 + 5 log 2 ≈ 4.466 ≥ 4."
+            },
+            {
+              "name": "tail_exponent",
+              "kind": "computation",
+              "statement": "a = B = C = 1: b = 13 gives 2aC + (a − b)/4 = −1; b = 5 gives 1."
+            },
+            {
+              "name": "contraction",
+              "kind": "computation",
+              "statement": "max_{x ≥ 0} xe^{−1−2x} = e^{−2}/2 ≈ 0.0677 ≤ 1/2."
+            },
+            {
+              "name": "half_line",
+              "kind": "degenerate",
+              "statement": "E = [0, ∞) at T = 0: centres u_n = L_n/2, P = 0 on (−∞, 0)."
+            }
+          ]
+        },
+        {
+          "id": "2.8",
+          "kind": "theorem",
+          "name": "The iteration and positive Hermite interpolation",
+          "statement": "(a) Iterating a step with S_0 ≤ 1/2 gives P = Σ_iP(F_i) kept in E, matching f, with ‖P‖_{B,j} ≤ R_je_{j+k}‖f‖_{a,j+k}, e_0 = 2, e_{j+1} = 1 + S_{j+1}e_j. (b) Interpolants; working form for 0 < a ≤ B, C > 0. (c) Theorem: 0 < a < B, C ≥ 1, D > 0; k, H, M_j such that for even log-sparse m with gap δ, E with the corkscrew condition at T with constant C, any J and f bounded in 𝓔_a, there are P and reals c_l with (1) P bounded in 𝓔_B, (2) P ≥ 0, (3) P = 0 off E, (4) (P̂_h − f̂_h)^{(l)}(iγ) = c_l if γ = 0 and 0 otherwise, for l < m(γ), (5) ‖(x ↦ P_h(T + x))‖_{B,j} ≤ M_je^{H/δ}e^{a|T|}‖f‖_{a,j+k}. (d) General form: 0 < a ≤ B, C > 0, every log-sparse m (not necessarily even), with the constants of (b) for (a, B, C, 3D); (c) follows.",
+          "hypotheses": [
+            "0 < a < B, C ≥ 1, D > 0 in (c); 0 < a ≤ B, C > 0 in (b), (d)",
+            "m logarithmically sparse with constant D, gap δ (even in (b), (c))",
+            "E ⊆ ℝ with the interior corkscrew condition at T with constant C",
+            "f a real family on J bounded in 𝓔_a"
+          ],
+          "locator": {
+            "source": "OAI26AHPIlib",
+            "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Padding.lean (Iteration.cost, Iteration.total, Iteration.run, Interpolant, Interpolant.reindex, padding, positive_hermite_interpolation)"
+          },
+          "prerequisites": [
+            "target:2.7",
+            "roadmap:PositiveHermiteInterpolation §1.1",
+            "roadmap:PositiveHermiteInterpolation §1.2",
+            "roadmap:PositiveHermiteInterpolation §1.3",
+            "roadmap:PositiveHermiteInterpolation §1.4"
+          ],
+          "api": [
+            {
+              "name": "iterate_step",
+              "role": "constructor",
+              "statement": "The iteration (a)."
+            },
+            {
+              "name": "Interpolant / Interpolant.reindex",
+              "role": "definition",
+              "statement": "Interpolants and reindexing."
+            },
+            {
+              "name": "exists_interpolant",
+              "role": "theorem",
+              "statement": "The working form (b)."
+            },
+            {
+              "name": "positive_hermite_interpolation",
+              "role": "theorem",
+              "statement": "The theorem (c)."
+            },
+            {
+              "name": "positive_hermite_interpolation_general",
+              "role": "theorem",
+              "statement": "The general form (d)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "e_factors",
+              "kind": "computation",
+              "statement": "S ≡ 1/2 gives e_j = 2; S_0 = 1/2, S_j = 1 gives e_1 = 3, e_2 = 4."
+            },
+            {
+              "name": "no_nodes",
+              "kind": "degenerate",
+              "statement": "m = 0: P = 0, c = 0."
+            },
+            {
+              "name": "offsets_needed",
+              "kind": "non-example",
+              "statement": "m(0) = 1, f = −φ with φ ≥ 0 nonzero: c_0 > 0 for every P ≥ 0."
+            },
+            {
+              "name": "gap_factor_needed",
+              "kind": "non-example",
+              "statement": "Nodes ±δ, ∫f = −2: ‖P‖_{B,0} ≥ (B/2)e^{Bπ/(2δ)} (≈ 2.405, 11.57, 3.3·10⁶ at B = 1, δ = 1, 1/2, 1/10)."
+            },
+            {
+              "name": "odd_nodes",
+              "kind": "computation",
+              "statement": "m = 1 at 1 only: m* = 1 at ±1, an interpolant along m* is one along m."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "PositiveHermiteInterpolation",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.3",
+        "§1.4"
+      ],
+      "what": "The first part of this pair, which precedes it in the merge order: weighted spaces 𝓔_a with their rules, cutoffs, transforms and normal summability (§1.1 (a)–(e)); logarithmic sparsity, gap and the kernel bound (§1.2); the interior corkscrew condition and its translation (§1.3 (a), (b)); matching along m, its rules, offsets and sums over clusters (§1.4 (a)–(d))."
+    },
+    {
+      "roadmap": "ProbabilisticAndMetricNumberTheoryPartII",
+      "sections": [
+        "§2.5"
+      ],
+      "what": "The two-sided transform as TauCeti.HasLaplace with the Mellin adapter u = e^t and translation (§2.5); and a section this roadmap adds at the end of its Layer 2, the inverse bilateral transform on a strip with weighted derivative bounds (gap addition-1-inverse-bilateral-transform-on-a-strip)."
+    },
+    {
+      "roadmap": "MellinTransformOnWeightedSpaces",
+      "sections": [
+        "§3.2"
+      ],
+      "what": "Transform-side inversion on a strip: mellinInv independent of the line, Mellin transform converging absolutely to F."
+    },
+    {
+      "roadmap": "DiracScatteringAndNonlinearFourierTransform",
+      "sections": [
+        "§7.1"
+      ],
+      "what": "Upper half-plane Blaschke factors b_λ and Blaschke products of zeros satisfying the Blaschke condition."
+    },
+    {
+      "roadmap": "SeriesOfIndependentRandomVariables",
+      "sections": [
+        "§3.4"
+      ],
+      "what": "Almost sure convergence of Σ a_iε_i for independent Rademacher signs exactly when Σ a_i² < ∞ (ℕ-indexed)."
+    }
+  ],
+  "consumers": [],
+  "gaps": [
+    {
+      "slug": "addition-1-inverse-bilateral-transform-on-a-strip",
+      "title": "Addition 1: the inverse bilateral transform on a strip with weighted derivative bounds",
+      "neededBy": [
+        "1.4"
+      ],
+      "supplier": "ProbabilisticAndMetricNumberTheoryPartII",
+      "section": "Layer 2: Transfer operators and convergent transforms",
+      "needs": "No section states weighted derivative bounds sup e^{b|x|}|g^{(l)}(x)| for the inverse bilateral Laplace transform g(x) = (2π)⁻¹∫e^{−iyx}F(iy)dy of a function holomorphic on a strip with integrable, uniformly decaying vertical lines, nor the identity ∫e^{zx}g(x)dx = F(z) on the strip in the bilateral form.",
+      "detail": "A new section at the end of Layer 2. Let b > 0, k ≥ 0, F holomorphic on |Re z| < b, F(σ + iy) → 0 as |y| → ∞ uniformly on closed substrips, y ↦ max(1, |σ + iy|)^kF(σ + iy) integrable for every |σ| < b, A_k = sup_{|σ|<b}∫max(1, |σ + iy|)^k|F(σ + iy)|dy < ∞. Then g is C^k, g^{(l)}(x) = (2π)⁻¹∫(−σ − iy)^le^{−(σ+iy)x}F(σ + iy)dy for |σ| < b, l ≤ k, sup_{x, l≤k} e^{b|x|}|g^{(l)}(x)| ≤ A_k/(2π), and ∫e^{zx}g(x)dx = F(z), absolutely convergent, on |Re z| < b. Route through Tau Ceti and Mathlib only: mellinInv σ F (e^x) is the line integral; TauCeti.mellinInv_eq_mellinInv_add_sum_residue_of_norm_le with no poles between Re z = min(0, σ) and max(0, σ); Real.contDiff_fourier and Real.iteratedDeriv_fourier for x ↦ e^{σx}g(x); TauCeti.norm_mellinInv_le for (−z)^lF(z); σ → ±b by the sign of x; TauCeti.mellin_mellinInv_eq after u = e^x, read through the Mellin bullet of §2.5. MellinTransformOnWeightedSpaces §3.2 is a comparison only, so the addition adds no roadmap edge. Checks: F = e^{z²} gives g = e^{−x²/4}/(2√π); F = e^{z² + z} gives g peaking at x = 1."
+    }
+  ]
+}
