@@ -1,0 +1,1271 @@
+{
+ "roadmap": "PlacedFormatsAndFrequencyMeasures",
+ "title": "Placed formats and frequency measures",
+ "parent": null,
+ "summary": "Part I of a three-part family serving LeadingTermsOfLFunctionsOfAbelianVarieties through PlacedFormatsAndFrequencyMeasuresPartII and PartIII: Cartesian decompositions in the weak product variant with splices, alphabets, the restricted-product description, legs, products and relocation, Freiman homomorphisms of order two with the anchored decomposition, and combinatorial rectangles (Layer 1); scored layouts and interpolation along intermediate points (Layer 2); label factors up to matchings, their commutative monoid and operations, records, zero-error recoverability with absorption, supports and interpolation (Layer 3); the temperature ultrafilter, constrained means, enlargements of ℚ_p with the isometric embeddings of completions, weights of places and the comparison with the manuscript (Layer 4); Layer 0 states exact representatives and coefficient sections of ultrapowers (belonging with MetricUltraproductsOfNormedRings Layer 3). Section k.n carries the filed §n. Plan ids with a letter (1.1d, 1.1f, 1.2f, 1.3e, 3.9d, 4.14b, 4.14c) are the clauses 1.1(d), 1.1(f), 1.2(f), 1.3(e), 3.9(d), 4.14(b), 4.14(c) of the README.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Coefficient sections of ultrapowers",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "exactRepresentatives",
+     "statement": "For normed fields K_i, an ultrafilter U, the finite part A of the algebraic ultraproduct, the quotient q : A → L = ∏_U K_i and a ring homomorphism s : L → A with q ∘ s = id, families ρ_i(ξ) representing s(ξ) are additive and multiplicative and send 1 to 1 for U-most i, and ‖ρ_i(ξ)‖ → ‖ξ‖ along U; for one field K and s fixing the classes of constants, constant families may be chosen at constants. Belongs with MetricUltraproductsOfNormedRings Layer 3.",
+     "hypotheses": [
+      "K_i normed fields",
+      "U an ultrafilter on I",
+      "s a ring homomorphism with q ∘ s = id"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Plus/CPlusImpl.lean (Lift, Lift.rep, Lift.e, Lift.norm_emb, Lift.td), for one algebraically closed K and I = ℕ"
+     },
+     "prerequisites": [
+      "roadmap:MetricUltraproductsOfNormedRings §1.3",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1",
+      "roadmap:MetricUltraproductsOfNormedRings §3.6",
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Tendsto",
+      "gap:exact-representatives-ultraproducts"
+     ],
+     "api": [
+      {
+       "name": "rep_add",
+       "role": "theorem",
+       "statement": "ρ_i(ξ + η) = ρ_i(ξ) + ρ_i(η) for U-most i."
+      },
+      {
+       "name": "rep_mul",
+       "role": "theorem",
+       "statement": "ρ_i(ξ·η) = ρ_i(ξ)·ρ_i(η) for U-most i."
+      },
+      {
+       "name": "tendsto_norm_rep",
+       "role": "theorem",
+       "statement": "‖ρ_i(ξ)‖ → ‖ξ‖ along U."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_section_over_Q",
+       "kind": "non-example",
+       "statement": "For K_i = ℚ and U not principal on ℕ, L ≅ ℝ and no ring section exists: ρ_i(√2)² = 2 for U-most i is impossible in ℚ."
+      },
+      {
+       "name": "principal",
+       "kind": "degenerate",
+       "statement": "For U principal at i₀, L = K_(i₀) and ρ_(i₀)(ξ) = ξ."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "exists_coefficientSection",
+     "statement": "For an algebraically closed normed field K and an ultrafilter U, the algebraic ultrapower K^U is algebraically closed, its finite part A is a valuation ring containing the constants with residue field ∏_U K, and a maximal subfield of A containing the constants maps isomorphically onto ∏_U K, giving a ring section s of the quotient fixing the classes of constants. Belongs with MetricUltraproductsOfNormedRings Layer 3.",
+     "hypotheses": [
+      "K algebraically closed normed field",
+      "U an ultrafilter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Plus/CPlusImpl.lean (section_field, algClosed, O, o_iff, residue_zero, lift), for Ultrafilter.of of the tails of ℕ"
+     },
+     "prerequisites": [
+      "roadmap:MetricUltraproductsOfNormedRings §3.6",
+      "gap:maximal-subfields-local-rings",
+      "gap:coefficient-sections-ultrapowers",
+      "mathlib:Filter.Germ.instField",
+      "mathlib:IsAlgClosed.of_exists_root",
+      "mathlib:zorn_le_nonempty₀",
+      "mathlib:ValuationSubring"
+     ],
+     "api": [
+      {
+       "name": "germ_isAlgClosed",
+       "role": "theorem",
+       "statement": "K^U is algebraically closed when K is."
+      },
+      {
+       "name": "finitePart_valuationSubring",
+       "role": "theorem",
+       "statement": "A is a valuation subring of K^U containing the constants, with residue field ∏_U K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rational_nonexample",
+       "kind": "non-example",
+       "statement": "For K = ℚ no section exists (0.1, Checks), though A is still a valuation ring with residue field ℝ."
+      },
+      {
+       "name": "not_unique",
+       "kind": "characterisation",
+       "statement": "Coefficient fields need not be unique: ℚ(s) and ℚ(s + t) in ℚ(s)((t)) (QuadraticFormInvariantsPartII §6.1, Checks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Cartesian decompositions",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CartesianDecomposition",
+     "statement": "A Cartesian decomposition over P on I is a family of equivalence relations ∼_p with (F1) separation, (F2) splicing along every s ⊆ P, (F3) finite disagreement; splices i ▹_s j, the rectangular-band laws (General fact: complementary equivalence relations give a rectangular band), support, alphabets A_p = I/∼_p, letter maps, local functions and homomorphisms (relational structures, FirstOrder.Language.Hom).",
+     "hypotheses": [
+      "P, I types, possibly empty or infinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (Format, mix, mix_in, mix_out, eq_mix, mix_self, mix_mix, On, support, on_iff, finite_support, Class, coord, coord_eq, Local, Morph, Morph.mix)"
+     },
+     "prerequisites": [
+      "mathlib:Quotient.eq",
+      "mathlib:Quotient.mk_surjective",
+      "mathlib:Quotient.map",
+      "mathlib:FirstOrder.Language.Hom"
+     ],
+     "api": [
+      {
+       "name": "mix_self",
+       "role": "theorem",
+       "statement": "i ▹_s i = i."
+      },
+      {
+       "name": "mix_mix",
+       "role": "theorem",
+       "statement": "(i ▹_s j) ▹_s (j ▹_s i) = i."
+      },
+      {
+       "name": "Morph.mix",
+       "role": "theorem",
+       "statement": "A homomorphism f has f(i ▹_s j) = f(i) ▹_s f(j)."
+      },
+      {
+       "name": "finite_support",
+       "role": "theorem",
+       "statement": "supp F is finite when I is finite."
+      },
+      {
+       "name": "rectBand",
+       "role": "theorem",
+       "statement": "If every class of E meets every class of E′ in one point, x·y is associative, idempotent and (x·y)·(z·w) = x·w."
+      }
+     ],
+     "tests": [
+      {
+       "name": "band_noncomm",
+       "kind": "computation",
+       "statement": "On {0,1}² with the two coordinate agreements, (0,1)·(1,0) = (0,0) and (1,0)·(0,1) = (1,1)."
+      },
+      {
+       "name": "no_positions",
+       "kind": "degenerate",
+       "statement": "Over P = ∅, (F1) forces |I| ≤ 1."
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "productDescription",
+     "statement": "If F is on t, i ↦ (c_p(i))_(p∈t) is injective, and bijective onto ∏_(p∈t) A_p when I is nonempty and t finite; for every F, a g ∈ ∏_p A_p agreeing with the letters of some tuple at all but finitely many p is the letter family of exactly one tuple; for fixed b, I is in bijection with Mathlib's RestrictedProduct of the A_p for the cofinite filter and the subsets {c_p(b)}. README 1.1(d), with the comparison 1.1(e) with coordinate tensors.",
+     "hypotheses": [
+      "F a Cartesian decomposition",
+      "b ∈ I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (On.inject, surject, On.equiv); H/Layout.lean (surject_all)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:RestrictedProduct",
+      "tauceti:TauCeti.CoordTensor",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3"
+     ],
+     "api": [
+      {
+       "name": "On.equiv",
+       "role": "construction",
+       "statement": "For F on a finite t with I nonempty, I ≃ ∏_(p∈t) A_p."
+      },
+      {
+       "name": "toRestrictedProduct",
+       "role": "construction",
+       "statement": "For b ∈ I, I ≃ the restricted product of the A_p around the letters of b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_t_needed",
+       "kind": "non-example",
+       "statement": "For the restricted product of copies of {0,1} over ℕ and t = ℕ, the letter map misses the constant sequence 1."
+      },
+      {
+       "name": "empty_I",
+       "kind": "degenerate",
+       "statement": "For I = ∅ and t = ∅ the map to the one-point empty product is not onto, so I nonempty is needed."
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "compare_layouts",
+     "statement": "On a finite type the Cartesian decompositions are the layouts of ArithmeticTensorProductFormula §2.2(b); a family with finite support is a Cartesian decomposition exactly when it is a layout of ArithmeticTensorProductFormulaPartII §3.1(a); no family of infinite support is both. README 1.1(f).",
+     "hypotheses": [
+      "I any type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (module docstring of Format: restricted product description)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "full_product_not_CD",
+       "kind": "non-example",
+       "statement": "{0,1}^ℕ with coordinate n at n is an ArithmeticTensorProductFormulaPartII layout and fails (F3)."
+      },
+      {
+       "name": "restricted_not_layout",
+       "kind": "non-example",
+       "statement": "The sequences in {0,1}^ℕ with finitely many 1s form a Cartesian decomposition that glues no tuple to the all-ones family."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "CartesianDecomposition.leg",
+     "statement": "Legs leg(p, I), the trivial decomposition (only for |I| ≤ 1), products F × G (General fact: products of relational structures), finite products, legs(x), relocation f_*F with splices along preimages, and the stock homomorphisms. README 1.2(a)–(e), (g).",
+     "hypotheses": [
+      "A finite for finite products and legs(x)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (leg, leg_on, tiny, prod, morph_fst, morph_snd, prod_mix, On.prod, pi, pi_mix, pi_on, legs, legs_on); H/Layout.lean (morph_id, Morph.comp, morph_const, Morph.prod, Local.morph_leg)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Setoid.prod",
+      "mathlib:piSetoid",
+      "mathlib:Subtype.surjective_restrict",
+      "mathlib:Setoid.quotientKerEquivOfSurjective",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.2"
+     ],
+     "api": [
+      {
+       "name": "prod_mix",
+       "role": "theorem",
+       "statement": "Splices of F × G are computed componentwise."
+      },
+      {
+       "name": "legs_alphabet",
+       "role": "theorem",
+       "statement": "For nonempty ι_a the alphabet of legs(x) at p is ∏_(a : x_a = p) ι_a."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_two_points",
+       "kind": "non-example",
+       "statement": "On a two-element type the family of full relations violates (F1), while leg(p, I) is a Cartesian decomposition."
+      },
+      {
+       "name": "empty_product",
+       "kind": "degenerate",
+       "statement": "For A = ∅ the finite product is the trivial decomposition on the one-point type."
+      }
+     ]
+    },
+    {
+     "id": "1.2f",
+     "kind": "theorem",
+     "name": "relocate_gc",
+     "statement": "For a complete lattice L and f : P → Q, f_*E(q) = inf E(f⁻¹(q)) is right adjoint to precomposition; id_* = id, (g∘f)_* = g_*∘f_*, f_* preserves infima; f_*F is a Cartesian decomposition with splice along s the splice along f⁻¹(s), commuting with products, legs and legs(x), preserving supports, homomorphisms and locality.",
+     "hypotheses": [
+      "L a complete lattice",
+      "f : P → Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (map, map_mix, map_id, map_map, map_prod, map_leg, map_pi, map_legs, On.map, Morph.map, Local.map)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:CategoryTheory.Functor.ranAdjunction",
+      "mathlib:GaloisConnection.compose",
+      "mathlib:GaloisConnection.u_iInf",
+      "mathlib:Setoid.completeLattice",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1"
+     ],
+     "api": [
+      {
+       "name": "map_mix",
+       "role": "theorem",
+       "statement": "(f_*F) splice along s equals F's splice along f⁻¹(s)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "merge_positions",
+       "kind": "computation",
+       "statement": "Relocating two legs {0,1} at a, b to c gives leg(c, {0,1}²)."
+      },
+      {
+       "name": "empty_fibre",
+       "kind": "degenerate",
+       "statement": "Outside the image of f, f_*E(q) is the full relation."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "IsFreiman2",
+     "statement": "u : I → R (R a commutative monoid) is a Freiman homomorphism of order two if u(i ▹_s j)·u(j ▹_s i) = u(i)·u(j); additive form; comparison with Mathlib IsMulFreimanHom n = 2 on the image in ∏_p (A_p →₀ ℕ); closure under constants, local functions, products, pullback along homomorphisms and relocation; equality indicator; contraction of exchange arrays (General fact) and summation over a finite factor; comparison with the scores of ArithmeticTensorProductFormula §3.2. README 1.3(a)–(d), (f).",
+     "hypotheses": [
+      "R a commutative monoid (with zero for (c), a commutative semiring for (d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (Sep, ASep, Sep.mul, Local.sep, Sep.const, Sep.comp, Sep.map, Sep.prod, Sep.fst, Sep.snd, Sep.delta, Sep.sum_right)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:IsMulFreimanHom",
+      "mathlib:Additive",
+      "mathlib:Multiplicative",
+      "mathlib:Finsupp",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [
+      {
+       "name": "Sep.delta",
+       "role": "theorem",
+       "statement": "[f(i) = g(i)] is a Freiman homomorphism for homomorphisms f, g."
+      },
+      {
+       "name": "Sep.sum_right",
+       "role": "theorem",
+       "statement": "Summing over a finite factor preserves the property."
+      }
+     ],
+     "tests": [
+      {
+       "name": "score_vs_product",
+       "kind": "non-example",
+       "statement": "x₁ + x₂ satisfies the additive identity on {0,1}²; x₁·x₂ fails at i = (1,1), j = (0,0), s = {1}."
+      },
+      {
+       "name": "indicator_singleton",
+       "kind": "computation",
+       "statement": "[i = (0,0)] on {0,1}² is the equality indicator of the identity and a constant map."
+      }
+     ]
+    },
+    {
+     "id": "1.3e",
+     "kind": "theorem",
+     "name": "anchored_decomposition",
+     "statement": "If u(b) = 1 and i agrees with b off a finite s, u(i) = ∏_(p∈s) u(i ▹_p b), each factor local at p; group-with-zero and additive forms; for F on finite t and I nonempty the additive ones are constants plus sums of local functions; over a field with finite nonempty I and t, Freiman ⇔ product of local functions ⇔ one-term decomposition of the coordinate tensor ⇔ all flattenings of rank ≤ 1.",
+     "hypotheses": [
+      "R a commutative monoid; a commutative group with zero with u(b) ≠ 0; an abelian group; a field with I and t finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/HFormat.lean (local_shot, Sep.normalized, Sep.factor, ASep.factor)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.1d",
+      "tauceti:TauCeti.CoordTensor.HasDecomposition",
+      "tauceti:TauCeti.CoordTensor.flatRank",
+      "gap:rank-one-criterion"
+     ],
+     "api": [
+      {
+       "name": "Sep.factor",
+       "role": "theorem",
+       "statement": "u(i) = u(b)·∏_(p∈s) (u(b)⁻¹·u(i ▹_p b)) when u(b) ≠ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "anchored_value",
+       "kind": "computation",
+       "statement": "u = 2^(x₁)·3^(x₂), b = (0,0), i = (1,1): u(1,0)·u(0,1) = 6 = u(1,1)."
+      },
+      {
+       "name": "t_nonempty",
+       "kind": "degenerate",
+       "statement": "Over P = ∅ on a point, the constant 2 is Freiman but not an empty product."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "IsCombRect",
+     "statement": "Combinatorial rectangles (closed under splices): stable under intersections, preimages, images, relocation; indicators are Freiman homomorphisms; restriction F|S. The rectangular hull: least rectangle containing S, finite for finite S; nonempty rectangles are the nonempty boxes of ArithmeticTensorProductFormula §3.2 and, for a finite product, Set.pi boxes.",
+     "hypotheses": [
+      "F a Cartesian decomposition"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Layout.lean (Rect, rect_univ, rect_singleton, Rect.inter, Rect.preimage, Rect.image, Rect.map, Rect.sep, sub, morph_sub, hull, subset_hull, rect_hull, Rect.hull_subset, finite_hull)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.2f",
+      "target:1.3",
+      "mathlib:Set.pi",
+      "mathlib:Set.subset_pi_eval_image",
+      "mathlib:Set.eval_image_pi_subset",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [
+      {
+       "name": "Rect.hull_subset",
+       "role": "theorem",
+       "statement": "hull(S) ⊆ T for every rectangle T ⊇ S."
+      },
+      {
+       "name": "finite_hull",
+       "role": "theorem",
+       "statement": "hull(S) is finite for finite S."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diagonal_hull",
+       "kind": "computation",
+       "statement": "hull({(0,0),(1,1)}) = {0,1}²; {(0,1),(1,0)} is not a rectangle."
+      },
+      {
+       "name": "empty_not_box",
+       "kind": "non-example",
+       "statement": "Over P = ∅ on a point, ∅ is a rectangle but not a box of ArithmeticTensorProductFormula §3.2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Scored layouts and their interpolation",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "ScoredLayout",
+     "statement": "A scored layout is a Cartesian decomposition with a real score that is an additive Freiman homomorphism of order two; constructions: constant, trivial, leg, product, relocation, scaling, shift, pullback, restriction, finite product, legs; relocation identities.",
+     "hypotheses": [
+      "positions and tuples in the lowest universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Layout.lean (Layout, Format.layout, tiny, leg, prod, map, scale, shift, pull, sub, pi, legs, map_id, map_map, map_prod, map_leg, map_pi)"
+     },
+     "prerequisites": [
+      "target:1.2f",
+      "target:1.3",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "map_map",
+       "role": "theorem",
+       "statement": "g_*(f_*L) = (g∘f)_*L."
+      }
+     ],
+     "tests": [
+      {
+       "name": "leg_scores",
+       "kind": "computation",
+       "statement": "leg(1, x) × leg(2, x) on {0,1}² has score x₁ + x₂; scaling by 3 gives 3x₁ + 3x₂."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Interp.map",
+     "statement": "For a pseudometric P and t ∈ ℝ, t-intermediate points and R_t(P); Int_t(L, M, N) via one decomposition H over R_t(P) with x_*H, y_*H, z_*H and scores Freiman for H, and σ_N = (1 − t)σ_L + tσ_M; Int_t(x_*L, y_*M, z_*N) when the three share a decomposition over Q and z(q) is t-intermediate; reflexivity, legs, products and finite products.",
+     "hypotheses": [
+      "d a pseudometric on P",
+      "t ∈ ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Layout.lean (Step, Step.refl, Ride, Interp, interp_map, Interp.refl, Interp.leg, Interp.prod, Interp.pi)"
+     },
+     "prerequisites": [
+      "target:1.2f",
+      "target:1.3",
+      "target:2.5",
+      "mathlib:PseudoMetricSpace"
+     ],
+     "api": [
+      {
+       "name": "Interp.prod",
+       "role": "theorem",
+       "statement": "Int_t is closed under products."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclid_point",
+       "kind": "computation",
+       "statement": "On ℝ, t = 1/4, x = 0, y = 2: z = 1/2."
+      },
+      {
+       "name": "nonunique",
+       "kind": "non-example",
+       "statement": "In the max-norm plane (1,0) and (1,1) are both 1/2-intermediate for (0,0), (2,0)."
+      },
+      {
+       "name": "t_gt_one",
+       "kind": "degenerate",
+       "statement": "For t > 1 only triples at mutual distance 0 lie in R_t(P)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Label factors",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "LabelFactor",
+     "statement": "Presentations (I, L, a : Λ × I → K); matchings (M1)–(M4), graphs of partial isomorphisms; label factors as classes, descent, representatives, stability of matchings under label pullback, relocation, scaling and zero-preserving maps; bijections give equal classes; cropping to a rectangle containing the support; one all-zero factor.",
+     "hypotheses": [
+      "K a type with a zero",
+      "tuple types in the lowest universe; factors one universe higher"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (Match, Match.refl, Match.symm, Match.trans, Match.pull, Match.mapCoeff, Match.map, Match.scale, RawFactor, Factor, of, of_eq, of_congr, of_equiv, induction, lift, repr, of_repr, of_sub)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:2.5",
+      "mathlib:FirstOrder.Language.PartialEquiv",
+      "mathlib:Quotient.out",
+      "mathlib:Quotient.out_eq"
+     ],
+     "api": [
+      {
+       "name": "of_equiv",
+       "role": "theorem",
+       "statement": "A relation-, score- and entry-preserving bijection gives equal factors."
+      },
+      {
+       "name": "of_sub",
+       "role": "theorem",
+       "statement": "Cropping to a rectangle containing the support keeps the factor."
+      }
+     ],
+     "tests": [
+      {
+       "name": "padding",
+       "kind": "computation",
+       "statement": "leg(p, 0) on {0,1} with entries (1, 0) equals the trivial factor with entry 1."
+      },
+      {
+       "name": "scores_count",
+       "kind": "non-example",
+       "statement": "Trivial factors of scores 0 and 1 differ when Λ ≠ ∅ and 1 ≠ 0 in K."
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "For Λ = ∅ or K a single element all factors are equal."
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "construction",
+     "name": "LabelFactor.instCommMonoid",
+     "statement": "For K a commutative monoid with zero: 1 and [L, a]·[M, b] = [L × M, a·b] make a commutative monoid, with finite products; label pullback, relocation, scaling and change of coefficients are well-defined monoid homomorphisms, functorial, commuting across kinds; cash(c) with cash(0) = 1, cash(a + b) = cash(a)·cash(b), invariance, scaling and [L, a]·cash(c) = [L + c, a].",
+     "hypotheses": [
+      "K a commutative monoid with zero",
+      "h a homomorphism of commutative monoids with zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (Match.prod, of_mul, prod_of, pull, map, scale, mapCoeff, pull_pull, map_map, scale_scale, pull_map, pull_scale, scale_map, mapCoeff_pull, mapCoeff_map, mapCoeff_scale, cash, cash_zero, cash_add, pull_cash, map_cash, scale_cash, mapCoeff_cash, of_mul_cash)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.7"
+     ],
+     "api": [
+      {
+       "name": "cash_add",
+       "role": "theorem",
+       "statement": "cash(a + b) = cash(a)·cash(b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cash_mul",
+       "kind": "computation",
+       "statement": "cash(1)·cash(2) = cash(3)."
+      },
+      {
+       "name": "cash_injective",
+       "kind": "non-example",
+       "statement": "For Λ nonempty and 1 ≠ 0 in K, cash(a) = cash(b) forces a = b; a quotient forgetting (M3) would not."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "ZeroErrorRecoverable",
+     "statement": "Records rec_p(f) = [leg(p, 0), [f(l) = i]] and their behaviour under the operations; confusability at p (independent of the presentation, a composite of relations); zero-error recoverability and factoring through the letter; stability under products, multiples, scaling, coefficient change, pullback and relocation; comparison with configurations and holding (PressureLawsAndTaggedPacketsPartII §1.2).",
+     "hypotheses": [
+      "K a commutative monoid with zero; 1 ≠ 0 in K for the comparison"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (record, record_def, pull_record, map_record, scale_record, mapCoeff_record, Blur, Holds, blur_of, holds_of, holds_record, Holds.mul, Holds.dvd, Holds.pull, Holds.map, Holds.scale, Holds.mapCoeff)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:3.8",
+      "mathlib:Relation.Comp",
+      "mathlib:Function.FactorsThrough",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "holds_record",
+       "role": "theorem",
+       "statement": "f is recoverable at p from rec_p(f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "local_to_position",
+       "kind": "computation",
+       "statement": "From rec_p(id) every f is recoverable at p; at q ≠ p only constants."
+      },
+      {
+       "name": "record_score_zero",
+       "kind": "non-example",
+       "statement": "A record on leg(p, w) with w ≠ 0 would not be fixed by sc_t."
+      }
+     ]
+    },
+    {
+     "id": "3.9d",
+     "kind": "theorem",
+     "name": "record_dvd_iff",
+     "statement": "If g is zero-error recoverable at p from A then A·rec_p(g) = A; rec_p(f) divides A iff f is zero-error recoverable at p from A; rec_p(f) = 1 for constant f; records of functions with the same fibres are equal.",
+     "hypotheses": [
+      "K a commutative monoid with zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (Holds.mul_record, record_dvd_iff, record_const, record_congr)"
+     },
+     "prerequisites": [
+      "target:3.9"
+     ],
+     "api": [
+      {
+       "name": "Holds.mul_record",
+       "role": "theorem",
+       "statement": "A·rec_p(g) = A when g is recoverable."
+      }
+     ],
+     "tests": [
+      {
+       "name": "pair_record",
+       "kind": "computation",
+       "statement": "On Λ = {1,2,3,4}, rec_p(l mod 2)·rec_p(⌊(l−1)/2⌋) = rec_p((f, g)) = rec_p(id)."
+      },
+      {
+       "name": "not_cancellative",
+       "kind": "non-example",
+       "statement": "rec_p(id) on two labels satisfies R·R = R·1 but R ≠ 1: the monoid is not cancellative."
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "LabelFactor.On.exists_of",
+     "statement": "supp A (positions where two support tuples disagree), independent of the presentation; a factor on s has a presentation with decomposition on s (empty tuple type for the zero factor); 1, cash, records, products, pullbacks, scalings, coefficient changes and relocations are on the expected sets; relocations agreeing on s agree on factors on s.",
+     "hypotheses": [
+      "K a commutative monoid with zero"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (support, On, on_support, On.mono, on_of, On.of, On.exists_of, on_cash, on_one, on_record, On.mul, On.pull, On.mapCoeff, On.scale, On.map, On.map_eq)"
+     },
+     "prerequisites": [
+      "target:1.2f",
+      "target:1.4",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9"
+     ],
+     "api": [
+      {
+       "name": "On.map_eq",
+       "role": "theorem",
+       "statement": "f_*A = g_*A when f = g on s and A is on s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "support_record",
+       "kind": "computation",
+       "statement": "supp rec_p(f) is {p} if f is not constant and ∅ otherwise."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "LabelFactor.Interp.map_scale",
+     "statement": "Int_t of label factors through one presentation; reflexive, closed under products, finite products, label pullback and coefficient change; for cash at affine combinations and records at intermediate points; moving a factor: Int_t(sc_x f_*S, sc_y g_*S, sc_z v_*S) for z = (1 − t)x + ty and v(q) t-intermediate between f(q), g(q).",
+     "hypotheses": [
+      "P a pseudometric space",
+      "t ∈ ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Factor.lean (Interp, Interp.of, Interp.refl, Interp.mul, Interp.product, Interp.pull, Interp.mapCoeff, Interp.cash, Interp.map_scale, Interp.map, Interp.record)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.8",
+      "target:3.9"
+     ],
+     "api": [
+      {
+       "name": "Interp.record",
+       "role": "theorem",
+       "statement": "Int_t(rec_x(f), rec_y(f), rec_z(f)) for z t-intermediate."
+      }
+     ],
+     "tests": [
+      {
+       "name": "endpoints",
+       "kind": "degenerate",
+       "statement": "At t = 0 in a metric space, Int_0(cash x, cash y, cash x)."
+      },
+      {
+       "name": "moving_record",
+       "kind": "computation",
+       "statement": "Moving rec_q(f) to 0, 2 and 1 in ℝ at t = 1/2 gives Int_(1/2)(rec_0 f, rec_2 f, rec_1 f)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Local data",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "temperatureUltrafilter",
+     "statement": "General fact: the image of an ultrafilter finer than the tails under a map tending to the tails contains every tail. 𝔲 = image of Ultrafilter.of (atTop) on ℕ under n ↦ n!; more generally for every ultrafilter finer than the tails: every n ≥ 1 divides 𝔲-most t, t → ∞ in ℕ and ℝ, 𝔲 is not principal.",
+     "hypotheses": [
+      "𝔴 an ultrafilter on ℕ finer than the tails"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Mean.lean (Temp, uTemp, uTemp_dvd, uTemp_nat, uTemp_real)"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter.of",
+      "mathlib:Ultrafilter.of_le",
+      "mathlib:Ultrafilter.map",
+      "mathlib:Ultrafilter.coe_map",
+      "mathlib:Filter.Tendsto.mono_left",
+      "mathlib:Nat.dvd_factorial",
+      "mathlib:tendsto_natCast_atTop_atTop"
+     ],
+     "api": [
+      {
+       "name": "uTemp_dvd",
+       "role": "theorem",
+       "statement": "n ∣ t for 𝔲-most t."
+      },
+      {
+       "name": "uTemp_real",
+       "role": "theorem",
+       "statement": "t → ∞ in ℝ along 𝔲."
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal",
+       "kind": "non-example",
+       "statement": "The principal ultrafilter at 3 maps to the principal one at 6, which misses the multiples of 4."
+      },
+      {
+       "name": "odd_map",
+       "kind": "non-example",
+       "statement": "n ↦ 2n + 1 tends to infinity but its images contain the odd numbers, not the multiples of 2."
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "exists_mean_ge",
+     "statement": "For bounded f_i and reals c_i: if every upper bound of every nonnegative combination Σ p_k (f_(i_k) − c_(i_k)) is nonnegative, some mean has m(f_i) ≥ c_i; with all real combinations, m(f_i) = c_i; cone form. Means as in PressureLawsAndTaggedPacketsPartII §1.4, restricting to the means of ArithmeticTensorPricesPartII §4.1, with contents and the sup bound.",
+     "hypotheses": [
+      "f_i bounded",
+      "any index set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Mean.lean (Dom, bounded, Mean, Mean.mono, Mean.abs_le_of, Mean.nonempty, Mean.map, Mean.eval, cone_extend, exists_ge, exists_eq)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.4",
+      "roadmap:ArithmeticTensorPricesPartII §4.1",
+      "mathlib:LinearMap.exists_extend",
+      "mathlib:riesz_extension",
+      "tauceti:PositiveLinearMap.addContentEquiv",
+      "tauceti:PositiveLinearMap.addContentEquiv_symm_apply_one",
+      "tauceti:PositiveLinearMap.addContentEquiv_symm_mapNonneg",
+      "tauceti:PositiveLinearMap.abs_apply_le_mul_norm"
+     ],
+     "api": [
+      {
+       "name": "exists_eq",
+       "role": "theorem",
+       "statement": "Equality constraints under the two-sided hypothesis."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "Ω = {1,2}, f = 1_{1}, c = 1/2: the average of the point masses."
+      },
+      {
+       "name": "a_not_b",
+       "kind": "non-example",
+       "statement": "Ω = {1}, f = 1, c = 0: (a) applies, (b) fails."
+      },
+      {
+       "name": "no_constraints",
+       "kind": "degenerate",
+       "statement": "Empty index set: the hypotheses say Ω ≠ ∅."
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "definition",
+     "name": "IsEnlargement",
+     "statement": "An enlargement of ℚ_p: a complete, nontrivially normed, ultrametric, algebraically closed normed ℚ_p-algebra with (E1) all r ≥ 0 norms, (E2) centre-nested completeness (MetricUltraproductsOfNormedRings §5.4), (E3) algebraic representatives ρ_n along an ultrafilter, fixing algebraic numbers, eventually additive and multiplicative, with converging norms.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/CPlusModel.lean (CPlusModel)"
+     },
+     "prerequisites": [
+      "roadmap:MetricUltraproductsOfNormedRings §5.4",
+      "tauceti:TauCeti.SphericallyCompleteSpace",
+      "tauceti:TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Cp_not",
+       "kind": "non-example",
+       "statement": "ℂ_[p] has nonzero norms p^ℚ, so p^(√2) is no norm and (E1) fails."
+      },
+      {
+       "name": "norms_not_attained",
+       "kind": "characterisation",
+       "statement": "An x of norm p^(√2) has ‖ρ_n(x)‖ ≠ ‖x‖ for every n."
+      }
+     ]
+    },
+    {
+     "id": "4.14b",
+     "kind": "theorem",
+     "name": "exists_enlargement",
+     "statement": "For every prime p an enlargement of ℚ_p exists (the metric ultrapower along 𝔳 of the algebraic closure of ℚ in PadicAlgCl p, with exact representatives from 0.1–0.2); in every enlargement the algebraic elements have norms the rational powers of p, form an algebraic closure with the unique multiplicative norm, and ℂ_[p] embeds isometrically onto their closure, a proper closed subfield. The collection's own route is T2.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/CPlus.lean (cplus_exists, CPlus.model, CPlus); H/Plus/CPlusImpl.lean (section_field, algClosed, O, Lift, lift, Lift.ultra, Lift.sphere, Lift.complete, Lift.surj, graph_alg, model)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:4.12",
+      "target:4.14",
+      "gap:exact-representatives-ultraproducts",
+      "gap:coefficient-sections-ultrapowers",
+      "gap:maximal-subfields-local-rings",
+      "roadmap:MetricUltraproductsOfNormedRings §2.4",
+      "roadmap:MetricUltraproductsOfNormedRings §5.5",
+      "roadmap:MetricUltraproductsOfNormedRings §6.3",
+      "mathlib:PadicAlgCl",
+      "mathlib:PadicAlgCl.norm_extends",
+      "mathlib:algebraicClosure.isAlgClosure",
+      "mathlib:Padic.norm_p_lt_one",
+      "mathlib:Padic.denseRange_ratCast",
+      "mathlib:IsDenseInducing.extendRingHom",
+      "mathlib:PadicComplex",
+      "mathlib:MulAlgebraNorm.unique",
+      "tauceti:TauCeti.SphericallyCompleteSpace.completeSpace",
+      "tauceti:AlgHom.isometry",
+      "tauceti:NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1",
+      "roadmap:MetricUltraproductsOfNormedRings §3.6",
+      "roadmap:QuadraticFormInvariantsPartII §6.1",
+      "roadmap:AxKochenErshov Layer 4",
+      "roadmap:ValuationsOfOrderedFields §3.3"
+     ],
+     "api": [
+      {
+       "name": "padicComplex_isometry",
+       "role": "theorem",
+       "statement": "ℂ_[p] embeds isometrically as a ℚ_p-algebra onto a proper closed subfield of every enlargement."
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal_fails",
+       "kind": "non-example",
+       "statement": "Along a principal ultrafilter the metric ultrapower of ℂ_[p] is ℂ_[p], not an enlargement."
+      }
+     ]
+    },
+    {
+     "id": "4.14c",
+     "kind": "theorem",
+     "name": "embed_completion_isometry",
+     "statement": "For a number field F and a finite place v above p, F_v (GlobalFields §0.2) is finite over ℚ_p (GlobalFields §0.4) and its norm on F has the valuation ring of v as unit ball; for every algebraically closed normed field C over ℚ_p a ℚ_p-algebra homomorphism F_v → C exists (IsAlgClosed.lift) and every one is isometric (Tau Ceti AlgHom.isometry); ι_v = β_v restricted to F is a field embedding with ‖ι_v(x)‖ = ‖x‖_v. As filed, C = ℂ_p⁺.",
+     "hypotheses": [
+      "F a number field",
+      "v a finite place above p",
+      "C algebraically closed normed field, normed ℚ_p-algebra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/CPlusModel.lean (norm_eq_of_algHom); H/CPlus.lean (CPlus.base, CPlus.norm_base, CPlus.isometry_base, CPlus.embed, CPlus.norm_embed); BSD/FieldBasic.lean (FiniteModel, Places, FPlace.norm_le_one_iff)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "roadmap:GlobalFields §0.2",
+      "roadmap:GlobalFields §0.4",
+      "mathlib:IsAlgClosed.lift",
+      "tauceti:AlgHom.isometry"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Qi_at_5",
+       "kind": "computation",
+       "statement": "F = ℚ(i), p = 5: ‖ι_v(2 + i)‖ ∈ {1/5, 1} at the two places."
+      },
+      {
+       "name": "Qi_at_2",
+       "kind": "computation",
+       "statement": "F = ℚ(i), p = 2: ‖ι_v(1 + i)‖ = 2^(−1/2)."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "sum_infinite_weights",
+     "statement": "n_v the local degree, w_v = n_v/[F:ℚ] > 0 (the n_v of ArithmeticTensorPrices §2.1); Σ_(v|∞) w_v = 1; arch(f) = Σ_(v|∞) w_v f(v) is the weighted mean, linear, monotone, continuous and fixing constants; ‖x‖_v^(w_v) = normAbs v x for x ∈ F and every place v.",
+     "hypotheses": [
+      "F a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "H/Norms.lean (wf, wi, arch, wf_pos, wi_pos, arch_eq, arch_mono, sum_wi, arch_const, arch_continuous); BSD/FieldWeights.lean (IPlace.localDegree_eq_mult)"
+     },
+     "prerequisites": [
+      "target:4.14c",
+      "roadmap:GlobalFields §0.2",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "mathlib:Finset.centerMass",
+      "mathlib:NumberField.InfinitePlace.mult",
+      "mathlib:NumberField.InfinitePlace.sum_mult_eq",
+      "mathlib:NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal",
+      "mathlib:NumberField.InfinitePlace.Completion.isometryEquivComplexOfIsComplex",
+      "tauceti:TauCeti.GlobalNumberFields.normAbs",
+      "tauceti:TauCeti.GlobalNumberFields.normAbs_inl",
+      "tauceti:TauCeti.GlobalNumberFields.normAbs_inr",
+      "tauceti:RingHom.padicPrime",
+      "tauceti:RingHom.mem_padicPrime_iff",
+      "tauceti:RingHom.norm_pow_localDegree",
+      "tauceti:NumberField.FinitePlace.localDegree",
+      "tauceti:IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion"
+     ],
+     "api": [
+      {
+       "name": "arch_const",
+       "role": "theorem",
+       "statement": "arch fixes constants."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Qi",
+       "kind": "computation",
+       "statement": "ℚ(i): complex place w = 1; above 5 two places w = 1/2; ‖1 + i‖^(w) = 2^(−1/2) = normAbs at the place above 2."
+      },
+      {
+       "name": "Qsqrt2",
+       "kind": "computation",
+       "statement": "ℚ(√2): two real places w = 1/2; arch(3, 5) = 4."
+      },
+      {
+       "name": "unnormalised",
+       "kind": "non-example",
+       "statement": "The n_v over infinite places sum to [F : ℚ], not 1."
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "example",
+     "name": "comparison_manuscript",
+     "statement": "Comparison with the manuscript: Definition 3.6 against products of records on legs(x); Definition 3.7 against ι_v, means and 𝔲; the common-height paragraph (the manuscript allows an ultrafilter containing all multiples; 𝔲 is such a choice); Definition 3.12 (n_v = [K_v : ℚ_p]/d = w_v and the archimedean average) against 4.15 via card_filter_mk_eq. No statement.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26AHP",
+      "where": "Definitions 3.6 and 3.7 (pp. 10–11), Definition 3.12 (p. 12), the paragraph on a common height after Definition 3.12 (pp. 12–13)"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:3.9",
+      "target:4.12",
+      "target:4.13",
+      "target:4.14c",
+      "target:4.15",
+      "mathlib:NumberField.InfinitePlace.card_filter_mk_eq"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "Grouping and placed tensors, for the comparisons 1.1(e) and 1.2(e)."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§2.2",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "Layouts of finite sets, views and push-forward, scores and boxes; comparisons 1.1(f), 1.2, 1.3(f), 1.4(b)."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "Layouts of any set (full product variant), transport and local maps; comparisons 1.1(f), 1.2(f)."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.2",
+    "§1.4"
+   ],
+   "what": "Configurations and holding (comparison 3.9(f)); means, images and the test theorem (4.13)."
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "The minimax lemma for means (4.13)."
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§1.3",
+    "§2.4",
+    "§3.1",
+    "§3.6",
+    "§3.7",
+    "§5.4",
+    "§5.5",
+    "§6.3"
+   ],
+   "what": "Classes of bounded families, the diagonal, limits along ultrafilters, the finite part and its residue field, centre-nested completeness, spherical completeness and value groups of ultrapowers (0.1, 0.2, 4.14)."
+  },
+  {
+   "roadmap": "QuadraticFormInvariantsPartII",
+   "sections": [
+    "§6.1",
+    "§6.7"
+   ],
+   "what": "Coefficient fields (compared); §6.7 maximal subfields of local rings, a section planned at the end of Layer 6 (0.2, 4.14)."
+  },
+  {
+   "roadmap": "BilinearComplexityAndBorderRank",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "The rank-one criterion, a section planned at the end of Layer 2 (1.3(e))."
+  },
+  {
+   "roadmap": "GlobalFields",
+   "sections": [
+    "§0.2",
+    "§0.4"
+   ],
+   "what": "Completions at places and finiteness of local degrees (4.14(c), 4.15)."
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "Weights n_v of places and the normAbs adapter (compared in 4.15)."
+  },
+  {
+   "roadmap": "AxKochenErshov",
+   "sections": [
+    "Layer 4"
+   ],
+   "what": "Lifting the residue field of a henselian local ring (compared in 4.14)."
+  },
+  {
+   "roadmap": "ValuationsOfOrderedFields",
+   "sections": [
+    "§3.3"
+   ],
+   "what": "Fields of representatives of convex henselian rings (compared in 4.14)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PlacedFormatsAndFrequencyMeasuresPartII",
+   "what": "Planned to use relocation, Freiman homomorphisms, scored layouts and Int_t, label factors with records, supports and interpolation, and the inverse temperatures (1.2, 1.3, 2.5, 2.6, 3.7–3.11, 4.12)."
+  },
+  {
+   "roadmap": "PlacedFormatsAndFrequencyMeasuresPartIII",
+   "what": "Planned to use 1.1–1.3, 2.5, 2.6, 3.7–3.9 (cash and confusability) and 4.12."
+  },
+  {
+   "roadmap": "SpectralGatesAndWittVectorTests",
+   "what": "Planned Part II named by the family as a consumer."
+  },
+  {
+   "roadmap": "PressureOfPlacedArraysPartV",
+   "what": "Named by the family among the parts using label factors, means, enlargements and weights."
+  },
+  {
+   "roadmap": "TensorPricesConvexityAndCapacityPartII",
+   "what": "Named by the family among the parts using this one."
+  },
+  {
+   "roadmap": "RowCostsAndPressure",
+   "what": "Named by the family among the parts using this one."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "rank-one-criterion",
+   "title": "The rank-one (Segre) criterion for coordinate tensors",
+   "neededBy": [
+    "1.3e"
+   ],
+   "detail": "Filed as a general result with nearest roadmap BilinearComplexityAndBorderRank; Tau Ceti has HasDecomposition, flatRank and the minor criterion for matrix rank, but no equivalence of one-term decompositions with flattenings of rank at most one. Planned as BilinearComplexityAndBorderRank §2.5, at the end of its Layer 2, beside the flattening bound §2.2.",
+   "needs": "Over a field, a coordinate tensor with a nonempty finite set of parties has a one-term decomposition iff every flattening has rank at most one iff t(x)t(y) = t(x ▹_S y)t(y ▹_S x) for all S, x, y.",
+   "supplier": "BilinearComplexityAndBorderRank",
+   "section": "Layer 2: border rank"
+  },
+  {
+   "slug": "maximal-subfields-local-rings",
+   "title": "Maximal subfields of local rings and coefficient fields",
+   "neededBy": [
+    "0.2",
+    "4.14b"
+   ],
+   "detail": "Filed addition (1) to QuadraticFormInvariantsPartII §6.1. On main §6.1 gives a coefficient field of a henselian valuation ring of residue characteristic 0 but neither maximal subfields nor coefficient fields containing a given subfield; planned as QuadraticFormInvariantsPartII §6.7 at the end of Layer 6 (after the §6.6 on maximal subfields of henselian valuation rings that ValuationsOfOrderedFields plans there, whose statement is its residue-characteristic-0 valuation-ring case).",
+   "needs": "In a local ring A containing a field, every subfield lies in a maximal subfield S; κ is algebraic over S̄, purely inseparable if A is henselian; S is relatively algebraically closed (perfect) when A is integrally closed in a (perfect) field; so S is a coefficient field when A is henselian of residue characteristic 0 or henselian and integrally closed in a perfect field; a valuation ring of an algebraically closed field containing a field is henselian with algebraically closed maximal subfields that are coefficient fields.",
+   "supplier": "QuadraticFormInvariantsPartII",
+   "section": "Layer 6: coefficient fields, real places and the dimension theorem"
+  },
+  {
+   "slug": "exact-representatives-ultraproducts",
+   "title": "Exact representatives in metric ultraproducts",
+   "neededBy": [
+    "0.1",
+    "4.14b"
+   ],
+   "detail": "Filed addition (2), first part, to MetricUltraproductsOfNormedRings §3.6; that roadmap is in an open pull request, so the statement is planned here as 0.1, a section of its own.",
+   "needs": "Representatives of a ring section s of the quotient from the finite part onto the metric ultraproduct are eventually additive and multiplicative with norms converging to the norm, constant at constants when s fixes them.",
+   "supplier": "PlacedFormatsAndFrequencyMeasures",
+   "section": "0.1 (a section of its own; belongs with MetricUltraproductsOfNormedRings Layer 3: Ultraproducts)"
+  },
+  {
+   "slug": "coefficient-sections-ultrapowers",
+   "title": "Coefficient sections of ultrapowers of algebraically closed normed fields",
+   "neededBy": [
+    "0.2",
+    "4.14b"
+   ],
+   "detail": "Filed addition (2), second part; it uses the planned QuadraticFormInvariantsPartII §6.7 and algebraic closedness of the algebraic ultrapower, and is planned here as 0.2, a section of its own.",
+   "needs": "For an algebraically closed normed field K and an ultrafilter U, the algebraic ultrapower is algebraically closed and its finite part has a maximal subfield containing the constants that maps isomorphically onto the metric ultrapower.",
+   "supplier": "PlacedFormatsAndFrequencyMeasures",
+   "section": "0.2 (a section of its own; belongs with MetricUltraproductsOfNormedRings Layer 3: Ultraproducts)"
+  }
+ ]
+}
