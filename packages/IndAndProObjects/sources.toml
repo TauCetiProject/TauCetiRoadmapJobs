@@ -8,7 +8,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: IndBasic.lean (CategoryTheory.Ind.preadditive, CategoryTheory.Ind.abelian, the Grothendieck instance, additivity of Ind.yoneda; BSD.SharedCat.Pro, Pro.const with full faithfulness, preservation of colimits and finite limits, additivity) (4, 6); Presentation.lean (hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small, hasExactFilteredColimitsOfShape_small, hasExactCofilteredLimitsOfShape_small, the essentially small shape instances, presentationCone, presentationIsLimit) (1, 5); Extension.lean (presentationCocone, presentationIsColimit) (1); Pro.lean (zero_test_cover, cover_inf, cover_fin, zero_test_bounded) (6); special cases: BSD/P4/Filament/Thread.lean (lift_epi, ses) (5), BSD/P4/Rect/Pane.lean (AMap) (5, 6), BSD/P4/Basin/Rigging.lean (loom_ses, loom_mono) (6), BSD/SharedCat/PIP.lean (IP, PIP, IP.const, PIP.const, PIP.ofPro) (6)"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer: IndBasic.lean (CategoryTheory.Ind.preadditive, CategoryTheory.Ind.abelian, the Grothendieck instance, additivity of Ind.yoneda; BSD.SharedCat.Pro, Pro.const with full faithfulness, preservation of colimits and finite limits, additivity) (4.1, 4.2, 6.2, 6.3, 6.5, 6.6); Presentation.lean (hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small, hasExactFilteredColimitsOfShape_small, hasExactCofilteredLimitsOfShape_small, the essentially small shape instances, presentationCone, presentationIsLimit) (1.3, 1.4, 5.1, 5.3); Extension.lean (presentationCocone, presentationIsColimit) (1.2); Pro.lean (zero_test_cover, cover_inf, cover_fin, zero_test_bounded) (6.8); special cases: BSD/P4/Filament/Thread.lean (lift_epi, ses) (5.2, 5.5), BSD/P4/Rect/Pane.lean (AMap) (5.4, 6.5), BSD/P4/Basin/Rigging.lean (loom_ses, loom_mono) (6.2, 6.4, 6.5), BSD/SharedCat/PIP.lean (IP, PIP, IP.const, PIP.const, PIP.ofPro) (6.7)"
 url = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/IndBasic.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/0364b3e06d1c/lean/OAI/NumberTheory/BirchSwinnertonDyer/IndBasic.lean"
 fetched_at = "2027-01-02T10:11:58Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit 0364b3e of openai/math (the same blobs at head a2bbc6f, 2026-12-31), Apache-2.0; the same key as OAI26lib in the other packages of the family. Keyed by IndBasic.lean; the other seven files named in the locator were read at the same commit through the same service, and none has a sorry, an admit or an axiom. Machine-written, not refereed; read as text, not built; cited by file and declaration name only."
-cited_for = ["1", "4", "5", "6"]
+cited_for = ["1.2", "1.3", "1.4", "4.1", "4.2", "5.1", "5.2", "5.3", "5.4", "5.5", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8"]
 
 [[source]]
 id = "KS06"
@@ -27,9 +27,44 @@ year = 2006
 venue = "Grundlehren der mathematischen Wissenschaften"
 doi = "10.1007/3-540-27950-4"
 locator_scheme = "theorem"
-locator = "Theorem 6.1.8; Propositions 6.1.16, 6.1.17, 6.1.18"
+locator = "Theorems 6.1.5, 6.1.8; Propositions 6.1.16, 6.1.17, 6.1.18"
 url = "https://doi.org/10.1007/3-540-27950-4"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text. Numbering as cited in the Mathlib docstrings of Mathlib/CategoryTheory/Limits/Indization (Category.lean, FilteredColimits.lean, Equalizers.lean, Products.lean); not read here."
-cited_for = ["1"]
+cited_for = ["1.1", "1.4"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project, chapter Categories"
+year = 2026
+venue = "https://stacks.math.columbia.edu"
+locator_scheme = "tag"
+locator = "Tags 05PW, 05PX, 0034, 0GMN"
+url = "https://stacks.math.columbia.edu/tag/05PW"
+fetched_from = "https://stacks.math.columbia.edu/download/categories.pdf#nameddest=05PW"
+fetched_at = "2027-01-02T10:45:11Z"
+sha256 = "c4bbd31cf5e46625cd5dd1de3f59f3c021bfe5fc43bb23928f54af42e03859f2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+cited_for = ["1.1", "1.3", "2.1", "2.3", "2.4", "3.4", "6.1", "6.2"]
+
+[[source]]
+id = "Isa02"
+authors = "Daniel C. Isaksen"
+title = "Calculating limits and colimits in pro-categories"
+year = 2001
+arxiv = "math/0106094v1"
+locator_scheme = "theorem"
+locator = "Section 1 (the remark on ind-categories); Definition 2.1; Proposition 3.2; Theorem 6.1; Section 7 (opening paragraph); Theorem 7.1; Example 7.2"
+url = "https://arxiv.org/abs/math/0106094v1"
+fetched_from = "https://arxiv.org/pdf/math/0106094v1"
+fetched_at = "2027-01-02T10:47:02Z"
+sha256 = "dc2177cd7e5fefa8f365943c3c4be1656733c5b6d6a9753953cb1dc8e0d162cd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "arXiv v1 (2001); numbering as in v1. Published in Fundamenta Mathematicae 175 (2002); the published numbering was not checked."
+cited_for = ["1.4", "2.2", "3.1", "3.2", "3.3", "4.2", "4.3", "5.3", "5.4"]

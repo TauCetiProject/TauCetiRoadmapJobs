@@ -1,0 +1,1174 @@
+{
+ "roadmap": "IndAndProObjects",
+ "title": "ind-objects and pro-objects",
+ "parent": null,
+ "summary": "General library of ind-objects and pro-objects of a category C with morphisms in Type v and objects in any universe, serving the Birch–Swinnerton-Dyer formula for abelian varieties stated by LeadingTermsOfLFunctionsOfAbelianVarieties through the family roadmaps that use ind- and pro-objects of abelian categories and the sequels IndAndProObjectsPartII and IndAndProObjectsPartIII. It adds the limits and colimits of Pro C and essentially small shapes, equivalences induced by equivalences of categories, the duality Ind C ≌ (Pro Cᵒᵖ)ᵒᵖ, exactness under opposites, the abelian structure of Ind A and Pro A and all finite iterates for every abelian A, exact filtered colimits in Ind and exact cofiltered limits (AB5*) in Pro, and the properties of the embeddings y and c and their composites along finite words.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Ind-objects, pro-objects and their limits",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CategoryTheory.Ind",
+     "statement": "The ind-category of C is Mathlib's Ind C, with morphisms in Type v: equivalent to the full subcategory of presheaves Cᵒᵖ → Type v that are colimits of representables over a small filtered index, with a fully faithful inclusion into presheaves; a presheaf is an ind-object exactly when its category of representables over it is filtered and finally small. Cited, not restated.",
+     "hypotheses": [
+      "C a category with morphisms in Type v and objects in any universe"
+     ],
+     "locator": {
+      "source": "KS06",
+      "where": "Theorem 6.1.5 (as cited by Mathlib for isIndObject_iff); Stacks Tag 05PW"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Ind",
+      "mathlib:CategoryTheory.Ind.equivalence",
+      "mathlib:CategoryTheory.Ind.inclusion",
+      "mathlib:CategoryTheory.Limits.IsIndObject",
+      "mathlib:CategoryTheory.Limits.IndObjectPresentation",
+      "mathlib:CategoryTheory.Limits.isIndObject_iff"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "CategoryTheory.Ind.lim",
+     "statement": "The ind-embedding y = Ind.yoneda and, for a small filtered I, the formal colimit functor Ind.lim I : (I ⥤ C) ⥤ Ind C sending F to the colimit of y ∘ F; every ind-object is isomorphic to the formal colimit of its chosen presentation. Cited, not restated.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "I small filtered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Extension.lean, presentationCocone and presentationIsColimit"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:CategoryTheory.Ind.yoneda",
+      "mathlib:CategoryTheory.Ind.lim",
+      "mathlib:CategoryTheory.Ind.presentation",
+      "mathlib:CategoryTheory.Ind.colimitPresentationCompYoneda"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.Pro",
+     "statement": "The pro-category Pro C := (Ind Cᵒᵖ)ᵒᵖ of Tau Ceti, with the constant embedding c = Pro.const, formal limits “lim” Y = Pro.mk Y for small cofiltered Y, stage projections π, the limit property of the cone of stage projections, and the facts that every pro-object is a formal limit and that the formal limit of a constant diagram is the constant pro-object. Cited, not restated.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "I small cofiltered"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 05PX; OAI26lib Presentation.lean, presentationCone and presentationIsLimit"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "tauceti:TauCeti.Pro",
+      "tauceti:TauCeti.Pro.const",
+      "tauceti:TauCeti.Pro.lim",
+      "tauceti:TauCeti.Pro.mk",
+      "tauceti:TauCeti.Pro.π",
+      "tauceti:TauCeti.Pro.mkConeIsLimit",
+      "tauceti:TauCeti.Pro.lift",
+      "tauceti:TauCeti.Pro.hom_ext",
+      "tauceti:TauCeti.Pro.exists_nonempty_iso_mk",
+      "tauceti:TauCeti.Pro.mkConstIso"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.hasLimitsOfShape_of_isCofiltered_of_essentiallySmall",
+     "statement": "Pro C has limits of every small cofiltered shape; coproducts indexed in Type v, coequalizers, finite colimits or small colimits whenever C has colimits of the same kind; products of a given finite shape or equalizers whenever C has them, products indexed in Type v when C has finite products, and all small limits when C has finite limits. For essentially small shapes: Ind C has colimits of every filtered essentially small shape and Pro C limits of every cofiltered essentially small shape, for every C; Ind C has colimits of every essentially small shape when C has finite colimits, and Pro C limits of every essentially small shape when C has finite limits.",
+     "hypotheses": [
+      "C with morphisms in Type v, objects in any universe",
+      "index categories small (in Type v) or essentially v-small as stated",
+      "the hypothesis on C stated with each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Presentation.lean, hasFilteredColimitsOfShape_small, hasCofilteredLimitsOfShape_small and the essentially small shape instances; KS06 Theorem 6.1.8 and Propositions 6.1.16–6.1.18 for the Ind half; Isa02 Proposition 3.2 for finite limits in Pro C"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:CategoryTheory.instHasFilteredColimitsInd",
+      "mathlib:CategoryTheory.instHasLimitsOfShapeDiscreteInd",
+      "mathlib:CategoryTheory.instHasLimitsOfShapeWalkingParallelPairInd",
+      "mathlib:CategoryTheory.instHasFiniteLimitsInd",
+      "mathlib:CategoryTheory.instHasLimitsInd",
+      "mathlib:CategoryTheory.instHasColimitsOfShapeDiscreteIndOfFinite",
+      "mathlib:CategoryTheory.instHasCoproductsIndOfHasFiniteCoproducts",
+      "mathlib:CategoryTheory.instHasColimitsOfShapeWalkingParallelPairInd",
+      "mathlib:CategoryTheory.instHasColimitsIndOfHasFiniteColimits",
+      "mathlib:CategoryTheory.Limits.hasLimitsOfShape_op_of_hasColimitsOfShape",
+      "mathlib:CategoryTheory.Limits.hasLimitsOfShape_of_hasColimitsOfShape_op",
+      "mathlib:CategoryTheory.Limits.hasColimitsOfShape_of_essentiallySmall",
+      "mathlib:CategoryTheory.Limits.hasLimitsOfShape_of_essentiallySmall",
+      "mathlib:CategoryTheory.EssentiallySmall",
+      "mathlib:CategoryTheory.equivSmallModel",
+      "mathlib:CategoryTheory.IsFiltered.of_equivalence",
+      "mathlib:CategoryTheory.IsCofiltered.of_equivalence",
+      "mathlib:CategoryTheory.Limits.hasColimitsOfShape_of_equivalence",
+      "mathlib:CategoryTheory.Limits.hasLimitsOfShape_of_equivalence",
+      "tauceti:TauCeti.Pro"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.hasColimitsOfShape_of_isFiltered_of_essentiallySmall",
+       "role": "instance",
+       "statement": "Ind C has colimits of every filtered essentially v-small shape."
+      },
+      {
+       "name": "CategoryTheory.Ind.hasColimitsOfShape_of_essentiallySmall",
+       "role": "instance",
+       "statement": "If C has finite colimits, Ind C has colimits of every essentially v-small shape."
+      },
+      {
+       "name": "TauCeti.Pro.hasLimitsOfShape_of_essentiallySmall",
+       "role": "instance",
+       "statement": "If C has finite limits, Pro C has limits of every essentially v-small shape."
+      },
+      {
+       "name": "TauCeti.Pro (op-instances)",
+       "role": "instance",
+       "statement": "The small-shape statements for Pro C are the instances of Ind Cᵒᵖ read through the opposite-category instances; no new global instance is declared for them."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty category",
+       "kind": "degenerate",
+       "statement": "For C empty, Ind C and Pro C are empty; the filtered and cofiltered clauses hold vacuously and the clauses with a hypothesis on C are not triggered (no initial or terminal object)."
+      },
+      {
+       "name": "ℕ as an essentially small shape",
+       "kind": "compatibility",
+       "statement": "ℕ has objects and morphisms in Type 0, is a small category only for v = 0, but is essentially v-small for every v; so Ind C has colimits of shape ℕ and Pro C limits of shape ℕᵒᵖ for every v."
+      },
+      {
+       "name": "discrete two-object category",
+       "kind": "non-example",
+       "statement": "For C discrete on two objects, a cofiltered diagram is constant with identity maps, so c : C → Pro C is an equivalence and Pro C has no terminal object: the finite-limits hypothesis on the small-limits clause cannot be dropped."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Transport along equivalences of categories",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "CategoryTheory.Equivalence.mapInd",
+     "statement": "For an equivalence e : C ≌ C′ with morphisms of C in Type v and of C′ in Type (max v w), the induced functor e_Ind : Ind C ⥤ Ind C′, fully faithful, with e_Ind ∘ y ≅ y ∘ e, preserving colimits of small filtered shapes in Type v. Cited from Tau Ceti, not restated.",
+     "hypotheses": [
+      "e : C ≌ C′",
+      "morphisms of C in Type v, of C′ in Type (max v w)"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 05PW: morphisms of ind-objects are lim_i colim_j Mor_C(F(i), G(j)), a formula that composing both diagrams with a fully faithful functor preserves; the statement itself is not made there, and the construction is Tau Ceti's CategoryTheory.Equivalence.mapInd"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "tauceti:CategoryTheory.Equivalence.mapInd",
+      "tauceti:CategoryTheory.Equivalence.fullyFaithfulMapInd",
+      "tauceti:CategoryTheory.Equivalence.yonedaCompMapIndIso",
+      "tauceti:CategoryTheory.Equivalence.instPreservesColimitsOfShapeIndMapIndOfIsFiltered"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2",
+     "kind": "construction",
+     "name": "CategoryTheory.Equivalence.mapPro",
+     "statement": "With e as in 2.1, the induced functor e_Pro : Pro C ⥤ Pro C′ (the opposite of 2.1 for eᵒᵖ), fully faithful, with e_Pro ∘ c ≅ c ∘ e, compatible with formal limits and stage projections, preserving limits of small cofiltered shapes in Type v; and the change of index universe Pro.uliftIndex, fully faithful and compatible with constants and formal limits. Cited from Tau Ceti, not restated.",
+     "hypotheses": [
+      "e : C ≌ C′",
+      "morphisms of C in Type v, of C′ in Type (max v w)"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Definition 2.1: morphisms of pro-objects are lim_s colim_t Hom_C(X_t, Y_s), a formula that composing both diagrams with a fully faithful functor preserves (likewise Stacks Tag 05PX); the statement itself is not made there, and the construction is Tau Ceti's CategoryTheory.Equivalence.mapPro"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "tauceti:CategoryTheory.Equivalence.mapPro",
+      "tauceti:CategoryTheory.Equivalence.fullyFaithfulMapPro",
+      "tauceti:CategoryTheory.Equivalence.constCompMapProIso",
+      "tauceti:CategoryTheory.Equivalence.limCompMapProIso",
+      "tauceti:CategoryTheory.Equivalence.limCompMapProIso_hom_app_π",
+      "tauceti:CategoryTheory.Equivalence.instPreservesLimitsOfShapeProMapProOfIsCofiltered",
+      "tauceti:TauCeti.Pro.uliftIndex",
+      "tauceti:TauCeti.Pro.uliftIndex.fullyFaithful",
+      "tauceti:TauCeti.Pro.constCompUliftIndexIso",
+      "tauceti:TauCeti.Pro.limCompUliftIndexIso"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "CategoryTheory.Equivalence.isEquivalence_mapInd",
+     "statement": "If e : C ≌ C′ and the morphisms of both C and C′ lie in Type v, then e_Ind : Ind C ⥤ Ind C′ and e_Pro : Pro C ⥤ Pro C′ are equivalences of categories. If C is empty, Ind C and Pro C are empty.",
+     "hypotheses": [
+      "e : C ≌ C′",
+      "morphisms of C and of C′ in Type v (w = v in 2.1 and 2.2)"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tags 05PW and 05PX: the descriptions of morphisms of ind- and pro-objects, from which the statement follows (composing diagrams with e is fully faithful, and composing with the inverse of e gives essential surjectivity); the statement itself is not made there"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:2.1",
+      "target:2.2",
+      "mathlib:CategoryTheory.Functor.IsEquivalence",
+      "mathlib:CategoryTheory.Functor.asEquivalence"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Equivalence.isEquivalence_mapPro",
+       "role": "instance",
+       "statement": "e_Pro is an equivalence when both sides have morphisms in Type v."
+      },
+      {
+       "name": "CategoryTheory.Ind.isEmpty_of_isEmpty",
+       "role": "lemma",
+       "statement": "If C is empty then Ind C is empty; likewise Pro C."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lifted morphisms",
+       "kind": "non-example",
+       "statement": "For C the finite sets (morphisms in Type 0) and C′ the same objects with morphisms lifted to Type 1, e_Ind corresponds to the inclusion of sets of Type 0 among sets of Type 1, not essentially surjective: the hypothesis that both sides have morphisms in Type v is needed."
+      },
+      {
+       "name": "empty category",
+       "kind": "degenerate",
+       "statement": "For C empty, C′ is empty and e_Ind, e_Pro are the empty functor between empty categories, an equivalence."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "construction",
+     "name": "CategoryTheory.Ind.smallModelEquivalence",
+     "statement": "For C essentially v-small with e : C ≌ C₀ onto a small C₀, the equivalences Ind C ≌ Ind C₀ and Pro C ≌ Pro C₀ given by 2.3, compatible with y and with c through the isomorphisms of 2.1 and 2.2.",
+     "hypotheses": [
+      "C essentially v-small",
+      "e : C ≌ C₀ with C₀ small"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tags 05PW and 05PX, through 2.3 applied to an equivalence onto a small model; the statement itself is not made there"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "mathlib:CategoryTheory.EssentiallySmall",
+      "mathlib:CategoryTheory.equivSmallModel"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.smallModelEquivalence",
+       "role": "definition",
+       "statement": "The equivalence Pro C ≌ Pro C₀ induced by e."
+      },
+      {
+       "name": "compatibility with the embeddings",
+       "role": "lemma",
+       "statement": "The two equivalences carry y and c of C to y and c of C₀ composed with e, up to the natural isomorphisms of 2.1 and 2.2."
+      }
+     ],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Duality between Ind and Pro",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.mk_def",
+     "statement": "By definition of Pro C: c(X) is the opposite of the ind-embedding of X in Ind Cᵒᵖ; c(f) is the opposite of y(fᵒᵖ); “lim” Y is the opposite of the formal colimit of Yᵒᵖ in Ind Cᵒᵖ; π_i is the opposite of its coprojection at i. Cited from Tau Ceti, not restated.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "Y : I ⥤ C with I small cofiltered"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 1 (ind-categories as opposites of pro-categories of the opposite category)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "tauceti:TauCeti.Pro.const_obj",
+      "tauceti:TauCeti.Pro.const_map",
+      "tauceti:TauCeti.Pro.mk_def",
+      "tauceti:TauCeti.Pro.π_def"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "construction",
+     "name": "CategoryTheory.Ind.dualityEquivalence",
+     "statement": "An equivalence Ind C ≌ (Pro Cᵒᵖ)ᵒᵖ which carries y to the opposite of the constant embedding of Cᵒᵖ, carries “colim” F (I small filtered) to the opposite of “lim” Fᵒᵖ naturally in F, and carries each coprojection ι_i to the opposite of the stage projection at i. When C is empty both sides are empty.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "F : I ⥤ C with I small filtered"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 1 (the remark on ind-categories)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "target:2.3",
+      "target:3.1",
+      "mathlib:CategoryTheory.opOpEquivalence"
+     ],
+     "api": [
+      {
+       "name": "yoneda compatibility",
+       "role": "lemma",
+       "statement": "The composite of y with the duality equivalence is naturally isomorphic to X ↦ op(c(op X))."
+      },
+      {
+       "name": "formal colimit compatibility",
+       "role": "lemma",
+       "statement": "The duality equivalence sends “colim” F to op(“lim” Fᵒᵖ), naturally in F."
+      },
+      {
+       "name": "coprojection compatibility",
+       "role": "lemma",
+       "statement": "Under these isomorphisms ι_i goes to the opposite of the stage projection of “lim” Fᵒᵖ at op i."
+      }
+     ],
+     "tests": [
+      {
+       "name": "variance on [1]",
+       "kind": "characterisation",
+       "statement": "For C = [1], Hom(y 0, y 1) has one element and Hom(y 1, y 0) none; on the other side Hom(op c(0), op c(1)) = Hom_{Pro Cᵒᵖ}(c 1, c 0) = Hom_{Cᵒᵖ}(1, 0) has one element. A version without the outer opposite would need Hom_C(1, 0), which is empty."
+      },
+      {
+       "name": "one-object index",
+       "kind": "degenerate",
+       "statement": "For I with one object and its identity, “colim” F = y(F_*) and “lim” Fᵒᵖ = c(F_*), and the third property reduces to the first."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": null,
+     "statement": "Convention: a route \"by duality from S\" applies S to the opposite category and translates along 3.1 (pro-objects) or 3.2 (ind-objects), exchanging filtered and cofiltered, colimits and limits, finite-limit and finite-colimit hypotheses, monomorphisms and epimorphisms, initial and final functors; a short exact sequence 0 → X → Y → Z → 0 of A is 0 → Z → Y → X → 0 of Aᵒᵖ (3.4). Proves nothing.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 1, the remark that every result on pro-categories dualizes because ind-C is equivalent to (pro-Cᵒᵖ)ᵒᵖ"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "CategoryTheory.hasExactColimitsOfShape_iff_hasExactLimitsOfShape_op",
+     "statement": "If D has colimits of shape J, colimits of shape J are exact in D if and only if limits of shape Jᵒᵖ are exact in Dᵒᵖ; dually, if D has limits of shape J, limits of shape J are exact in D if and only if colimits of shape Jᵒᵖ are exact in Dᵒᵖ. For abelian A a short complex is short exact iff its opposite is (cited: ShortComplex.shortExact_iff_op).",
+     "hypotheses": [
+      "J, D categories",
+      "D has colimits (resp. limits) of shape J"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 0034 (left and right exact functors: those commuting with finite limits, respectively finite colimits) and Tag 0GMN (the right exact case, proved as the dual of the left exact one); the statement on exact limits and colimits of a shape is not made there"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.HasExactColimitsOfShape",
+      "mathlib:CategoryTheory.HasExactLimitsOfShape",
+      "mathlib:CategoryTheory.Limits.hasLimitsOfShape_op_of_hasColimitsOfShape",
+      "mathlib:CategoryTheory.Functor.opUnopEquiv",
+      "mathlib:CategoryTheory.Limits.limitOpIsoOpColimit",
+      "mathlib:CategoryTheory.Limits.preservesFiniteColimits_op",
+      "mathlib:CategoryTheory.Limits.preservesFiniteLimits_op",
+      "mathlib:CategoryTheory.ShortComplex.shortExact_iff_op"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.hasExactLimitsOfShape_iff_hasExactColimitsOfShape_op",
+       "role": "lemma",
+       "statement": "If D has limits of shape J, exact limits of shape J in D iff exact colimits of shape Jᵒᵖ in Dᵒᵖ."
+      },
+      {
+       "name": "CategoryTheory.HasExactLimitsOfShape.op",
+       "role": "instance",
+       "statement": "Exact colimits of shape J in D give exact limits of shape Jᵒᵖ in Dᵒᵖ, and the three other directions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty shape",
+       "kind": "degenerate",
+       "statement": "For J empty, both sides say that an initial object of D is terminal; true for abelian groups, false for sets."
+      },
+      {
+       "name": "ℤ/2 sequence",
+       "kind": "computation",
+       "statement": "0 → ℤ →2 ℤ → ℤ/2 → 0 in abelian groups has opposite with objects ℤ/2, ℤ, ℤ whose first map is a monomorphism of Aᵒᵖ; the same objects in that order carry no short exact sequence of A, since every map ℤ/2 → ℤ is zero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The abelian structure of Ind A and Pro A",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Limits.isGrothendieckAbelian_ind",
+     "statement": "For small abelian C, Ind C is abelian and Grothendieck abelian; for small preadditive C with finite colimits, Ind C is preadditive with finite biproducts; the y(X) separate Ind C, and for small preadditive C with finite colimits their coproduct is a separator. Cited, not restated.",
+     "hypotheses": [
+      "C small (SmallCategory) and abelian, resp. preadditive with finite colimits"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean (the Grothendieck instance after CategoryTheory.Ind.abelian; CategoryTheory.Ind.preadditive)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:CategoryTheory.instAbelianInd",
+      "mathlib:CategoryTheory.instPreadditiveInd",
+      "mathlib:CategoryTheory.instHasFiniteBiproductsInd",
+      "mathlib:CategoryTheory.Limits.isGrothendieckAbelian_ind",
+      "mathlib:CategoryTheory.Ind.isSeparating_range_yoneda",
+      "mathlib:CategoryTheory.Ind.isSeparator_range_yoneda"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.abelian",
+     "statement": "For C abelian with morphisms in Type v and objects in any universe, Ind C is abelian. Sum formula: if f, g : X → Y correspond to “colim” φ and “colim” ψ for φ, ψ : F → G over one small filtered I, then f + g corresponds to “colim” (φ + ψ); equivalently Ind.lim I is additive. For small C the preadditive structure equals Mathlib's (4.1). Includes every essentially v-small abelian C.",
+     "hypotheses": [
+      "C abelian",
+      "morphisms of C in Type v, objects in any universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean, CategoryTheory.Ind.abelian; Isa02 Section 7 for the dual statement on pro-objects"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:4.1",
+      "mathlib:CategoryTheory.Ind.exists_nonempty_arrow_mk_iso_ind_lim",
+      "mathlib:CategoryTheory.nonempty_indParallelPairPresentation",
+      "mathlib:CategoryTheory.IndParallelPairPresentation.parallelPairIsoParallelPairCompIndYoneda",
+      "mathlib:CategoryTheory.instPreservesLimitsIndYoneda",
+      "mathlib:CategoryTheory.instPreservesFiniteColimitsIndYoneda",
+      "mathlib:CategoryTheory.instPreservesLimitsOfShapeFunctorIndLimOfFinCategoryOfHasLimitsOfShape",
+      "mathlib:CategoryTheory.instPreservesColimitsOfShapeFunctorIndLimOfFinCategoryOfHasColimitsOfShape",
+      "mathlib:CategoryTheory.Abelian.functorCategoryAbelian",
+      "mathlib:CategoryTheory.SemiadditiveOfBinaryBiproducts.addCommMonoidHomOfHasBinaryBiproducts",
+      "mathlib:CategoryTheory.SemiadditiveOfBinaryBiproducts.add_comp",
+      "mathlib:CategoryTheory.SemiadditiveOfBinaryBiproducts.comp_add",
+      "mathlib:CategoryTheory.Abelian.ofCoimageImageComparisonIsIso",
+      "mathlib:CategoryTheory.subsingleton_preadditive_of_hasBinaryBiproducts"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.preadditiveOfAbelian",
+       "role": "definition",
+       "statement": "The preadditive structure on Ind C for abelian C; a named definition installed as a local instance, never global."
+      },
+      {
+       "name": "CategoryTheory.Ind.abelian",
+       "role": "definition",
+       "statement": "The abelian structure on Ind C for abelian C; a named definition installed as a local instance, never global."
+      },
+      {
+       "name": "CategoryTheory.Ind.lim_additive",
+       "role": "lemma",
+       "statement": "For small filtered I, Ind.lim I is additive for the structure above (the sum formula)."
+      },
+      {
+       "name": "CategoryTheory.Ind.preadditiveOfAbelian_eq",
+       "role": "lemma",
+       "statement": "For small abelian C the structure equals Mathlib's preadditive structure on Ind C."
+      }
+     ],
+     "tests": [
+      {
+       "name": "id + id",
+       "kind": "computation",
+       "statement": "For C the finitely generated abelian groups, id + id of y(ℤ), presented by id_ℤ over the one-object index, is y(2)."
+      },
+      {
+       "name": "free groups",
+       "kind": "non-example",
+       "statement": "For C the finitely generated free abelian groups (additive with finite limits), y(2) : y(ℤ) → y(ℤ) is a monomorphism and an epimorphism but not an isomorphism, so Ind C is not abelian: abelian C is needed."
+      },
+      {
+       "name": "zero category",
+       "kind": "degenerate",
+       "statement": "For C the zero category, Ind C is the zero category, abelian; the sum formula is trivial."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.abelian",
+     "statement": "For A abelian with morphisms in Type v, Pro A is abelian; Ind(Pro A) is abelian; every category obtained from A by finitely many applications of Ind and Pro is abelian. For small A, Pro A abelian is also 4.1 for Aᵒᵖ read in the opposite.",
+     "hypotheses": [
+      "A abelian with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Section 7 (opening paragraph)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.3",
+      "target:4.2",
+      "mathlib:CategoryTheory.instAbelianOpposite"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.abelian",
+       "role": "definition",
+       "statement": "The abelian structure on Pro A, the opposite of 4.2 for Aᵒᵖ; a named definition installed as a local instance."
+      },
+      {
+       "name": "iterates",
+       "role": "lemma",
+       "statement": "For every finite word W in Ind and Pro, W(A) is abelian (induction on the length of W)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Pro of finite abelian groups",
+       "kind": "non-example",
+       "statement": "For A the finite abelian groups, Pro A is not essentially small (products of copies of c(ℤ/2) over sets of different infinite cardinalities are not isomorphic), so neither the small-case instance of 4.1 nor 2.4 applies to Ind(Pro A)."
+      },
+      {
+       "name": "tower pⁿℤ",
+       "kind": "computation",
+       "statement": "For A the abelian groups, the formal limit of ⋯ ⊂ p²ℤ ⊂ pℤ ⊂ ℤ is nonzero in Pro A (maps to c(ℤ) form colim_n Hom(pⁿℤ, ℤ), where the inclusions give a nonzero class), while the limit in A is 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Exact filtered colimits in Ind and exact cofiltered limits in Pro",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.hasExactColimitsOfShape_of_essentiallySmall",
+     "statement": "For every C with morphisms in Type v such that Ind C has finite limits and every filtered essentially small J, colimits of shape J are exact in Ind C. Mathlib's instances (small J in Type v, C with finite limits, and AB5) are cited.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "Ind C has finite limits",
+      "J filtered and essentially v-small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Presentation.lean, hasExactFilteredColimitsOfShape_small and the lemmas before it"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "mathlib:CategoryTheory.Limits.instHasExactColimitsOfShapeIndOfHasFiniteLimits",
+      "mathlib:CategoryTheory.Limits.instAB5IndOfHasFiniteLimits",
+      "mathlib:CategoryTheory.instCreatesColimitsOfShapeIndFunctorOppositeTypeInclusionOfIsFiltered",
+      "mathlib:CategoryTheory.yonedaEquiv",
+      "mathlib:CategoryTheory.Ind.yonedaCompInclusion",
+      "mathlib:CategoryTheory.Limits.evaluationJointlyReflectsLimits",
+      "mathlib:CategoryTheory.Limits.fullyFaithful_reflectsLimits",
+      "mathlib:CategoryTheory.Limits.colimitLimitToLimitColimit_isIso",
+      "mathlib:CategoryTheory.HasExactColimitsOfShape.domain_of_functor",
+      "mathlib:CategoryTheory.equivSmallModel",
+      "mathlib:CategoryTheory.IsFiltered.of_equivalence",
+      "mathlib:CategoryTheory.Limits.hasColimitsOfShape_of_equivalence",
+      "mathlib:CategoryTheory.HasExactColimitsOfShape.of_domain_equivalence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one-object shape",
+       "kind": "degenerate",
+       "statement": "For J with one object and its identity, the colimit functor is evaluation, an equivalence; exact."
+      },
+      {
+       "name": "ℕ outside Type v",
+       "kind": "compatibility",
+       "statement": "ℕ is filtered, essentially v-small, and not in Type v for v ≠ 0: covered by the general form, not by Mathlib's instance."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.shortExact_colimit",
+     "statement": "For A abelian with morphisms in Type v and J filtered essentially small, the colimit of a J-diagram of short exact sequences of Ind A is short exact in Ind A.",
+     "hypotheses": [
+      "A abelian with morphisms in Type v",
+      "J filtered, essentially v-small",
+      "a diagram J ⥤ ShortComplex (Ind A) that is short exact at each j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "special case: BSD/P4/Filament/Thread.lean, ses (Ind(Pro C) over ℤᵒᵖ)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:4.2",
+      "target:5.1",
+      "mathlib:CategoryTheory.Abelian.functorCategoryAbelian",
+      "mathlib:CategoryTheory.Limits.colimitFlipCompColimIsoColimitCompColim",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.map_of_exact"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Prüfer sequence",
+       "kind": "computation",
+       "statement": "Over ℕ, the sequences 0 → ℤ →pⁿ ℤ → ℤ/pⁿ → 0 with transitions id, p, p have short exact colimit in Ind A with third term “colim” ℤ/pⁿ, whose maps from y(ℤ/pᵐ) form ℤ/pᵐ for every m, so it is not y(B) for a finitely generated B."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.hasExactLimitsOfShape_of_essentiallySmall",
+     "statement": "For A with morphisms in Type v and finite colimits (or, more generally, with Pro A having finite colimits) and I cofiltered essentially small, Pro A has limits of shape I and finite colimits and limits of shape I are exact in Pro A (AB5* for the shape I). In particular Pro A satisfies AB5Star when A has finite colimits; this covers ℤᵒᵖ and ℝᵒᵖ for every v.",
+     "hypotheses": [
+      "A with morphisms in Type v",
+      "A has finite colimits, or Pro A has finite colimits",
+      "I cofiltered, essentially v-small"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Theorem 6.1; OAI26lib Presentation.lean, hasExactCofilteredLimitsOfShape_small"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.3",
+      "target:3.4",
+      "target:5.1",
+      "tauceti:TauCeti.Pro",
+      "mathlib:small_zero",
+      "mathlib:CategoryTheory.essentiallySmall_of_small_of_locallySmall",
+      "mathlib:CategoryTheory.AB5Star"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.ab5Star",
+       "role": "instance",
+       "statement": "Pro A satisfies AB5Star when A has finite colimits."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℤ → ℤ_p tower",
+       "kind": "non-example",
+       "statement": "In abelian groups the limit of 0 → pⁿℤ → ℤ → ℤ/pⁿ → 0 is 0 → 0 → ℤ → ℤ_p → 0, not exact at ℤ_p; in Pro A the limit is 0 → “lim” pⁿℤ → c(ℤ) → “lim” ℤ/pⁿ → 0, short exact, with nonzero first term."
+      },
+      {
+       "name": "AB5 fails",
+       "kind": "non-example",
+       "statement": "In Pro of abelian groups a filtered colimit of monomorphisms need not be a monomorphism (Isa02, Example 7.2): the analogue of 5.1 for Pro A is false."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.shortExact_limit",
+     "statement": "For A abelian with morphisms in Type v and I cofiltered essentially small, the limit in Pro A of an I-diagram of short exact sequences is short exact; in particular for I the opposite of a nonempty directed preorder with v-small carrier.",
+     "hypotheses": [
+      "A abelian with morphisms in Type v",
+      "I cofiltered, essentially v-small",
+      "a diagram I ⥤ ShortComplex (Pro A) short exact at each i"
+     ],
+     "locator": {
+      "source": "Isa02",
+      "where": "Theorem 7.1; OAI26lib special case BSD/P4/Rect/Pane.lean, AMap (Pro(Ind(Pro C)) over ℝᵒᵖ)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.4",
+      "target:4.3",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tower over ℕᵒᵖ",
+       "kind": "computation",
+       "statement": "The first test of 5.3: the limit of 0 → pⁿℤ → ℤ → ℤ/pⁿ → 0 is short exact in Pro A, not in A."
+      },
+      {
+       "name": "one-object index",
+       "kind": "degenerate",
+       "statement": "When I has one object and its identity, the limit is the value of the diagram."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "CategoryTheory.Limits.epi_lift_of_epi_of_hasExactLimitsOfShape",
+     "statement": "Let D be abelian and J connected with limits of shape J in D that are exact. If all legs X → F_j of a cone over F : J ⥤ D are epimorphisms, the induced morphism from X to the vertex of any limit cone of F is an epimorphism. In particular in D = Pro A for A abelian with morphisms in Type v and J cofiltered essentially small.",
+     "hypotheses": [
+      "D abelian",
+      "J connected",
+      "D has limits of shape J and they are exact"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P4/Filament/Thread.lean, lift_epi and the epimorphism instance applying it"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.3",
+      "mathlib:CategoryTheory.NatTrans.epi_iff_epi_app",
+      "mathlib:CategoryTheory.Limits.isLimitConstCone"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "discrete two objects",
+       "kind": "non-example",
+       "statement": "For J discrete on two objects, F constant at ℤ and identity legs, the induced map ℤ → ℤ × ℤ is the diagonal, not an epimorphism: connectedness is needed."
+      },
+      {
+       "name": "ℤ → ℤ_p",
+       "kind": "non-example",
+       "statement": "In abelian groups over ℕᵒᵖ the projections ℤ → ℤ/pⁿ are epimorphisms and ℤ → ℤ_p is not: exactness of the limits is needed."
+      },
+      {
+       "name": "one-object J",
+       "kind": "degenerate",
+       "statement": "For J with one object and its identity, the induced morphism is the single leg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The two embeddings",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.yoneda_preservesLimitsOfSize",
+     "statement": "y : C → Ind C is fully faithful, preserves small limits and finite colimits, and composed with the inclusion is the Yoneda embedding (cited); y preserves every limit that exists in C, of any shape and size.",
+     "hypotheses": [
+      "C with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 05PW (full faithfulness)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:CategoryTheory.Ind.yoneda.fullyFaithful",
+      "mathlib:CategoryTheory.instPreservesLimitsIndYoneda",
+      "mathlib:CategoryTheory.instPreservesFiniteColimitsIndYoneda",
+      "mathlib:CategoryTheory.Ind.yonedaCompInclusion",
+      "mathlib:CategoryTheory.yonedaFunctor_preservesLimits",
+      "mathlib:CategoryTheory.Limits.fullyFaithful_reflectsLimits"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinite coproducts",
+       "kind": "non-example",
+       "statement": "For C the abelian groups, the images under y of the summand inclusions into ⊕_ℕ ℤ are not jointly epimorphic (the map of the first test of 6.8), so y does not preserve this coproduct."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.const.fullyFaithful",
+     "statement": "c is fully faithful, preserves monomorphisms, and sends initial objects to initial objects. Cited from Tau Ceti, not restated.",
+     "hypotheses": [
+      "C with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 05PX (full faithfulness); OAI26lib IndBasic.lean, the instances for Pro.const; OAI26lib special case BSD/P4/Basin/Rigging.lean, loom_mono (a monomorphism under c from IP(C) to PIP(C))"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "tauceti:TauCeti.Pro.const.fullyFaithful",
+      "tauceti:TauCeti.Pro.mono_const_map",
+      "tauceti:CategoryTheory.Limits.IsInitial.proConst"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.const_preservesColimitsOfSize",
+     "statement": "c preserves every colimit that exists in C, of any shape and size, and every finite limit that exists in C.",
+     "hypotheses": [
+      "C with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean, the instances for Pro.const"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:6.1",
+      "tauceti:TauCeti.Pro.const",
+      "mathlib:CategoryTheory.Limits.preservesColimitsOfSize_rightOp",
+      "mathlib:CategoryTheory.Limits.preservesFiniteLimits_rightOp"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.const_preservesFiniteLimits",
+       "role": "instance",
+       "statement": "c preserves finite limits."
+      }
+     ],
+     "tests": [
+      {
+       "name": "terminal object",
+       "kind": "computation",
+       "statement": "Maps from “lim” Y to c(T) form a filtered colimit of one-element sets over a nonempty index: one element."
+      },
+      {
+       "name": "countable power of 2",
+       "kind": "non-example",
+       "statement": "For C the sets, maps from ∏_ℕ c(2) to c(2) are the countably many functions 2^ℕ → 2 depending on finitely many coordinates, while maps c(2^ℕ) → c(2) are uncountable: c does not preserve infinite products."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.const_preservesEpimorphisms",
+     "statement": "y and c each preserve and reflect monomorphisms and epimorphisms, with no hypothesis on C.",
+     "hypotheses": [
+      "C with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "special case: BSD/P4/Basin/Rigging.lean, loom_mono (a monomorphism under c from IP(C) to PIP(C))"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "mathlib:CategoryTheory.Functor.reflectsMonomorphisms_of_faithful",
+      "mathlib:CategoryTheory.Functor.reflectsEpimorphisms_of_faithful",
+      "mathlib:CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape",
+      "mathlib:CategoryTheory.preservesEpimorphisms_of_preservesColimitsOfShape"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.yoneda_preservesEpimorphisms",
+       "role": "instance",
+       "statement": "y preserves epimorphisms."
+      },
+      {
+       "name": "TauCeti.Pro.const_reflectsEpimorphisms",
+       "role": "instance",
+       "statement": "c reflects epimorphisms (and likewise the other three cases for y and c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "{0,1} → {0}",
+       "kind": "computation",
+       "statement": "The surjection of finite sets goes under y to an epimorphism: maps y({0}) → “colim” G are points of colim G_i, and two that agree after the surjection are equal."
+      },
+      {
+       "name": "no pushout hypothesis",
+       "kind": "characterisation",
+       "statement": "f is an epimorphism iff the square with two copies of f and two identities is a pushout, which exists wherever f is an epimorphism and which y preserves."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.const_additive",
+     "statement": "For A abelian with morphisms in Type v, y : A → Ind A and c : A → Pro A are exact functors between abelian categories, preserve and reflect short exact sequences, monomorphisms and epimorphisms, and are additive.",
+     "hypotheses": [
+      "A abelian with morphisms in Type v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean, the additivity instances for Ind.yoneda and Pro.const; special cases BSD/P4/Basin/Rigging.lean, loom_ses, and BSD/P4/Rect/Pane.lean, AMap"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "target:6.1",
+      "target:6.3",
+      "target:6.4",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact.map_of_exact",
+      "mathlib:CategoryTheory.Functor.preservesHomologyOfExact",
+      "mathlib:CategoryTheory.ShortComplex.exact_map_iff_of_faithful",
+      "mathlib:CategoryTheory.Functor.additive_of_preserves_binary_products"
+     ],
+     "api": [
+      {
+       "name": "CategoryTheory.Ind.yoneda_additive",
+       "role": "instance",
+       "statement": "y is additive for the structure of 4.2."
+      },
+      {
+       "name": "shortExact_map_iff",
+       "role": "lemma",
+       "statement": "A short complex of A is short exact iff its image under y (resp. c) is."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflection",
+       "kind": "non-example",
+       "statement": "The complex ℤ →4 ℤ → ℤ/2 (composite zero, kernel 2ℤ ≠ image 4ℤ) is not short exact, and neither is its image under y."
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.yoneda_additive_of_small",
+     "statement": "For small preadditive C with finite colimits, y : C → Ind C is additive for Mathlib's preadditive structure (4.1); for small preadditive C with finite limits, c : C → Pro C is additive for the opposite of that structure on Ind Cᵒᵖ.",
+     "hypotheses": [
+      "C small and preadditive",
+      "finite colimits (for y), finite limits (for c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IndBasic.lean, the Additive instances for Ind.yoneda and Pro.const, proved by Functor.additive_of_preserves_binary_products; stated there for an abelian C with the structure CategoryTheory.Ind.preadditive, not for Mathlib's structure on a small preadditive category"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1",
+      "target:6.2",
+      "tauceti:TauCeti.Pro.const",
+      "mathlib:CategoryTheory.Functor.additive_of_preserves_binary_products",
+      "mathlib:CategoryTheory.Functor.rightOp_additive"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.7",
+     "kind": "theorem",
+     "name": "CategoryTheory.Ind.embeddingClass_comp",
+     "statement": "The class of functors between categories with morphisms in Type v that are fully faithful, preserve finite limits and finite colimits, and preserve and reflect monomorphisms and epimorphisms is closed under composition and contains y and c of every such category. Hence for every finite word W in Ind and Pro, every composite ε_{k,m} : W_k(C) → W_m(C) has these properties; for abelian C every W_k(C) is abelian and every ε_{k,m} is exact and additive.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "W a finite word in Ind and Pro",
+      "for the last clause, C abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/SharedCat/PIP.lean, IP, PIP, IP.const, PIP.const, PIP.ofPro (the cases C → IP(C), C → PIP(C), Pro C → PIP(C))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.2",
+      "target:4.3",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "target:6.5"
+     ],
+     "api": [
+      {
+       "name": "word stages",
+       "role": "definition",
+       "statement": "The stages W_k(C) and the embeddings ε_k, ε_{k,m} of a finite word, as in README §6.7."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty word",
+       "kind": "degenerate",
+       "statement": "W(C) = C and the only composite is the identity."
+      },
+      {
+       "name": "word (Pro, Ind, Pro)",
+       "kind": "computation",
+       "statement": "Stages C, Pro C, IP(C), PIP(C); composites include C → PIP(C) and Pro C → PIP(C)."
+      },
+      {
+       "name": "finite limits only",
+       "kind": "non-example",
+       "statement": "For C the sets, no composite beginning with c preserves the countable power of {0,1}, since c does not and the later factors reflect limits."
+      }
+     ]
+    },
+    {
+     "id": "6.8",
+     "kind": "theorem",
+     "name": "TauCeti.Pro.eq_zero_of_comp_const_eq_zero",
+     "statement": "y carries jointly monomorphic families of any size to jointly monomorphic families and c jointly epimorphic families of any size to jointly epimorphic ones; for finite families y also preserves joint epimorphy and c joint monomorphy; both reflect all four. For C abelian, X in C, P in Pro C and f : c(X) → P: (1) if subobjects S_s of X have supremum X and f vanishes on every c(S_s), then f = 0; (2) if J is a nonempty directed preorder, g_t : X → V_t finitely many maps and S_t(j) increasing subobjects of V_t whose pullbacks along every map into V_t have supremum its source, and f ∘ c(r) = 0 whenever every g_t ∘ r factors through S_t(j), then f = 0; the pullback hypothesis holds when C has exact colimits of shape J and the S_t(j) have supremum V_t.",
+     "hypotheses": [
+      "C with morphisms in Type v",
+      "for (1) and (2): C abelian",
+      "for (2): J nonempty directed, finitely many g_t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Pro.lean, zero_test_cover, cover_inf, cover_fin, zero_test_bounded (under the hypothesis that every set of subobjects has a supremum)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.1",
+      "target:3.3",
+      "target:6.1",
+      "target:6.2",
+      "mathlib:CategoryTheory.Ind.isSeparating_range_yoneda",
+      "mathlib:CategoryTheory.IsCardinalPresentable.exists_hom_of_isColimit",
+      "mathlib:CategoryTheory.IsCardinalPresentable.exists_eq_of_isColimit",
+      "tauceti:CategoryTheory.Ind.instIsFinitelyPresentableObjYoneda_tauCeti"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Pro.const_jointlyEpi",
+       "role": "lemma",
+       "statement": "c carries jointly epimorphic families of any size to jointly epimorphic families."
+      },
+      {
+       "name": "CategoryTheory.Ind.yoneda_jointlyMono",
+       "role": "lemma",
+       "statement": "y carries jointly monomorphic families of any size to jointly monomorphic families."
+      },
+      {
+       "name": "finite families",
+       "role": "lemma",
+       "statement": "For finite families, y preserves joint epimorphy and c joint monomorphy."
+      },
+      {
+       "name": "TauCeti.Pro.eq_zero_of_directed_cover",
+       "role": "lemma",
+       "statement": "The second zero test."
+      }
+     ],
+     "tests": [
+      {
+       "name": "⊕_ℕ ℤ for Ind",
+       "kind": "non-example",
+       "statement": "For X = ⊕_ℕ ℤ, S_n = ⊕_{k<n} ℤ and Q = “colim” X/S_n, the map y(X) → Q given at stage 0 by the identity vanishes on every y(S_n) but is nonzero: joint epimorphy is preserved by y only for finite families."
+      },
+      {
+       "name": "2ℤ ⊂ ℤ",
+       "kind": "non-example",
+       "statement": "c(ℤ) → c(ℤ/2) vanishes on c(2ℤ) and is not zero: the supremum hypothesis of (1) is needed."
+      },
+      {
+       "name": "J empty",
+       "kind": "degenerate",
+       "statement": "For J empty and no maps the hypothesis of (2) is vacuous and the conclusion fails for nonzero f; for J nonempty and no maps, r = id gives f = 0."
+      },
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "An empty jointly monomorphic family out of A says A has at most one map from each object; then maps “colim” F → y(A) form a limit of sets with at most one element."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [],
+ "consumers": [
+  {
+   "roadmap": "IndAndProObjectsPartII",
+   "what": "Hom formulas, the preadditive structure for preadditive C, level representations, prolongation of functors; uses §1.4, §§3.1–3.3, §§4.1–4.3, §6.1, §6.3, §6.7"
+  },
+  {
+   "roadmap": "IndAndProObjectsPartIII",
+   "what": "realization, universal property of Ind C, extension-closed essential images, noetherian objects, Ext comparison; uses §1.2, §1.4, §3.3, §4.2, §4.3, §5.1, §5.2, §6.1, §6.4, §6.5, §6.7"
+  },
+  {
+   "roadmap": "ArithmeticPacketsAndBandTestsPartII",
+   "what": "the abelian structure and exact cofiltered limits in Pro A (Layers 4 and 5)"
+  },
+  {
+   "roadmap": "CellCochainsAndColouredContractionsPartIII",
+   "what": "the embeddings and their composites (Layer 6)"
+  },
+  {
+   "roadmap": "CompactResiduesAndPortConstancy",
+   "what": "§5.3, §5.4 and Layer 6"
+  },
+  {
+   "roadmap": "ResidueRecurrenceAndMarkedQuotientsPartIV",
+   "what": "Layer 6"
+  },
+  {
+   "roadmap": "BandsAndRealizationOfWideSystemsPartIII",
+   "what": "uses this Part (named in the filed text)"
+  },
+  {
+   "roadmap": "ChangeOfPoolAndArithmeticLieCoordinatesPartIV",
+   "what": "uses this Part (named in the filed text)"
+  },
+  {
+   "roadmap": "CourseArenasFeesAndRoundsPartIII",
+   "what": "uses this Part (named in the filed text)"
+  }
+ ],
+ "gaps": []
+}
