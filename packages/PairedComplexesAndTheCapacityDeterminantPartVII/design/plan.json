@@ -1,0 +1,1478 @@
+{
+ "roadmap": "PairedComplexesAndTheCapacityDeterminantPartVII",
+ "title": "Paired complexes and the capacity determinant, part VII: cells, stocks, Galois worlds and scopes",
+ "parent": null,
+ "summary": "Supplier part of the family serving the leading terms of L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties). Builds cells and elementary functions on the places of Q̄ and ℝ × Gal(Q̄/ℚ), admissible functions and weights (with their existence), positive dimension functions and the sections and vanishing conditions, base-point-free pencils with their degree, filtrations, sensors, the entropy law and stocks, Galois worlds, shapes and presentations over a finite set of primes, and test sites, plazas, rigs and scopes.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Galois fields, cells, elementary functions and admissible functions",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TotallyImaginaryGaloisField",
+     "statement": "Totally imaginary Galois number fields F in Q̄ (finite, Galois, NumberField.IsTotallyComplex); places of a characteristic-0 field as AbsoluteValue.Place; restriction along a ℚ-embedding j of a Galois K; the mass 1/#{places of F above p} of a place; cells (place cells (F, v) and time cylinders (F, g, a, b), a < b) with their sets in Λ = places(Q̄) ⊔ ℝ × G and measures; the space 𝒫 of elementary functions spanned by H (indicator of archimedean places) and cell indicators; pinned elements (zero on 𝕋).",
+     "hypotheses": [
+      "F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional, IsGalois, IsTotallyComplex"
+     ],
+     "prerequisites": [
+      "mathlib:AlgebraicClosure",
+      "mathlib:IntermediateField",
+      "mathlib:IsGalois",
+      "mathlib:NumberField.IsTotallyComplex",
+      "mathlib:Rat.AbsoluteValue.real",
+      "mathlib:padicNorm",
+      "mathlib:AbsoluteValue.comp",
+      "mathlib:AlgEquiv.restrictNormal",
+      "tauceti:AbsoluteValue.Place",
+      "tauceti:AlgHom.restrictNormalHom"
+     ],
+     "api": [
+      {
+       "name": "placeMass",
+       "role": "definition",
+       "statement": "mass of a place v of F above p: 1/Nat.card of the places of F with the same restriction to ℚ"
+      },
+      {
+       "name": "Cell.measure",
+       "role": "definition",
+       "statement": "place cell: mass; time cylinder: (b − a)/[F:ℚ]"
+      },
+      {
+       "name": "elementaryFunctions",
+       "role": "definition",
+       "statement": "Submodule.span ℝ of H and cell indicators in Λ → ℝ"
+      },
+      {
+       "name": "IsPinned",
+       "role": "definition",
+       "statement": "f vanishes on the time part 𝕋"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mass_rat_i",
+       "kind": "computation",
+       "statement": "ℚ(i): masses 1/2, 1/2 above 5; 1 above 3, 2 and ∞"
+      },
+      {
+       "name": "mass_normalisation",
+       "kind": "non-example",
+       "statement": "the normalisation 1/[F:ℚ] gives the same place cell of ℚ(i) = ℚ(ζ₈) above 5 the masses 1/2 and 1/4"
+      },
+      {
+       "name": "levels",
+       "kind": "non-example",
+       "statement": "ℚ(√2) (not totally imaginary) and ℚ(∛2, i) (not Galois) are not levels"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Qbar, Level, degree, Arch, Padic, Place, base, placeMass, restrict, Level.res, Time, Label, Band, Band.set, Cell, Cell.set, Cell.mass, infinity, poleSpace, Cell.pole, H, Pin"
+     }
+    },
+    {
+     "id": "1.1.i",
+     "kind": "theorem",
+     "name": "placeMass_eq_localDegree_div",
+     "statement": "For F a totally imaginary Galois number field and v a place of F above p (prime or ∞), mass(v) = [F_v : ℚ_p]/[F : ℚ]; above ∞ it is 2/[F : ℚ].",
+     "hypotheses": [
+      "F totally imaginary Galois number field",
+      "v place of F above p"
+     ],
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:AbsoluteValue.Place.exists_smul_eq_of_under_eq",
+      "tauceti:AbsoluteValue.sum_finrank_quotient_eq_finrank_quotient_mul_finrank",
+      "roadmap:GlobalFields §0.4",
+      "gap:globalfields-galois-conjugation-of-places",
+      "mathlib:NumberField.InfinitePlace.card_add_two_mul_card_eq_rank",
+      "mathlib:NumberField.IsTotallyComplex.nrRealPlaces_eq_zero"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mass_rat_i_local_degrees",
+       "kind": "computation",
+       "statement": "ℚ(i): 1/2 = 1/2 at 5, 1 = 2/2 at 3 and 2, 1 = 2/2 at ∞"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: placeMass (docstring: local degree over global degree)"
+     }
+    },
+    {
+     "id": "1.1.ii",
+     "kind": "theorem",
+     "name": "measure_timeCylinder",
+     "statement": "The set {(t, σ) : a ≤ t < b, σ|_F = g} has measure (b − a)/[F : ℚ] for Lebesgue measure times the Haar probability measure η of G.",
+     "hypotheses": [
+      "F totally imaginary Galois number field",
+      "g ∈ Gal(F/ℚ)",
+      "a < b"
+     ],
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:AlgEquiv.restrictNormalHom_surjective",
+      "mathlib:AlgEquiv.ker_restrictNormalHom",
+      "mathlib:IntermediateField.fixingSubgroup_isOpen",
+      "mathlib:MeasureTheory.Measure.prod_prod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cylinder_rat_i",
+       "kind": "computation",
+       "statement": "F = ℚ(i), g = conjugation, [0,1): measure 1/2"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Band.set, Cell.mass"
+     }
+    },
+    {
+     "id": "1.1.iii_iv",
+     "kind": "theorem",
+     "name": "H_eq_placeCell_and_pinned_span",
+     "statement": "H is the indicator of the place cell of the archimedean place of ℚ(i); every pinned element is a combination of H and place-cell indicators; every finite subset of Q̄ lies in a totally imaginary Galois number field.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: infinity, H, Pin"
+     }
+    },
+    {
+     "id": "1.1.v_vi",
+     "kind": "theorem",
+     "name": "pinned_iff_compactlySupported",
+     "statement": "With the places of Q̄ topologised as the topological sum over p of the profinite spaces of places above p (GlobalFields addition), the topology is locally compact Hausdorff, place cells are a basis of compact opens, every compact open set is a finite disjoint union of place cells of one level, and the pinned elementary functions are exactly the extensions by zero of the compactly supported locally constant real functions on the places of Q̄.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1.iii_iv",
+      "gap:globalfields-galois-conjugation-of-places",
+      "tauceti:LocallyConstant.compactlySupported_eq_span"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: poleSpace, Pin"
+     }
+    },
+    {
+     "id": "1.1.f",
+     "kind": "theorem",
+     "name": "elementaryFunctions_sublattice",
+     "statement": "𝒫 is closed under pointwise maximum and minimum (a vector sublattice of ℝ^Λ).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1.iii_iv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "min_cells",
+       "kind": "computation",
+       "statement": "min of the indicators of (ℚ,1,0,2) and (ℚ(i),c,1,3) is the indicator of (ℚ(i),c,1,2)"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: Sections.minimum (uses the pointwise minimum of two elementary functions)"
+     }
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsRegularFamily",
+     "statement": "Regular families (p_σ) (f_σ = e^(t/2) p_σ smooth, some a > 1/2 with uniform bounds C_n e^(−a|t|) on all derivatives); admissible functions s(t,σ) = p_(σ|_j)(t) for a Galois number field K, j : K → Q̄ and regular p; 𝒮 = span of admissible functions; compact support; presentations (j, p) and lifts.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:ContDiff",
+      "mathlib:iteratedDeriv",
+      "mathlib:HasCompactSupport"
+     ],
+     "api": [
+      {
+       "name": "lift",
+       "role": "construction",
+       "statement": "the lift of a regular family is admissible and presented by (j, p)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponent_strict",
+       "kind": "non-example",
+       "statement": "e^(−t/2)/cosh(t/2) is not regular (a = 1/2 only); e^t·p is not integrable"
+      },
+      {
+       "name": "sech_regular",
+       "kind": "computation",
+       "statement": "e^(−t/2)/cosh t is regular with a = 3/4"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: restrict, Regular, Admissible, seamSpace, Seam.Compact, Presents, lift"
+     }
+    },
+    {
+     "id": "1.2.ii_iii",
+     "kind": "theorem",
+     "name": "admissible_iff_isLocallyConstant_and_regular",
+     "statement": "s : ℝ × G → ℝ is admissible iff σ ↦ s(·,σ) is locally constant and (s(·,σ))_σ is regular; the admissible functions form a subspace, equal to 𝒮.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:AlgEquiv.ker_restrictNormalHom",
+      "mathlib:AlgEquiv.restrictNormalHom_surjective",
+      "mathlib:IntermediateField.fixingSubgroup_isOpen",
+      "mathlib:krullTopology_mem_nhds_one_iff",
+      "mathlib:Submodule.mem_iSup_of_directed",
+      "mathlib:Submodule.span_eq",
+      "tauceti:TauCeti.isLocallyConstant_iff_exists_comp_quotientMk_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "character_twist",
+       "kind": "computation",
+       "statement": "χ(σ)·e^(−t/2)/cosh t with χ the character of ℚ(i) is admissible, not presented over ℚ"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Admissible, seamSpace"
+     }
+    },
+    {
+     "id": "1.2.iv",
+     "kind": "theorem",
+     "name": "exists_regular_presentation_totallyImaginary",
+     "statement": "Every s ∈ 𝒮 is presented along the inclusion by a regular family over a totally imaginary Galois number field, and regular presentations pull back to every larger Galois number field.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.2.ii_iii",
+      "target:1.1.iii_iv"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Weights.presents"
+     }
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "Weights",
+     "statement": "Weights: a linear width on 𝒫 with width(1_c) = measure(c) and width(H) = 1; linear μ, ν on 𝒮; energy ≥ 0 on 𝒮; (i) every s has a regular presentation over a totally imaginary Galois number field along the inclusion; (ii) for every presentation (j, p) of s (regular or not), p_g and e^t p_g are integrable and μ(s) = Σ∫p_g/[K:ℚ], ν(s) = Σ∫e^t p_g/[K:ℚ].",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "division_by_degree",
+       "kind": "non-example",
+       "statement": "without dividing by [K:ℚ], the presentations of s = p over ℚ and over ℚ(i) give ∫p and 2∫p"
+      },
+      {
+       "name": "mu_nu_value",
+       "kind": "computation",
+       "statement": "p = e^(−t/2)/cosh t: μ(s) = ν(s) = π√2"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Weights"
+     }
+    },
+    {
+     "id": "1.3.b_c",
+     "kind": "theorem",
+     "name": "weights_conditions_intrinsic",
+     "statement": "Condition (i) holds for every s ∈ 𝒮; for every presentation, Σ∫p_g/[K:ℚ] and Σ∫e^t p_g/[K:ℚ] are the integrals of s and e^t s over ℝ × G for λ × η, so (ii) says μ, ν are these integrals independently of the presentation.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.3",
+      "target:1.2.iv",
+      "mathlib:MeasureTheory.Measure.isHaarMeasure_map",
+      "mathlib:MeasureTheory.integral_map",
+      "mathlib:MeasureTheory.integral_prod",
+      "mathlib:MeasureTheory.integral_fintype",
+      "mathlib:MeasureTheory.Integrable"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Weights.integrals"
+     }
+    },
+    {
+     "id": "1.3.d",
+     "kind": "theorem",
+     "name": "exists_weights",
+     "statement": "Weights exist: width(f) = Σ_p ∫_G f(σ·u_p) dη + ∫_𝕋 f d(λ×η), μ(s) = ∫_𝕋 s, ν(s) = ∫_𝕋 e^t s, energy = 0; the width does not depend on the choice of the places u_p.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.3.b_c",
+      "target:1.1.i",
+      "target:1.1.ii",
+      "tauceti:AbsoluteValue.Place.instMulAction",
+      "tauceti:AbsoluteValue.Place.under_smul",
+      "tauceti:AbsoluteValue.Place.exists_smul_eq_of_under_eq",
+      "mathlib:MeasureTheory.Measure.haarMeasure",
+      "gap:globalfields-galois-conjugation-of-places"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "width_on_cells",
+       "kind": "computation",
+       "statement": "width(H) = 1, width of a place cell of ℚ(i) above 5 is 1/2, width of (ℚ(i),c,0,1) is 1/2"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Poles.lean: Weights (the structure whose existence is asserted)"
+     }
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Positive dimension functions, sections and vanishing",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "valuationDistance_symm_self",
+     "statement": "For a lattice L and any v : L → ℝ, d(x,y) = v(x⊔y) − v(x⊓y) is symmetric with d(x,x) = 0; on {0 < 1} every v is a valuation and v(0) = 1, v(1) = 0 give d(0,1) = −1.",
+     "hypotheses": [
+      "L a lattice",
+      "v : L → ℝ arbitrary"
+     ],
+     "prerequisites": [
+      "mathlib:Lattice",
+      "gap:rank-distance-of-any-function"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_point",
+       "kind": "non-example",
+       "statement": "d(0,1) = −1 on {0<1} with v(0)=1, v(1)=0"
+      },
+      {
+       "name": "lines_in_plane",
+       "kind": "computation",
+       "statement": "subspaces of k² with v = dim: distinct lines at distance 2"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: gap (instance L = Subobject X, v = size)"
+     }
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "directImage",
+     "statement": "(a) ⊗_l X = TauCeti.listTensor X l and ⊗_l f = TauCeti.listTensorMap f l; ⊗_i over a fixed listing of a finite I. (b) The direct image of a finite family of subobjects u_i ⊂ Y_i under a functor F : ∏C_i → E is the image subobject of F(inclusions); ⊠_i u_i for F = ⊗_i.",
+     "hypotheses": [
+      "C monoidal; for (b) the morphism F(u_i → Y_i) has an image"
+     ],
+     "prerequisites": [
+      "tauceti:TauCeti.listTensor",
+      "tauceti:TauCeti.listTensorMap",
+      "tauceti:CategoryTheory.FreeMonoidalCategory.projectObj_listTensor_of",
+      "mathlib:Finset.toList",
+      "mathlib:CategoryTheory.Limits.imageSubobject"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_index",
+       "kind": "degenerate",
+       "statement": "for I = {i}, ⊠u is the image of u ⊗ 1, identified with u by the right unitor"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: tensorList, tensorListMap, axes, tensorPi, tensorMap; SAC/StatementsSACSensors.lean: box"
+     }
+    },
+    {
+     "id": "2.5.i_iii",
+     "kind": "theorem",
+     "name": "directImage_empty_eq_top",
+     "statement": "For empty I the direct image is ⊤ (⊠ over ∅ is ⊤ in 1); in a category as in 2.6(a), ⊠_i u_i = ⊥ when some u_i = ⊥.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:2.5",
+      "tauceti:CategoryTheory.imageSubobject_eq_top_iff_epi",
+      "mathlib:CategoryTheory.Functor.additive_of_preserves_binary_products"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSensors.lean: box"
+     }
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "PositiveDimensionFunction",
+     "statement": "On a small abelian monoidal category with exact tensor in each variable: dim iso-invariant, additive on short exact sequences, dim 1 = 1, multiplicative, ≥ 0 with equality exactly on zero objects; a category with a chosen one has all joins and meets of subobjects and d = dim(A⊔B) − dim(A⊓B) a complete metric; size, d, ⨆, ⨅.",
+     "hypotheses": [
+      "C small abelian monoidal, X ⊗ − and − ⊗ X preserve finite limits and colimits"
+     ],
+     "prerequisites": [
+      "target:2.4",
+      "mathlib:CategoryTheory.Abelian",
+      "mathlib:CategoryTheory.MonoidalCategory",
+      "mathlib:CategoryTheory.ShortComplex.ShortExact",
+      "mathlib:CategoryTheory.Subobject",
+      "mathlib:MetricSpace",
+      "mathlib:CompleteSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "superdimension",
+       "kind": "non-example",
+       "statement": "dim V₀ − dim V₁ on super vector spaces is −1 on the odd line; dim V₀ + dim V₁ is positive"
+      },
+      {
+       "name": "zero_category",
+       "kind": "degenerate",
+       "statement": "a category with only a zero object carries no positive dimension function"
+      },
+      {
+       "name": "vector_spaces",
+       "kind": "compatibility",
+       "statement": "dimension on finite-dimensional vector spaces"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: Length, size, gap, joinSet, meetSet"
+     }
+    },
+    {
+     "id": "2.6.i",
+     "kind": "theorem",
+     "name": "positiveDimensionFunction_iff_ringHom",
+     "statement": "Positive dimension functions on C are the composites with the class map of the unital ring homomorphisms ExactK0 → ℝ that are ≥ 0 on classes and vanish only on classes of zero objects.",
+     "hypotheses": [
+      "C as in 2.6(a)"
+     ],
+     "prerequisites": [
+      "target:2.6",
+      "mathlib:CategoryTheory.Functor.additive_of_preserves_binary_products",
+      "mathlib:CategoryTheory.MonoidalPreadditive",
+      "tauceti:TauCeti.ExactK0",
+      "tauceti:TauCeti.ExactK0.liftRingHom",
+      "tauceti:TauCeti.ExactStructure.abelian",
+      "tauceti:TauCeti.ExactStructure.IsMonoidal"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: Length"
+     }
+    },
+    {
+     "id": "2.6.c",
+     "kind": "theorem",
+     "name": "size_isPositiveValuation",
+     "statement": "size is modular and strictly increasing on Sub(X), so d is a metric and the metric condition of 2.6(a) is completeness of d; size ⊥ = 0, size ⊤ = dim X.",
+     "hypotheses": [
+      "C with a positive dimension function"
+     ],
+     "prerequisites": [
+      "target:2.6",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: Length.complete, gap"
+     }
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "SectionsConditions",
+     "statement": "For weights w and W : 𝒫 → C: lowered subobjects, drops, auxiliaries, evaluations, and the six sections conditions (monic transitions, dim W(B) = max(width B, 0), intersections at the pointwise minimum, auxiliaries exist, evaluation kernels and cokernel dimensions, the dimension of the quotient by the infimum of evaluation kernels over any disjoint family of drops).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1.f",
+      "target:1.3",
+      "target:2.6",
+      "mathlib:CategoryTheory.Limits.imageSubobject",
+      "mathlib:CategoryTheory.Limits.kernelSubobject",
+      "mathlib:ENNReal.ofReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative_width",
+       "kind": "degenerate",
+       "statement": "W(B) is zero when width B ≤ 0"
+      },
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "the last condition holds automatically for I = ∅"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: inc, lower, Drop, Drop.pole, Auxiliary, evaluate, Sections"
+     }
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "VanishingConditions",
+     "statement": "Tests (time cylinders with depth > 0), margins for s ∈ 𝒮 (r_x + e^(−t) r_y + ε ≤ s(t, στ⁻¹)), projections, joint kernels K_s(A,B) as infima over pairs with margin, and the three vanishing conditions (restriction, null length, tests over a presenting field).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.6",
+      "target:2.7",
+      "mathlib:CategoryTheory.Subobject.pullback"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_margin",
+       "kind": "degenerate",
+       "statement": "for s ≤ 0 no pair has margin and K_s = ⊤; (ii) at s = 0 agrees with the sections conditions"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: Test, Test.drop, margin, proj, jointKernel, Vanishing"
+     }
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Base-point-free pencils of curves",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "BasePointFreePencil",
+     "statement": "Curves (smooth of relative dimension 1, proper, geometrically integral over a number field K, with j : K → Q̄), their points X(f), ℙ¹(S) as submodules N ⊂ S² with invertible quotient, maps along i as base change, base-point-free pencils (π natural on points, nonconstant on Q̄-points) and their isomorphisms.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:AlgebraicGeometry.SmoothOfRelativeDimension",
+      "mathlib:AlgebraicGeometry.IsProper",
+      "mathlib:AlgebraicGeometry.GeometricallyIntegral",
+      "mathlib:CategoryTheory.yoneda",
+      "mathlib:Module.Invertible",
+      "mathlib:Module.Grassmannian",
+      "mathlib:Module.Grassmannian.map",
+      "tauceti:Module.invertible_iff_rankAtStalk_eq_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_pencil",
+       "kind": "computation",
+       "statement": "ℙ¹_ℚ with the identity is a base-point-free pencil"
+      },
+      {
+       "name": "constant_excluded",
+       "kind": "non-example",
+       "statement": "a constant π violates nonconstancy"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: Curve, Curve.Pt, Curve.map, Curve.Point, ProjectivePoint, Line, coord, Maps, Pencil, Pencil.Isomorphic"
+     }
+    },
+    {
+     "id": "3.9.i",
+     "kind": "theorem",
+     "name": "maps_iff_baseChange",
+     "statement": "q ∈ ℙ¹(T) is the base change of p ∈ ℙ¹(S) along i iff some i-semilinear map from the line of p to the line of q sends coordinates to coordinates.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:3.9",
+      "mathlib:Module.Grassmannian.map",
+      "tauceti:Module.invertible_iff_rankAtStalk_eq_one"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: ProjectivePoint.Maps (docstring of Pencil)"
+     }
+    },
+    {
+     "id": "3.9.ii",
+     "kind": "theorem",
+     "name": "pencil_toMorphism",
+     "statement": "The maps π of a pencil are a morphism X → ℙ¹_K over K, nonconstant on Q̄-points.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.1",
+      "tauceti:TauCeti.CommAlgCat.fullyFaithfulPointsSheafFunctor"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: Pencil"
+     }
+    },
+    {
+     "id": "3.10",
+     "kind": "definition",
+     "name": "Pencil.deg",
+     "statement": "Frames (points with a trivialisation of the line), coordinates X, Y, homogeneity of degree d over E ⊂ Q̄, sections of L^⊗d over Q̄ (E = Q̄), arcs (frames over Q̄⟦t⟧), centres, the zero count (sup over finite sets of Q̄-points of the sums of the least orders of X over arcs) and deg P.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:3.9",
+      "mathlib:PowerSeries",
+      "mathlib:PowerSeries.constantCoeff",
+      "mathlib:PowerSeries.order",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.frameTorsor",
+      "roadmap:AutomorphicBundles §0.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "action_direction",
+       "kind": "computation",
+       "statement": "e ↦ 2e multiplies a degree-d section by 2^d"
+      },
+      {
+       "name": "constant_arc",
+       "kind": "degenerate",
+       "statement": "the constant arc at a zero has order ∞"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: Frame, Frame.coord, Homogeneous, Section, arcs, center, zeros, deg"
+     }
+    },
+    {
+     "id": "3.10.i",
+     "kind": "theorem",
+     "name": "Pencil.deg_eq_degree",
+     "statement": "deg P equals the degree of π : Z → ℙ¹_Q̄ on the base change Z of the curve to Q̄ along j.",
+     "hypotheses": [
+      "P a base-point-free pencil"
+     ],
+     "prerequisites": [
+      "target:3.10",
+      "target:3.9.ii",
+      "gap:algebraiccurves-arcs-and-zero-schemes",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.eulerDegree_toLineBundleClass",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_toFixedRankOne_obj",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mk",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_pullback_eq_finrank_functionField_mul_of_isCurveOver",
+      "mathlib:AlgebraicGeometry.Scheme.functionField"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_degree",
+       "kind": "computation",
+       "statement": "the identity pencil has degree 1"
+      },
+      {
+       "name": "double_cover",
+       "kind": "computation",
+       "statement": "y² = x³ − x with π = [x : 1]: order 2 at (0,0), degree 2"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: zeros, deg (docstring: degree of the pencil, zeros of the first coordinate)"
+     }
+    },
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "Pencil.Splitting",
+     "statement": "Generators (finite Γ, degrees, sections), monomials, values at frames, homogeneous free bases (unique coefficient vectors), definition over E, vanishing to order ≥ r at a Q̄-point through arcs, slots (P, a ∈ ℚ_(>0), n) and sameness of slots.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:3.9",
+      "target:3.10",
+      "mathlib:PowerSeries.order"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_basis",
+       "kind": "computation",
+       "statement": "for ℙ¹_ℚ, {1} in degree 0 is a homogeneous free basis"
+      },
+      {
+       "name": "empty_generators",
+       "kind": "non-example",
+       "statement": "the empty family is not a free basis (the section 1 has no representation)"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/Pencil.lean: Generators, Monomial, Generators.Mon, evaluate, Splitting, Splitting.Over, Vanishes, Slot, Slot.Same"
+     }
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Filtrations, sensors, entropy law and stocks",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "definition",
+     "name": "FiltrationSystem",
+     "statement": "Systems J(A, s, x, t) of subobjects of W(A): antitone, left-continuous, W(A) at 0, 0 above a_s, compatible with pullback along transitions; flag expressions (atoms, constants, shifts, rescalings, meets, sums) with weak and strict levels.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:2.7",
+      "target:3.9",
+      "target:3.11",
+      "mathlib:CategoryTheory.Subobject.pullback"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "step_system",
+       "kind": "degenerate",
+       "statement": "the step system exists when transitions are monic"
+      },
+      {
+       "name": "sum_of_constants",
+       "kind": "computation",
+       "statement": "weak(c + c′) = weak(const(c + c′))"
+      },
+      {
+       "name": "strict_vs_weak",
+       "kind": "computation",
+       "statement": "at t = c the weak level of c is ⊤ and the strict level ⊥"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSensors.lean: Jets, Expr, Expr.weak, Expr.strict, Expr.UsesOnly"
+     }
+    },
+    {
+     "id": "4.12.i",
+     "kind": "theorem",
+     "name": "weak_add_eq_leftRegularisation",
+     "statement": "The weak level of e + f is the left regularisation of the lattice-valued infimal convolution of weak(e) and weak(f).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:4.12",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSensors.lean: Expr.weak"
+     }
+    },
+    {
+     "id": "4.13",
+     "kind": "definition",
+     "name": "IsSensor",
+     "statement": "Rectangles R(A) = ⊗_i W(A_i) with transitions; test labels (cells, slot points); label cuts; cylinders (⊠ with one label cut); sensors (subobjects approximated in d by weak or strict levels of flag expressions in cylinders).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.11",
+      "target:4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "label_cut_nonpositive",
+       "kind": "degenerate",
+       "statement": "for t ≤ 0 the label cut of a cell is ⊤"
+      },
+      {
+       "name": "empty_rectangle",
+       "kind": "degenerate",
+       "statement": "for I = ∅ the sensors are ⊤ and ⊥"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSections.lean: rectangle, transition; SAC/StatementsSACSensors.lean: TestLabel, probe, box, cylinder, Sensor"
+     }
+    },
+    {
+     "id": "4.13.i_ii",
+     "kind": "theorem",
+     "name": "isSensor_top_bot",
+     "statement": "⊤ and ⊥ are sensors of every rectangle; the sensors are the d-closure of the set of weak and strict levels.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:4.13"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSensors.lean: Sensor"
+     }
+    },
+    {
+     "id": "4.14",
+     "kind": "definition",
+     "name": "EntropyLaw",
+     "statement": "entropy(p), event probabilities, conditional self-information s_o and H_o for y : Ω → ∏_o Y_o over a linear order; the entropy inequality for w on finite subsets of S; the entropy law for size of meets of finite families of sensors.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:2.6",
+      "target:4.13",
+      "mathlib:Real.log",
+      "tauceti:TauCeti.labelEntropy",
+      "mathlib:PMF.toMeasure_apply_fintype"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monotone_fails",
+       "kind": "non-example",
+       "statement": "the inequality forces w(A) ≤ w(∅); cardinality fails"
+      },
+      {
+       "name": "two_bits",
+       "kind": "computation",
+       "statement": "two fair bits: H₁ = H₂ = log 2; copy: H₂ = 0"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACSensors.lean: Protocol.entropy, Protocol.event, Protocol.surprise, Protocol.charge, EntropyIneq, EntropyLaw"
+     }
+    },
+    {
+     "id": "4.14.i_ii",
+     "kind": "theorem",
+     "name": "sum_charge_eq_entropy",
+     "statement": "For a probability vector p: H_o is the conditional entropy of y_o given y_(<o), and Σ_o H_o = H(y) for finite O.",
+     "hypotheses": [
+      "p a probability vector on finite Ω",
+      "O finite linearly ordered"
+     ],
+     "prerequisites": [
+      "target:4.14",
+      "tauceti:TauCeti.condLabelEntropy",
+      "tauceti:TauCeti.conditionalLabelEntropy",
+      "tauceti:TauCeti.labelEntropy_pair_eq_add",
+      "tauceti:TauCeti.conditionalLabelEntropy_pair_eq_add",
+      "mathlib:ProbabilityTheory.condDistrib_apply_of_ne_zero"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "Gray-EIT",
+      "where": "Corollary 2.5.1, p. 41"
+     }
+    },
+    {
+     "id": "4.15",
+     "kind": "definition",
+     "name": "Stock",
+     "statement": "Stocks for weights w: a small abelian ℚ-linear symmetric monoidal category (objects and morphisms one universe up) with a chosen positive dimension function, W : 𝒫 → C with the sections conditions, and a filtration system; sensor closure (⊤, ⊥, binary meets, arbitrary infima, images under transitions are sensors).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.3",
+      "target:2.6",
+      "target:2.7",
+      "target:4.12",
+      "target:4.13",
+      "mathlib:CategoryTheory.SmallCategory",
+      "mathlib:CategoryTheory.Linear",
+      "mathlib:CategoryTheory.SymmetricCategory"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACStock.lean: Stock, SensorClosure"
+     }
+    },
+    {
+     "id": "4.15.i_ii",
+     "kind": "theorem",
+     "name": "sensorClosure_top_bot_automatic",
+     "statement": "The first clause of sensor closure holds in every stock; the tensor product of a stock is additive and ℚ-linear in each variable.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:4.15",
+      "target:4.13.i_ii",
+      "mathlib:CategoryTheory.Functor.additive_of_preserves_binary_products"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAC/StatementsSACStock.lean: SensorClosure.top, SensorClosure.bot"
+     }
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Galois worlds, shapes and presentations of Galois groups",
+   "targets": [
+    {
+     "id": "5.16",
+     "kind": "definition",
+     "name": "World",
+     "statement": "Number fields unramified outside a finite set S of primes (discriminant); N_S; places over S ∪ {∞}; the action g·u = u∘g⁻¹ on places of Q̄ and decomposition groups; zones; worlds over S (indices, reference places u_v, elementary functions π(v, Z)).",
+     "hypotheses": [
+      "S a finite set of primes"
+     ],
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:NumberField.discr",
+      "tauceti:NumberField.mem_ramifiedPrimes_iff_dvd_discr",
+      "tauceti:AbsoluteValue.Place.instMulAction",
+      "mathlib:MulAction.stabilizer"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "S_empty",
+       "kind": "computation",
+       "statement": "N_∅ = G by NumberField.abs_discr_gt_two"
+      },
+      {
+       "name": "S_two",
+       "kind": "computation",
+       "statement": "for S = {2}, ℚ(i) ⊂ ℚ_S and complex conjugation ∉ N_S"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Unram, Trivial, Here, shift, Zone, World"
+     }
+    },
+    {
+     "id": "5.16.i",
+     "kind": "theorem",
+     "name": "trivial_iff_mem_fixingSubgroup_maxUnramifiedOutside",
+     "statement": "N_S is the fixing subgroup of ℚ_S = TauCeti.RestrictedRamification.maxUnramifiedOutside ℚ Q̄ S; it is closed and normal.",
+     "hypotheses": [
+      "S finite set of primes"
+     ],
+     "prerequisites": [
+      "target:5.16",
+      "tauceti:TauCeti.RestrictedRamification.maxUnramifiedOutside",
+      "tauceti:TauCeti.RestrictedRamification.fixingSubgroup_maxUnramifiedOutside_eq_inertiaOutsideSubgroup",
+      "tauceti:IntermediateField.fixingSubgroup_iSup",
+      "mathlib:IntermediateField.fixingSubgroup_isClosed"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Trivial (docstring)"
+     }
+    },
+    {
+     "id": "5.16.ii",
+     "kind": "theorem",
+     "name": "orbitMap_homeomorph",
+     "statement": "G acts transitively on places above each p; D_u is closed; g ↦ g·u induces a homeomorphism G/D_u → places above the restriction of u; clopens of G/D_u ↔ right-D_u-invariant clopens of G.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.16",
+      "target:1.1.v_vi",
+      "tauceti:AbsoluteValue.Place.exists_smul_eq_of_under_eq",
+      "tauceti:AbsoluteValue.Place.under_smul",
+      "mathlib:LocallyConstant.equivClopens",
+      "mathlib:Topology.IsQuotientMap.isClopen_preimage",
+      "mathlib:QuotientGroup.isQuotientMap_mk",
+      "gap:globalfields-galois-conjugation-of-places"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Zone"
+     }
+    },
+    {
+     "id": "5.16.iii",
+     "kind": "theorem",
+     "name": "exists_world",
+     "statement": "For every finite S and every choice of reference places, the indicators of {g·u_v : Z(g)} are pinned elementary functions, so a world exists.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.16.ii",
+      "target:1.1.v_vi"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: World (fields pin, onZone, offZone, tick, nonneg)"
+     }
+    },
+    {
+     "id": "5.17",
+     "kind": "definition",
+     "name": "Mode.Label",
+     "statement": "Modes (global, local at v), paints ℝ → G, agreement (a⁻¹b ∈ N_S, resp. equality), admissible elements (all, resp. D_(u_v)), relatedness on finite F ⊂ ℝ, labels (locally constant, constant on related paints) and hues.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.16",
+      "mathlib:IsLocallyConstant"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "global_S_empty",
+       "kind": "computation",
+       "statement": "for S = ∅ every hue and every global label is constant"
+      },
+      {
+       "name": "side_of_d",
+       "kind": "non-example",
+       "statement": "d on the left gives a different relation when D_(u_v) is not normal"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Mode, Paint, Mode.Agree, Mode.Dec, Mode.Rel, Mode.Label, Mode.Hue"
+     }
+    },
+    {
+     "id": "5.17.i_iii",
+     "kind": "theorem",
+     "name": "rel_equivalence_and_labels",
+     "statement": "Relatedness on F is an equivalence relation; labels are the locally constant maps on the quotient composed with the quotient map; labels on ∅ are constant.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.17",
+      "mathlib:Topology.IsQuotientMap.continuous_iff"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Mode.Rel, Mode.Label"
+     }
+    },
+    {
+     "id": "5.18",
+     "kind": "definition",
+     "name": "Shape",
+     "statement": "Shapes on finite I ⊂ ℝ (face, root, nonnegative compactly supported windows in 𝒮), masks, the preorder, good paints, ℓ-shortness, reach(S), admissibility.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.2",
+      "target:5.16",
+      "target:5.17",
+      "mathlib:Real.log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reach_values",
+       "kind": "computation",
+       "statement": "reach(∅) = log 2, reach({2,3}) = log 5"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Shape, Leaf, wind, mask, Good, Short, reach, Mode.Ok"
+     }
+    },
+    {
+     "id": "5.18.i_iii",
+     "kind": "theorem",
+     "name": "reach_eq_log_minPrime",
+     "statement": "A shape without leaves has every paint good and is ℓ-short for all ℓ; reach(S) is the log of the least prime outside S; windows are locally constant in g, so the hue condition is N_S-invariance.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.18",
+      "target:1.2.ii_iii"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: reach, Shape.Good, Shape.Short"
+     }
+    },
+    {
+     "id": "5.19",
+     "kind": "definition",
+     "name": "Presentation",
+     "statement": "Surveys (j, r_w), presentations over a world (V, δ, compact Hausdorff H, Q, D_w, ι, π, λ_w with the stated images and kernels), global and local tags.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.16",
+      "target:5.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K_rat",
+       "kind": "computation",
+       "statement": "K = ℚ: H = G, Q = G/N_S; S = ∅ gives Q trivial"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Survey, Team, Nation, Nation.Global, Nation.Local"
+     }
+    },
+    {
+     "id": "5.19.i_iii",
+     "kind": "theorem",
+     "name": "exists_presentation",
+     "statement": "The standard model (H = Gal(Q̄/j(K)), Q = H/(H ∩ N_S), D_w stabilisers) is a presentation, so every survey extends; Q ≅ Gal(j(K)ℚ_S/j(K)); on F = ∅ every map is a global tag and a local tag.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:5.19",
+      "target:5.16.i",
+      "target:5.16.ii",
+      "mathlib:IntermediateField.fixingSubgroup",
+      "mathlib:AlgEquiv.ker_restrictNormalHom",
+      "mathlib:AlgEquiv.restrictNormalHom_surjective",
+      "mathlib:ValuationSubring.decompositionSubgroup",
+      "tauceti:AbsoluteValue.Place.exists_under_eq"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Survey.lean: Nation (docstring: the standard geography)"
+     }
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Test sites, plazas and scopes",
+   "targets": [
+    {
+     "id": "6.20",
+     "kind": "definition",
+     "name": "TestSite",
+     "statement": "Test sites (small category, nonempty Homs, terminal, products, null ideal, relative kernels, losses in [0,∞], tails, cones, the Grothendieck topology J, a functor to nonempty profinite spaces); N-trivial objects, cost, sheaves, reduced sheaves, entropy; L(U,A), readable bits, signals, their order, info and intersections.",
+     "hypotheses": [],
+     "prerequisites": [
+      "mathlib:CategoryTheory.GrothendieckTopology",
+      "mathlib:CategoryTheory.Sheaf",
+      "mathlib:AddCommGrpCat",
+      "mathlib:LocallyConstant",
+      "mathlib:CategoryTheory.Limits.kernel"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_object_site",
+       "kind": "degenerate",
+       "statement": "the one-object site is a test site with exactly one signal"
+      },
+      {
+       "name": "pairing_chain_rule",
+       "kind": "characterisation",
+       "statement": "ℓ(f) + ℓ(ι_f g) = ℓ(g) + ℓ(ι_g f)"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Site.lean: TestSite, Quiet, cost, Sh, Reduced, entropy, L, pull, Signal, Signal.read, Signal.info, Signal.Intersect"
+     }
+    },
+    {
+     "id": "6.20.i",
+     "kind": "theorem",
+     "name": "signal_iff_closedSubpresheaf",
+     "statement": "Signals are the subpresheaves of L(−, Bool) equal to their J-closure, containing all bits on N-trivial objects and every bit no member separates.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:6.20",
+      "mathlib:CategoryTheory.Subfunctor",
+      "mathlib:CategoryTheory.Subfunctor.sheafify",
+      "mathlib:CategoryTheory.Subfunctor.le_sheafify"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Site.lean: Signal"
+     }
+    },
+    {
+     "id": "6.21",
+     "kind": "definition",
+     "name": "TestSite.Dimensioned",
+     "statement": "Categories with a monic coreflective subcategory Q of N-trivial objects and a real dimension δ; the test site built as an ultrapower along u (sequences modulo u, null iff u-a.e. through ι, loss the u-limit of max(0, δY − δX + δZ)); dimensioned test sites (some u finer than the cofinite filter).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:6.20",
+      "mathlib:CategoryTheory.Coreflective",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.Tendsto",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_loss",
+       "kind": "compatibility",
+       "statement": "loss([id]) = 0, as δ vanishes on Q"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Dimensioned.lean: QuietSource, QuietSource.Builds, TestSite.Dimensioned"
+     }
+    },
+    {
+     "id": "6.21.i",
+     "kind": "theorem",
+     "name": "isRelativeKernel_pullback",
+     "statement": "An arrow into Y is null iff it factors through ι_Y; the projection Z(f) → X of the chosen pullback is a relative kernel of f; Z(id_X) is N-trivial.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:6.21",
+      "mathlib:CategoryTheory.Limits.PullbackCone"
+     ],
+     "api": [],
+     "tests": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Dimensioned.lean: QuietSource.fiber, QuietSource.pullback"
+     }
+    },
+    {
+     "id": "6.22",
+     "kind": "definition",
+     "name": "Rig",
+     "statement": "Ab = ModuleCat ℤ; Pro = TauCeti.Pro; IP and PIP; plazas (abelian, small limits and colimits, AB5, well-powered, abelian structures on IP and PIP as data, the two embeddings); charts d : I → 𝒫 of positive width; rigs (functors from charts to faithful additive left exact cocontinuous functors Ab → Δ).",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:1.3",
+      "mathlib:ModuleCat",
+      "mathlib:CategoryTheory.Ind",
+      "mathlib:CategoryTheory.Ind.yoneda",
+      "mathlib:CategoryTheory.WellPowered",
+      "mathlib:CategoryTheory.AB5",
+      "tauceti:TauCeti.Pro",
+      "tauceti:TauCeti.FiniteAddCommGrp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_charts",
+       "kind": "degenerate",
+       "statement": "for I = ∅ there is one chart"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Plaza.lean: Ab, FiniteAb, Pro, Indoors, Outdoors, Plaza; LAU/Rig.lean: Chart, Rig"
+     }
+    },
+    {
+     "id": "6.23",
+     "kind": "definition",
+     "name": "Scope.Certifies",
+     "statement": "Alphabets (test site, fully faithful F onto reduced sheaves, entropy conditions, signal q, amb, classes cls, subobjects grp(p, M)), scopes for a stock (dimensioned site, monotone maps f_d to signals with calibration, push and enlargement), certification of a rig.",
+     "hypotheses": [],
+     "prerequisites": [
+      "target:4.13",
+      "target:4.15",
+      "target:6.20",
+      "target:6.21",
+      "target:6.22",
+      "mathlib:CategoryTheory.Subobject",
+      "mathlib:ENNReal.ofReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "at M = 0 the certification identity is automatic"
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "for I = ∅ the product is 1 and b^0 = 1"
+      }
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LAU/Scope.lean: Alphabet, Scope, Scope.Certifies"
+     }
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GlobalFields",
+   "sections": [
+    "§0.4",
+    "Layer 0 (addition)"
+   ],
+   "what": "places above a locally compact place, product decomposition, degree sum; the added section on Galois conjugation and the space of places"
+  },
+  {
+   "roadmap": "AlgebraicCurves",
+   "sections": [
+    "§9.2",
+    "§12A",
+    "Layer 12 (addition)"
+   ],
+   "what": "completed local rings at rational places, orders of vanishing; the added section on arcs and zero schemes"
+  },
+  {
+   "roadmap": "AutomorphicBundles",
+   "sections": [
+    "§0.8"
+   ],
+   "what": "sections of associated bundles as equivariant functions"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "ℙ¹ as the projective bundle of invertible quotients of O²"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.2",
+    "§3.1"
+   ],
+   "what": "the rank distance of a positive valuation is a metric"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "end goal; hypotheses written in this vocabulary"
+  },
+  {
+   "roadmap": "AnalyticRecurrencesAndWindowEstimates",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "CellCochainsAndColouredContractions",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "CollarsAndPairedDisksPartV",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "DisplacementAndTestsForFramesAndSharpPairsPartII",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "LatticeReadingsAndLocalLandingPartVI",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "PencilSectionsAndGlobalRoomCountsPartV",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "ProjectiveModelsForTheMissingOrderCriterionPartIII",
+   "what": "vocabulary of hypotheses"
+  },
+  {
+   "roadmap": "RangeAndSharpnessOfCompactComparison",
+   "what": "vocabulary of hypotheses"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "globalfields-galois-conjugation-of-places",
+   "title": "Galois conjugation of places and the space of places of an algebraic extension",
+   "neededBy": [
+    "1.1.i",
+    "1.1.v_vi",
+    "1.3.d",
+    "5.16.ii"
+   ],
+   "detail": "For a field K, an extension Ω and a place v of K: (a) Aut(Ω/K) acts on the places of Ω above v by σw = |σ⁻¹·|_w; (b) transitively when Ω/K is Galois of any degree; (c) for L finite over K, σ extends to an isometric isomorphism L_w → L_(σw) over K_v, so local degrees agree; (d) for L/K finite Galois, [L_w : K_v] = [L : K]/#{w | v}; (e) for Ω/K algebraic the places above v are the inverse limit of those of a cofinal family of finite subextensions, a profinite space with the sets of given restriction as a basis of compact opens. The characteristic-0 cases of (a), (b) are Tau Ceti AbsoluteValue.Place.instMulAction, under_smul, exists_smul_eq_of_under_eq.",
+   "needs": "GlobalFields has no Galois action on places, no local-degree formula at every place of a finite Galois extension and no topology on the places of an algebraic extension.",
+   "supplier": "GlobalFields",
+   "section": "Layer 0: places and absolute values on a field"
+  },
+  {
+   "slug": "algebraiccurves-arcs-and-zero-schemes",
+   "title": "Orders of vanishing through formal arcs and zero schemes of sections",
+   "neededBy": [
+    "3.10.i"
+   ],
+   "detail": "For a scheme X over a field k and a k-rational closed point x with O_(X,x) a discrete valuation ring: (a) ord_x(f) = dim_k O_(X,x)/(f) (Mathlib Ring.ord, Ring.ord_eq_addVal, IsLocalRing.length_restrictScalars, Module.length_eq_finrank); (b) ord_x(f) is the least order of γ*f over k-morphisms γ : Spec k⟦t⟧ → X centred at x, attained exactly by the γ inducing Ô_(X,x) ≅ k⟦t⟧, which exist; (c) over algebraically closed k, a section of a line bundle with finite zero scheme has Σ_x ord_x(s) = dim_k of the zero scheme. The filed second addition (degree of a line bundle as a vector bundle equals its Euler degree) is Tau Ceti vectorBundleDegree_toFixedRankOne_obj with LineBundleClass.eulerDegree_mk.",
+   "needs": "AlgebraicCurves does not describe orders of vanishing through formal arcs nor the dimension of the zero scheme of a section as the sum of local orders.",
+   "supplier": "AlgebraicCurves",
+   "section": "Layer 12: the dictionary — function fields ↔ curves, and the comparison contracts"
+  },
+  {
+   "slug": "rank-distance-of-any-function",
+   "title": "Symmetry and vanishing on the diagonal of the rank distance of an arbitrary function on a lattice",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "The identities d(x, y) = d(y, x) and d(x, x) = 0 for d(x, y) = v(x ⊔ y) − v(x ⊓ y) and an arbitrary v, with the two-element example d(0, 1) = −1. They belong beside the rank quantities of ContinuousRankLatticesAndFiltrationsPartIII Layer 2, which is still in a pull request, so they are stated here as section 2.4.",
+   "needs": "The rank-distance identities for an arbitrary function on a lattice are stated nowhere on main.",
+   "supplier": "PairedComplexesAndTheCapacityDeterminantPartVII",
+   "section": "2.4 (belongs in ContinuousRankLatticesAndFiltrationsPartIII Layer 2: Isotone valuations)"
+  }
+ ]
+}
