@@ -1,0 +1,1377 @@
+{
+ "roadmap": "PairedComplexesAndTheCapacityDeterminant",
+ "title": "Paired complexes and the capacity determinant, part I: paired complexes and their assembled cochain complexes",
+ "parent": null,
+ "summary": "Serves the Birch-Swinnerton-Dyer rank and leading-term formula for abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties, given named inputs) through the later parts of the family. Over a preadditive category C and an additive commutative group I with a distinguished 1, paired complexes (lanes with blocks a, b, c and pivots p satisfying four identities) form a preadditive category, abelian when C is, with lanewise limits and exactness; a biproduct choice assembles them into cochain complexes over I, square zero iff the identities hold, functorially and independently of the choice; invertible pivots give contractions, retracts with the pivot condition, expansion and compression give homotopy equivalences; the shift map is homotopic to the identity; epimorphisms onto retracts in the Karoubi envelope transfer the identities; translation reindexes the complex and parity reversal over Z/2 preserves acyclicity.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Binary biproduct data and their matrix calculus",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "BinaryBiproductData.mat",
+     "statement": "For binary biproduct data s of (A,B) with apex P and t of (X,Y) with apex Q: lift <f,g> = f.i1 + g.i2, descent [h;k] = p1.h + p2.k, matrix M(u) with i_k.M(u).p'_l = u_kl, direct sum f+g = M(f,0,0,g); uniqueness of lifts/descents, the composition formulas <f,g>.[h;k] = f.h+g.k, M(u).M(v) = M(w) with w_kl = u_k1.v_1l + u_k2.v_2l, bijectivity of M, additivity and K-linearity, inverse of i+j is i^-1+j^-1, 1+1 comparison iso of two data, agreement with biprod.lift/desc/map/Biprod.ofComponents on standard data.",
+     "hypotheses": [
+      "C a preadditive category",
+      "K a semiring with C K-linear, for the linearity clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/BinSum.lean: BinSum, lift, desc, mat, map, mapIso, iso, mat_mat, mat_inj, std_lift, std_desc, std_map"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.BinaryBiproductData",
+      "mathlib:CategoryTheory.Limits.isBinaryBilimitOfTotal",
+      "mathlib:CategoryTheory.Limits.IsBilimit.binary_total",
+      "mathlib:CategoryTheory.Limits.hasBinaryBiproduct_of_total",
+      "mathlib:CategoryTheory.Limits.getBinaryBiproductData",
+      "mathlib:CategoryTheory.Limits.biprod.lift_eq",
+      "mathlib:CategoryTheory.Limits.biprod.desc_eq",
+      "mathlib:CategoryTheory.Limits.biprod.map",
+      "mathlib:CategoryTheory.Limits.biprod.mapIso",
+      "mathlib:CategoryTheory.Limits.biprod.uniqueUpToIso",
+      "mathlib:CategoryTheory.Biprod.ofComponents",
+      "mathlib:CategoryTheory.Biprod.ofComponents_comp"
+     ],
+     "api": [
+      {
+       "name": "BinaryBiproductData.lift",
+       "role": "constructor",
+       "statement": "the lift into the apex and its uniqueness"
+      },
+      {
+       "name": "BinaryBiproductData.desc",
+       "role": "constructor",
+       "statement": "the descent out of the apex and its uniqueness"
+      },
+      {
+       "name": "BinaryBiproductData.mat_mat",
+       "role": "composition",
+       "statement": "M(u).M(v) = M(w), w_kl = u_k1.v_1l + u_k2.v_2l"
+      },
+      {
+       "name": "BinaryBiproductData.mat_inj",
+       "role": "extensionality",
+       "statement": "M is injective, with entries i_k.M(u).p'_l = u_kl"
+      },
+      {
+       "name": "BinaryBiproductData.map_std",
+       "role": "compatibility",
+       "statement": "on standard data the direct sum is biprod.map"
+      }
+     ],
+     "tests": [
+      {
+       "name": "comparison_is_swap",
+       "kind": "non-example",
+       "statement": "on Z^2 the comparison 1+1 from the standard data of (Z,Z) to the data with exchanged legs is (x,y) |-> (y,x), not the identity"
+      },
+      {
+       "name": "product_not_symmetric",
+       "kind": "computation",
+       "statement": "M(1,0,0,0).M(0,1,0,0) = M(0,1,0,0) and M(0,1,0,0).M(1,0,0,0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Bicone.matrixEquivOfTotal",
+     "statement": "For bicones P over (A_j) and Q over (B_k) with total identities over finite S, T: A_j = 0 off S; phi |-> (i_j.phi.p_k) is a bijection Hom(P,Q) -> matrices, inverse u |-> sum p_j.u_jk.i_k, additive, K-linear, identity to Kronecker, composition to matrix product; valid for any product Q; lifts and descents unique; direct sums of invertible maps invertible; agrees with biproduct.matrixEquiv on chosen biproducts.",
+     "hypotheses": [
+      "C a preadditive category",
+      "S, T finite with sum_{j in S} p_j.i_j = 1_P and sum_{k in T} p_k.i_k = 1_Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/BinSum.lean: mat_inj, mat_eta, mat_mat, lift_mat, mat_desc (binary instance; general statement)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:CategoryTheory.Limits.Bicone",
+      "mathlib:CategoryTheory.Limits.isBilimitOfTotal",
+      "mathlib:CategoryTheory.Limits.IsBilimit.total",
+      "mathlib:CategoryTheory.Limits.IsColimit.homIso",
+      "mathlib:CategoryTheory.Limits.IsLimit.homIso",
+      "mathlib:CategoryTheory.Limits.biproduct.matrixEquiv",
+      "mathlib:CategoryTheory.Limits.biproduct.lift_matrix",
+      "mathlib:CategoryTheory.Limits.biproduct.matrix_desc",
+      "mathlib:CategoryTheory.Limits.biproduct.matrix_map",
+      "mathlib:CategoryTheory.Limits.biproduct.map_matrix"
+     ],
+     "api": [
+      {
+       "name": "Bicone.isZero_of_not_mem",
+       "role": "structure",
+       "statement": "A_j is zero for j outside S"
+      },
+      {
+       "name": "Bicone.matrixEquivOfTotal_comp",
+       "role": "composition",
+       "statement": "composition is the matrix product over T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "J empty forces P zero and one map P -> Q, one empty matrix"
+      },
+      {
+       "name": "zero_off_support",
+       "kind": "characterisation",
+       "statement": "with S = {1} of {1,2}, i_2 = i_2.p_1.i_1 = 0 so A_2 = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "BinaryBiproductData.map",
+     "statement": "An additive functor F carries binary biproduct data s of (A,B) to data F(s) of (FA,FB) and carries lifts, descents, matrices and direct sums entrywise; on chosen biproducts this is biprod.map_lift_mapBiprod and biprod.mapBiprod_hom_desc, and Functor.mapBiprod is 1+1 from the image data to the standard data.",
+     "hypotheses": [
+      "C a preadditive category",
+      "D preadditive",
+      "F : C -> D additive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/BinSum.lean: image, image_lift, image_desc, image_mat, image_map"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:CategoryTheory.Functor.mapBinaryBicone",
+      "mathlib:CategoryTheory.Limits.isBinaryBilimitOfPreserves",
+      "mathlib:CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive",
+      "mathlib:CategoryTheory.Functor.mapBiprod",
+      "mathlib:CategoryTheory.Limits.biprod.map_lift_mapBiprod",
+      "mathlib:CategoryTheory.Limits.biprod.mapBiprod_hom_desc"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "BinaryBiproductData.swap",
+     "statement": "Exchange: (P; p2, p1, i2, i1) is binary biproduct data of (B,A). Transport: for isomorphisms alpha : A = X, beta : B = Y, iota : P = Z, (Z; iota^-1.p1.alpha, iota^-1.p2.beta, alpha^-1.i1.iota, beta^-1.i2.iota) is data of (X,Y). Family version: with zero morphisms, a bicone (T; p_x, i_x) and isomorphisms alpha_x give (T; p_x.alpha_x, alpha_x^-1.i_x) with the same idempotents, so a finite total identity persists.",
+     "hypotheses": [
+      "C a preadditive category",
+      "alpha, beta, iota isomorphisms"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/BinSum.lean: swap, changeLegs, changePt"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:CategoryTheory.Limits.BinaryBiproductData.ofIso",
+      "mathlib:CategoryTheory.Limits.BinaryBicone.ofIso",
+      "mathlib:CategoryTheory.Limits.IsLimit.ofIsoLimit",
+      "mathlib:CategoryTheory.Limits.IsLimit.whiskerEquivalence",
+      "mathlib:CategoryTheory.Limits.biproduct.reindex",
+      "mathlib:CategoryTheory.Limits.Bicone"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "NatTrans.app_eq_isLimit_map",
+     "statement": "For functors F, G : C -> D, alpha : F -> G and a cone s over L with apex P such that G(s) is a limit cone, alpha_P is the unique u with u.G(s_j) = F(s_j).alpha_{L j} for all j; for additive F, G and binary data s, alpha_P = alpha_A + alpha_B from F(s) to G(s).",
+     "hypotheses": [
+      "G(s) a limit cone"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/BinSum.lean: image_naturality (binary instance; general statement)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:CategoryTheory.Limits.IsLimit.map",
+      "mathlib:CategoryTheory.Limits.IsLimit.hom_ext"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Paired complexes and their assembled cochain complexes",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Paired.Blocks",
+     "statement": "Block data on lanes R are maps a_i, c_i : R_i -> R_{i+1}, b_i : R_i -> R_{i+2}, p_i : R_i -> R_i; the differential identities are a_i.a_{i+1} + b_i.p_{i+2} = 0, a_i.b_{i+1} + b_i.c_{i+2} = 0, p_i.a_i + c_i.p_{i+1} = 0, p_i.b_i + c_i.c_{i+1} = 0; an intertwiner is a lanewise family f with f_i.y_{t,i} = x_{t,i}.f_{t(i)}. Block data are representations of the quiver Q_I (arrows a_i, c_i : i -> i+1, b_i : i -> i+2, p_i : i -> i), the identities its relations rho_I, intertwiners natural transformations. Block data form an abelian group (K-module); intertwiners are closed under identity, composition, sums, scalars and inverses of invertible families; the basic data beta_R (a=b=c=0, p=1) satisfy the identities and every family intertwines beta_R with beta_S.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Blocks.lean: Blocks, IsDiff, Inter, Inter.inv; Tag.lean: Tag, get; Sandwich.lean: basic, basic_isDiff, basic_inter"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Preadditive",
+      "mathlib:CategoryTheory.Linear",
+      "mathlib:Pi.commGroup",
+      "mathlib:Pi.module",
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.Paths.lift_unique",
+      "mathlib:CategoryTheory.Paths.liftNatTrans",
+      "mathlib:CategoryTheory.NatIso.isIso_of_isIso_app"
+     ],
+     "api": [
+      {
+       "name": "Paired.IsDiff",
+       "role": "predicate",
+       "statement": "the four differential identities"
+      },
+      {
+       "name": "Paired.Inter",
+       "role": "predicate",
+       "statement": "intertwining of two block data by a lanewise family"
+      },
+      {
+       "name": "Paired.Blocks.basic",
+       "role": "constructor",
+       "statement": "beta_R, differential, intertwined by every family"
+      },
+      {
+       "name": "Paired.Inter.inv",
+       "role": "inverse",
+       "statement": "a family of isomorphisms intertwining x with y has inverse intertwining y with x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ones_example",
+       "kind": "non-example",
+       "statement": "constant (a,b,c,p) = (1,1,-1,-1) on lanes Z over I = Z is differential although a.a = 1"
+      },
+      {
+       "name": "aa_fails",
+       "kind": "non-example",
+       "statement": "constant (1,0,1,0) fails the first identity (a.a = 1)"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Paired.Blocks.map",
+     "statement": "A functor F maps block data to block data F(x); it preserves intertwining (reflects it when faithful); for additive F, F(beta_R) = beta_{FR}, x |-> F(x) is additive and F preserves the differential identities (reflects them when faithful); for K-linear C, D, F, F(lambda.x) = lambda.F(x).",
+     "hypotheses": [
+      "F : C -> D a functor; additive or K-linear where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Blocks.lean: Blocks.map, IsDiff.map, isDiff_map_iff, Inter.map, inter_map_iff"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:CategoryTheory.Functor.Additive",
+      "mathlib:CategoryTheory.Functor.Linear",
+      "mathlib:CategoryTheory.Functor.map_injective"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Quiver.satisfies_of_jointly_mono",
+     "statement": "For a quiver Q, relations rho (finite Z-combinations of parallel paths) and a representation V in preadditive C: (1) if the natural maps from V to representations satisfying rho are jointly monic at every vertex then V satisfies rho; (2) dually with jointly epic maps into V; (3) a natural map with monic components into a representation satisfying rho forces V to satisfy rho; (4) likewise for epic components out of one. Instance: Q_I, rho_I.",
+     "hypotheses": [
+      "C a preadditive category",
+      "rho a set of relations of Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Sandwich.lean: IsDiff.of_jointly_mono, IsDiff.of_jointly_epi, IsDiff.of_mono, IsDiff.of_epi (instance; general statement)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "gap:quiver-relations-preadditive",
+      "mathlib:CategoryTheory.cancel_epi",
+      "mathlib:CategoryTheory.cancel_mono"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "epi_not_enough",
+       "kind": "non-example",
+       "statement": "V -> 0 has epic components and 0 satisfies every relation, but V need not"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "Paired.Blocks.d",
+     "statement": "For block data x on R and a biproduct choice sigma (binary biproduct data sigma_j of (R_{j-1}, R_j)), d_j(x,sigma) : sigma_j -> sigma_{j+1} is the matrix with components a_{j-1} (R_{j-1} -> R_j), b_{j-1} (R_{j-1} -> R_{j+1}), p_j (R_j -> R_j), c_j (R_j -> R_{j+1}), composed with the identifications along (j-1)+1 = j; additive and K-linear in x.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)",
+      "sigma a biproduct choice for R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Blocks.lean: Sums, std, block, block', d, add_d, smul_d"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "mathlib:CategoryTheory.Limits.BinaryBiproductData",
+      "mathlib:CategoryTheory.eqToHom"
+     ],
+     "api": [
+      {
+       "name": "Paired.Sums",
+       "role": "definition",
+       "statement": "biproduct choices; the standard choice R_{j-1} biprod R_j"
+      }
+     ],
+     "tests": [
+      {
+       "name": "convention_witness",
+       "kind": "computation",
+       "statement": "R_0 = Z, p_0 = 2, other lanes 0 over I = Z: only d_0 is nonzero, with component 2 from R_0 in sigma_0 to R_0 in sigma_1"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Paired.isDiff_iff",
+     "statement": "For block data x on R and any choice sigma: x satisfies the differential identities iff d_j(x,sigma).d_{j+1}(x,sigma) = 0 for every j (finer: the composite of consecutive matrices vanishes iff the four combinations vanish). For y on S, a choice tau and f_i : R_i -> S_i: f intertwines x with y iff (f_{j-1}+f_j).d_j(y,tau) = d_j(x,sigma).(f_j+f_{j+1}) for every j (finer single-matrix form).",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)",
+      "sigma, tau arbitrary biproduct choices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Blocks.lean: block'_sq_iff, IsDiff.d_sq, isDiff_iff, block'_inter_iff, Inter.d, inter_iff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.4",
+      "mathlib:CategoryTheory.Limits.biproduct.map_matrix",
+      "mathlib:CategoryTheory.Limits.biproduct.matrix_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ones_square_zero",
+       "kind": "computation",
+       "statement": "for (1,1,-1,-1) on Z, d(u,v) = (u-v, u-v) and d^2 = 0, cohomology 0"
+      },
+      {
+       "name": "square_not_zero",
+       "kind": "non-example",
+       "statement": "for (1,0,1,0), d = [[1,0],[0,1]] in the listing and d^2 = 1"
+      },
+      {
+       "name": "one_equals_zero",
+       "kind": "degenerate",
+       "statement": "I = 0: a single operator on R+R whose square vanishes iff the four identities hold"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Paired.Blocks.complex'",
+     "statement": "For differential block data x and a choice sigma, K(x,sigma) is the cochain complex over ComplexShape.up I with the apex of sigma_j in degree j and differential d_j(x,sigma) from j to j+1; K(x) uses the standard choice, with term R_{j-1} biprod R_j.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)",
+      "x satisfies the differential identities"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Complex.lean: Blocks.complex', complex'_d, Blocks.complex, complex_X, complex_d"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "mathlib:CochainComplex.of",
+      "mathlib:ComplexShape.up"
+     ],
+     "api": [
+      {
+       "name": "Paired.Blocks.complex'_d",
+       "role": "evaluation",
+       "statement": "the differential from j to j+1 is d_j(x,sigma)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cone_case",
+       "kind": "computation",
+       "statement": "b = 0, p = 0: K is (R,c) plus (R,a) moved up one degree, unsigned"
+      },
+      {
+       "name": "one_equals_zero",
+       "kind": "degenerate",
+       "statement": "1 = 0: one object with a square-zero endomorphism"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "Paired.Pair",
+     "statement": "Paired complexes (lanes with differential block data) and intertwiners form a category Pair(C,I), preadditive with componentwise operations and K-linear when C is; lane evaluations are additive (K-linear); a morphism is an isomorphism iff every component is, and lanewise isomorphisms that intertwine give an isomorphism with those components.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair.lean: Pair, Hom, hom_ext, eval, isIso_of_components, isoOfComponents"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:CategoryTheory.Preadditive",
+      "mathlib:CategoryTheory.Linear",
+      "mathlib:CategoryTheory.NatIso.isIso_of_isIso_app"
+     ],
+     "api": [
+      {
+       "name": "Paired.Pair.eval",
+       "role": "functor",
+       "statement": "lane evaluation, additive and K-linear"
+      },
+      {
+       "name": "Paired.Pair.isoOfComponents",
+       "role": "constructor",
+       "statement": "isomorphism from intertwining lanewise isomorphisms"
+      }
+     ],
+     "tests": [
+      {
+       "name": "I_zero",
+       "kind": "degenerate",
+       "statement": "Pair(C,0): objects with four endomorphisms satisfying the identities"
+      },
+      {
+       "name": "no_scalar_iso",
+       "kind": "non-example",
+       "statement": "on Q over I = 0, (1,-1,-1,1) and (-1,-1,1,1) admit no intertwining nonzero scalar"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Paired.Pair.equivRepresentations",
+     "statement": "Pair(C,I) is equivalent to the full subcategory of Paths(Q_I) => C of representations satisfying rho_I, compatibly with evaluation at vertices, additively and K-linearly.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "deduction of the filed section on the category (no declaration); Pair.lean for Pair and Hom"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.7",
+      "gap:quiver-relations-preadditive",
+      "mathlib:CategoryTheory.Paths.lift",
+      "mathlib:CategoryTheory.Paths.lift_unique",
+      "mathlib:CategoryTheory.Paths.liftNatTrans",
+      "mathlib:CategoryTheory.ObjectProperty.FullSubcategory",
+      "mathlib:CategoryTheory.functorCategoryPreadditive",
+      "mathlib:CategoryTheory.functorCategoryLinear"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9",
+     "kind": "construction",
+     "name": "Paired.Pair.mapFunctor",
+     "statement": "For additive F : C -> D, F_* : Pair(C,I) -> Pair(D,I) is additive, K-linear when D and F are, faithful if F is, full if F is full and faithful, functorial in F; natural transformations alpha : F -> G induce alpha_*, invertible when alpha is.",
+     "hypotheses": [
+      "D preadditive",
+      "F additive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair.lean: map, mapHom, mapFunctor, mapNatTrans, mapNatIso"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.7",
+      "mathlib:CategoryTheory.Functor.whiskeringRight",
+      "mathlib:CategoryTheory.Functor.FullyFaithful.whiskeringRight",
+      "mathlib:CategoryTheory.NatIso.ofComponents"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10",
+     "kind": "construction",
+     "name": "Paired.Pair.complexFunctor'",
+     "statement": "K(X,sigma) = K(x(X),sigma); for f : X -> Y, K(f) has component f_{j-1}+f_j in degree j; K(1) = 1, K(f).K(g) = K(f.g), f |-> K(f) injective; K(X,sigma) = K(X,sigma') through 1+1; a family of choices gives a faithful additive (K-linear) functor Pair(C,I) -> CochainComplex C I, independent of the choices up to natural isomorphism; with binary biproducts K(f)_j = biprod.map f_{j-1} f_j.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Complex.lean: complexMap', complexMap'_comp, complexMap'_injective, complexMapIso', changeSums, complexFunctor', complexFunctor"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "mathlib:CochainComplex.ofHom",
+      "mathlib:HomologicalComplex.Hom.isoOfComponents",
+      "mathlib:CategoryTheory.Limits.biprod.map"
+     ],
+     "api": [
+      {
+       "name": "Paired.Pair.changeSums",
+       "role": "isomorphism",
+       "statement": "independence of the choice, components 1+1"
+      },
+      {
+       "name": "Paired.Pair.complexFunctor",
+       "role": "functor",
+       "statement": "the standard assembly functor"
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_full",
+       "kind": "non-example",
+       "statement": "for beta on lanes Z over Z, (u,v) |-> (alpha_j u + gamma_j v, alpha_{j+1} v) is a chain map, not K(f) when gamma_j != 0"
+      },
+      {
+       "name": "swap_comparison",
+       "kind": "computation",
+       "statement": "exchanged legs on a common apex make the comparison the swap"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "Paired.Pair.complexCompare",
+     "statement": "For additive F : C -> D, F applied degreewise to K(X,sigma) is isomorphic to K(F_*X,tau), by 1+1 from the image data, naturally in X; with binary biproducts in C and D, K then F.mapHomologicalComplex is naturally isomorphic to F_* then K, with forward components biprod.lift (F p1) (F p2) and inverse biprod.desc (F i1) (F i2).",
+     "hypotheses": [
+      "F : C -> D additive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Complex.lean: complexCompare', complexCompare'_naturality, complexCompare, complexCompare_hom_app_f, complexCompare_inv_app_f"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:2.9",
+      "target:2.10",
+      "mathlib:CategoryTheory.Functor.mapHomologicalComplex",
+      "mathlib:HomologicalComplex.Hom.isoOfComponents",
+      "mathlib:CategoryTheory.NatIso.ofComponents"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Limits, colimits and exactness of paired complexes",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "Functor.preservesLimit_of_jointlyReflects",
+     "statement": "(a) If functors E_i : A -> B_i jointly reflect limit cones of shape J' and every G.E_i preserves the limit of L, then G preserves it; dually for colimits. (b) For A, B_i preadditive and E_i additive and jointly faithful, X is zero iff every E_i X is, with no zero object assumed.",
+     "hypotheses": [
+      "E_i jointly reflect limit cones (a)",
+      "E_i additive and jointly faithful (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair/Limits.lean: preservesLimit_of_eval, preservesColimit_of_eval, isZero_iff (instances; general statement)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Limits.evaluationJointlyReflectsLimits",
+      "mathlib:CategoryTheory.Limits.evaluationJointlyReflectsColimits",
+      "mathlib:CategoryTheory.Limits.preservesLimit_of_preserves_limit_cone",
+      "mathlib:CategoryTheory.Limits.IsZero.iff_id_eq_zero",
+      "mathlib:CategoryTheory.JointlyReflectIsomorphisms.isZero_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "faithfulness_needed",
+       "kind": "non-example",
+       "statement": "the zero functor on abelian groups kills Z, which is not zero"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Paired.Pair.isLimitOfEval",
+     "statement": "A cone over F : J -> Pair(C,I) is a limit if every lane evaluation of it is; lanewise limit cones carry induced blocks satisfying the identities, giving a limit cone preserved by every ev_i; if C has limits of shape J (finite limits) so does Pair(C,I), the ev_i preserve them, and G_* preserves them for additive G preserving them; dually for colimits.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair/Limits.lean: slot, isLimitOfEval, limBlocks, ofLimit, isLimitOfLimit, isColimitOfEval, colimBlocks, ofColimit"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.7",
+      "target:2.9",
+      "target:3.1",
+      "mathlib:CategoryTheory.Limits.IsLimit.map",
+      "mathlib:HomologicalComplex.isLimitOfEval",
+      "mathlib:HomologicalComplex.isColimitOfEval",
+      "mathlib:CategoryTheory.Limits.combinedIsColimit",
+      "tauceti:TauCeti.additiveFunctor_isClosedUnderLimitsOfShape",
+      "tauceti:TauCeti.additiveFunctor_isClosedUnderColimitsOfShape"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_diagram",
+       "kind": "degenerate",
+       "statement": "a terminal paired complex is one with zero lanes"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Paired.Pair.mono_iff",
+     "statement": "A paired complex is zero iff all lanes are; lanewise monic (epic) morphisms are monic (epic); with finite limits (colimits) in C, monic (epic) iff lanewise.",
+     "hypotheses": [
+      "C a preadditive category",
+      "C has finite limits (finite colimits) for the converses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair/Limits.lean: isZero_iff, mono_of_lanes, mono_iff, epi_of_lanes, epi_iff"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:3.1",
+      "target:3.2",
+      "mathlib:CategoryTheory.JointlyFaithful.jointlyReflectMonomorphisms",
+      "mathlib:CategoryTheory.JointlyFaithful.jointlyReflectEpimorphisms",
+      "mathlib:CategoryTheory.JointlyReflectMonomorphisms.mono_iff",
+      "mathlib:CategoryTheory.JointlyReflectEpimorphisms.epi_iff"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Paired.Pair.exact_iff",
+     "statement": "If C is abelian, Pair(C,I) is abelian and a short complex is exact (short exact) iff every lane evaluation of it is; general form: exact jointly faithful functors between abelian categories detect exactness (Mathlib).",
+     "hypotheses": [
+      "C abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Pair/Limits.lean: the Abelian instance, exact_iff, shortExact_iff"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:3.2",
+      "target:3.3",
+      "mathlib:CategoryTheory.Abelian.isLimitMapConeOfKernelForkOfι",
+      "mathlib:CategoryTheory.Abelian.isColimitMapCoconeOfCokernelCoforkOfπ",
+      "mathlib:CategoryTheory.JointlyFaithful.jointlyReflectsIsomorphisms",
+      "mathlib:CategoryTheory.JointlyReflectIsomorphisms.exact_iff",
+      "mathlib:CategoryTheory.JointlyReflectIsomorphisms.shortExact_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mod_two",
+       "kind": "computation",
+       "statement": "2 : X -> X on (1,1,-1,-1) over Z is mono with cokernel lanes Z/2; X -> X -> X/2X short exact lanewise"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "AdditiveFunctor.exact_iff_eval",
+     "statement": "For a small preadditive A and abelian C, A =>+ C is abelian with objectwise kernels, cokernels and homology (library instance route), and a short complex in it is exact (short exact) iff its evaluation at every object is.",
+     "hypotheses": [
+      "A small preadditive",
+      "C abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration (general result of the filing); abelian structure by Mathlib's full-subcategory instance with Tau Ceti closure instances"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Abelian.functorCategoryAbelian",
+      "mathlib:CategoryTheory.additiveFunctor",
+      "mathlib:CategoryTheory.JointlyFaithful.jointlyReflectsIsomorphisms",
+      "mathlib:CategoryTheory.JointlyReflectIsomorphisms.exact_iff",
+      "mathlib:CategoryTheory.JointlyReflectIsomorphisms.shortExact_iff",
+      "tauceti:TauCeti.additiveFunctor_isClosedUnderLimitsOfShape",
+      "tauceti:TauCeti.additiveFunctor_isClosedUnderColimitsOfShape",
+      "tauceti:CategoryTheory.ShortComplex.exact_iff_evaluation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ring_case",
+       "kind": "compatibility",
+       "statement": "A the one-object category of Z: usual exactness of abelian groups; TauCeti.ModCat is the case of A^op with target abelian groups"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Compression, expansion and homotopy equivalences",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "Paired.Blocks.sandwich",
+     "statement": "x[s,q] has t-block s_j.x_{t,j}.q_{t(j)}; x[1,1] = x, x[s,q][s',q'] = x[s'.s, q.q'], F(x[s,q]) = (Fx)[Fs,Fq]; transport of intertwiners along commuting squares; beta_R[s,q] = beta_S when s_j.q_j = 1; additive in x.",
+     "hypotheses": [
+      "s_j : S_j -> R_j, q_j : R_j -> S_j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Sandwich.lean: sandwich, sandwich_id, sandwich_sandwich, basic_sandwich, sandwich_map, Inter.sandwich"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:CategoryTheory.yoneda",
+      "mathlib:CategoryTheory.coyoneda",
+      "mathlib:CategoryTheory.preadditiveCoyoneda",
+      "mathlib:CategoryTheory.CommSq.horiz_comp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "basic_needs_section",
+       "kind": "non-example",
+       "statement": "beta_R[0,0] = 0, not beta_S, for S nonzero"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Quiver.splitNatIdempotent",
+     "statement": "For a representation V, a natural endomorphism e and pointwise i_v, r_v with i_v.r_v = 1, r_v.i_v = e_v: W(alpha) = i_v.V(alpha).r_w is a representation, i and r are natural, i.r = 1, and W satisfies every relation V satisfies.",
+     "hypotheses": [
+      "e natural",
+      "i_v.r_v = 1 and r_v.i_v = e_v at every vertex"
+     ],
+     "locator": {
+      "source": "Stacks",
+      "where": "Tag 09SH (splitting of idempotents); instance in OAI26lib Sandwich.lean: compress, compressRetract"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "gap:quiver-relations-preadditive",
+      "mathlib:CategoryTheory.Idempotents.Karoubi",
+      "mathlib:CategoryTheory.Retract"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3",
+     "kind": "construction",
+     "name": "Paired.Pair.compress",
+     "statement": "For retracts (i_j, r_j) of S_j in R_j with (r_j.i_j) intertwining x: the compression x[i,r] is differential if x is, i and r intertwine, and the compressed paired complex is a retract of X splitting (r.i); without the hypothesis, compression commutes with subtracting beta.",
+     "hypotheses": [
+      "(i_j, r_j) retract data",
+      "(r_j.i_j) intertwines x with itself"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Sandwich.lean: compress, compress_sub_basic, compress_i, compress_r, compress_isDiff, Pair.compress, compressRetract"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.7",
+      "target:4.1",
+      "target:4.2",
+      "mathlib:CategoryTheory.Retract"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "intertwining_needed",
+       "kind": "non-example",
+       "statement": "Z^2 lanes with a = diag(1,0), b = E12, c = diag(0,-1), p = -E21 (row convention) is differential; compressing to e1 gives (1,0,0,0), which fails a.a + b.p = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "construction",
+     "name": "Paired.Pair.expand",
+     "statement": "For retracts (i_j, r_j) of R_j in S_j, the expansion beta_S + (x - beta_R)[r,i] (pivot 1 - r.i + r.p.i): i and r intertwine, 1 - r.i intertwines with beta_S, compression of the expansion is x, the expansion is differential if x is, and X is a retract of the expanded paired complex.",
+     "hypotheses": [
+      "(i_j, r_j) retract data"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Sandwich.lean: expand, expand_i, expand_r, expand_complement, expand_isDiff, compress_expand, Pair.expand, expandRetract"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.7",
+      "target:4.1",
+      "target:4.3",
+      "mathlib:CategoryTheory.Retract",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.decomposition"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_retracts",
+       "kind": "degenerate",
+       "statement": "R = 0 gives beta_S; S = R with i = r = 1 gives x"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "construction",
+     "name": "Paired.Pair.boundary",
+     "statement": "For h_i : R_i -> S_i, the boundary dh : K(X,sigma) -> K(Y,tau) is the null-homotopic map of k_j (sole entry h_{j-1} from R_{j-1} in sigma_j to S_{j-1} in tau_{j-1}); in degree j its components are h_{j-1}.p'_{j-1}, o_{j-1}(h) = a_{j-1}.h_j + h_{j-1}.c'_{j-1}, 0, p_j.h_j; dh is null-homotopic and additive in h.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Homotopy.lean: off, backward, backward_formula, backwardMap, boundary, nullHomotopy, boundary_f"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.6",
+      "target:2.10",
+      "mathlib:Homotopy.nullHomotopicMap'",
+      "mathlib:Homotopy.nullHomotopy'",
+      "mathlib:Homotopy.nullHomotopicMap'_f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "basic_case",
+       "kind": "computation",
+       "statement": "X = Y = beta_R: dh = K(h), and d1 = 1"
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "Paired.Pair.contraction",
+     "statement": "(a) A cochain complex over up I whose terms are biproducts A^j + B^j with invertible components phi_j : B^j -> A^{j+1} of d^j is contractible: h^j with sole entry phi_{j-1}^-1 satisfies d.h + h.d = 1, so it is exact where it has homology. (b) If every pivot of X is an isomorphism, d(p^-1) = 1 on K(X,sigma), so K(X,sigma) is contractible and acyclic.",
+     "hypotheses": [
+      "every phi_j invertible (a)",
+      "every pivot p_i an isomorphism (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Homotopy.lean: boundary_inv_p, contraction, acyclic (instance (b)); compare BarNatan07 Lemma 4.2"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.5",
+      "mathlib:Homotopy",
+      "mathlib:Homotopy.homologyMap_eq",
+      "mathlib:CategoryTheory.Limits.IsZero.iff_id_eq_zero",
+      "mathlib:HomologicalComplex.exactAt_iff_isZero_homology"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "invertibility_needed",
+       "kind": "non-example",
+       "statement": "p_0 = 2 on Z: cohomology Z/2 in degree 1"
+      },
+      {
+       "name": "rational_example",
+       "kind": "computation",
+       "statement": "I = 0, (1,-1,-1,1) on Q: d(u,v) = (u+v,-u-v), d.h + h.d = 1"
+      },
+      {
+       "name": "random_check",
+       "kind": "computation",
+       "statement": "200 random square-zero 2x2 rational blocks with invertible phi: d.h + h.d = 1"
+      }
+     ]
+    },
+    {
+     "id": "4.7",
+     "kind": "theorem",
+     "name": "HomotopyEquiv.ofRetract",
+     "statement": "For complexes of any shape and chain maps i : L -> K, r : K -> L with i.r = 1: r and i form a homotopy equivalence with i.r = 1 on the nose iff 1_K - r.i is null-homotopic; for c = up Z this is a TauCeti.Contraction and its homotopyEquiv.",
+     "hypotheses": [
+      "i.r = 1_L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Homotopy.lean: retractEquiv (instance; general statement)"
+     },
+     "prerequisites": [
+      "mathlib:HomotopyEquiv",
+      "mathlib:Homotopy.equivSubZero",
+      "mathlib:Homotopy.ofEq",
+      "tauceti:TauCeti.Contraction",
+      "tauceti:TauCeti.Contraction.homotopyEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_retract",
+       "kind": "degenerate",
+       "statement": "L = 0: K is homotopy equivalent to 0 iff 1_K is null-homotopic"
+      },
+      {
+       "name": "mult_two",
+       "kind": "non-example",
+       "statement": "Z -2-> Z is not contractible, its cohomology Z/2 being nonzero"
+      }
+     ]
+    },
+    {
+     "id": "4.8",
+     "kind": "theorem",
+     "name": "Paired.Pair.retractEquiv",
+     "statement": "(a) e : X -> X with e_i.p_i = e_i has de = K(e). (b) A retract (i,r) of Y in X with (1 - r_k.i_k).p_k = 1 - r_k.i_k gives a homotopy equivalence K(r), K(i) with K(i).K(r) = 1 for all choices. (c) Expansion always gives one. (d) Compression does under its intertwining and pivot conditions.",
+     "hypotheses": [
+      "(1 - r.i).p = 1 - r.i lanewise (b, d)",
+      "(r.i) intertwines x (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Homotopy.lean: boundary_eq, retractEquiv, expandEquiv, compressEquiv"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.10",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "target:4.7",
+      "mathlib:CategoryTheory.Retract",
+      "mathlib:HomotopyEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pivot_needed",
+       "kind": "non-example",
+       "statement": "all blocks zero on lanes Z, compression to 0: intertwining holds, pivot condition fails, K(X) has cohomology Z^2"
+      },
+      {
+       "name": "expansion_pivot",
+       "kind": "computation",
+       "statement": "(1 - r.i).(1 - r.i + r.p.i) = 1 - r.i, checked with R = Z in S = Z^2, p = 7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The shift map and epimorphisms onto retracts in the Karoubi envelope",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "Paired.stepX_square",
+     "statement": "For step blocks d : R -> S, M_j(d) : sigma_j -> tau_j has components -p_{j-1}, -(a_{j-1}+c_{j-1}), 0, -p_j; if f_i.d'_{t,i} = d_{t,i}.g_{t(i)} for all t, i then (f_{j-1}+f_j).M_j(d') = M_j(d).(g_{j-1}+g_j).",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Step.lean: StepBlocks, stepX, stepX_square"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "Paired.Pair.shiftMap",
+     "statement": "theta = 1 - d(1) on K(X,sigma) equals M_j(x - beta), components 1 - p_{j-1}, -(a_{j-1}+c_{j-1}), 0, 1 - p_j, and the maps k_j for h = 1 form a homotopy H from 1 to theta.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Step.lean: shiftMap, shiftMap_f, shiftHomotopy, shiftHomotopy_hom"
+     },
+     "prerequisites": [
+      "target:4.5",
+      "target:5.1",
+      "mathlib:Homotopy",
+      "mathlib:HomologicalComplex.sub_f_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "basic_zero",
+       "kind": "computation",
+       "statement": "theta = 0 for beta_R"
+      },
+      {
+       "name": "ones_two",
+       "kind": "computation",
+       "statement": "theta = 2 for (1,1,-1,-1) on Z"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "Homotopy.idPow_naturality",
+     "statement": "(i) T.f = f.T' implies T^n.f = f.T'^n; (ii) for chain maps and homotopies h, h' from 1 to T, T' with f_i.h'(i,j) = h(i,j).f_j, the iterated homotopies (Tau Ceti idPow) satisfy the same relation for all n. Instance: H_n = idPow of H for theta.",
+     "hypotheses": [
+      "T.f = f.T'",
+      "f_i.h'(i,j) = h(i,j).f_j"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Step.lean: shiftIter, shiftIterHomotopy, shiftIterHomotopy_succ_hom (instances; general statement)"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "mathlib:CategoryTheory.End.monoid",
+      "mathlib:Homotopy.comp",
+      "mathlib:Homotopy.trans",
+      "tauceti:Homotopy.idPow",
+      "tauceti:Homotopy.idPow_hom"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "Paired.Pair.shiftIter_naturality",
+     "statement": "For f : X -> Y: K(f).theta^n_Y = theta^n_X.K(f), and K(f) intertwines H and every H_n.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Step.lean: shiftMap_naturality, shiftHomotopy_naturality, shiftIter_naturality, shiftIterHomotopy_naturality"
+     },
+     "prerequisites": [
+      "target:2.10",
+      "target:4.1",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "Paired.Cover",
+     "statement": "(p,e) is an epimorphism onto a retract in the Karoubi envelope from x to y if p intertwines, p_i.f = p_i.g implies e_i.f = e_i.g, p_i.e_i = p_i and e_i.y°_{t,i} = y°_{t,i} (y° = y - beta_S); then e is idempotent, fixed maps are separated by p, y°.e = y°, e and 1 - e intertwine, and y is differential if x is.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Cover.lean: Cover, cancel, idem, dst, inter_e, inter_compl, isDiff"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:4.1",
+      "mathlib:CategoryTheory.Preadditive.sub_comp",
+      "mathlib:CategoryTheory.Idempotents.Karoubi"
+     ],
+     "api": [
+      {
+       "name": "Paired.Cover.isDiff",
+       "role": "transfer",
+       "statement": "differential identities pass from x to y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "compression_case",
+       "kind": "compatibility",
+       "statement": "(r,1) from x to its compression"
+      },
+      {
+       "name": "expansion_case",
+       "kind": "compatibility",
+       "statement": "(i, r.i) from x to its expansion"
+      },
+      {
+       "name": "condition4_needed",
+       "kind": "non-example",
+       "statement": "p = e = 0 satisfy (1)-(3) for any y"
+      },
+      {
+       "name": "condition2_needed",
+       "kind": "non-example",
+       "statement": "p = 0, e = 1 satisfy (1), (3), (4) for any y"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "Paired.Cover.chainMap",
+     "statement": "With pbar_j = p_{j-1}+p_j and ebar_j = e_{j-1}+e_j: pbar separates ebar-fixed maps; ebar.M_j(y°) = M_j(y°); maps g_i fixed by ebar with pbar.g = f for a chain-map family f satisfy the chain condition for d(y,tau); for p : X -> Y, ebar.theta^n = theta^n for n > 0 and ebar-fixed psi with K(p).psi = phi is a chain map K(Y,tau) -> T.",
+     "hypotheses": [
+      "(p,e) as in 5.5",
+      "n > 0 in (d)(i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Cover.lean: ontoTerm, cancelTerm, step, chain, Cover.shiftIter, chainMap"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.10",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:5.5",
+      "mathlib:CategoryTheory.Limits.coprod.map_epi",
+      "mathlib:HomologicalComplex.comp_f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "non-example",
+       "statement": "theta^0 = 1 and ebar.1 = ebar differs from 1 unless e = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Translation, sign twists and parity reversal",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "Paired.Pair.acyclic_iff",
+     "statement": "K(Y,sigma) is exact at j+1 iff the short complex (d_j, d_{j+1}) is exact; acyclic iff this holds for all j.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Flip.lean: exactAt_succ_iff, acyclic_iff"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "mathlib:HomologicalComplex.exactAt_iff'",
+      "mathlib:ComplexShape.prev_eq'",
+      "mathlib:ComplexShape.next_eq'",
+      "mathlib:HomologicalComplex.Acyclic"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_equals_zero",
+       "kind": "degenerate",
+       "statement": "1 = 0: kernel of the single operator equals its image"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Paired.Pair.translate",
+     "statement": "For t in I, the translate X(.+t) (lanes R_{i+t}, transported blocks) is a paired complex; translation is an equivalence with quasi-inverse translation by -t; K(X(.+t),sigma') is isomorphic to the restriction of K(X,sigma) along j |-> j+t; hence exact at j iff K(X,sigma) exact at j+t, and acyclic iff.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)",
+      "t in I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Flip.lean: flip, acyclic_flip_iff (the case I = Z/2, t = 1; general statement)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.7",
+      "target:2.10",
+      "target:6.1",
+      "mathlib:ComplexShape.Embedding.embeddingUp'Add",
+      "mathlib:HomologicalComplex.restriction",
+      "mathlib:HomologicalComplex.restrictionHomologyIso"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shift_witness",
+       "kind": "computation",
+       "statement": "R_0 = Z, p_0 = 2, t = 1: cohomology Z/2 moves from degree 1 to degree 0"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Paired.Pair.twistIso",
+     "statement": "(a) Conjugating by lanewise isomorphisms gives an isomorphic paired complex. (b) The twist (-a, b, -c, p) is always a paired complex, and eps : I -> {+-1} with eps(i+1) = -eps(i) gives the isomorphism (eps(i).1) from X to its twist.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I an additive commutative group with a distinguished element 1 (1 = 0 allowed)",
+      "eps(i+1) = -eps(i) for all i (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Flip.lean: flipNeg, flipSign, flipNegIso (the signed flip; general statement)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "eps_needed",
+       "kind": "non-example",
+       "statement": "I = 0, (1,-1,-1,1) on Q: the twist (-1,-1,1,1) is not isomorphic, a scalar with -l = l vanishes"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "Paired.Pair.acyclic_flip_iff",
+     "statement": "Over Z/2: flip and signed flip are paired complexes, isomorphic through (1 on R_1 at 0, -1 on R_0 at 1); with binary biproducts K(flip X) in degree j is K(X) in degree j+1 unsigned, and K(flip X) is acyclic iff K(X) is.",
+     "hypotheses": [
+      "C a preadditive category",
+      "I = ZMod 2",
+      "C has binary biproducts (for (b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/P3/Paired/Flip.lean: flip, flipNeg, flipSign, flipNegIso, acyclic_flip_iff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.7",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "mathlib:HomologicalComplex.exactAt_iff'",
+      "mathlib:CategoryTheory.Functor.comp",
+      "mathlib:CategoryTheory.Equivalence.congrLeft",
+      "mathlib:CategoryTheory.Functor.copyObj",
+      "mathlib:CategoryTheory.NatIso.ofComponents",
+      "mathlib:HomologicalComplex.extend_exactAt_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flip_moves_degree",
+       "kind": "computation",
+       "statement": "R_0 = Z, R_1 = 0, p_0 = 2: H^1(K(X)) = Z/2, H^0(K(flip X)) = Z/2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "QuiverRepresentationsPartII",
+   "sections": [
+    "Layer 0"
+   ],
+   "what": "a section the package adds at the end of Layer 0: representations of a quiver with relations in a preadditive category (full subcategory of functors on the path category, preadditive and K-linear structure, equivalence with additive functors on the free preadditive category modulo the ideal of the relations)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "DyadicGermsAndRelativeTorsion",
+   "what": "later part of the family named in the filing (not yet filed as a roadmap)"
+  },
+  {
+   "roadmap": "PropagationAndResidueComplexesPartII",
+   "what": "later part of the family named in the filing (not yet filed as a roadmap)"
+  },
+  {
+   "roadmap": "RestrictionOfPairedComplexesAtFixedGrowth",
+   "what": "later part of the family named in the filing (not yet filed as a roadmap)"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "end goal of the family, named in the filing (not yet filed as a roadmap)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "quiver-relations-preadditive",
+   "title": "Representations of a quiver with relations in a preadditive category",
+   "neededBy": [
+    "2.3",
+    "2.8",
+    "4.2"
+   ],
+   "detail": "For a quiver Q, relations rho (finite Z-linear combinations of parallel paths) and a preadditive category C: the representations of Q in C satisfying rho form a full subcategory of Paths(Q) => C, preadditive with pointwise operations and K-linear when C is, equivalent to the additive functors to C from the free preadditive category on Q (Mathlib CategoryTheory.Free Z of the path category) modulo the two-sided ideal generated by rho (Mathlib Quotient.preadditive, Quotient.linear). Carried as filed: the filing writes this addition to QuiverRepresentationsPartII.",
+   "needs": "The notion of a representation of a quiver satisfying relations in a preadditive category, with its structure and its description by additive functors on a quotient of the free preadditive category.",
+   "supplier": "QuiverRepresentationsPartII",
+   "section": "Layer 0: integer multisegments and maximal peeling"
+  }
+ ]
+}
