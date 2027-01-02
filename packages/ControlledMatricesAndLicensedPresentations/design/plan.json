@@ -1,0 +1,1392 @@
+{
+ "roadmap": "ControlledMatricesAndLicensedPresentations",
+ "title": "Controlled matrices and licensed presentations",
+ "parent": null,
+ "summary": "General algebra of idempotent matrix families: size controls and their ideals, the idempotent-complete additive category P(C) of idempotents modulo an ideal (equivalent to a Karoubi envelope of a quotient), transforms, reindexing and external products with their comparison isomorphisms and the pentagon, idempotent matrices over a ring with supports and change of rings, budgets, tame structures, matrix functions and local nets of subrings, and licensed projective families, equivalent to idempotents modulo the zero ideal and closed under tensor products over commuting supports. It serves the leading-term theorem for L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through ControlledMatricesAndLicensedPresentationsPartII and the family roadmaps built on licensed families.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Ideals on size controls and idempotents modulo an ideal",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "SizeControl",
+     "statement": "A size control on a family of rings (R_i) over I is a property 'allowed' of shape families with 0, 1 allowed and closed under +, and a property 'good' of matrix families of each shape pair whose shapes are allowed, containing every 0/1 family of allowed shapes and closed under differences and products. Allowed shape families, good families and the matrix product form a preadditive category; an ideal C on a size control is a two-sided ideal of it in the sense of TauCeti.MorphismIdeal, with a ≡ b meaning a − b ∈ C, and the zero ideal consists of the zero families.",
+     "hypotheses": [
+      "rings associative with 1, not necessarily commutative",
+      "shapes are finite types with decidable equality in the lowest universe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/ControlDefs.lean (Shape, MF, Bounds, Control); Log/Ideal.lean"
+     },
+     "prerequisites": [
+      "mathlib:Matrix",
+      "mathlib:Matrix.mul_apply",
+      "mathlib:Matrix.mul_assoc",
+      "tauceti:TauCeti.MorphismIdeal"
+     ],
+     "api": [
+      {
+       "name": "good_zero_one",
+       "role": "closure",
+       "statement": "For allowed m, n, the families 0 in M(m, n) and 1 in M(m, m) are good, and good families are closed under negation and sums."
+      },
+      {
+       "name": "ideal_toMorphismIdeal",
+       "role": "compatibility",
+       "statement": "An ideal on a size control is a TauCeti.MorphismIdeal of the preadditive category of good families."
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_size_control_card_le_one",
+       "kind": "non-example",
+       "statement": "The property 'every m_i has at most one element' is not closed under m + n, so it is the allowed property of no size control."
+      },
+      {
+       "name": "integer_size_control",
+       "kind": "computation",
+       "statement": "Over Q with every shape allowed and good meaning integer entries, (1/2) is not good."
+      },
+      {
+       "name": "top_ideal_trivial",
+       "kind": "degenerate",
+       "statement": "For the ideal of all good families every arrow of Q(C) is zero."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "SizeControl.rel_congr",
+     "statement": "On matrix families of one shape pair, ≡ modulo an ideal C is symmetric, transitive, compatible with sums, negatives and differences, reflexive when both shapes are allowed, and compatible with multiplication by good families on either side; Q(C) = G(C)/C is the quotient category, where a good family maps to 0 exactly when it lies in C; for the zero ideal, a ≡ b implies a = b, and for allowed shapes a ≡ b iff a = b.",
+     "hypotheses": [
+      "C an ideal on a size control over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Ideal.lean (Rel, Rel.refl, Rel.symm, Rel.trans, Rel.add, Rel.neg, Rel.sub, Rel.mul_right, Rel.mul_left, Small.eq_zero)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:TauCeti.MorphismIdeal.Quotient",
+      "tauceti:TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rel_mod_two",
+       "kind": "computation",
+       "statement": "Over Z with every matrix good and C the even matrices, (3) ≡ (1)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IdemModIdeal",
+     "statement": "An idempotent modulo C is X = (n_X, e_X) with e_X a good square family and e_X·e_X ≡ e_X; a representative of an arrow X → Y is a good a with a·e_X ≡ a ≡ e_Y·a; P(C) is the category induced from the Karoubi envelope of Q(C) along X ↦ (n_X, [e_X]), with arrows the representatives modulo ≡, 1_X = [e_X], [b]∘[a] = [b·a], [a] + [b] = [a + b]; it is preadditive. The free object on an allowed m is F(m) = (m, 1).",
+     "hypotheses": [
+      "C an ideal on a size control over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/ControlDefs.lean (Proj); Log/Category.lean (StrictQuot, Rep, Hom, id, comp); Log/Ideal.lean (free)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1.b",
+      "mathlib:CategoryTheory.InducedCategory",
+      "mathlib:CategoryTheory.Idempotents.Karoubi",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.Hom",
+      "mathlib:CategoryTheory.Quotient.preadditive"
+     ],
+     "api": [
+      {
+       "name": "free",
+       "role": "construction",
+       "statement": "F(m) = (m, 1) for allowed m."
+      },
+      {
+       "name": "keeps_matrix",
+       "role": "design",
+       "statement": "An object keeps its matrix family e_X, not only its class, so that reindexing composes strictly on objects."
+      }
+     ],
+     "tests": [
+      {
+       "name": "idem_mod_two",
+       "kind": "computation",
+       "statement": "Over Z modulo the even matrices, (1, (3)) is an idempotent modulo C that is not idempotent in Z, and it is isomorphic to F(1)."
+      },
+      {
+       "name": "zero_object_mod_two",
+       "kind": "degenerate",
+       "statement": "(1, (2)) modulo the even matrices is a zero object."
+      },
+      {
+       "name": "free_zero",
+       "kind": "degenerate",
+       "statement": "F(0) is a zero object."
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "IdemModIdeal.equivKaroubi",
+     "statement": "The functor from P(C) to the Karoubi envelope of Q(C), X ↦ (n_X, [e_X]), [a] ↦ [a], is additive, fully faithful and surjective on objects, hence an equivalence.",
+     "hypotheses": [
+      "C an ideal on a size control over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Category.lean (Hom and its additive structure)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:CategoryTheory.Quotient.full_functor",
+      "mathlib:CategoryTheory.Quotient.functor_map_eq_iff",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.p_comp",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.comp_p"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "IdemModIdeal.rep",
+     "statement": "[a] = 0 iff a ∈ C; e_Y·a·e_X is a representative for every good a, of class [a] when a is one; a chosen representative ρ is injective with ρ([a]) ≡ a, ρ(1_X) ≡ e_X, ρ(0) ≡ 0, ρ(g∘f) ≡ ρ(g)·ρ(f), ρ(f ± g) ≡ ρ(f) ± ρ(g), ρ(−f) ≡ −ρ(f); for the zero ideal e_X is idempotent, arrows are the good a with a·e_X = a = e_Y·a, and the congruences are equalities.",
+     "hypotheses": [
+      "C an ideal on a size control over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Category.lean (eq_zero_iff_small, Rep.project, rel_mat_id, rel_mat_comp, rel_mat_add, rel_mat_neg, rel_mat_sub); Log/Ideal.lean (idem', idem_eq)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Quotient.mk_out",
+      "mathlib:Function.LeftInverse.injective"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IdemModIdeal.isIdempotentComplete_hasFiniteBiproducts",
+     "statement": "(a) e_X represents i_X : X → F(n_X) and p_X : F(n_X) → X with p_X∘i_X = 1_X. (b) P(C) is idempotent complete: an idempotent f = [a] of X splits through (n_X, a). (d) X ⊕ Y = (n_X + n_Y, block diagonal e) is a biproduct, F(0) is zero, and P(C) has finite biproducts, agreeing with the two-term Karoubi bicone over Q(C).",
+     "hypotheses": [
+      "C an ideal on a size control over R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Additive.lean (inclusion, projection, inclusion_projection, plus, bicone, total, plusIsBilimit, null, null_isZero)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.2.b",
+      "target:1.2.c",
+      "target:1.3.c",
+      "mathlib:CategoryTheory.IsIdempotentComplete",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.decompId",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.karoubi_hasFiniteBiproducts",
+      "mathlib:CategoryTheory.Idempotents.Karoubi.Biproducts.bicone",
+      "mathlib:CategoryTheory.Limits.hasBinaryBiproduct_of_total",
+      "mathlib:CategoryTheory.Limits.isBinaryBilimitOfTotal",
+      "mathlib:CategoryTheory.Limits.IsZero.iff_id_eq_zero",
+      "tauceti:TauCeti.hasFiniteBiproducts_of_hasBinaryBiproducts"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sum_of_free",
+       "kind": "computation",
+       "statement": "F(1) ⊕ F(1) = (1 + 1, identity) and (1, (1)) ⊕ (1, (0)) has matrix diag(1, 0)."
+      },
+      {
+       "name": "split_rank_one",
+       "kind": "computation",
+       "statement": "Over Q, f = [[1, 1], [0, 0]] splits F(2) as (2, f) ⊕ (2, 1 − f)."
+      }
+     ]
+    },
+    {
+     "id": "1.3.c",
+     "kind": "theorem",
+     "name": "Retract.cornerIdempotent",
+     "statement": "General statement: if p∘i = 1_A and E = i∘e∘p for e ∈ End A, then E∘i = i∘e, p∘E = e∘p, E is idempotent when e is, and with zeros p′∘i = 0 gives (i′∘e′∘p′)∘E = 0. Instance: for good i, p with p·i = 1 the matrix identities hold for every shape family, give arrows j = [i·e_X] and q = [e_X·p] with q∘j = 1 and j∘q = [E], and the selection families of maps φ_t of allowed shapes are good, with p·i = 1 when every φ_t is injective.",
+     "hypotheses": [
+      "a category (with zero arrows for the second clause)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Additive.lean (Slot, endo, endo_idem, incl, proj, incl_proj, ofInjection, select, insert)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:CategoryTheory.Retract",
+      "mathlib:Matrix.one_submatrix_mul",
+      "mathlib:Matrix.mul_submatrix_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "selection_needs_injective",
+       "kind": "non-example",
+       "statement": "For φ constant from {1, 2} to a point, p·i is the 2 × 2 matrix of ones, not 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Transforms and external products",
+   "targets": [
+    {
+     "id": "2.4.a",
+     "kind": "definition",
+     "name": "Transform",
+     "statement": "A transform T from C (over R indexed by I) to D (over S indexed by J) is a map sh of shape families with maps T : M_R(m, n) → M_S(sh m, sh n) on all families such that, for good a, b, T(a) is good, T(a) ∈ D when a ∈ C, T(a − b) ≡ T(a) − T(b) and T(a·b) ≡ T(a)·T(b); nothing is asked of T(1).",
+     "hypotheses": [
+      "C, D ideals on size controls over R and S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Transform.lean (Transform, size, map_rel, map_add)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_transform",
+       "kind": "degenerate",
+       "statement": "T = 0 with sh = id is a transform and P(T) sends every object to a zero object."
+      }
+     ]
+    },
+    {
+     "id": "2.4.b",
+     "kind": "theorem",
+     "name": "Karoubi.semifunctorExtension",
+     "statement": "General statement: a semifunctor F : A → B (composition preserved, identities not) induces a functor between Karoubi envelopes, (X, e) ↦ (FX, F(e)), a ↦ F(a), additive when F is additive on hom groups. Instance: a transform is an additive semifunctor Q(C) → Q(D) and gives the additive functor P(T) : P(C) → P(D), X ↦ (sh n_X, T(e_X)), [a] ↦ [T(a)], with ρ(P(T)f) ≡ T(ρ(f)), equal when D is zero.",
+     "hypotheses": [
+      "A, B categories (preadditive for additivity)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Transform.lean (obj, mapHom, functor, rel_mat_map, mat_map)"
+     },
+     "prerequisites": [
+      "target:2.4.a",
+      "target:1.2.c",
+      "mathlib:CategoryTheory.Idempotents.Karoubi",
+      "mathlib:CategoryTheory.Idempotents.functorExtension₂"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.c",
+     "kind": "construction",
+     "name": "reindex",
+     "statement": "For f : J → I, f*a = (a_(f(j))); E is compatible with C along f if f* carries C-good families to E-good ones and C to E. Then f* is a transform with equalities and gives an additive functor f* : P(C) → P(E), f*X = (n_X∘f, f*e_X); the identity is compatible with the identity functor, and g*∘f* = (f∘g)* as an equality of functors.",
+     "hypotheses": [
+      "C an ideal on a size control over R indexed by I",
+      "E an ideal over (R_(f(j))) compatible with C along f"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Transform.lean (MF.pull, Reindex, transform, functor, id, trans, functor_comp, functor_id)"
+     },
+     "prerequisites": [
+      "target:2.4.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reindex_contravariant",
+       "kind": "computation",
+       "statement": "For f(∗) = 2 on I = {1, 2}, f*X = (n_X(2), e_X(2)), and composites reverse order."
+      }
+     ]
+    },
+    {
+     "id": "2.5.a",
+     "kind": "theorem",
+     "name": "Matrix.mul_kronecker_mul_of_commute",
+     "statement": "Over a semiring, for matrices a (m × k), b (m′ × k′), c (k × n), d (k′ × n′) with k, k′ finite, if every entry of c commutes with every entry of b then (a ⊗ b)(c ⊗ d) = (ac) ⊗ (bd); cited from Tau Ceti (non-unital semirings).",
+     "hypotheses": [
+      "k, k′ finite",
+      "entries of c commute with entries of b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Kronecker.lean (kron, kron_mul)"
+     },
+     "prerequisites": [
+      "tauceti:Matrix.mul_kronecker_mul_of_commute",
+      "mathlib:Matrix.mul_kronecker_mul",
+      "mathlib:Commute.mul_mul_mul_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quaternion_noncommuting",
+       "kind": "non-example",
+       "statement": "Over the quaternions with a = d = (1), b = (i), c = (j): (i)(j) = (k) but (j) ⊗ (i) = (−k)."
+      }
+     ]
+    },
+    {
+     "id": "2.5.b",
+     "kind": "definition",
+     "name": "MultipliesInto",
+     "statement": "(C, D) multiplies into E if for C-good a and D-good b the entries of a_i and b_i commute, a ⊗ b is E-good, and a ⊗ b ∈ E when a ∈ C or b ∈ D (the other factor being good).",
+     "hypotheses": [
+      "C, D, E ideals on size controls over one family R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Kronecker.lean (Kronecker)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Matrix.kronecker"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5.c",
+     "kind": "construction",
+     "name": "externalProduct",
+     "statement": "Quotient half cited: a bifunctor additive in each variable carrying the ideals into the target ideal descends to the quotients (TauCeti.MorphismIdeal.map₂). General statement: a functor additive in each variable induces ((X, e), (Y, f)) ↦ (G(X, Y), G(e, f)) on Karoubi envelopes, additive in each variable. Instance: if (C, D) multiplies into E, ⊠ : P(C) × P(D) → P(E), X ⊠ Y = (n_X·n_Y, e_X ⊗ e_Y), [a] ⊠ [b] = [a ⊗ b], additive in each variable, with ρ(f ⊠ g) ≡ ρ(f) ⊗ ρ(g).",
+     "hypotheses": [
+      "(C, D) multiplies into E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Kronecker.lean (rel₁, rel₂, size, obj, map, map_id, map_comp, map_add₁, map_add₂, functor); Log/Kronecker/KronBiAdd.lean (biAdd)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5.a",
+      "target:2.5.b",
+      "tauceti:TauCeti.MorphismIdeal.map₂",
+      "tauceti:TauCeti.MorphismIdeal.map₂_unique",
+      "mathlib:Matrix.one_kronecker_one",
+      "mathlib:Matrix.add_kronecker",
+      "mathlib:Matrix.kronecker_add",
+      "mathlib:CategoryTheory.Idempotents.Karoubi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "free_product",
+       "kind": "computation",
+       "statement": "Over a commutative ring with the zero ideal, F(m) ⊠ F(n) = F(m·n)."
+      }
+     ]
+    },
+    {
+     "id": "2.5.d",
+     "kind": "definition",
+     "name": "BiAdd",
+     "statement": "A biadditive functor A × B → C is a functor on the product whose partial functors are additive; it is additive in each arrow, kills zero arrows, commutes with integer multiples, preserves isomorphisms and zero objects, its swap is biadditive, and it corresponds to an additive functor A → (B → C) with additive values. Comparisons along functors P, Q, R are natural isomorphisms G(Px, Qy) ≅ R(F(x, y)); associativity constraints are natural isomorphisms H(F(x, y), z) ≅ K(x, G(y, z)); no coherence is asked.",
+     "hypotheses": [
+      "A, B, C, A′, B′, C′ preadditive categories"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SharedCat/BiAdd.lean (BiAdd, flip, mapAdd₁, mapAdd₂, map_zsmul₁, map_zsmul₂, iso, isZero₁, isZero₂, toFunctor, ofFunctor, Compare, Assoc)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Functor.curryingEquiv",
+      "mathlib:CategoryTheory.Functor.Additive",
+      "mathlib:CategoryTheory.Functor.map_zsmul",
+      "mathlib:CategoryTheory.Functor.map_isZero",
+      "mathlib:CategoryTheory.Functor.mapIso",
+      "mathlib:CategoryTheory.CatCommSq",
+      "mathlib:CategoryTheory.bifunctorComp₁₂",
+      "mathlib:CategoryTheory.bifunctorComp₂₃",
+      "tauceti:CategoryTheory.Functor.additive_of_flip_obj",
+      "tauceti:CategoryTheory.Functor.additive_flip_obj"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_additive_on_product",
+       "kind": "non-example",
+       "statement": "For 1 × 1 integer matrices, (1 + 1) ⊗ (1 + 1) = (4) while (1) ⊗ (1) + (1) ⊗ (1) = (2)."
+      }
+     ]
+    },
+    {
+     "id": "2.6.a",
+     "kind": "definition",
+     "name": "PermSimilarity",
+     "statement": "A permutation similarity r : X → Y is a family of bijections r_i of shapes with e_Y(i)(r_i x, r_i y) = e_X(i)(x, y); identities, composites and inverses are such; e_Y·P_r = P_r·e_X, with entries e_Y(x, r y), represents h_r : X → Y.",
+     "hypotheses": [
+      "X, Y idempotents modulo C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Relabel.lean (Relabel, refl, trans, symm, perm, good_perm, hom)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Matrix.reindex",
+      "mathlib:Matrix.mul_submatrix_one",
+      "mathlib:Matrix.one_submatrix_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap_diag",
+       "kind": "computation",
+       "statement": "For X = (2, diag(1, 0)), Y = (2, diag(0, 1)) and the transposition r, h_r is represented by [[0, 0], [1, 0]]."
+      },
+      {
+       "name": "finer_than_iso",
+       "kind": "non-example",
+       "statement": "[[1, 1], [0, 0]] and [[1, 0], [1, 0]] give isomorphic objects of Idem(Q) but no permutation carries one to the other."
+      }
+     ]
+    },
+    {
+     "id": "2.6.b",
+     "kind": "theorem",
+     "name": "PermSimilarity.square",
+     "statement": "General statement: for u : X → Y invertible with u∘e = f∘u, u∘e : (X, e) ≅ (Y, f) in the Karoubi envelope with inverse e∘u⁻¹, and squares v∘a = b∘u give (v∘e′)∘a = b∘(u∘e). Instance: h_id = 1, h_s∘h_r = h_(s∘r), h_r⁻¹ = h_(r⁻¹); the square criterion h_s∘[a] = [b]∘h_r when b(s x, r y) = a(x, y); compatibility with reindexing and with ⊠ (h_r ⊠ h_s = h_(r×s)).",
+     "hypotheses": [
+      "X, Y idempotents modulo C; (C, D) multiplies into E for the product clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Relabel.lean (rep, rel_mat_hom, refl_hom, square, hom_comp, iso, pull, pull_hom, kron, kron_hom)"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "target:2.4.c",
+      "target:2.5.c",
+      "mathlib:CategoryTheory.Idempotents.Karoubi"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.c",
+     "kind": "theorem",
+     "name": "externalProduct.coherence",
+     "statement": "Over a semiring, the Kronecker swap under commuting entries, the units A ⊗ (1) ≅ A ≅ (1) ⊗ A and Mathlib's reassociation give natural permutation similarities: the swap X ⊠ Y → Y ⊠ X, the associativity (X ⊠ Y) ⊠ Z → X ⊠ (Y ⊠ Z), the units X ⊠ F(1) → id*X and F(1) ⊠ Y → id*Y, under the stated multiplication and compatibility hypotheses; reindexing commutes with ⊠ on objects and arrows; if (C, C) multiplies into C the pentagon holds for the associativity isomorphisms; in the form of 2.5(d) these are comparisons, an associativity constraint and unitors.",
+     "hypotheses": [
+      "the multiplication hypotheses listed for each comparison",
+      "(C, C) multiplies into C for the pentagon"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Relabel.lean (braid, braid_natural, assoc, assoc_natural, runit, runit_natural, lunit, lunit_natural, reindex_map); Log/Kronecker/KronBiAdd.lean (biSwap, biAssoc, biRUnit, biLUnit, biReindex); the pentagon is derived here"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:2.5.d",
+      "target:1.3",
+      "mathlib:Matrix.kronecker_assoc",
+      "mathlib:Matrix.reindex",
+      "tauceti:Matrix.reindex_finProdFinEquiv_kroneckerMap_swap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap_needs_commuting",
+       "kind": "non-example",
+       "statement": "Over the quaternions (i) ⊗ (j) = (k) while (j) ⊗ (i) = (−k)."
+      },
+      {
+       "name": "pentagon_bijection",
+       "kind": "characterisation",
+       "statement": "Both sides of the pentagon are h of the bijection (((x, y), z), w) ↦ (x, (y, (z, w)))."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Subring supports and coefficient comparisons",
+   "targets": [
+    {
+     "id": "3.7.a",
+     "kind": "definition",
+     "name": "Idem",
+     "statement": "Idem(R) is P(C) for the zero ideal of the size control on R over one index with every shape allowed and every matrix good: objects (n, p) with p² = p, arrows a with a·p_X = a = p_Y·a. It is equivalent, by transposition, to the Karoubi envelope of Mat_ over the one-object category of R, hence to finitely generated projective right R-modules (X ↦ arrows F(1) → X, the image of p_X); X ≅ Y iff p_X and p_Y are equivalent idempotents.",
+     "hypotheses": [
+      "R a ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/ControlRaw.lean (Bounds.any, Raw, Proj.Hom.matrix, matrix_comp, matrix_id)"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "mathlib:CategoryTheory.Mat_",
+      "mathlib:CategoryTheory.SingleObj.comp_as_mul",
+      "tauceti:CategoryTheory.Mat_.singleObjHomEquiv",
+      "tauceti:CategoryTheory.Idempotents.Karoubi.homOfMatrix",
+      "tauceti:TauCeti.ModCat",
+      "tauceti:TauCeti.ModCat.nonempty_projEquivKaroubiMat",
+      "tauceti:TauCeti.FiniteProjectiveRight",
+      "tauceti:TauCeti.FiniteProjectiveRight.exists_biprod_iso_free",
+      "tauceti:Matrix.IdempotentEquivalent",
+      "tauceti:CategoryTheory.Idempotents.Karoubi.nonempty_iso_iff_idempotentEquivalent"
+     ],
+     "api": [
+      {
+       "name": "free",
+       "role": "construction",
+       "statement": "F(n) = (n, 1) is free on n."
+      },
+      {
+       "name": "iso_iff_idempotentEquivalent",
+       "role": "characterisation",
+       "statement": "X ≅ Y iff p_X and p_Y are equivalent idempotents, x and y being inverse arrows Y → X and X → Y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag_iso_free",
+       "kind": "computation",
+       "statement": "In Idem(Z), (2, diag(1, 0)) ≅ F(1) through x = (1, 0)ᵀ, y = (1, 0)."
+      },
+      {
+       "name": "right_not_left",
+       "kind": "non-example",
+       "statement": "Over the quaternions, v ↦ r·v is not a right action, so the identification uses v·r."
+      }
+     ]
+    },
+    {
+     "id": "3.7.b",
+     "kind": "construction",
+     "name": "IdemOver",
+     "statement": "For a subring S, objects and arrows over S form Idem_S(R), the P(C) of the zero ideal of the size control with entries in S; restriction of entries to Idem(S) and the inclusion back are inverse additive functors. General statement: a functor with values in a subcategory B (objects and arrows closed under identities and composition) factors uniquely through B, an isomorphism between objects of B lies in B iff both arrows do, and additive functors factor additively when hom sets of B are subgroups. The forgetful functor and inclusions for S ≤ T are additive and faithful.",
+     "hypotheses": [
+      "R a ring, S ≤ T subrings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/ControlRaw.lean (Proj.over, Proj.Hom.over, over.comp, over.zero, over.add, over.neg, over.sub, over.id); Log/RawOver.lean (RawOver, forget, lift, liftHom, liftIso, enlarge, liftFunctor, restrict, equiv)"
+     },
+     "prerequisites": [
+      "target:3.7.a",
+      "mathlib:Matrix.map_mul",
+      "mathlib:CategoryTheory.ObjectProperty.lift",
+      "mathlib:CategoryTheory.WideSubcategory.isoMk"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "over_is_not_iso_invariant",
+       "kind": "non-example",
+       "statement": "Over Q with S = Z, (2, [[1, 1/2], [0, 0]]) is not over Z but is isomorphic to F(1), which is."
+      }
+     ]
+    },
+    {
+     "id": "3.7.c",
+     "kind": "construction",
+     "name": "Idem.map",
+     "statement": "A ring homomorphism φ : R → R′ gives the additive functor φ_* : Idem(R) → Idem(R′) entrywise, which on objects is extension of scalars of the module of p; faithful if φ is injective; supported versions for φ(S) ⊆ S′ and for ψ : S → S′ commute with forgetting.",
+     "hypotheses": [
+      "φ : R → R′ a ring homomorphism"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/RawOver.lean (baseChange, proj_baseChange, matrix_baseChange, faithful_baseChange, map, faithful_map)"
+     },
+     "prerequisites": [
+      "target:3.7.b",
+      "tauceti:IsIdempotentElem.matrix_map",
+      "mathlib:Matrix.map_mul",
+      "tauceti:TauCeti.FiniteProjectiveModules.extendScalarsOfIdempotentIso"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reduction_not_faithful",
+       "kind": "non-example",
+       "statement": "Along Z → F_2 the arrow (2) of F(1) goes to 0."
+      }
+     ]
+    },
+    {
+     "id": "3.7.d",
+     "kind": "construction",
+     "name": "Idem.kronOver",
+     "statement": "S and T commute inside U if S ⊔ T ≤ U and S lies in the centralizer of T; this is symmetric, the zero ideals for S and T multiply into that for U, and ⊠ : Idem_S(R) × Idem_T(R) → Idem_U(R) is given by Kronecker products.",
+     "hypotheses": [
+      "S, T, U subrings of R, S and T commuting inside U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VPTensor.lean (Cross, Cross.swap, Cross.kron); Log/RawOver.lean (kronecker)"
+     },
+     "prerequisites": [
+      "target:3.7.b",
+      "target:2.5.c",
+      "mathlib:Subring.centralizer",
+      "mathlib:Subring.mem_centralizer_iff",
+      "mathlib:sup_le_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quaternion_subrings",
+       "kind": "non-example",
+       "statement": "R[i] and R[j] in the quaternions commute inside no subring."
+      }
+     ]
+    },
+    {
+     "id": "3.7.e",
+     "kind": "construction",
+     "name": "eval",
+     "statement": "For the zero ideal of a size control over (R_i) and an index i, ev_i : P(C) → Idem(R_i), X ↦ (n_X(i), e_X(i)), a ↦ a_i, is an additive functor.",
+     "hypotheses": [
+      "C the zero ideal of a size control over (R_i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/ControlRaw.lean (eval, matrix_eval_map)"
+     },
+     "prerequisites": [
+      "target:1.2.c",
+      "target:3.7.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.a",
+     "kind": "definition",
+     "name": "Idem.Sent",
+     "statement": "For φ : R → R′, f ↦_φ f′ when the matrix of f′ is φ applied entrywise to that of f (same shapes); the relation is compatible with reindexing, Kronecker products, identities and products, and carries entries in S to S′ when φ(S) ⊆ S′.",
+     "hypotheses": [
+      "φ : R → R′ a ring homomorphism"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Entrywise.lean (Entrywise, graph, eq, unique, mul, one, over, reCol, kronMatrix, kron)"
+     },
+     "prerequisites": [
+      "target:3.7.a",
+      "mathlib:Matrix.map",
+      "mathlib:Function.graph",
+      "mathlib:Matrix.submatrix_map",
+      "mathlib:Matrix.kroneckerMap_submatrix_submatrix",
+      "tauceti:Matrix.map_kronecker"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.b",
+     "kind": "theorem",
+     "name": "Idem.Sent.exists_unique",
+     "statement": "At most one f′ has f ↦_φ f′; f ↦_φ φ_*f; the relation respects composition and supports; if 1_X ↦_φ 1_X′ and 1_Y ↦_φ 1_Y′ then every f has a related f′, isomorphisms go to isomorphisms with related inverses, h_r ↦_φ h_r′ for similarities with the same bijections, and for commuting triples f ⊠ g ↦_φ f′ ⊠ g′.",
+     "hypotheses": [
+      "1_X ↦_φ 1_X′ and 1_Y ↦_φ 1_Y′ for the existence clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Entrywise.lean (Sent with unique, graph, obj, comp, relabel, iso, inv_sent, enlarge, one, kron)"
+     },
+     "prerequisites": [
+      "target:3.8.a",
+      "target:3.7.c",
+      "target:3.7.d",
+      "target:2.6.a",
+      "mathlib:Matrix.map_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_hypothesis_needed",
+       "kind": "non-example",
+       "statement": "For φ : Z → F_2, X = F(1), X′ = (1, (0)), the image (1) of 1_X is not an arrow X′ → X′."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Budgets, tame structures, matrix functions and local nets of subrings",
+   "targets": [
+    {
+     "id": "4.9.a",
+     "kind": "definition",
+     "name": "Budget",
+     "statement": "A budget on I is b = (v, T) with size u_b = sc(T)(1 + |v|); b∘r, the basic budget (w, 0), the bump b⁺ on I × ℕ with v(i, j) = |v_i| + j, T(i, j) = T_i; b ≤ b′ when v, sc(T)/sc(T′), sc(T′)/sc(T) are polynomially bounded in v′; n fits b when card n_i is of moderate size in v at scale T.",
+     "hypotheses": [
+      "index sets in a fixed universe w (lowest universe as filed)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Budget, basic, u, comp, bump, Le, Fits)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "size_witness",
+       "kind": "computation",
+       "statement": "For v = −2, T = 3, u_b = 9; with v in place of |v| one would get −3."
+      },
+      {
+       "name": "scale_ratio_both_ways",
+       "kind": "non-example",
+       "statement": "With v = 0, the budgets (0, 0) and (0, T′), T′_i = i, are incomparable."
+      }
+     ]
+    },
+    {
+     "id": "4.9.b",
+     "kind": "theorem",
+     "name": "Budget.u_bounds",
+     "statement": "1 ≤ u_b, sc(T) ≤ u_b, 1 + |v| ≤ u_b; v, sc(T) are linearly bounded in u_b; ℓ∘f linearly bounded in u_b implies f moderate for b, and f moderate for b implies ℓ∘f polynomially bounded in u_b; basic u = 1 + |w|; size of b⁺ is u_b(i) + sc(T_i)·j.",
+     "hypotheses": [
+      "b a budget on I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Basic.lean (one_le_u, scale_le_u, v_le_u, v_lin, scale_lin, scaledModerate_of_expLin, moderate, basic_u, bump_u)"
+     },
+     "prerequisites": [
+      "target:4.9.a",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9.c",
+     "kind": "theorem",
+     "name": "Budget.Le",
+     "statement": "≤ is a preorder preserved by precomposition; equal scales and polynomial v give ≤; b ≤ b′ bounds u_b/sc(T′) in v′ and u_b in u_b′; b∘pr₁ ≤ b⁺, pr₂ linear in v of b⁺; b⁺∘r ≤ c when b∘pr₁∘r ≤ c and pr₂∘r is polynomially bounded in v_c.",
+     "hypotheses": [
+      "budgets on I, J, I × ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Basic.lean (Le.of_same_scale, Le.refl, Le.trans, Le.comp, Le.u_ratio, Le.size, le_bump, bump_bound, bump_le)"
+     },
+     "prerequisites": [
+      "target:4.9.a",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9.d",
+     "kind": "theorem",
+     "name": "Budget.Fits",
+     "statement": "Constant shape families fit; fitting passes to b′ ≥ b, to n∘r for b∘r ≤ c, to smaller cardinalities, to m + n and m·n, to disjoint unions over fitting families on pairs, and from the members of a finite cover.",
+     "hypotheses": [
+      "b a budget on I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Basic.lean (const, mono, comp, reindex, of_le, add, mul, sigma, cover)"
+     },
+     "prerequisites": [
+      "target:4.9.c",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.3",
+      "mathlib:Nat.card_sigma",
+      "mathlib:Asymptotics.isBigO_top",
+      "mathlib:Asymptotics.IsBigO.comp_tendsto",
+      "mathlib:Asymptotics.IsBigO.add",
+      "mathlib:Asymptotics.IsBigO.mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fits_with_scale",
+       "kind": "computation",
+       "statement": "On ℕ with v_i = i, sizes 2^i fit (v, 0); sizes 2^(2^i) do not, but fit (v, T′) with T′_i = 2^i."
+      }
+     ]
+    },
+    {
+     "id": "4.10.a",
+     "kind": "definition",
+     "name": "TameStructure",
+     "statement": "A tame structure L on R assigns to each budget b on I the families I → R tame for b, with (i) {0, 1}-valued families tame, (ii) closure under x − y and x·y, (iii) reindexing along r with b∘r ≤ c, (iv) sums over shapes n_i with card n_i moderate for b of families tame for b∘pr₁, (v) ordered products of n_i factors, n polynomially bounded in v, of families tame for b∘pr₁.",
+     "hypotheses": [
+      "R a ring",
+      "index sets in the universe w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Plot)"
+     },
+     "prerequisites": [
+      "target:4.9.a",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices 1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "moderate_integers",
+       "kind": "computation",
+       "statement": "On Z, 'of moderate size in v at scale T' is a tame structure."
+      },
+      {
+       "name": "rule_v_needs_polynomial",
+       "kind": "non-example",
+       "statement": "With T = 1, v_i = i, the product of ⌈exp(i)⌉ factors 2 is not of moderate size."
+      },
+      {
+       "name": "bits_only_not_tame",
+       "kind": "non-example",
+       "statement": "Only {0, 1}-valued families tame is not a tame structure on Z since −1 = 0 − 1."
+      }
+     ]
+    },
+    {
+     "id": "4.10.b",
+     "kind": "theorem",
+     "name": "TameStructure.subring",
+     "statement": "Tame families for b form a subring of R^I containing {0, 1}-valued families and closed under selection on A ⊆ I; tame for b implies tame for b′ ≥ b; zero extensions, finite covers and integer families moderate for b are tame.",
+     "hypotheses": [
+      "L a tame structure on R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Basic.lean (zero, one, reindex, mono, congr, sub, mul, neg, add, finiteSum, extendZero, cover, ite, sum, natCast, intCast)"
+     },
+     "prerequisites": [
+      "target:4.10.a",
+      "target:4.9.d",
+      "mathlib:Subring.mk'",
+      "mathlib:Subring.sum_mem"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10.c",
+     "kind": "definition",
+     "name": "TameStructure.Good",
+     "statement": "a ∈ M(m, n) over the constant family R is good for b when m, n fit b and its entries, indexed by triples, are tame for b∘pr₁; entry test; good families include 0/1 families of fitting shapes, reindexings for b∘r ≤ c, negatives, sums, differences, products and Kronecker products of good families, and families good on each member of a finite cover.",
+     "hypotheses": [
+      "L a tame structure on R",
+      "b a budget on I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Plot.Good); Log/Basic.lean (bit, entry_reindex, entry, reindex, mono, neg, add, sub, test, mul, cover); Log/VPTensor.lean (Plot.Good.kron)"
+     },
+     "prerequisites": [
+      "target:4.10.b",
+      "target:4.9.d",
+      "target:2.5.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_good_fast_entries",
+       "kind": "computation",
+       "statement": "(2^(2^i)) on ℕ is not good for the basic budget of v_i = i and is good for (v, T), T_i = 2^i."
+      }
+     ]
+    },
+    {
+     "id": "4.10.d",
+     "kind": "construction",
+     "name": "TameStructure.sizeControl",
+     "statement": "For subrings S_i, fitting shape families and families good for b with entries in S_i form a size control on the constant family R; C(L, b, S) is its zero ideal.",
+     "hypotheses": [
+      "S_i subrings of R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Virtual.lean (bounds, ctrl)"
+     },
+     "prerequisites": [
+      "target:4.10.c",
+      "target:1.1",
+      "mathlib:Subring.sum_mem"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11.a",
+     "kind": "definition",
+     "name": "MatrixFunction",
+     "statement": "A faithful normalized product-bounded matrix function ν on R assigns to each matrix with finite index sets of the lowest universe a value in [0, ∞) with ν(x) = 0 iff x = 0, subadditivity, ν(xy) ≤ ν(x), ν(xy) ≤ ν(y), and ν((1)) = 1. General statement: such bounds give ν(A) ≤ k when A = BC with k inner indices; hence ν(x) ≤ min(card m, card n).",
+     "hypotheses": [
+      "R a ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Rank, Rank.scalar)"
+     },
+     "prerequisites": [
+      "mathlib:Matrix"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank_field",
+       "kind": "compatibility",
+       "statement": "Rank over a field is a matrix function with discrete scalar metric."
+      },
+      {
+       "name": "min_one_rank",
+       "kind": "non-example",
+       "statement": "min(1, rank) is a matrix function but not additive on block sums: diag(1, 1) has value 1."
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "The zero ring has no matrix function."
+      }
+     ]
+    },
+    {
+     "id": "4.11.b",
+     "kind": "theorem",
+     "name": "MatrixFunction.addGroupNorm",
+     "statement": "s ↦ ν(s) is an additive group norm on R, d(s, x) = ν(s − x) is the metric of its normed group, ν-closed means sequentially closed for d, and convergence is convergence of distances to 0.",
+     "hypotheses": [
+      "ν a matrix function on R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Rank.Closed)"
+     },
+     "prerequisites": [
+      "target:4.11.a",
+      "mathlib:AddGroupNorm",
+      "mathlib:AddGroupNorm.toNormedAddCommGroup",
+      "mathlib:IsSeqClosed",
+      "mathlib:tendsto_iff_dist_tendsto_zero"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11.c",
+     "kind": "definition",
+     "name": "TameStructure.Complete",
+     "statement": "L is complete for ν if every x : I × ℕ → R tame for b⁺ with ν(x(i, j + 1) − x(i, j)) ≤ exp(−sc(T_i)·j) has a limit y tame for b with ν(x(i, j) − y_i) → 0 for every i.",
+     "hypotheses": [
+      "L a tame structure, ν a matrix function on R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/LogDefs.lean (Complete)"
+     },
+     "prerequisites": [
+      "target:4.10.a",
+      "target:4.11.a",
+      "target:4.9.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "moderate_integers_complete",
+       "kind": "computation",
+       "statement": "The moderate-size structure on Z is complete for the rank over Q: increments below 1 vanish from j = 1."
+      }
+     ]
+    },
+    {
+     "id": "4.11.d",
+     "kind": "definition",
+     "name": "LocalNet",
+     "statement": "A local net of subrings with label set A (any universe) assigns to each s ⊆ A a subring R_s, monotone in s, with R_s and R_t commuting elementwise for disjoint s, t; then R_s and R_t commute inside R_u for u ⊇ s ∪ t.",
+     "hypotheses": [
+      "R a ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Support.lean (Support)"
+     },
+     "prerequisites": [
+      "target:3.7.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_label_central",
+       "kind": "degenerate",
+       "statement": "R_∅ is commutative and central in R_A, being disjoint from every set."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Licensed projective families",
+   "targets": [
+    {
+     "id": "5.12.a",
+     "kind": "definition",
+     "name": "DualBasis",
+     "statement": "A finite dual basis α of X in Idem(R) is a shape n_α with ι_α : X → F(n_α), π_α : F(n_α) → X, π_α∘ι_α = 1_X; every finitely generated projective right module has one. General statement: the corner description of arrows between retracts. mat_(α,β)(f) is the matrix of ι_β∘f∘π_α; mat(g∘f) = mat(g)·mat(f) through any dual basis of the middle object, and mat is additive.",
+     "hypotheses": [
+      "R a ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (standard, Presentation, over, encode, encode_comp, encode_zero, encode_add, encode_neg, encode_sub, present)"
+     },
+     "prerequisites": [
+      "target:3.7.a",
+      "target:1.3",
+      "mathlib:CategoryTheory.Retract",
+      "tauceti:TauCeti.FiniteProjectiveRight.exists_biprod_iso_free"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non_unique_dual_basis",
+       "kind": "computation",
+       "statement": "For F(1) over Q, ι = (1, 1)ᵀ, π = (1, 0) is a dual basis with e = [[1, 0], [1, 0]]."
+      }
+     ]
+    },
+    {
+     "id": "5.12.b",
+     "kind": "construction",
+     "name": "DualBasis.taut",
+     "statement": "The tautological dual basis τ_X has shape n_X and both arrows p_X; it is over S iff X is, and mat_(τ_X, τ_Y)(f) = f.",
+     "hypotheses": [
+      "X, Y objects of Idem(R)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (taut, taut_over, taut_encode)"
+     },
+     "prerequisites": [
+      "target:5.12.a",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.12.c",
+     "kind": "theorem",
+     "name": "DualBasis.splitIso",
+     "statement": "General statement: splittings of the same idempotent are related by the inverse isomorphisms q∘i and p∘j. Instance: e_α = ι_α·π_α splits through X_α = (n_α, e_α), giving inverse isomorphisms u_α : X → X_α, v_α : X_α → X with matrices ι_α, π_α and mat_(α,τ)(u_α) = e_α = mat_(τ,α)(v_α).",
+     "hypotheses": [
+      "α a finite dual basis of X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Virtual.lean (matrix, matrix_idem, change, iso, encode_iso_hom, encode_iso_inv)"
+     },
+     "prerequisites": [
+      "target:5.12.a",
+      "target:5.12.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.13.a",
+     "kind": "definition",
+     "name": "LicensedFamily",
+     "statement": "A licensed projective family for (L, b, S) is X = (X_i) in Idem(R) with X_i over S_i and sets Lic_X(r, c) (r : J → I, b∘r ≤ c) of families of finite dual bases of X_(r(j)) with (L1) Lic_X(id, b) nonempty, (L2) licences over S_(r(j)), (L3) mat_(α_j, β_j)(1) good for c, (L4) closure under further reindexing; no saturation; shapes of licences fit c.",
+     "hypotheses": [
+      "L a tame structure on R",
+      "b a budget on I",
+      "S_i subrings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (VP, Licensed, fits)"
+     },
+     "prerequisites": [
+      "target:5.12.a",
+      "target:4.10.c",
+      "target:4.9.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_saturation",
+       "kind": "non-example",
+       "statement": "For F(1) licensed by τ only, the dual basis of shape 2 is not licensed though mat(1) is good."
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "Over the empty index set there is exactly one licensed family and one arrow."
+      }
+     ]
+    },
+    {
+     "id": "5.13.b",
+     "kind": "construction",
+     "name": "LicensedFamily.category",
+     "statement": "Good families of arrows (mat_(α,β)(f) good for b for licensed α, β; one pair suffices) over S_i form the preadditive category V(L, b, S); evaluation at i is additive to Idem_(S_i)(R).",
+     "hypotheses": [
+      "L, b, S as in 5.13(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (Good, id, comp, test, zero, add, neg, sub, Hom, eval); Log/VPTensor.lean (evalOver)"
+     },
+     "prerequisites": [
+      "target:5.13.a",
+      "target:3.7.b",
+      "target:4.10.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.13.c",
+     "kind": "construction",
+     "name": "LicensedFamily.pull",
+     "statement": "For r : J → I, b∘r ≤ c, T_j ⊇ S_(r(j)): r*X with Lic_(r*X)(s, d) = Lic_X(r∘s, d) and r*f = (f_(r(j))) is an additive functor V(L, b, S) → V(L, c, T) with Lic_(r*X) = Lic_X(r, c), composing as an equality of functors; goodness is local on finite covers.",
+     "hypotheses": [
+      "r : J → I",
+      "c a budget on J with b∘r ≤ c",
+      "T_j ⊇ S_(r(j))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (pullObj, Good.pull, pull, pull_licensed, reindex, enlarge, relax, reparam, Good.cover)"
+     },
+     "prerequisites": [
+      "target:5.13.b",
+      "target:4.9.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.13.d",
+     "kind": "construction",
+     "name": "LicensedFamily.ofDualBasis",
+     "statement": "One family of dual bases α_i over S_i with mat(1) good for b gives an object with Lic(r, c) = {α∘r}; X is concrete when τ is licensed; for concrete X, Y, f is good iff its matrices are good for b; F(m) is concrete for fitting m.",
+     "hypotheses": [
+      "α_i finite dual bases over S_i with mat_(α_i, α_i)(1) good for b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VP.lean (ofPresentation, pmatrix, concrete, IsConcrete, concrete_isConcrete, good_iff_concrete, IsConcrete.good, free, free_isConcrete)"
+     },
+     "prerequisites": [
+      "target:5.13.b",
+      "target:5.12.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14.a",
+     "kind": "theorem",
+     "name": "LicensedFamily.Phi",
+     "statement": "For C the zero ideal of a size control on the constant family R whose good families are exactly those good for b with entries in S_i, Φ : P(C) → V(L, b, S), X ↦ concrete ((n_X(i), e_X(i))), a ↦ (a_i), is additive, full and faithful.",
+     "hypotheses": [
+      "C the zero ideal of such a size control (C(L, b, S) is one)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Virtual.lean (Trivialization, trivialization, forgetObj, isConcrete, forget, forget_raw)"
+     },
+     "prerequisites": [
+      "target:5.13.d",
+      "target:1.2.c",
+      "target:4.10.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14.b",
+     "kind": "theorem",
+     "name": "LicensedFamily.equiv",
+     "statement": "For X licensed and α ∈ Lic_X, X_α = ((n_(α_i)), (e_(α_i))) is an idempotent modulo C and (ι_(α_i)), (π_(α_i)) are inverse isomorphisms X ≅ Φ(X_α); so Φ is an equivalence P(C) ≃ V(L, b, S), with the additive quasi-inverse Ψ (realization).",
+     "hypotheses": [
+      "as in 5.14(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Virtual.lean (presenting_good, presentObj, presentIso, equiv, realize)"
+     },
+     "prerequisites": [
+      "target:5.14.a",
+      "target:5.12.c",
+      "mathlib:CategoryTheory.Functor.IsEquivalence",
+      "mathlib:CategoryTheory.Functor.asEquivalence",
+      "mathlib:CategoryTheory.Equivalence.inverse_additive"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_index_equiv",
+       "kind": "degenerate",
+       "statement": "Over the empty index set both categories are a point."
+      },
+      {
+       "name": "one_index_all_tame",
+       "kind": "compatibility",
+       "statement": "For one index, every family tame and S = R, P(C) = Idem(R) and (b) says each dual basis presents the module by e_α."
+      }
+     ]
+    },
+    {
+     "id": "5.14.c",
+     "kind": "theorem",
+     "name": "LicensedFamily.biproducts",
+     "statement": "V(L, b, S) has finite biproducts and is idempotent complete.",
+     "hypotheses": [
+      "as in 5.14(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/Virtual.lean (equiv and the transported instances)"
+     },
+     "prerequisites": [
+      "target:5.14.b",
+      "target:1.3",
+      "mathlib:CategoryTheory.Adjunction.hasLimitsOfShape_of_equivalence",
+      "mathlib:CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteProducts",
+      "mathlib:CategoryTheory.Idempotents.isIdempotentComplete_iff_of_equivalence"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15.a",
+     "kind": "construction",
+     "name": "DualBasis.tensor",
+     "statement": "For S, T commuting inside U, dual bases α of X over S and β of Y over T give α ⊗ β = (n_α·n_β, ι_α ⊗ ι_β, π_α ⊗ π_β) of X ⊠ Y over U, τ_X ⊗ τ_Y = τ_(X⊠Y), and mat_(α⊗β, α′⊗β′)(f ⊠ g) = mat_(α,α′)(f) ⊗ mat_(β,β′)(g).",
+     "hypotheses": [
+      "S and T commuting inside U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VPTensor.lean (mkron, tensor, tensor_over, tensor_i_matrix, tensor_p_matrix, tensor_taut, encode_tensor)"
+     },
+     "prerequisites": [
+      "target:3.7.d",
+      "target:5.12.b",
+      "target:2.5.a",
+      "mathlib:CategoryTheory.Retract.map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quaternion_not_functorial",
+       "kind": "non-example",
+       "statement": "For S = R[i], T = R[j] in the quaternions, (i) ⊗ (j) = (k) while (j)·(i) = (−k) breaks functoriality."
+      }
+     ]
+    },
+    {
+     "id": "5.15.b",
+     "kind": "construction",
+     "name": "LicensedFamily.tensor",
+     "statement": "For families S, T, U with S_i, T_i commuting inside U_i, X ⊠ Y = (X_i ⊠ Y_i) with Kronecker products of licences is licensed for (L, b, U), and ⊠ : V(L, b, S) × V(L, b, T) → V(L, b, U) is a functor additive in each variable, compatible with evaluation and concreteness.",
+     "hypotheses": [
+      "S_i, T_i commuting inside U_i for every i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VPTensor.lean (overObj, tensorObj, tensorMap, raw_tensorMap, tensor, evalOver_tensor_obj, evalOver_tensor_map, tensor_licensed, IsConcrete.tensor)"
+     },
+     "prerequisites": [
+      "target:5.15.a",
+      "target:5.13.b",
+      "target:5.13.d",
+      "target:4.10.c",
+      "target:2.5.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15.c",
+     "kind": "theorem",
+     "name": "LicensedFamily.pull_tensor",
+     "statement": "For r : J → I, b∘r ≤ c and larger commuting supports S′, T′, U′ over J, r*(X ⊠ Y) = r*X ⊠ r*Y and r*(f ⊠ g) = r*f ⊠ r*g as equalities.",
+     "hypotheses": [
+      "r : J → I, c with b∘r ≤ c",
+      "S′_j, T′_j commuting inside U′_j and containing the pulled-back supports"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Log/VPTensor.lean (pull_tensor_obj, pull_tensor_map)"
+     },
+     "prerequisites": [
+      "target:5.15.b",
+      "target:5.13.c"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "ℓ and sc; allowances and the uniform growth classes with their rules (1.1(a), (b)); moderate size at a scale (1.2); sums and products over finite fibres and finite covers (1.3(a), (b), (d))."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ControlledMatricesAndLicensedPresentationsPartII",
+   "what": "Changes of coefficients, vectors and spanning sets, parameter-indexed subpresheaves, budget relaxation and bundles; cites 1.2(d), 1.3(a), 2.4(c), 2.5(b)-(d), 2.6, 3.7(b)-(d), 3.8, 4.9, 4.10(a), (c), 4.11(d), 5.12(a), (b), 5.13, 5.14(b), 5.15(b)."
+  },
+  {
+   "roadmap": "ArithmeticModelsForRestriction",
+   "what": "Families of projective modules built from licensed families (family roadmap, not yet filed)."
+  },
+  {
+   "roadmap": "BettiAndKummerColumns",
+   "what": "Families of projective modules built from licensed families (family roadmap, not yet filed)."
+  },
+  {
+   "roadmap": "CoefficientSystemsAndLocalConditions",
+   "what": "Families of projective modules built from licensed families, with its Parts IV and V (family roadmaps, not yet filed)."
+  }
+ ],
+ "gaps": []
+}
