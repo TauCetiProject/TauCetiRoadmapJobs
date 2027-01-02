@@ -1,0 +1,1426 @@
+{
+ "roadmap": "SwitchesAndEquationsPreservingIntersectionLengths",
+ "title": "Switches and equations preserving intersection lengths, part I: boxes, boards and their subdivisions",
+ "parent": null,
+ "summary": "Supplier roadmap for LeadingTermsOfLFunctionsOfAbelianVarieties through the later parts of the programme. Boxes of real intervals over any coordinate type with volume on a finite set D, clamps and splitting; uniqueness of translation-invariant split-additive content (bounded below); strictly monotone modular sizes on an ideal of a lattice; gauges and boards with splitting, the meet formula and covering; shift bounds and freezing; presentations, models, unit certificates and point letters (over Q and any commutative ring); box filtrations, mesh tilings (on any finite D), cubical subdivisions, inner parallel bodies; axes.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Boxes, intervals and volume on a set of coordinates",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Box",
+     "statement": "Boxes over any type d: families of Mathlib NonemptyInterval R ordered by inclusion sidewise and added sidewise; segment convention [a,b] = [a, max(a,b)]; point boxes pt(x), updates B[i->s], e_i(s) = 0[i->s], mixes mix_D(A,B). Intervals, hence boxes, form an ordered cancellative commutative monoid for inclusion. (c) [a,b]+[c,e] = [a+c,b+e] for a<=b, c<=e; s subset t => |s| <= |t|; x in u+v iff x = y+z with y in u, z in v; pt(x) <= B+C iff x = y+z with pt(y) <= B, pt(z) <= C.",
+     "hypotheses": [
+      "d any type",
+      "D finite subset of d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Box.lean (Box, seg, IsOrderedCancelAddMonoid instance, length_mono, seg_add_seg, pointBox, put, only, mix; OpsCover.lean mem_add_iff, pointBox_le_add_iff)"
+     },
+     "prerequisites": [
+      "gap:interval-cancellation-and-width",
+      "mathlib:NonemptyInterval",
+      "mathlib:NonemptyInterval.pure",
+      "mathlib:NonemptyInterval.length",
+      "mathlib:NonemptyInterval.coe_subset_coe",
+      "mathlib:NonemptyInterval.addCommMonoid",
+      "mathlib:Pi.le_def",
+      "mathlib:Pi.addCommMonoid",
+      "mathlib:Pi.isOrderedCancelAddMonoid",
+      "mathlib:Function.update",
+      "mathlib:Pi.single",
+      "mathlib:Finset.piecewise",
+      "tauceti:TauCeti.box",
+      "tauceti:NonemptyInterval.add_le_add",
+      "tauceti:NonemptyInterval.coe_add"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.Box.update_apply",
+       "role": "evaluation",
+       "statement": "B[i->s] has side s at i and B_j at j != i; updates at distinct coordinates commute; B[i->B_i] = B"
+      },
+      {
+       "name": "TauCeti.Boards.Box.update_add_update",
+       "role": "algebra",
+       "statement": "A[i->s] + B[i->t] = (A+B)[i->s+t]; A + e_i(s) = A[i->A_i+s]; e_i(s)+e_i(t) = e_i(s+t)"
+      },
+      {
+       "name": "TauCeti.Boards.Box.mix_add_mix",
+       "role": "algebra",
+       "statement": "mix_D(A,A) = A; mix_D(A,B)+mix_D(A',B') = mix_D(A+A',B+B')"
+      },
+      {
+       "name": "TauCeti.Boards.Box.update_mono",
+       "role": "monotonicity",
+       "statement": "updates and mixes are monotone in each argument"
+      },
+      {
+       "name": "TauCeti.Boards.Box.pt_le_iff",
+       "role": "characterisation",
+       "statement": "pt(x) <= B iff x lies in TauCeti.box B"
+      }
+     ],
+     "tests": [
+      {
+       "name": "inclusion_not_product_order",
+       "kind": "non-example",
+       "statement": "[0,1] subset [-1,2] but not [0,1] subset [1,2] though (0,1) <= (1,2) coordinatewise"
+      },
+      {
+       "name": "hull_not_cancellative",
+       "kind": "non-example",
+       "statement": "r=[0,3], s=[1,2], t={0}: r hull s = r hull t but s not subset t; sums r+s=[1,5], r+t=[0,3] not in inclusion"
+      },
+      {
+       "name": "segment_convention",
+       "kind": "computation",
+       "statement": "[3,1] = {3}, length 0; the [min,max] convention would give length 2"
+      },
+      {
+       "name": "point_in_sum",
+       "kind": "computation",
+       "statement": "pt(1) <= [0,1]+[0,1] = [0,2] with y = 0, z = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.Boards.volOn",
+     "statement": "vol_D(B) = prod_{i in D} |B_i| for finite D; vol = vol_univ for finite d. (b) nonnegative, depends on D-sides, monotone, zero if a D-side has length 0, positive iff all D-sides positive, vol_empty = 1, translation invariant. (c) off-D updates, mix_D, factorisations vol_D = |A_i| vol_{D\\{i}}, vol_D = vol_T vol_{D\\T}, vol_D(mix_T(A,B)) = vol_T(A) vol_{D\\T}(B), vol(mix_D(A,B)) = vol_D(A) vol_{D^c}(B). Comparison: for finite D, the Lebesgue measure of the product of the D-sides in R^D is vol_D(B).",
+     "hypotheses": [
+      "D finite",
+      "T subset D for the factorisations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Box.lean (volOn, vol, volOn_nonneg, volOn_congr, volOn_mono, volOn_eq_zero, volOn_pos, volOn_empty, volOn_add_pointBox, volOn_put_notMem, volOn_mix_self, volOn_factor, volOn_put, volOn_split, volOn_mix, vol_mix)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:NonemptyInterval.length_add",
+      "mathlib:NonemptyInterval.length_pure",
+      "mathlib:Finset.prod_nonneg",
+      "mathlib:Finset.prod_le_prod₀",
+      "mathlib:Finset.prod_eq_zero",
+      "mathlib:Finset.prod_pos",
+      "mathlib:Finset.prod_empty",
+      "mathlib:Finset.mul_prod_erase",
+      "mathlib:Finset.prod_sdiff"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.volOn_mix",
+       "role": "factorisation",
+       "statement": "vol_D(mix_T(A,B)) = vol_T(A) vol_{D\\T}(B) for T subset D"
+      },
+      {
+       "name": "TauCeti.Boards.volOn_eq_volume",
+       "role": "compatibility",
+       "statement": "for finite D, ENNReal.ofReal(vol_D B) is the Lebesgue measure of the product of the D-sides (Real.volume_Icc_pi)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sides_off_D",
+       "kind": "computation",
+       "statement": "d={1,2,3}, D={1,2}, B=([0,2],[0,3],{5}): vol_D = 6, vol = 0; vol_D = vol_{1} vol_{2} = 2*3"
+      },
+      {
+       "name": "empty_D",
+       "kind": "degenerate",
+       "statement": "vol_empty(B) = 1 for every B, agreeing with the measure 1 of R^empty"
+      },
+      {
+       "name": "signed_length",
+       "kind": "non-example",
+       "statement": "side [3,1] = {3} has length 0; a signed length -2 would give negative volume"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Box.clamp",
+     "statement": "s meet r = [min(s-,r),min(s+,r)], s join r = [max(s-,r),max(s+,r)], clamp s|t = (s join t-) meet t+, box parts B down (i,r), B up (i,r), clamp of boxes. (b) clamp lies in t; parts lie in s or have length 0; clamp of overlapping intervals is the intersection; monotonicity; |s meet r| + |s join r| = |s|; adjacent hull length; [a,b] hull [b,c] = [a,c]; (w+u)|(w+v) subset w + (u|v); box forms. (c) vol_D(B down) + vol_D(B up) = vol_D(B); vol_D(B[i->s hull t]) = vol_D(B[i->s]) + vol_D(B[i->t]) for s+ = t-.",
+     "hypotheses": [
+      "i in D for (c)",
+      "s+ = t- for the hull rules"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (lePart, gePart, clipInto, parts_length, lePart_or, gePart_or, clipInto_or, clipInto_eq, length_split, seg_sup_seg, clip, low, high, volOn_parts, volOn_split_put; OpsCover.lean mem_clipInto, clipInto_add)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "gap:interval-cancellation-and-width",
+      "mathlib:NonemptyInterval.map",
+      "mathlib:Set.projIcc",
+      "mathlib:Set.monotone_projIcc",
+      "mathlib:min_add_max",
+      "mathlib:NonemptyInterval.fst_sup",
+      "mathlib:NonemptyInterval.snd_sup"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.Box.clamp_eq_inter",
+       "role": "characterisation",
+       "statement": "if s- <= t+ and t- <= s+ then s|t = [max(s-,t-), min(s+,t+)]"
+      },
+      {
+       "name": "TauCeti.Boards.Box.mem_clamp",
+       "role": "membership",
+       "statement": "a common point of u and v lies in u|v"
+      },
+      {
+       "name": "TauCeti.Boards.Box.volOn_lower_add_upper",
+       "role": "additivity",
+       "statement": "vol_D(B down (i,r)) + vol_D(B up (i,r)) = vol_D(B) for i in D"
+      }
+     ],
+     "tests": [
+      {
+       "name": "clamp_disjoint",
+       "kind": "computation",
+       "statement": "[0,1]|[3,4] = {3}, [5,6]|[3,4] = {4}, [0,5]|[1,2] = [1,2]; intersection would be empty"
+      },
+      {
+       "name": "parts_lengths",
+       "kind": "computation",
+       "statement": "s=[0,4]: r=1 gives 1+3; r=7 gives 4+0"
+      },
+      {
+       "name": "clamp_sum_strict",
+       "kind": "non-example",
+       "statement": "w=[0,1], u={0}, v={5}: (w+u)|(w+v) = {5}, proper part of w+(u|v) = [5,6]"
+      },
+      {
+       "name": "hull_needs_adjacency",
+       "kind": "non-example",
+       "statement": "[0,1] hull [2,3] = [0,3] has length 3, not 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Additive functions on boxes and valuations on lattices",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.exists_mul_eq_of_forall_nat",
+     "statement": "(a) If n a <= n b + c for every natural n, then a <= b.",
+     "hypotheses": [
+      "a b c real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mul_of_nat_bounds)"
+     },
+     "prerequisites": [
+      "mathlib:exists_nat_gt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "arch_witness",
+       "kind": "computation",
+       "statement": "a=1, b=0, c=5: n <= 5 fails at n = 6, consistent with 1 > 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4b",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.apply_eq_mul_of_map_add_of_bddBelow",
+     "statement": "(b) general statement: g real on [0,inf), additive for x,y >= 0, bounded below on some [a,b] with 0 <= a < b, then g(x) = x g(1) for x >= 0. The nonnegative instance is Tau Ceti Monotone.apply_eq_mul_of_map_add.",
+     "hypotheses": [
+      "g(x+y) = g(x)+g(y) for x,y >= 0",
+      "g bounded below on [a,b], 0 <= a < b"
+     ],
+     "locator": {
+      "source": "WW19",
+      "where": "Theorem 1 (ii), p. 3, and its proof, pp. 3-5 (Ostrowski's theorem as quoted there); the nonnegative instance: OAI26lib lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mass_linear)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "mathlib:exists_nat_gt",
+      "mathlib:Nat.floor_le",
+      "mathlib:Nat.lt_floor_add_one",
+      "tauceti:Monotone.apply_eq_mul_of_map_add"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative_slope",
+       "kind": "computation",
+       "statement": "g(x) = -x is bounded below by -1 on [0,1] and linear; a nonnegativity hypothesis would exclude it"
+      },
+      {
+       "name": "hamel_non_example",
+       "kind": "non-example",
+       "statement": "a Q-linear, not R-linear h (basis of R over Q, Module.Basis.ofVectorSpace) is additive and unbounded below on every interval"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.eq_length_mul_of_interval",
+     "statement": "(c) f real on intervals, f >= 0, translation invariant, f(s hull t) = f(s)+f(t) for s+ = t-: f(s) = |s| f([0,1]).",
+     "hypotheses": [
+      "f >= 0",
+      "f(s + {a}) = f(s)",
+      "split additivity"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mass_interval)"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.eq_mul_volOn",
+     "statement": "(d) cube(x) has side [0,x], vol_D(cube x) = max(x,0)^|D|. f real on boxes, f >= 0, f(B + e_i({a})) = f(B) and f(B[i->s hull t]) = f(B[i->s]) + f(B[i->t]) for i in D and s+ = t-: f(B) = f(mix_D(cube 1, B)) vol_D(B); if f depends only on D-sides, f = f(cube 1) vol_D.",
+     "hypotheses": [
+      "D finite",
+      "f >= 0",
+      "translation invariance in D",
+      "split additivity in D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (Box.cube, cube_volOn, mass_mix, mass_eq)"
+     },
+     "prerequisites": [
+      "target:2.4c",
+      "target:1.2",
+      "mathlib:Finset.induction_on",
+      "mathlib:Finset.prod_insert"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "volume_itself",
+       "kind": "compatibility",
+       "statement": "f = vol_D satisfies the hypotheses with f(mix_D(cube 1,B)) = 1"
+      },
+      {
+       "name": "congruence_needed",
+       "kind": "non-example",
+       "statement": "f = vol_{D u {j}}, j not in D: first claim holds with factor |B_j|; f(B)=2 but f(cube 1) vol_D(B)=1 for B_j=[0,2]"
+      },
+      {
+       "name": "empty_D",
+       "kind": "degenerate",
+       "statement": "D = empty: f(B) = f(B)*1; vol_D(cube(-1)) = 0 for D nonempty, 1 for D empty"
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.eq_mul_volOn_of_bddBelow",
+     "statement": "(e) general statement: in (c) and (d) the hypothesis f >= 0 may be replaced by f bounded below; conclusions unchanged.",
+     "hypotheses": [
+      "f bounded below"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (mass_interval, mass_mix, mass_eq: the nonnegative case; the bounded-below form has no collection proof)"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:2.4d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.21",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.PositiveValuation.eq_iSup_of_supIndep",
+     "statement": "L lattice with bot, mu a positive valuation (modular, strictly increasing) with mu(bot) = 0, (x_j) finite supremum-independent: (a) mu(sup x_j) = sum mu(x_j); (b) x_j <= y for all j and mu(y) <= sum mu(x_j) give y = sup x_j. Belongs at the end of ContinuousRankLatticesAndFiltrationsPartIII Layer 3.",
+     "hypotheses": [
+      "mu(bot) = 0",
+      "mu modular and strictly increasing",
+      "family supremum-independent (Finset.SupIndep)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (size_sup_W, W_cover_volume: instances for board values; the general statement has no collection proof)"
+     },
+     "prerequisites": [
+      "gap:positive-valuation-rigidity-on-independent-families",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "mathlib:Finset.SupIndep",
+      "mathlib:Finset.supIndep_iff_disjoint_erase",
+      "tauceti:Finset.SupIndep.map_finset_sup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pairwise_not_enough_a",
+       "kind": "non-example",
+       "statement": "three lines of F_2^2 are pairwise disjoint but dim of their join is 2 < 3"
+      },
+      {
+       "name": "pairwise_not_enough_b",
+       "kind": "non-example",
+       "statement": "three lines in a plane P of K^3: below K^3, total dimension 3, join P != K^3"
+      },
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "s empty: mu(y) <= 0 forces y = bot"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.IdealValuation",
+     "statement": "L lattice with bot, F an ideal, mu : L -> R with mu(bot)=0, strictly monotone below elements of F, modular on F. (a) rigidity, nonnegativity, subadditivity, finite joins in F, additivity and the criterion on independent families (2.21 on F), modular law on F. (b) for x,y in F with x meet y = bot and z,t <= x: z meet (t join y) = z meet t.",
+     "hypotheses": [
+      "F down-closed, join-closed, bot in F",
+      "mu strictly monotone below F",
+      "mu modular on F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (size_mono, eq_of_size, size_nonneg, eq_bot, size_sup_le, fin_sup₀, size_sup₀_le; Split.lean size_disjoint, inf_sup_eq, inf_sup_disjoint)"
+     },
+     "prerequisites": [
+      "target:2.21",
+      "gap:positive-valuation-rigidity-on-independent-families",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.2",
+      "mathlib:Sublattice",
+      "mathlib:StrictMonoOn.monotoneOn",
+      "mathlib:Finset.sup_mem",
+      "mathlib:Finset.apply_sup_le_sum",
+      "mathlib:IsModularLattice",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "only_F_constrained",
+       "kind": "degenerate",
+       "statement": "subspaces of an infinite-dimensional space, F finite-dimensional ones, mu = dim on F and 0 elsewhere"
+      },
+      {
+       "name": "dedekind_needs_t_le_x",
+       "kind": "non-example",
+       "statement": "in subspaces of F_2^2: x=z=l1, y=l2; t=l1 gives l1 = l1; t=l3 gives l1 on the left and 0 on the right"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Gauges and boards",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Gauge",
+     "statement": "A gauge over a ring A on a lattice L with bot: predicate finite, size mu, action a.x with (i) finite elements an ideal, mu(bot)=0, mu strictly monotone below finite elements, modular on finite elements; (ii) 0.x = bot, 1.x = x, (ab).x = a.(b.x), (-a).x = a.x, (a+b).x <= a.x join b.x, a.(x join y) = a.x join a.y, a.x finite and mu(a.x) <= mu(x) for finite x. (b) a.bot = bot, monotone; units act by order automorphisms preserving meets and sizes; (sum a_j).x <= sup a_j.x.",
+     "hypotheses": [
+      "A ring, not necessarily commutative",
+      "L lattice with bot"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (Gauge, push_mono, push_bot, pushUnit, size_push, push_inf, push_le_push_iff, push_sum)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "mathlib:SupHomClass",
+      "mathlib:OrderHomClass.monotone",
+      "mathlib:OrderIso.ofHomInv",
+      "mathlib:Finset.induction_on"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.Gauge.act_bot",
+       "role": "evaluation",
+       "statement": "a.bot = bot"
+      },
+      {
+       "name": "TauCeti.Boards.Gauge.act_mono",
+       "role": "monotonicity",
+       "statement": "x -> a.x is monotone"
+      },
+      {
+       "name": "TauCeti.Boards.Gauge.unitOrderIso",
+       "role": "structure",
+       "statement": "a unit a gives the order automorphism x -> a.x with inverse x -> a^-1.x"
+      },
+      {
+       "name": "TauCeti.Boards.Gauge.size_act_of_isUnit",
+       "role": "size",
+       "statement": "mu(a.x) = mu(x) for a unit a and finite x"
+      },
+      {
+       "name": "TauCeti.Boards.Gauge.act_sum_le",
+       "role": "subadditivity",
+       "statement": "(sum_j a_j).x <= sup_j a_j.x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "length_gauge",
+       "kind": "compatibility",
+       "statement": "submodules of finite length over a commutative ring with a.N = aN and the length; subspaces under End_k(V) with dim"
+      },
+      {
+       "name": "zero_divisors",
+       "kind": "non-example",
+       "statement": "support action over Z/6: (2*3).x = bot but 2.(3.x) = x"
+      },
+      {
+       "name": "meets_need_units",
+       "kind": "non-example",
+       "statement": "projection a onto l1 along l2: a(l1 meet l3) = 0 but a(l1) meet a(l3) = l1"
+      },
+      {
+       "name": "empty_sum",
+       "kind": "degenerate",
+       "statement": "(empty sum).x = 0.x = bot = empty join"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Board",
+     "statement": "(a) B before C in i: B_i+ <= C_i-; separated by a coordinate hyperplane in D: before in some i in D either way; monotone, symmetric, irreflexive when vol_D > 0; comparison with disjoint open products (Set.disjoint_pi, Set.Ioo_disjoint_Ioo) when D-sides have positive length. (b) A board on D: a gauge with density rho >= 0 and values W : boxes -> L, monotone in D-sides, finite, mu(W B) = rho vol_D(B), W(B) meet W(C) = bot if B_i+ <= C_i- for some i in D. (c) W monotone, depends on D-sides, W(B) = bot if vol_D(B) = 0, separated boxes have disjoint values.",
+     "hypotheses": [
+      "D finite",
+      "rho >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cubes.lean (Apart, Apart.mono, Apart.symm, Apart.irrefl, Apart.ne, Board.W_apart; Board.lean Board, W_mono, W_congr, W_eq_bot_of_volume; Split.lean W_eq_bot)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:3.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.Separated.mono",
+       "role": "monotonicity",
+       "statement": "separation passes to smaller boxes"
+      },
+      {
+       "name": "TauCeti.Boards.Separated.symm",
+       "role": "symmetry",
+       "statement": "separation is symmetric"
+      },
+      {
+       "name": "TauCeti.Boards.Board.W_congr",
+       "role": "congruence",
+       "statement": "W(B) = W(C) when B and C agree on D"
+      },
+      {
+       "name": "TauCeti.Boards.Board.W_eq_bot",
+       "role": "degenerate",
+       "statement": "W(B) = bot when vol_D(B) = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lebesgue_board",
+       "kind": "compatibility",
+       "statement": "measure algebra of R^D, finite-measure classes, support action, rho = 1, W(B) = class of the product of D-sides"
+      },
+      {
+       "name": "weak_separation",
+       "kind": "characterisation",
+       "statement": "[0,1] and [1,2] are separated; strict separation would not give 3.8(a)"
+      },
+      {
+       "name": "comparison_needs_positive_lengths",
+       "kind": "non-example",
+       "statement": "B_i = {0}, C_i = [-1,1]: open sides disjoint but not separated"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.W_split",
+     "statement": "(a) W(B[i->s hull t]) = W(B[i->s]) join W(B[i->t]) for i in D, s+ = t-; (b) W(B down) join W(B up) = W(B), each part <= W(B).",
+     "hypotheses": [
+      "i in D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (W_split, W_split_seg, W_low_le, W_high_le, W_low_high)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.5",
+      "target:3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split_interval",
+       "kind": "computation",
+       "statement": "Lebesgue board on D={i}: classes of [0,1] and [1,2] join to the class of [0,2]; sizes 1+1 = 2"
+      }
+     ]
+    },
+    {
+     "id": "3.8c",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.inf_iSup_eq",
+     "statement": "(c) meet formula: W(B) meet sup_{j in u} W(C_j) = sup_j W(C_j | B) for finite u; (c1) W(B) meet W(C) = W(C|B); (c2) distributivity; (c3) W(B) <= sup W(C_j) gives W(B) = sup W(B|C_j); (c4) disjointness from each gives disjointness from the join.",
+     "hypotheses": [
+      "u finite, possibly empty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (discard, W_inf_sup_low, W_inf_sup_high, W_inf_sup, W_inf, W_inf_sup_distrib, W_partition, W_disjoint_sup)"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:1.1",
+      "target:1.3",
+      "target:2.5",
+      "target:3.7",
+      "mathlib:Finset.sup_le",
+      "mathlib:Finset.induction_on"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "u empty: W(B) meet bot = bot"
+      },
+      {
+       "name": "distributivity_not_lattice",
+       "kind": "non-example",
+       "statement": "three lines of k^2: l1 meet (l2 join l3) = l1 but (l1 meet l2) join (l1 meet l3) = 0"
+      },
+      {
+       "name": "lebesgue_meet",
+       "kind": "compatibility",
+       "statement": "in the Lebesgue board (c1) is the intersection of products, bot when disjoint in a coordinate of D"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.size_iSup_eq",
+     "statement": "(a) pairwise disjoint values: mu(sup W(C_j)) = rho sum vol_D(C_j); (b) pairwise disjoint values below W(B) with vol_D(B) <= sum vol_D(C_j) join to W(B).",
+     "hypotheses": [
+      "u finite",
+      "values pairwise disjoint (Set.PairwiseDisjoint)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Split.lean (size_sup_W, W_cover_volume)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.7",
+      "target:3.8c",
+      "mathlib:Set.PairwiseDisjoint",
+      "mathlib:disjoint_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "repeated_box",
+       "kind": "non-example",
+       "statement": "C_1 = C_2 = B: join has size rho vol_D(B), not twice it"
+      },
+      {
+       "name": "halves",
+       "kind": "computation",
+       "statement": "B=[0,2], C=[0,1],[1,2] on D={i}: W(B) = W(C_1) join W(C_2)"
+      },
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "u empty: W(B) = bot when vol_D(B) <= 0"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.le_iSup_of_cover",
+     "statement": "(a) if every x with B_i- < x_i < B_i+ for i in D has j with x_i in E_{j,i} for i in D, then W(B) <= sup W(E_j); (b) if every point of B lies in some E_j, then W(B) <= sup W(E_j).",
+     "hypotheses": [
+      "s finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/OpsCover.lean (W_avoid_one, W_avoid, W_cover_open, W_cover)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.7",
+      "target:3.8",
+      "mathlib:Finset.induction_on",
+      "mathlib:Finset.le_sup_of_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "off_D_ignored",
+       "kind": "characterisation",
+       "statement": "d={1,2}, D={1}, B=([0,1],[0,1]), E=([0,1],{5}): (a) applies, (b) does not, W(B)=W(E)"
+      },
+      {
+       "name": "empty_D",
+       "kind": "degenerate",
+       "statement": "D empty: hypothesis asks s nonempty; W constant"
+      },
+      {
+       "name": "closed_sides",
+       "kind": "non-example",
+       "statement": "[0,2] covered by [0,1],[1,2]: point 1 in no open side; an open-side form would not apply"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Shift bounds and freezing",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Board.HasShift",
+     "statement": "(a) a has shift C if a.W(B) <= W(B+C) for every box B. (c) a unit with shift pt(x) translates: a.W(B) = W(B+pt(x)); u^-1 has shift pt(-x), u^n has shift pt(n x) for n in Z. (d) shifts B and C give shift B|C.",
+     "hypotheses": [
+      "board on finite D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (Board.Bounds, bounds_zero, bounds_one, Bounds.mono, Bounds.mul, Bounds.add, Bounds.neg, Bounds.push_point, Bounds.push_eq; OpsCover.lean Board.Bounds.clip, Board.Bounds.inv, Board.Bounds.zpow)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8c",
+      "target:4.11b",
+      "mathlib:Int.induction_on",
+      "mathlib:zpow_add"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Boards.Board.HasShift.mul",
+       "role": "algebra",
+       "statement": "shifts add under products"
+      },
+      {
+       "name": "TauCeti.Boards.Board.HasShift.add",
+       "role": "algebra",
+       "statement": "a common shift of a and a' is a shift of a+a' and of -a"
+      },
+      {
+       "name": "TauCeti.Boards.Board.HasShift.act_eq",
+       "role": "translation",
+       "statement": "a unit of shift pt(x) acts by W(B) -> W(B+pt(x))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "needs_unit",
+       "kind": "non-example",
+       "statement": "0 has shift pt(x) but 0.W(B) = bot != W(B+pt(x)) when rho vol_D(B) > 0"
+      },
+      {
+       "name": "clamp_of_shifts",
+       "kind": "computation",
+       "statement": "shifts [0,2] and [1,3] on one coordinate give shift [1,2]"
+      },
+      {
+       "name": "zero_translation",
+       "kind": "degenerate",
+       "statement": "x = 0: a unit of shift 0 fixes every value"
+      }
+     ]
+    },
+    {
+     "id": "4.11b",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.HasDegree",
+     "statement": "(b) general statement: P ordered commutative monoid, M lattice with bot, F : P -> M monotone; monotone T has degree <= c if T(F p) <= F(p+c). Identity degree 0, constant bot every degree, monotone in c, composition adds degrees, domination by a join of two maps of degree c. Instance: shifts, with the rules 0, 1, mono, product, sum, negative.",
+     "hypotheses": [
+      "P ordered commutative monoid",
+      "F monotone",
+      "T, S monotone"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (bounds_zero, bounds_one, Bounds.mono, Bounds.mul, Bounds.add, Bounds.neg: the instance for shifts; the general form has no collection proof)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.6",
+      "target:3.7",
+      "mathlib:sup_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nat_filtration",
+       "kind": "computation",
+       "statement": "P = N, F(p) = {0..p}: X -> X+1 has degree 1, its square degree 2, constant empty every degree"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "construction",
+     "name": "TauCeti.Boards.Board.freeze",
+     "statement": "(a) the board frozen at F on T subset D: same gauge, density rho vol_{D\\T}(F), values W(mix_T(B,F)); it is a board on T. (b) a shift C of b with C_i = {0} off T is a shift for the frozen board.",
+     "hypotheses": [
+      "T subset D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (Board.freeze, freeze_gauge, freeze_density, freeze_W, Bounds.freeze)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.7",
+      "target:4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "freeze_all",
+       "kind": "degenerate",
+       "statement": "T = D: density rho, values W(B); the board itself"
+      },
+      {
+       "name": "freeze_none",
+       "kind": "degenerate",
+       "statement": "T empty: constant value W(F), density rho vol_D(F)"
+      },
+      {
+       "name": "zero_shift",
+       "kind": "computation",
+       "statement": "shift 0 for b is shift 0 for every frozen board"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Presentations, models and unit certificates",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Presentation",
+     "statement": "(a) letters with shift boxes, equations with polynomials r_e in Q[P] and finite used-letter sets U_e containing vars(r_e). (b) letters, equations supported in D; related on D: r_e = p - q for some supported e; monotone in D; all supported in univ for finite d. (c) restriction = Tau Ceti MvPolynomial.restrictVars over Q on the supported letters; it fixes p whose variables are supported, in particular r_e.",
+     "hypotheses": [
+      "letters and equations any types"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Presentation.lean (Presentation, Poly, Live, EqLive, Relates, Live.mono, EqLive.mono, Relates.mono, EqLive.vars, mask, mask_eq_self, mask_rel)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.vars",
+      "mathlib:MvPolynomial.mem_supported",
+      "mathlib:MvPolynomial.hom_congr_vars",
+      "mathlib:Function.support",
+      "mathlib:Function.support_subset_iff'",
+      "tauceti:MvPolynomial.restrictVars",
+      "tauceti:MvPolynomial.restrictVars_eq_self_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "used_letters_matter",
+       "kind": "non-example",
+       "statement": "r_e = l - l = 0 with U_e = {l}: supported in D only when l is"
+      },
+      {
+       "name": "no_ideal_closure",
+       "kind": "non-example",
+       "statement": "single equation l - 1: l^2 and 1 are related on no D"
+      },
+      {
+       "name": "restriction_kills",
+       "kind": "computation",
+       "statement": "l1 supported, l2 not: l1 l2 + l1 restricts to l1"
+      }
+     ]
+    },
+    {
+     "id": "5.13d",
+     "kind": "definition",
+     "name": "TauCeti.Boards.PresentationOver",
+     "statement": "(d) general statement: presentations with coefficients in a commutative ring k (r_e in k[P]); (b), (c) verbatim with restrictVars over k; (a) is k = Q.",
+     "hypotheses": [
+      "k commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Presentation.lean (Presentation over Q; the form over k has no collection proof)"
+     },
+     "prerequisites": [
+      "target:5.13",
+      "tauceti:MvPolynomial.restrictVars"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14",
+     "kind": "definition",
+     "name": "TauCeti.Boards.Model",
+     "statement": "(a) a model of P on D: a board on D with a ring hom phi : Q[P] -> A killing r_e for supported e and giving supported letters their shifts; related polynomials have equal images, images commute. (b) the frozen model on T subset D at F is a model on T.",
+     "hypotheses": [
+      "A ring",
+      "L lattice with bot"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (Model, Model.eval_eq, Model.commute, Model.freeze, freeze_board, freeze_eval)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:4.11",
+      "target:4.12",
+      "target:5.13",
+      "mathlib:map_sub",
+      "mathlib:Commute.all",
+      "mathlib:Commute.map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rational_homs",
+       "kind": "non-example",
+       "statement": "no ring hom Q[P] -> F_2 or Z; models over Z[P] exist in every ring"
+      },
+      {
+       "name": "no_letters",
+       "kind": "degenerate",
+       "statement": "no letters and equations: any board over a Q-algebra is a model"
+      }
+     ]
+    },
+    {
+     "id": "5.14c",
+     "kind": "definition",
+     "name": "TauCeti.Boards.ModelOver",
+     "statement": "(c) general statement: models with phi : k[P] -> A for a presentation over a commutative ring k; (a), (b) verbatim; (a) is k = Q.",
+     "hypotheses": [
+      "k commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Board.lean (Model over Q; the form over k has no collection proof)"
+     },
+     "prerequisites": [
+      "target:5.14",
+      "target:5.13d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15",
+     "kind": "definition",
+     "name": "TauCeti.Boards.UnitCert",
+     "statement": "(a) unit certificates on D: smallest set containing 1, closed under relations on D, products and left factors. (c) a system of point letters: letters lambda(i,a) with shift e_i({a}) and a unit certificate on {i}; supported in D for i in D.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Axis.lean (Presentation.UnitCert, Points, Points.live_point)"
+     },
+     "prerequisites": [
+      "target:5.13",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_letters_exist",
+       "kind": "computation",
+       "statement": "letters lambda(i,a) with equations lambda(i,a) lambda(i,-a) - 1: certificate via relation to 1 and factor"
+      },
+      {
+       "name": "factor_rule_needed",
+       "kind": "non-example",
+       "statement": "without the factor rule every certified polynomial maps to 1 modulo the equations, lambda(i,a) does not"
+      },
+      {
+       "name": "no_equations",
+       "kind": "degenerate",
+       "statement": "without equations the certified polynomials are the nonzero rationals"
+      }
+     ]
+    },
+    {
+     "id": "5.15b",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.UnitCert.isUnit_eval",
+     "statement": "(b) in a model on D (A not necessarily commutative), phi(p) is a unit for p with a unit certificate on T subset D. (d) for i in D, phi(lambda(i,a)) is a unit and phi(lambda(i,a)).W(B) = W(B + e_i({a})).",
+     "hypotheses": [
+      "T subset D",
+      "i in D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Axis.lean (UnitCert.eval, Points.isUnit_point, Points.push_point)"
+     },
+     "prerequisites": [
+      "target:5.15",
+      "target:5.14",
+      "target:4.11",
+      "mathlib:map_one",
+      "mathlib:map_mul",
+      "mathlib:isUnit_one",
+      "mathlib:IsUnit.mul",
+      "mathlib:Commute.isUnit_mul_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "commutation_needed",
+       "kind": "non-example",
+       "statement": "shifts on k^N: L R = 1 but L not invertible; the factor step uses that phi(f), phi(g) commute"
+      }
+     ]
+    },
+    {
+     "id": "5.15e",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.UnitCert.isUnit_eval_of_commRing",
+     "statement": "(e) general statement: (a)-(d) verbatim over a commutative coefficient ring k.",
+     "hypotheses": [
+      "k commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Axis.lean (UnitCert.eval over Q; the form over k has no collection proof)"
+     },
+     "prerequisites": [
+      "target:5.15b",
+      "target:5.13d",
+      "target:5.14c"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Meshes and cubical subdivisions",
+   "targets": [
+    {
+     "id": "6.16",
+     "kind": "definition",
+     "name": "TauCeti.Boards.BoxFiltration",
+     "statement": "(a) box filtration on a commutative Q-algebra R: 0 has every box, rationals box 0, sums, products with B+C, monotone in B, clamp B|C; F_B Q-submodules, increasing, graded monoid (SetLike.GradedMonoid), F_B meet F_C in F_{B|C}; consequences for q x, -x, x-y, x^n, finite sums and products. (b) location loc_N(a) = a/N (0 for N = 0); translation system z : Z^d -> R, z(0)=1, z(a+b)=z(a)z(b), z(a) of box pt(loc_N a): an additive character with unit values, inverse z(-a).",
+     "hypotheses": [
+      "R commutative ring with a Q-algebra structure",
+      "N natural, no positivity"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cells.lean (Filtration and its Has lemmas, Filtration.sum, Filtration.prod, loc, Step, Step.zHom, Step.unit, Step.isUnit)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:SetLike.GradedMonoid",
+      "mathlib:SetLike.pow_mem_graded",
+      "mathlib:SetLike.prod_mem_graded",
+      "mathlib:AddSubmonoid.sum_mem",
+      "mathlib:AddChar",
+      "mathlib:AddChar.val_isUnit",
+      "mathlib:MonoidHom.toHomUnits"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "support_filtration",
+       "kind": "compatibility",
+       "statement": "Q[R^d] with x of box B iff support in the point set of B; basis elements at loc_N(a) form a translation system"
+      },
+      {
+       "name": "mesh_zero",
+       "kind": "degenerate",
+       "statement": "N = 0: values of box 0; z = 1 is one"
+      },
+      {
+       "name": "clamp_axiom",
+       "kind": "non-example",
+       "statement": "x of box B iff x constant or all |B_i| >= 1: other five axioms hold, clamp fails"
+      }
+     ]
+    },
+    {
+     "id": "6.17",
+     "kind": "definition",
+     "name": "TauCeti.Boards.meshTile",
+     "statement": "(a)-(d) cube box(x) with sides [-x,x], windows box_N(m) = box(m/N), m-small addresses, Adr_m, cells I_N(k) = [k/N,(k+1)/N], tiles, floor index, R_N(s), R_N(B); sums, bounds, floor characterisation for N > 0, counts #R_N(s) <= N|s| + 2.",
+     "hypotheses": [
+      "N natural; N > 0 where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cells.lean (Box.ball and lemmas, window, SmallAddr, slots, addresses, cell, tile, index, rangeCells, idx, rangeTiles and lemmas)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.4d",
+      "target:6.16",
+      "mathlib:Metric.closedBall",
+      "mathlib:closedBall_pi",
+      "mathlib:Finset.Icc",
+      "mathlib:Fintype.piFinset",
+      "mathlib:Int.floor",
+      "mathlib:Int.gc_coe_floor",
+      "mathlib:Int.floor_lt",
+      "mathlib:Int.floor_intCast",
+      "mathlib:Int.card_Icc_of_le",
+      "mathlib:Fintype.card_piFinset",
+      "mathlib:exists_nat_gt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count_bound",
+       "kind": "computation",
+       "statement": "s=[0,1], N=2: R = {0,1,2}, 3 <= 4"
+      },
+      {
+       "name": "window_addresses",
+       "kind": "computation",
+       "statement": "N=1, m=1: window sides [-1,2], interior floors -1,0,1"
+      },
+      {
+       "name": "floor_not_truncation",
+       "kind": "non-example",
+       "statement": "x=-1/2, N=1: floor -1, truncation 0 would miss"
+      }
+     ]
+    },
+    {
+     "id": "6.17e",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.iSup_tiles",
+     "statement": "(e) d finite, board on univ: (1) N > 0: W(B) = sup_{a in R_N(B)} W(B | Tile_N(a)); (2) any N, a != b: disjoint tile values; (3) N > 0: W(Tile_N(0) + box_N(m)) <= sup_{a in Adr_m} W(Tile_N(a)).",
+     "hypotheses": [
+      "d finite",
+      "board on univ",
+      "N > 0 for (1), (3)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cells.lean (Board.W_tiles, Board.W_tile_sep, Board.W_window)"
+     },
+     "prerequisites": [
+      "target:6.17f"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mesh_zero_sep",
+       "kind": "degenerate",
+       "statement": "N = 0: tiles are 0, values bot on nonempty d; one address on empty d"
+      }
+     ]
+    },
+    {
+     "id": "6.17f",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.iSup_tiles_of_finset",
+     "statement": "(f) general statement: any d, finite D, board on D: (1) N > 0: W(B) = sup over a : D -> Z with a_i in R_N(B_i) of W(T_a B), T_a B with D-sides B_i | I_N(a_i); (2) distinct D-cells give disjoint values, any N; (3) window bound on the D-part with D-addresses |a_i| <= m. (e) is the case D = univ.",
+     "hypotheses": [
+      "D finite",
+      "board on D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cells.lean (Board.W_tiles, Board.W_tile_sep, Board.W_window: the case D = univ; the form on D has no collection proof)"
+     },
+     "prerequisites": [
+      "target:6.17",
+      "target:1.3",
+      "target:3.7",
+      "target:3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_D",
+       "kind": "degenerate",
+       "statement": "D empty: one address, T of it is B"
+      }
+     ]
+    },
+    {
+     "id": "6.18",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Board.iSup_subcubes",
+     "statement": "(a) Q_D(s) = mix_D(cube s, 0), corners v.s, Q_D(s,x) = Q_D(s) + pt(x), volumes s^|D|, sums. (b) subcubes lie in Q_D(ns,x), distinct ones separated. (c) W(Q_D(ns,x)) = sup over v : D -> {0..n-1} of W(Q_D(s, v.s + x)); bot for n = 0, D nonempty. (d) 0 < s <= e with n s = r.",
+     "hypotheses": [
+      "D finite",
+      "s >= 0",
+      "n natural"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cubes.lean (patch and lemmas, corner, tile_le, tile_width, Board.cell, cell_vol, cell_add, step_le, separated, W_children, W_tiled)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4d",
+      "target:3.7",
+      "target:3.9",
+      "mathlib:Fintype.card_fun",
+      "mathlib:exists_nat_gt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four_squares",
+       "kind": "computation",
+       "statement": "n=2, D={1,2}, s=1: four unit squares join to W([0,2]^2)"
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n=0, D nonempty: both sides bot; D empty: one map, W(pt x)"
+      },
+      {
+       "name": "width_witness",
+       "kind": "computation",
+       "statement": "e=1, r=3: n=4, s=3/4"
+      }
+     ]
+    },
+    {
+     "id": "6.19",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Box.erode",
+     "statement": "(a) erosion B (-)_D eta with D-sides [B_i- + eta, B_i+ - eta]; inside with margin eta; comparisons with set erosion and dilation (Set.add_subset_iff_left). (b) (1) small eta: erosion inside with margin; (2) vol_D of erosion tends to vol_D(B); (3) vol_D(C + Q_D(f)) tends to vol_D(C); (4) margins keep separation from C + Q_D(eta); (5) non-separation from Q_D(eta,z) puts z in the open D-sides of C.",
+     "hypotheses": [
+      "D finite",
+      "eta >= 0 in (4), eta > 0 in (5)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Cubes.lean (trimBox, Inside, inside_trimBox, tends_trimBox, padded_vol, Inside.apart, Inside.interior)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.7",
+      "target:6.18",
+      "mathlib:tendsto_finsetProd"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "large_eta",
+       "kind": "non-example",
+       "statement": "B=[0,1]: eta=1/2 gives {1/2} inside with margin 1/2; eta=1 gives {1}, not inside with margin 1"
+      },
+      {
+       "name": "volume_limit",
+       "kind": "computation",
+       "statement": "B=[0,1]: vol = max(1-2 eta, 0) -> 1"
+      },
+      {
+       "name": "interior_witness",
+       "kind": "computation",
+       "statement": "C=[0,1], B=[1/4,3/4], eta=1/4: z=1/2 meets B, z=1 separated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Axes and order intervals",
+   "targets": [
+    {
+     "id": "7.20",
+     "kind": "theorem",
+     "name": "TauCeti.Boards.Axes.volOn_axes",
+     "statement": "(a) coordinates I x Option K, axes(S) = S x Option K, axis(i); insertion on an axis; currying of boxes with rows B(i,.) and f-flat. (b) order intervals c(h,w) with sides [0,max(h,0)], [0,max(w k,0)]; c(0,0) = 0 <= c(h,w), monotone, additive for nonnegative arguments; vol(c(h,w)) = max(h,0) prod_k max(w k, 0); vol_{axes S}(B) = prod_{j in S} vol(B(j,.)); vol(f-flat) = prod_i vol(f i).",
+     "hypotheses": [
+      "K finite",
+      "S finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Ops/Axis.lean (Coord, axes, axis, axes_univ, axes_mono, axes_sdiff, charge and lemmas, charge_vol, onAxis and lemmas, Box.row, Box.rows, volOn_axes, volOn_axis, vol_rows)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:Set.preimage_mono",
+      "mathlib:Set.preimage_sdiff",
+      "mathlib:MonoidHom.mulSingle",
+      "mathlib:Equiv.curry",
+      "mathlib:Function.curry_uncurry",
+      "mathlib:Function.uncurry_curry",
+      "mathlib:Function.curry_update",
+      "mathlib:Set.Icc",
+      "mathlib:Fintype.prod_option",
+      "mathlib:Finset.prod_product",
+      "mathlib:Finset.prod_singleton",
+      "tauceti:Set.Icc_add_Icc_of_semilatticeSup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative_allowance",
+       "kind": "computation",
+       "statement": "vol(c(2,(3,-1))) = 2*3*0 = 0"
+      },
+      {
+       "name": "empty_K",
+       "kind": "degenerate",
+       "statement": "K empty: vol(c(h,.)) = max(h,0)"
+      },
+      {
+       "name": "empty_axes",
+       "kind": "degenerate",
+       "statement": "vol_{axes empty}(B) = 1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "IntervalArithmeticAndVerifiedEnclosures",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "A section added at the end of Layer 1: cancellation, monotone length and adjacent hull length for intervals over ordered monoids and groups; its real case is used in 1.1 and 1.3."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§2.3",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "Isotone and positive valuations: nonnegativity, subadditivity, disjoint additivity, rigidity and the modular law, applied to the finite elements of a gauge (2.5, 2.21)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartII",
+   "what": "later part of this roadmap"
+  },
+  {
+   "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartV",
+   "what": "later part of this roadmap"
+  },
+  {
+   "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartVI",
+   "what": "later part of this roadmap"
+  },
+  {
+   "roadmap": "SwitchesAndEquationsPreservingIntersectionLengthsPartVII",
+   "what": "later part of this roadmap"
+  },
+  {
+   "roadmap": "SectionTestsAndAssemblyOfRigidOperatorPresentationsPartIII",
+   "what": "part of the same programme that uses this part"
+  },
+  {
+   "roadmap": "SectionTestsAndAssemblyOfRigidOperatorPresentationsPartVII",
+   "what": "part of the same programme that uses this part"
+  },
+  {
+   "roadmap": "WideningAndDisplayOfScalarFramesPartIV",
+   "what": "part of the same programme that uses this part"
+  },
+  {
+   "roadmap": "FlagsInLatticesWithLengthPartIV",
+   "what": "part of the same programme that uses this part"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal, reached through the parts above"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "interval-cancellation-and-width",
+   "title": "Inclusion, cancellation and width of intervals over ordered monoids",
+   "neededBy": [
+    "1.1",
+    "1.3"
+   ],
+   "detail": "(a) over an ordered cancellative commutative additive monoid, r + s <= r + t implies s <= t for nonempty closed intervals with the inclusion order, so NonemptyInterval is an IsOrderedCancelAddMonoid for inclusion (with Tau Ceti NonemptyInterval.add_le_add), and so are its powers; (b) over an ordered abelian group, s <= t implies length s <= length t; (c) over an ordered abelian group whose order is a lattice (for instance a linearly ordered one), s.snd = t.fst implies length (s hull t) = length s + length t.",
+   "needs": "The cancellation law for inclusion, the monotonicity of length under inclusion and the length of the hull of two adjacent intervals, for nonempty closed intervals over ordered monoids and groups.",
+   "supplier": "IntervalArithmeticAndVerifiedEnclosures",
+   "section": "Layer 1: interval operations (a new section at its end, expected §1.2)"
+  },
+  {
+   "slug": "positive-valuation-rigidity-on-independent-families",
+   "title": "Rigidity of positive valuations on supremum-independent families",
+   "neededBy": [
+    "2.5",
+    "2.21"
+   ],
+   "detail": "For a positive valuation mu with mu(bot) = 0 on a lattice with bot and a finite supremum-independent family (x_j): mu(sup x_j) = sum mu(x_j), and x_j <= y with mu(y) <= sum mu(x_j) give y = sup x_j. It belongs at the end of ContinuousRankLatticesAndFiltrationsPartIII Layer 3, a roadmap still in a pull request, so it is planned here as section 2.21.",
+   "needs": "The rigidity criterion for a positive valuation on a finite supremum-independent family below an element of no larger value.",
+   "supplier": "SwitchesAndEquationsPreservingIntersectionLengths",
+   "section": "Layer 2: Additive functions on boxes and valuations on lattices (section 2.21; it belongs at the end of ContinuousRankLatticesAndFiltrationsPartIII Layer 3)"
+  }
+ ]
+}
