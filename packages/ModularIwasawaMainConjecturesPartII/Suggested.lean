@@ -1,34 +1,34 @@
+module
 import Mathlib
 
 /-!
 # Main conjectures for modular forms and their families, part II: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
-and Tau Ceti, the headline theorems of the roadmap that are statable at the pins. None is, so
-the file declares nothing. The headline theorems and the carrier each one lacks at the pins:
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems against the pinned Mathlib and Tau Ceti APIs. None is statable with only a few simple
+definitions at these pins, so this module has no declarations. The missing arithmetic objects
+for each headline are:
 
-* Kato's main conjecture for every CM newform and every prime (Burungale–Tian, Theorem 2.6;
-  README §8.6), and the CM case of Kato's Theorem 12.4 that precedes it (torsion of `H²`,
-  torsion-free rank one `H¹`; README §7.8). They need the `p`-adic Galois representation of a newform
-  (`HeckeRing.GL2.Newform` carries no Galois representation at the pins), Kato's cyclotomic
-  Iwasawa cohomology of `ℤ[ζ_{p^n}, 1/p]` with `j_*` coefficients, and Kato's zeta morphism
-  and zeta submodule; none exists in Mathlib or Tau Ceti.
-* The rational equivariant main conjecture over `ℤ_p[[Gal(K(p^∞f)/K)]] ⊗ ℚ`, with its Euler
-  factors (Burungale–Tian, Theorem 2.1, corrected; README §6.2). It needs ray class fields
-  `K(p^n f)` as number fields (Tau Ceti has `TauCeti.GlobalNumberFields.RayClassGroup` but no
-  ray class field), the norm limits of their `p`-units and class groups, and elliptic units,
-  which need CM elliptic curves with level structure over those fields.
-* Johnson-Leung and Kings' main conjecture for every finite-order character at every prime
-  (their Theorem 5.2; README §4.5). It needs arithmetic Iwasawa cohomology over the
-  `ℤ_p²`-extension of `K`, Knudsen–Mumford determinants of perfect complexes over the
-  two-variable Iwasawa algebra, and the elliptic-unit zeta element.
-* Rubin's two-variable main conjecture and its all-prime classical form (Rubin 1991,
-  Theorem 4.1; README §4.8). It needs the norm limits of local units, closed global and
-  elliptic units and the `𝔭`-ramified Galois groups over abelian towers of `K`, which need
-  the ray class fields and elliptic units above.
-* The Katz form of the main conjecture at a split prime and its anticyclotomic
-  `θ`-components (README §§5.3–5.4). They need Katz's two-variable measure and the
-  two-variable Coleman map, neither of which exists at the pins, besides the modules above.
+* Kato's rational main conjecture for every CM newform and every prime (README §8.6), and the
+  elliptic-unit generator at height zero (§7.8): the native `HeckeRing.GL2.Newform` has no
+  attached Galois realization; its cyclotomic arithmetic Iwasawa cohomology, zeta morphism and
+  Beilinson–Kato submodule are absent. The unmarked module structure is supplied by
+  KatoEulerSystems §4.4 and is not a second target here.
+* The rational equivariant equality with tame Euler factors (§6.2): native ray class fields
+  and Artin reciprocity exist as `TauCeti.ClassFieldTheory.rayClassField` and
+  `TauCeti.ClassFieldTheory.rayClassArtinEquiv`, but the norm limits of their p-units and class
+  groups, CM theta values and elliptic-unit classes do not.
+* The scalar Tamagawa theorem and the integral all-prime character-wise equality
+  (§§4.2–4.5): the arithmetic two-variable cohomology complexes, fundamental lines, perfect
+  complex determinants and elliptic zeta classes are absent.
+* Rubin's two-variable theorem and normalized classical form (§4.8): the arithmetic norm limits
+  of local units, closed global and elliptic units and ramified Galois modules are absent.
+* The Katz main conjecture, its corrected one-variable control and anticyclotomic components
+  (§§5.1–5.4), and Katz's functional equation and lambda identity (§5.5): the Katz measure,
+  CM Coleman map and arithmetic control maps are absent, besides those norm-limit modules.
+* The de Rham-normalized CM comparison and the elliptic-unit/Beilinson–Kato bridge (§§7.2,
+  8.1–8.4): the canonical CM-pair realizations, their period comparisons and the arithmetic
+  elliptic-unit classes are absent. A bare representation or measure would not state these headlines.
 -/
 
 namespace TauCetiRoadmap.ModularIwasawaMainConjecturesPartII
