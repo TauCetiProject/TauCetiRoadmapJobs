@@ -6,27 +6,40 @@ public import TauCeti.RingTheory.Huber.Bounded
 public import TauCeti.RingTheory.Huber.PowerBounded
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Plus
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PlusComparison
+public import TauCeti.RingTheory.Perfectoid.Basic
+public import TauCeti.RingTheory.RingHom.Pure
+public import TauCeti.LinearAlgebra.Trace.Projective
 
 /-!
 # Perfectoid rings and spaces, Part II: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, the headline theorems of the roadmap that are statable there, each with `sorry`,
-together with the few definitions their statements need.
+together with the few definitions their statements need. Perfectoid Tate rings are Tau Ceti's
+`TauCeti.Perfectoid.IsPerfectoidTateRing`, pure ring maps Tau Ceti's `RingHom.IsPure`, almost zero
+modules Mathlib's `Module.IsTorsionBySet` for the almost ideal, and traces of finite projective
+algebras Tau Ceti's `LinearMap.projectiveTrace`.
 
 Stated here:
 
 * Bhatt's quantitative Riemann extension theorem, both clauses (README §1.2; Bhatt, *On the
   direct summand conjecture and its derived variant*, Theorem 4.2): the kernel clause
   `bhatt_riemann_extension_ker_almostZero` and the cokernel clause with the constant `c = pᵏm`,
-  `bhatt_quantitative_riemann_extension`. They are stated on Tau Ceti's presentationwise rational
-  localisation: `A⟨tⁿ/g⟩` is `TauCeti.Huber.PairOfDefinition.completedPlusSubring` of the
-  presentation `({tⁿ, g}, g)`, the structure map is `toCompletionLoc`, and the restriction from
-  `n + c` to `n` is `TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset` of the inclusion of
-  rational subsets; each clause uses one restriction map at a time.
+  `bhatt_quantitative_riemann_extension`; and the kernel clause without regularity of `g`,
+  `bhatt_kernel_without_regularity` (README §1.4; Bhatt, Remark 4.4). They are stated on Tau
+  Ceti's presentationwise rational localisation: `A⟨tⁿ/g⟩` is
+  `TauCeti.Huber.PairOfDefinition.completedPlusSubring` of the presentation `({tⁿ, g}, g)`, the
+  structure map is `toCompletionLoc`, and the restriction from `n + c` to `n` is
+  `TauCeti.ValuationSpectrum.pairHomOfRationalSubsetSubset` of the inclusion of rational subsets;
+  each clause uses one restriction map at a time. The cokernel clause has no regularity
+  hypothesis, so with `bhatt_kernel_without_regularity` it gives both halves of README §1.4.
 * André's perfectoid Riemann extension theorem, in its complete-integral-closure form
   (README §3.6; André, *Le lemme d'Abhyankar perfectoïde*, Théorème 4.2.2 and Lemme 4.2.3):
-  `riemann_extension_completeIntegralClosure`.
+  `riemann_extension_completeIntegralClosure`, on the root saturation `rootSaturation` of
+  README §2.3.
+* The trace clause of André's perfectoid Abhyankar lemma (README §4.7(3); André, *Le lemme
+  d'Abhyankar perfectoïde*, Théorème 0.3.1(3) and Proposition 5.3.1(3)), in the integral-closure
+  model `B̃°` of README §4.6: `abhyankar_trace_almost_surjective`.
 * Purity of the normalized Kummer extensions of `W(k)⟦T₁, …, Tₙ⟧` for all finite and infinite
   indices (README §5.9; André, *La conjecture du facteur direct*, Corollaire 2.6.1):
   `kummer_isPureHom`.
@@ -35,9 +48,9 @@ Stated here:
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
 
-* The almost-pro-isomorphism clause of Bhatt's theorem, its derived form, its form without
-  regularity and its limit form (README §1.2(3), §1.3–§1.5). They are statements about the tower
-  of rings `A⟨tⁿ/g⟩ = O⁺(X⟨tⁿ/g⟩)` as a pro-object, about derived tensor products over its terms,
+* The almost-pro-isomorphism clause of Bhatt's theorem as a statement about towers, its derived
+  form and its limit form (README §1.2(3), §1.3, §1.5). They are statements about the tower of
+  rings `A⟨tⁿ/g⟩ = O⁺(X⟨tⁿ/g⟩)` as a pro-object, about derived tensor products over its terms,
   and about its limit. Tau Ceti builds each `O⁺` of a rational subset only presentationwise, on a
   completion whose type depends on the presentation, with comparison morphisms between pairs of
   presentations but no functor on the rational subsets and no limit over them; the tower as a
@@ -46,12 +59,12 @@ Headline theorems of the README that are not statable at the pins, and what each
   nested-systems theorem (README §3.6, §3.11): the uniform Banach localisations `A{λ/g}` with
   their transition maps, uniform limits, and the 2-limit category of perfectoid algebras on the
   annuli are missing.
-* Ramified almost purity (README §4.5): the almost categories of a basic setup, almost
-  perfectoid algebras and almost finite étale algebras are missing.
-* André's perfectoid Abhyankar lemma (README §4.7): the largest perfectoid subalgebra of a
-  finite étale `A[1/g]`-algebra needs topologies on intermediate algebras, almost finite étale
-  algebras are missing, and Mathlib's `LinearMap.trace` is zero on finite projective modules that
-  are not free, so the trace clause needs a trace that the pins lack.
+* Ramified almost purity (README §4.5): the category of almost modules of a basic setup is Tau
+  Ceti's `TauCeti.Almost.Module`, but almost perfectoid algebras and almost finite étale algebras
+  are missing.
+* Clauses (1) and (2) of André's perfectoid Abhyankar lemma (README §4.7): the largest perfectoid
+  subalgebra of a finite étale `A[1/g]`-algebra needs topologies on the intermediate algebras, and
+  the almost finite étaleness of `B°/pᵐ` over `A°/pᵐ` needs almost finite étale algebras.
 * Ramified almost flatness modulo `pᵐ` for the Kummer tower (README §5.12): its carriers (the
   integral closure of the completed tower in `B ⊗_A Â_∞∞[1/g]` and almost purity in the setup of
   `K°_∞[T^{1/p^∞}]` acting through the roots of `g`) need the perfectoid completion as an algebra
@@ -73,20 +86,6 @@ section Perfectoid
 open TauCeti.Huber
 
 variable (p : ℕ) [Fact p.Prime]
-
-/-- A complete Hausdorff Tate ring `R` is a *perfectoid Tate ring* if `R°` is bounded and some
-pseudouniformizer `ϖ ∈ R°` has `ϖ ^ p ∣ p` in `R°` with Frobenius `R°/ϖ → R°/ϖ ^ p` bijective,
-written elementwise. This is the predicate of PerfectoidSpaces P1.1, restated with the same fields so
-that the headlines of Layers 1 and 3 below can be stated. -/
-class IsPerfectoidTateRing (R : Type*) [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
-    [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] : Prop where
-  /-- `R` is uniform: the power-bounded subring `R°` is bounded. -/
-  isBounded_powerBoundedSubring : IsBounded (powerBoundedSubring R : Set R)
-  /-- A pseudouniformizer `ϖ ∈ R°` with `ϖ ^ p ∣ p` in `R°` and bijective Frobenius. -/
-  exists_pseudoUniformizer : ∃ ϖ : powerBoundedSubring R, IsPseudoUniformizer (ϖ : R) ∧
-    ϖ ^ p ∣ (p : powerBoundedSubring R) ∧
-    (∀ x : powerBoundedSubring R, ∃ y, ϖ ^ p ∣ x - y ^ p) ∧
-    ∀ y : powerBoundedSubring R, ϖ ^ p ∣ y ^ p → ϖ ∣ y
 
 /-! ## Layer 1: the quantitative Riemann extension theorem -/
 
@@ -113,13 +112,13 @@ theorem bhatt_riemann_extension_ker_almostZero
     (hKF : Function.Surjective
       (fun x : ModP (NormedField.valuation (K := K)).integer p ↦ x ^ p))
     (R : Type u) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
-    [IsTateRing R] [CompleteSpace R] [T2Space R] [IsPerfectoidTateRing p R]
+    [IsTateRing R] [CompleteSpace R] [T2Space R] [TauCeti.Perfectoid.IsPerfectoidTateRing p R]
     [Algebra K R] (hKR : Continuous (algebraMap K R))
     (t : ℕ → K) (ht0 : 0 < ‖t 0‖) (ht1 : ‖t 0‖ < 1) (htr : ∀ l, t (l + 1) ^ p = t l)
     (g : ℕ → R) (hgA : ∀ k, g k ∈ powerBoundedSubring R) (hgr : ∀ k, g (k + 1) ^ p = g k)
     (P : PairOfDefinition R)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : R) ∈ powerBoundedSubring R)
-    (hden : ∀ n : ℕ, HasDenominatorPower P {algebraMap K R (t 0) ^ n, g 0} (g 0)
+    (hden : ∀ n : ℕ, HasDenominatorPower P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
       (Localization.Away (g 0)))
     (m : ℕ)
     (hgreg : ∀ a ∈ powerBoundedSubring R,
@@ -127,18 +126,18 @@ theorem bhatt_riemann_extension_ker_almostZero
       ∀ l : ℕ, ∃ b ∈ powerBoundedSubring R,
         algebraMap K R (t l) * a = algebraMap K R (t 0) ^ m * b)
     (n : ℕ) (a : R) (ha : a ∈ powerBoundedSubring R) :
-    letI := locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
+    let _instLocUniform := locUniformSpace P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
       (Localization.Away (g 0)) (hden n)
-    letI := isUniformAddGroup_locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
-      (Localization.Away (g 0)) (hden n)
-    letI := isTopologicalRing_locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
-      (Localization.Away (g 0)) (hden n)
-    (∃ y ∈ completedPlusSubring P (powerBoundedSubring R) {algebraMap K R (t 0) ^ n, g 0} (g 0)
-        (Localization.Away (g 0)) (hden n),
-      toCompletionLoc P {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0)) (hden n)
-          a =
-        toCompletionLoc P {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0)) (hden n)
-          (algebraMap K R (t 0) ^ m) * y) →
+    let _instLocAdd := isUniformAddGroup_locUniformSpace P
+      ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
+    let _instLocRing := isTopologicalRing_locUniformSpace P
+      ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
+    (∃ y ∈ completedPlusSubring P (powerBoundedSubring R)
+        ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n),
+      toCompletionLoc P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden n) a =
+        toCompletionLoc P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden n) (algebraMap K R (t 0) ^ m) * y) →
     ∀ l : ℕ, ∃ b ∈ powerBoundedSubring R,
       algebraMap K R (t l) * a = algebraMap K R (t 0) ^ m * b :=
   sorry
@@ -161,53 +160,146 @@ theorem bhatt_quantitative_riemann_extension
     (hKF : Function.Surjective
       (fun x : ModP (NormedField.valuation (K := K)).integer p ↦ x ^ p))
     (R : Type u) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
-    [IsTateRing R] [CompleteSpace R] [T2Space R] [IsPerfectoidTateRing p R]
+    [IsTateRing R] [CompleteSpace R] [T2Space R] [TauCeti.Perfectoid.IsPerfectoidTateRing p R]
     [Algebra K R] (hKR : Continuous (algebraMap K R))
     (t : ℕ → K) (ht0 : 0 < ‖t 0‖) (ht1 : ‖t 0‖ < 1) (htr : ∀ l, t (l + 1) ^ p = t l)
     (g : ℕ → R) (hgA : ∀ k, g k ∈ powerBoundedSubring R) (hgr : ∀ k, g (k + 1) ^ p = g k)
     (P : PairOfDefinition R)
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : R) ∈ powerBoundedSubring R)
-    (hden : ∀ n : ℕ, HasDenominatorPower P {algebraMap K R (t 0) ^ n, g 0} (g 0)
+    (hden : ∀ n : ℕ, HasDenominatorPower P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
       (Localization.Away (g 0)))
     (hsub : ∀ n c : ℕ,
-      rationalSubset (powerBoundedSubring R) {algebraMap K R (t 0) ^ n, g 0} (g 0) ⊆
-        rationalSubset (powerBoundedSubring R) {algebraMap K R (t 0) ^ (n + c), g 0} (g 0))
+      rationalSubset (powerBoundedSubring R) ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) ⊆
+        rationalSubset (powerBoundedSubring R)
+          ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0))
     (m k n : ℕ) :
-    letI := locUniformSpace P {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} (g 0)
+    let _instLocUniformC := locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0)
       (Localization.Away (g 0)) (hden (n + p ^ k * m))
-    letI := isUniformAddGroup_locUniformSpace P {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} (g 0)
+    let _instLocAddC := isUniformAddGroup_locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0)
       (Localization.Away (g 0)) (hden (n + p ^ k * m))
-    letI := isTopologicalRing_locUniformSpace P {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} (g 0)
+    let _instLocRingC := isTopologicalRing_locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0)
       (Localization.Away (g 0)) (hden (n + p ^ k * m))
-    letI := isHuberRing_completion_locTopology P {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0}
-      (g 0) (Localization.Away (g 0)) (hden (n + p ^ k * m))
-    letI := locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
+    let _instLocHuberC := isHuberRing_completion_locTopology P
+      ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0)
+      (Localization.Away (g 0)) (hden (n + p ^ k * m))
+    let _instLocUniform := locUniformSpace P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
       (Localization.Away (g 0)) (hden n)
-    letI := isUniformAddGroup_locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
-      (Localization.Away (g 0)) (hden n)
-    letI := isTopologicalRing_locUniformSpace P {algebraMap K R (t 0) ^ n, g 0} (g 0)
-      (Localization.Away (g 0)) (hden n)
-    letI := isHuberRing_completion_locTopology P {algebraMap K R (t 0) ^ n, g 0} (g 0)
-      (Localization.Away (g 0)) (hden n)
+    let _instLocAdd := isUniformAddGroup_locUniformSpace P
+      ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
+    let _instLocRing := isTopologicalRing_locUniformSpace P
+      ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
+    let _instLocHuber := isHuberRing_completion_locTopology P
+      ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
     ∀ x ∈ completedPlusSubring P (powerBoundedSubring R)
-        {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} (g 0) (Localization.Away (g 0))
+        ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0) (Localization.Away (g 0))
         (hden (n + p ^ k * m)),
     ∀ l : ℕ, ∃ a ∈ powerBoundedSubring R,
-    ∃ y ∈ completedPlusSubring P (powerBoundedSubring R) {algebraMap K R (t 0) ^ n, g 0} (g 0)
-        (Localization.Away (g 0)) (hden n),
-      toCompletionLoc P {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0)) (hden n)
-          (g k * algebraMap K R (t l)) *
+    ∃ y ∈ completedPlusSubring P (powerBoundedSubring R)
+        ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n),
+      toCompletionLoc P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden n) (g k * algebraMap K R (t l)) *
         (pairHomOfRationalSubsetSubset P (powerBoundedSubring R) hIplus
             (fun _ h ↦ mem_powerBoundedSubring.mp h)
-            {algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} (g 0) (Localization.Away (g 0))
-            (hden (n + p ^ k * m))
-            {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0)) (hden n)
+            ({algebraMap K R (t 0) ^ (n + p ^ k * m), g 0} : Finset R) (g 0)
+            (Localization.Away (g 0)) (hden (n + p ^ k * m))
+            ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0) (Localization.Away (g 0)) (hden n)
             (hsub n (p ^ k * m))).toRingHom x =
-      toCompletionLoc P {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0)) (hden n)
-          a +
-        toCompletionLoc P {algebraMap K R (t 0) ^ n, g 0} (g 0) (Localization.Away (g 0))
-          (hden n) (algebraMap K R (t 0) ^ m) * y :=
+      toCompletionLoc P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden n) a +
+        toCompletionLoc P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden n) (algebraMap K R (t 0) ^ m) * y :=
   sorry
+
+open TauCeti.ValuationSpectrum TauCeti.Huber.PairOfDefinition in
+open Classical in
+/-- **Bhatt's quantitative Riemann extension theorem without regularity, kernel clause** (Bhatt,
+*On the direct summand conjecture and its derived variant*, Remark 4.4, p. 7).
+
+In the setting of `bhatt_riemann_extension_ker_almostZero`, with no hypothesis on `g` beyond its
+compatible roots in `R°`, the kernel tower of `f_n : A/tᵐ → A⟨tⁿ/g⟩/tᵐ` is almost-pro-zero for the
+roots `(tg)^{1/p^k} = g^{1/p^k} t^{1/p^k}`. The transition of the kernel tower from `n + c` to `n`
+is the inclusion `ker f_{n+c} ⊆ ker f_n`, so the condition reads: for every `m`, `k` and `n` there
+is an offset `c` such that `g^{1/p^k} t^{1/p^k}` kills `ker f_{n+c}`, that is, if
+`f_{n+c}(a) ∈ tᵐ A⟨t^{n+c}/g⟩` for `a ∈ R°` then `g^{1/p^k} t^{1/p^k} a ∈ tᵐ R°`. The offset may
+depend on `m`, `k` and `n` and is chosen before `a`. -/
+theorem bhatt_kernel_without_regularity
+    (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    (hK : ∀ ε : ℝ, 1 < ε → ∃ x : K, 1 < ‖x‖ ∧ ‖x‖ < ε) (hKp : ‖(p : K)‖ < 1)
+    (hKF : Function.Surjective
+      (fun x : ModP (NormedField.valuation (K := K)).integer p ↦ x ^ p))
+    (R : Type u) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
+    [IsTateRing R] [CompleteSpace R] [T2Space R] [TauCeti.Perfectoid.IsPerfectoidTateRing p R]
+    [Algebra K R] (hKR : Continuous (algebraMap K R))
+    (t : ℕ → K) (ht0 : 0 < ‖t 0‖) (ht1 : ‖t 0‖ < 1) (htr : ∀ l, t (l + 1) ^ p = t l)
+    (g : ℕ → R) (hgA : ∀ k, g k ∈ powerBoundedSubring R) (hgr : ∀ k, g (k + 1) ^ p = g k)
+    (P : PairOfDefinition R)
+    (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : R) ∈ powerBoundedSubring R)
+    (hden : ∀ n : ℕ, HasDenominatorPower P ({algebraMap K R (t 0) ^ n, g 0} : Finset R) (g 0)
+      (Localization.Away (g 0)))
+    (m k n : ℕ) :
+    ∃ c : ℕ,
+    let _instLocUniform := locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+      (Localization.Away (g 0)) (hden (n + c))
+    let _instLocAdd := isUniformAddGroup_locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+      (Localization.Away (g 0)) (hden (n + c))
+    let _instLocRing := isTopologicalRing_locUniformSpace P
+      ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+      (Localization.Away (g 0)) (hden (n + c))
+    ∀ a ∈ powerBoundedSubring R,
+    (∃ y ∈ completedPlusSubring P (powerBoundedSubring R)
+        ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+        (Localization.Away (g 0)) (hden (n + c)),
+      toCompletionLoc P ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden (n + c)) a =
+        toCompletionLoc P ({algebraMap K R (t 0) ^ (n + c), g 0} : Finset R) (g 0)
+          (Localization.Away (g 0)) (hden (n + c)) (algebraMap K R (t 0) ^ m) * y) →
+    ∃ b ∈ powerBoundedSubring R,
+      (g k * algebraMap K R (t k)) * a = algebraMap K R (t 0) ^ m * b :=
+  sorry
+
+/-! ## Layer 2: uniform Banach algebras: closures, localisations, uniform limits and colimits -/
+
+/-- The **root saturation** `g^{-1/p^∞}R° = {b ∈ R[1/g] : g^{1/p^m} b ∈ R° for all m}` of the
+power-bounded subring of a nonarchimedean ring `R` along a compatible system `g m` of `p`-power
+roots of `g 0` in `R°` (`g (m + 1) ^ p = g m`), as an `R°`-subalgebra of `R[1/g]` (André, *Le lemme
+d'Abhyankar perfectoïde*, §2.5.2 and (2.12)–(2.16), pp. 24–25). It is closed under products
+because `g^{1/p^m} = (g^{1/p^{m+1}})^p` and `p ≥ 2`. -/
+def rootSaturation {R : Type u} [CommRing R] [TopologicalSpace R] [NonarchimedeanRing R]
+    (g : ℕ → powerBoundedSubring R) (hg : ∀ m, g (m + 1) ^ p = g m) :
+    Subalgebra (powerBoundedSubring R) (Localization.Away ((g 0 : powerBoundedSubring R) : R)) where
+  carrier := {b | ∀ m, ∃ a : powerBoundedSubring R,
+    algebraMap R _ (a : R) = algebraMap R _ (g m : R) * b}
+  mul_mem' := by
+    intro x y hx hy m
+    obtain ⟨a, ha⟩ := hx (m + 1)
+    obtain ⟨b, hb⟩ := hy (m + 1)
+    have hp : 2 ≤ p := (Fact.out : p.Prime).two_le
+    obtain ⟨q, hq⟩ : ∃ q, p = q + 2 := ⟨p - 2, by omega⟩
+    refine ⟨a * g (m + 1) ^ q * b, ?_⟩
+    have h := congrArg (fun z : powerBoundedSubring R ↦ algebraMap R
+      (Localization.Away ((g 0 : powerBoundedSubring R) : R)) (z : R)) (hg m)
+    simp only [Subring.coe_pow, map_pow] at h
+    simp only [Subring.coe_mul, Subring.coe_pow, map_mul, map_pow]
+    rw [← h, ha, hb, hq]
+    ring
+  add_mem' := by
+    intro x y hx hy m
+    obtain ⟨a, ha⟩ := hx m
+    obtain ⟨b, hb⟩ := hy m
+    refine ⟨a + b, ?_⟩
+    simp only [Subring.coe_add, map_add]
+    rw [ha, hb]
+    ring
+  algebraMap_mem' := by
+    intro r m
+    refine ⟨g m * r, ?_⟩
+    simp only [Subring.coe_mul, map_mul]
+    rfl
 
 /-! ## Layer 3: the perfectoid Riemann extension theorem -/
 
@@ -218,23 +310,64 @@ Let `K` be a perfectoid field (given by the criterion: its norms accumulate at `
 Frobenius is surjective on `K°/p`), `R` a perfectoid Tate ring which is a topological
 `K`-algebra, and `g ∈ R°` a nonzerodivisor of `R` with a compatible system of `p`-power roots
 `g m` (`g 0 = g`, `g (m + 1) ^ p = g m`). In `R[1/g]`, the root saturation
-`g^{-1/p^∞} R° = {b | g^{1/p^m} b ∈ R° for all m}` equals the complete integral closure of `R°`,
-the set of `b` whose powers all lie in one finitely generated `R°`-submodule. -/
+`rootSaturation p g hg = g^{-1/p^∞} R° = {b | g^{1/p^m} b ∈ R° for all m}` equals the complete
+integral closure of `R°`, the set of `b` whose powers all lie in one finitely generated
+`R°`-submodule. -/
 theorem riemann_extension_completeIntegralClosure
     (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (hK : ∀ ε : ℝ, 1 < ε → ∃ x : K, 1 < ‖x‖ ∧ ‖x‖ < ε) (hKp : ‖(p : K)‖ < 1)
     (hKF : Function.Surjective
       (fun x : ModP (NormedField.valuation (K := K)).integer p ↦ x ^ p))
     (R : Type u) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
-    [IsTateRing R] [CompleteSpace R] [T2Space R] [IsPerfectoidTateRing p R]
+    [IsTateRing R] [CompleteSpace R] [T2Space R] [TauCeti.Perfectoid.IsPerfectoidTateRing p R]
     [Algebra K R] (hKR : Continuous (algebraMap K R))
     (g : ℕ → powerBoundedSubring R) (hg : ∀ m, g (m + 1) ^ p = g m)
     (hreg : ((g 0 : powerBoundedSubring R) : R) ∈ nonZeroDivisors R) :
-    {b : Localization.Away ((g 0 : powerBoundedSubring R) : R) |
-        ∀ m, ∃ a : powerBoundedSubring R,
-          algebraMap R _ (a : R) = algebraMap R _ (g m : R) * b} =
+    (rootSaturation p g hg : Set (Localization.Away ((g 0 : powerBoundedSubring R) : R))) =
       {b | ∃ M : Submodule (powerBoundedSubring R)
           (Localization.Away ((g 0 : powerBoundedSubring R) : R)), M.FG ∧ ∀ n : ℕ, b ^ n ∈ M} :=
+  sorry
+
+/-! ## Layer 4: the perfectoid Abhyankar lemma -/
+
+/-- **André's perfectoid Abhyankar lemma, trace clause** (André, *Le lemme d'Abhyankar
+perfectoïde*, Théorème 0.3.1(3), p. 2, and Proposition 5.3.1(3), p. 68).
+
+Let `K` be a perfectoid field (given by the criterion of
+`riemann_extension_completeIntegralClosure`), `R` a perfectoid Tate ring which is a topological
+`K`-algebra, and `g ∈ R°` a nonzerodivisor of `R` with a compatible system of `p`-power roots
+`g m`. Let `B′` be a finite étale `R[1/g]`-algebra (finite projective as a module, as every finite
+étale algebra is) which is faithful (`R[1/g] → B′` is injective), and let `B̃°` be the integral
+closure in `B′` of the root saturation `S = rootSaturation p g hg`. Then the trace of `B′` over
+`R[1/g]` (the finite-projective trace of multiplication) maps `B̃°` into `S`, and `S / tr(B̃°)`
+is almost zero in the setup `(K°[T^{1/p^∞}], T^{1/p^∞}K°°[T^{1/p^∞}])` acting through
+`T^{1/p^l} ↦ g^{1/p^l}`: for every `a ∈ S`, every `c ∈ K` with `‖c‖ < 1` and every `l`,
+`c g^{1/p^l} a` is the trace of an element of `B̃°`. -/
+theorem abhyankar_trace_almost_surjective
+    (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    (hK : ∀ ε : ℝ, 1 < ε → ∃ x : K, 1 < ‖x‖ ∧ ‖x‖ < ε) (hKp : ‖(p : K)‖ < 1)
+    (hKF : Function.Surjective
+      (fun x : ModP (NormedField.valuation (K := K)).integer p ↦ x ^ p))
+    (R : Type u) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
+    [IsTateRing R] [CompleteSpace R] [T2Space R] [TauCeti.Perfectoid.IsPerfectoidTateRing p R]
+    [Algebra K R] (hKR : Continuous (algebraMap K R))
+    (g : ℕ → powerBoundedSubring R) (hg : ∀ m, g (m + 1) ^ p = g m)
+    (hreg : ((g 0 : powerBoundedSubring R) : R) ∈ nonZeroDivisors R)
+    (B' : Type u) [CommRing B']
+    [Algebra (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B']
+    [Module.Finite (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B']
+    [Module.Projective (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B']
+    [Algebra.Etale (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B']
+    (hfaith : Function.Injective
+      (algebraMap (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B')) :
+    (∀ b ∈ integralClosure (rootSaturation p g hg) B',
+      LinearMap.projectiveTrace (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B'
+        (LinearMap.mulLeft _ b) ∈ rootSaturation p g hg) ∧
+    ∀ a ∈ rootSaturation p g hg, ∀ c : K, ‖c‖ < 1 → ∀ l : ℕ,
+      ∃ b ∈ integralClosure (rootSaturation p g hg) B',
+        LinearMap.projectiveTrace (Localization.Away ((g 0 : powerBoundedSubring R) : R)) B'
+          (LinearMap.mulLeft _ b) =
+        algebraMap R _ (algebraMap K R c * (g l : R)) * a :=
   sorry
 
 end Perfectoid
@@ -328,42 +461,32 @@ theorem kummerIntegralStage_mono (g : KummerBase p k n) {j j' l l' : ℕ∞} (hj
   · exact Or.inl (Or.inr ⟨a, ha.trans hl, rfl⟩)
   · exact Or.inr hx
 
-/-- A ring map `f : R → S` is *pure* (universally injective) if `P → P ⊗_R S` is injective for
-every `R`-module `P` (André, *La conjecture du facteur direct*, Annexe A.2). -/
-def IsPureHom {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
-  letI := f.toAlgebra
-  ∀ (P : Type u) [AddCommGroup P] [Module R P],
-    Function.Injective ((Algebra.linearMap R S).lTensor P)
-
 /-- **Purity of the normalized Kummer extensions** (André, *La conjecture du facteur direct*,
 Corollaire 2.6.1, p. 82). For `A = W(k)⟦T₁, …, Tₙ⟧`, `0 ≠ g ∈ A` and all `j, l ∈ ℕ ∪ {∞}`, the
-inclusion `A°_j0 ⊆ A°_jl` of normalized Kummer stages is pure. -/
+inclusion `A°_j0 ⊆ A°_jl` of normalized Kummer stages is pure (universally injective): tensoring
+with it is injective on every `A°_j0`-module. -/
 theorem kummer_isPureHom [CharP k p] [PerfectRing k p] (g : KummerBase p k n) (hg : g ≠ 0)
     (j l : ℕ∞) :
-    IsPureHom (Subalgebra.inclusion
+    RingHom.IsPure (Subalgebra.inclusion
       (kummerIntegralStage_mono p k n g (le_refl j) (zero_le : (0 : ℕ∞) ≤ l))).toRingHom :=
   sorry
 
-/-- A module `N` over `V` is *almost zero* for an ideal `m` of `V` if `m · N = 0`. -/
-def IsAlmostZero {V : Type u} [CommRing V] (m : Ideal V) (N : Type*) [AddCommGroup N]
-    [Module V N] : Prop :=
-  ∀ ε ∈ m, ∀ x : N, ε • x = 0
-
 /-- A `V`-module `M` is *almost flat* for `m` if tensoring with `M` turns injective maps of
-`V`-modules into maps with almost zero kernel: `M^a ⊗ −` is exact on almost modules (Gabber–Ramero,
-*Almost ring theory*, Definition 2.4.4(i)). -/
+`V`-modules into maps whose kernel is almost zero, that is, killed by `m` (`Module.IsTorsionBySet`):
+`M^a ⊗ −` is exact on almost modules (Gabber–Ramero, *Almost ring theory*, Definition 2.4.4(i)). -/
 def IsAlmostFlat {V : Type u} [CommRing V] (m : Ideal V) (M : Type u) [AddCommGroup M]
     [Module V M] : Prop :=
   ∀ ⦃N N' : Type u⦄ [AddCommGroup N] [Module V N] [AddCommGroup N'] [Module V N']
-    (f : N →ₗ[V] N'), Function.Injective f → IsAlmostZero m (LinearMap.ker (f.lTensor M))
+    (f : N →ₗ[V] N'), Function.Injective f →
+      Module.IsTorsionBySet V (LinearMap.ker (f.lTensor M)) (m : Set V)
 
 /-- A `V`-module `M` is *almost faithfully flat* for `m` if it is almost flat and `M ⊗_V N`
-almost zero forces `N` almost zero: `M^a ⊗ −` is exact and faithful on almost modules (Gabber–Ramero,
+killed by `m` forces `N` killed by `m`: `M^a ⊗ −` is exact and faithful on almost modules (Gabber–Ramero,
 *Almost ring theory*, Definition 2.4.4(i)). -/
 def IsAlmostFaithfullyFlat {V : Type u} [CommRing V] (m : Ideal V) (M : Type u)
     [AddCommGroup M] [Module V M] : Prop :=
   IsAlmostFlat m M ∧ ∀ (N : Type u) [AddCommGroup N] [Module V N],
-    IsAlmostZero m (M ⊗[V] N) → IsAlmostZero m N
+    Module.IsTorsionBySet V (M ⊗[V] N) (m : Set V) → Module.IsTorsionBySet V N (m : Set V)
 
 /-- `ζ_j` is integral over `A`. -/
 theorem isIntegral_kummerVar_zeta (g : KummerBase p k n) (j : ℕ) :
@@ -396,9 +519,16 @@ normalized Kummer tower is almost faithfully flat over the normalized coordinate
 `A°_∞0`, for the ideal `K°°_∞ · A°_∞0`. -/
 theorem kummer_almost_faithfullyFlat [CharP k p] [PerfectRing k p] (g : KummerBase p k n)
     (hg : g ≠ 0) :
-    letI : Module (kummerIntegralStage p k n g ⊤ 0) (kummerIntegralStage p k n g ⊤ ⊤) :=
+    let _instStageModule : Module (kummerIntegralStage p k n g ⊤ 0)
+        (kummerIntegralStage p k n g ⊤ ⊤) :=
       (Subalgebra.inclusion (kummerIntegralStage_mono p k n g (le_refl ⊤)
         (zero_le : (0 : ℕ∞) ≤ ⊤))).toRingHom.toModule
+    let _instCompletionModule : Module (kummerIntegralStage p k n g ⊤ 0)
+        (AdicCompletion (Ideal.span {(p : kummerIntegralStage p k n g ⊤ 0)})
+          (kummerIntegralStage p k n g ⊤ ⊤)) :=
+      AdicCompletion.instModuleOfIsScalarTower
+        (I := Ideal.span {(p : kummerIntegralStage p k n g ⊤ 0)})
+        (M := kummerIntegralStage p k n g ⊤ ⊤)
     IsAlmostFaithfullyFlat (kummerAlmostIdeal p k n g)
       (AdicCompletion (Ideal.span {(p : kummerIntegralStage p k n g ⊤ 0)})
         (kummerIntegralStage p k n g ⊤ ⊤)) :=
