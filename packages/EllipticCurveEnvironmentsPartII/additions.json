@@ -1,0 +1,25 @@
+{
+ "additions": [
+  {
+   "slug": "ece-integers-at-places",
+   "supplier": "EllipticCurveEnvironmentsPartII",
+   "layer": "Layer 0: integers at the places of ℂ",
+   "id": "0.17",
+   "title": "Absolute values of integers and the loss factor"
+  },
+  {
+   "slug": "cmg-base-point-free-pencil-trick",
+   "supplier": "CanonicalModelsAndGonality",
+   "layer": "Layer 3: the canonical map, Noether's theorem, canonical models",
+   "id": "3.10",
+   "title": "The base-point-free pencil trick"
+  },
+  {
+   "slug": "hrpo-tate-limit-upper-parallelogram",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "layer": "Layer 0: height classes, the Weil machine and canonical heights",
+   "id": "0.36",
+   "title": "Tate's limit under an approximate upper parallelogram inequality"
+  }
+ ]
+}
