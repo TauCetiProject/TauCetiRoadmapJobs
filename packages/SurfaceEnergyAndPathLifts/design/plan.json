@@ -1,0 +1,1813 @@
+{
+ "roadmap": "SurfaceEnergyAndPathLifts",
+ "title": "surface energy and path lifts — charges, the Dirichlet charge and comparison of energies",
+ "parent": null,
+ "summary": "Supplier roadmap towards the conditional leading-term statement for L-functions of abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties), through SurfaceEnergyAndPathLiftsPartII and the parts of its family. It builds the energy of a map from a Riemann surface into a metric space as a measure: charges (Borel measures attached to all maps from second countable surfaces, null off the regular locus and natural under patches) are determined by, and built from, plane laws; the Dirichlet density, the largest frame mean of the squared speeds, changes by |p′|² under holomorphic maps and is half a trace under Reshetnyak's quadruple inequality; the Dirichlet charge is the unique charge with this density on the plane; costs with frame tests give the comparison dir_f(s) ≤ k² dir_g(s) under a local distance bound, with regularity asked of g only. It also records Taylor series at a point as formal power series, their order and the Cauchy bound B/rⁿ.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "charges on surfaces",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Surface.Patch",
+     "statement": "A patch from a surface X to a surface Y is an open partial homeomorphism p : X → Y that is holomorphic (ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω) on its source and whose inverse is holomorphic on its target; a chart of X is a patch from ℂ to X. The inverse of every member of the maximal atlas of X is a chart, and translation w ↦ z + w is a chart of ℂ.",
+     "hypotheses": [
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/RSCore.lean, structure Patch, abbrev Chart, class Surface, def Surface.patch"
+     },
+     "prerequisites": [
+      "mathlib:OpenPartialHomeomorph",
+      "mathlib:PartialDiffeomorph",
+      "mathlib:ContMDiffOn",
+      "mathlib:contDiffGroupoid",
+      "mathlib:StructureGroupoid.maximalAtlas",
+      "tauceti:TauCeti.contDiffGroupoid_eq_of_ne_zero"
+     ],
+     "api": [
+      {
+       "name": "Surface.Patch.trans",
+       "role": "constructor",
+       "statement": "Patches compose: the composite of patches X → Y → Z, on the preimage of the second source, is a patch."
+      },
+      {
+       "name": "Surface.Patch.symm",
+       "role": "constructor",
+       "statement": "The inverse of a patch is a patch, with source and target exchanged."
+      },
+      {
+       "name": "Surface.Patch.restr",
+       "role": "constructor",
+       "statement": "The restriction of a patch to an open subset of its source is a patch."
+      },
+      {
+       "name": "Surface.Patch.ofMaximalAtlas",
+       "role": "constructor",
+       "statement": "The inverse of a member of the maximal atlas of contDiffGroupoid ∞ 𝓘(ℂ) on X is a chart of X, and the inverse of a chart lies in the maximal atlas."
+      },
+      {
+       "name": "Surface.Patch.translate",
+       "role": "constructor",
+       "statement": "For z ∈ ℂ, w ↦ z + w is a chart of ℂ centred at z."
+      },
+      {
+       "name": "Surface.Patch.measurableSet_image",
+       "role": "property",
+       "statement": "A patch carries Borel subsets of its source to Borel subsets of Y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "patch_id",
+       "kind": "degenerate",
+       "statement": "The identity of X is a patch with source and target X."
+      },
+      {
+       "name": "doubled_origin_surface",
+       "kind": "compatibility",
+       "statement": "The plane with a doubled origin (two copies of ℂ glued along ℂ ∖ {0}) is a second countable surface that is not Hausdorff; each copy of ℂ is a chart."
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "Surface.regLocus",
+     "statement": "For f : X → M into a pseudometric space, Lip(f) is the set of points near which f is Lipschitz and Reg(f) is the set of x ∈ X such that f ∘ c is Lipschitz near c⁻¹(x) for every chart c with x in its target. It satisfies (R1) one chart suffices and Reg(f) is open; (R2) invariance under local biholomorphisms and dependence on the germ only; (R3) Reg(f) = Lip(f) on ℂ; (R4) x ∈ Reg(f) and d(g a, g b) ≤ C d(f a, f b) near (x, x) give x ∈ Reg(g).",
+     "hypotheses": [
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra",
+      "M pseudometric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/RSCore.lean, defs LipAt and NiceAt; Lip.lean, lemmas niceAt_chart, isOpen_niceAt, ÉtAt.niceAt_comp_iff, niceAt_iff_lipAt, NiceAt.of_dist_le"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "gap:chart-calculus-local-lipschitz",
+      "mathlib:LipschitzOnWith",
+      "mathlib:LocallyLipschitz",
+      "mathlib:ContDiffAt.exists_lipschitzOnWith"
+     ],
+     "api": [
+      {
+       "name": "Surface.lipLocus",
+       "role": "definition",
+       "statement": "Lip(f) = {x | ∃ K, ∃ t ∈ 𝓝 x, LipschitzOnWith K f t}; it is open, and LocallyLipschitz f iff Lip(f) = univ."
+      },
+      {
+       "name": "Surface.mem_regLocus_iff_chart",
+       "role": "characterisation",
+       "statement": "(R1) For a chart c and z in its source, c z ∈ Reg(f) iff z ∈ Lip(f ∘ c)."
+      },
+      {
+       "name": "Surface.isOpen_regLocus",
+       "role": "property",
+       "statement": "(R1) Reg(f) is open."
+      },
+      {
+       "name": "Surface.mem_regLocus_comp_iff",
+       "role": "functoriality",
+       "statement": "(R2) If p is a local biholomorphism at x, then p x ∈ Reg(g) iff x ∈ Reg(g ∘ p); membership depends only on the germ of f at x."
+      },
+      {
+       "name": "Surface.regLocus_eq_lipLocus",
+       "role": "compatibility",
+       "statement": "(R3) For f : ℂ → M, Reg(f) = Lip(f)."
+      },
+      {
+       "name": "Surface.mem_regLocus_of_dist_le",
+       "role": "property",
+       "statement": "(R4) If x ∈ Reg(f) and d(g a, g b) ≤ C d(f a, f b) for (a, b) near (x, x), then x ∈ Reg(g)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "regLocus_const",
+       "kind": "degenerate",
+       "statement": "A constant map has Reg = X."
+      },
+      {
+       "name": "regLocus_sqrt_norm",
+       "kind": "non-example",
+       "statement": "For f z = |z|^(1/2) on ℂ, Reg(f) = ℂ ∖ {0}: |z|^(1/2) ≤ K|z| fails as z → 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "MeasurableSet.of_countable_cover",
+     "statement": "Let S ⊆ W be measurable and P a property of subsets with P(∅) that holds for every countable disjoint union of measurable sets with the property. If S is covered by countably many measurable sets Uₙ such that P(v) for every measurable v ⊆ S ∩ Uₙ, then P(S). In particular domination, or equality, of two measures on the measurable subsets of each S ∩ Uₙ gives domination, or equality, of their restrictions to S.",
+     "hypotheses": [
+      "W measurable space; no topology, no finiteness"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, lemmas measurable_local, measure_le_local, measure_eq_local"
+     },
+     "prerequisites": [
+      "mathlib:MeasurableSet.disjointed",
+      "mathlib:MeasureTheory.Measure.restrict_iUnion_apply",
+      "mathlib:MeasureTheory.Measure.restrict_iUnion_congr"
+     ],
+     "api": [
+      {
+       "name": "MeasureTheory.Measure.restrict_le_of_countable_cover",
+       "role": "corollary",
+       "statement": "μ(v) ≤ ν(v) for measurable v ⊆ S ∩ Uₙ, all n, gives μ.restrict S ≤ ν.restrict S."
+      },
+      {
+       "name": "MeasureTheory.Measure.restrict_eq_of_countable_cover",
+       "role": "corollary",
+       "statement": "Equality on measurable subsets of each S ∩ Uₙ gives μ.restrict S = ν.restrict S."
+      }
+     ],
+     "tests": [
+      {
+       "name": "local_empty",
+       "kind": "degenerate",
+       "statement": "For S = ∅ the conclusion is P(∅) and the mass statements read 0 = 0."
+      },
+      {
+       "name": "local_uncountable_cover",
+       "kind": "non-example",
+       "statement": "Countability is needed: covering ℝ by singletons with μ Lebesgue and ν = 0, every measurable subset of a singleton has μ-measure 0 ≤ ν, yet μ(ℝ) = ∞ > 0 = ν(ℝ)."
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "MeasurableSet.of_forall_nhds",
+     "statement": "On a second countable space with measurable open sets the countable cover of 1.2a may be replaced by neighbourhoods of the points of S; on a second countable surface it may be replaced by the condition that P(c(t)) holds for every chart c and measurable t ⊆ dom c with c(t) ⊆ S.",
+     "hypotheses": [
+      "W second countable topological space with OpensMeasurableSpace, or a second countable surface"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, lemmas measurable_chart, measure_le_chart, measure_eq_chart"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "target:1.1a",
+      "tauceti:TauCeti.exists_disjoint_measurableSet_cover_of_mem_nhds",
+      "tauceti:TauCeti.restrict_eq_restrict_of_forall_nhds"
+     ],
+     "api": [
+      {
+       "name": "MeasureTheory.Measure.restrict_le_of_forall_chart",
+       "role": "corollary",
+       "statement": "On a second countable surface, μ(c t) ≤ ν(c t) for all charts c and measurable t with c t ⊆ S gives μ.restrict S ≤ ν.restrict S; likewise for equality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "forall_nhds_singletons",
+       "kind": "non-example",
+       "statement": "In the singleton example of 1.2a the singletons are not neighbourhoods, so 1.2b does not apply."
+      }
+     ]
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "MeasurableSet.image_of_isLocalBiholomorphOn",
+     "statement": "If S ⊆ X is Borel and covered by countably many open sets each carried homeomorphically onto an open set by f, then f(S) is Borel. If X is a second countable surface, s ⊆ X measurable and p a local biholomorphism at every point of s, then p(s) is measurable; if moreover p is injective on s, its restriction to s is a measurable embedding and local equalities ν(p v) = μ(v) near each point of s give ν(p s) = μ(s).",
+     "hypotheses": [
+      "X, Y topological spaces with Borel σ-algebras; for the last part X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra and X second countable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, lemmas Patch.measurable_image, ÉtOn.measurable_image, measure_image_local"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "tauceti:IsLocalHomeomorph.measurableSet_image",
+      "tauceti:OpenPartialHomeomorph.measurableSet_image_of_subset_source",
+      "tauceti:TauCeti.measure_image_eq_of_locally_eq"
+     ],
+     "api": [
+      {
+       "name": "MeasureTheory.measure_image_eq_of_isLocalBiholomorphOn",
+       "role": "property",
+       "statement": "For p injective on s and a local biholomorphism at every point of s, local equalities ν(p v) = μ(v) give ν(p s) = μ(s)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "image_square_annulus",
+       "kind": "computation",
+       "statement": "p(z) = z² on s = {1 < |z| < 2} is a local biholomorphism at every point of s; p(s) = {1 < |w| < 4} is Borel, though p is two-to-one on s."
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "definition",
+     "name": "Charge",
+     "statement": "A charge on a pseudometric space M assigns to every second countable surface X (in a fixed universe) and every map f : X → M a Borel measure c_f on X with (C1) c_f(X ∖ Reg f) = 0 and (C2) c_g(p s) = c_f(s) for every patch p from X to Y, all f, g with f = g ∘ p near s, and measurable s ⊆ dom p.",
+     "hypotheses": [
+      "M pseudometric space",
+      "X, Y second countable (SecondCountableTopology)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeCore.lean, structure Charge (fields mass, off, compat), instance Zero"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b"
+     ],
+     "api": [
+      {
+       "name": "Charge.ext",
+       "role": "extensionality",
+       "statement": "Two charges that assign the same measure to every map from every second countable surface are equal."
+      },
+      {
+       "name": "Charge.instZero",
+       "role": "instance",
+       "statement": "f ↦ 0 is a charge."
+      },
+      {
+       "name": "Charge.instAdd",
+       "role": "instance",
+       "statement": "f ↦ c_f + c′_f is a charge."
+      },
+      {
+       "name": "Charge.instSMul",
+       "role": "instance",
+       "statement": "For a ∈ [0, ∞], f ↦ a · c_f is a charge."
+      }
+     ],
+     "tests": [
+      {
+       "name": "charge_point_target",
+       "kind": "degenerate",
+       "statement": "For M a point every map is constant, Reg(f) = X and (C1) is empty."
+      },
+      {
+       "name": "charge_area_not_charge",
+       "kind": "non-example",
+       "statement": "The rule f ↦ area restricted to Lip(f) on plane maps violates (C2): with g constant, p(z) = 2z and s = B(0, 1), the two sides are 4π and π."
+      }
+     ]
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "Charge.congr",
+     "statement": "For a charge c and measurable s: (i) if f = g near s then c_f(s) = c_g(s) and the restrictions to s agree; (ii) c_f(p s) = c_(f∘p)(s) for a patch p with s ⊆ dom p; (iii) if p is a local biholomorphism at every point of s and injective on s, then p(s) is measurable, c_f(p s) = c_(f∘p)(s), and the image of the restriction of c_(f∘p) to s is the restriction of c_f to p(s); (iv) c_f-almost every point lies in Reg(f).",
+     "hypotheses": [
+      "c a charge on M",
+      "X, Y second countable (SecondCountableTopology)",
+      "s ⊆ X measurable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeCore.lean, lemmas Charge.congr, Charge.patch; BSD/Ad/RS/ChargeBasic.lean, lemmas Charge.ae_nice, Charge.ét, Charge.map_restrict, Charge.restrict_congr"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "target:1.2b",
+      "target:1.2c"
+     ],
+     "api": [
+      {
+       "name": "Charge.patch",
+       "role": "functoriality",
+       "statement": "c_f(p s) = c_(f∘p)(s) for a patch p and measurable s ⊆ dom p."
+      },
+      {
+       "name": "Charge.apply_image_of_isLocalBiholomorphOn",
+       "role": "functoriality",
+       "statement": "The injective local-biholomorphism form (iii)."
+      },
+      {
+       "name": "Charge.map_restrict",
+       "role": "functoriality",
+       "statement": "Measure.map p (c_(f∘p).restrict s) = c_f.restrict (p s) under the hypotheses of (iii)."
+      },
+      {
+       "name": "Charge.ae_mem_regLocus",
+       "role": "property",
+       "statement": "(iv) ∀ᵐ x ∂c_f, x ∈ Reg(f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "charge_congr_empty",
+       "kind": "degenerate",
+       "statement": "For s = ∅ every statement reads 0 = 0."
+      },
+      {
+       "name": "charge_image_noninjective",
+       "kind": "non-example",
+       "statement": "Injectivity in (iii) is needed: for the Dirichlet charge and p(z) = z² on {1 < |z| < 2}, dir_id(p s) = 15π while dir_p(s) = 30π."
+      }
+     ]
+    },
+    {
+     "id": "1.4a",
+     "kind": "definition",
+     "name": "PlaneLaw",
+     "statement": "A plane law on M assigns to every f : ℂ → M a Borel measure m(f) on ℂ with (L1) m(f)(ℂ ∖ Lip f) = 0 and (L2) m(g)(p s) = m(f)(s) for every patch p of ℂ, f = g ∘ p near s, measurable s ⊆ dom p.",
+     "hypotheses": [
+      "M pseudometric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, structure Law"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b"
+     ],
+     "api": [
+      {
+       "name": "PlaneLaw.ofCharge",
+       "role": "constructor",
+       "statement": "The values of a charge on plane maps form a plane law."
+      }
+     ],
+     "tests": [
+      {
+       "name": "planeLaw_zero",
+       "kind": "degenerate",
+       "statement": "The zero rule is a plane law."
+      },
+      {
+       "name": "planeLaw_area",
+       "kind": "non-example",
+       "statement": "f ↦ area restricted to Lip(f) satisfies (L1) but not (L2): 4π ≠ π for p(z) = 2z, g constant, s = B(0, 1)."
+      }
+     ]
+    },
+    {
+     "id": "1.4b",
+     "kind": "theorem",
+     "name": "Charge.ext_of_plane",
+     "statement": "Two charges on M that assign the same measure to every map ℂ → M are equal.",
+     "hypotheses": [
+      "M pseudometric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, lemma Charge.ext_plane"
+     },
+     "prerequisites": [
+      "target:1.3b",
+      "mathlib:MeasureTheory.Measure.ext_iff_of_iUnion_eq_univ"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ext_plane_zero",
+       "kind": "degenerate",
+       "statement": "A charge vanishing on all plane maps is the zero charge."
+      }
+     ]
+    },
+    {
+     "id": "1.4c",
+     "kind": "theorem",
+     "name": "Charge.existsUnique_of_planeLaw",
+     "statement": "For every plane law m on M there is exactly one charge c with c_f = m(f) for every f : ℂ → M; for a second countable surface X, a chart c′ of X and measurable t ⊆ dom c′, c_f(c′ t) = m(f ∘ c′)(t).",
+     "hypotheses": [
+      "M pseudometric space",
+      "m a plane law on M"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean, lemma Law.exists_charge (with private defs piece and global)"
+     },
+     "prerequisites": [
+      "target:1.4a",
+      "target:1.4b",
+      "target:1.2b",
+      "target:1.2c",
+      "target:1.3b",
+      "tauceti:TauCeti.existsUnique_restrict_eq"
+     ],
+     "api": [
+      {
+       "name": "Charge.ofPlaneLaw",
+       "role": "constructor",
+       "statement": "The charge attached to a plane law."
+      },
+      {
+       "name": "Charge.ofPlaneLaw_apply_chart",
+       "role": "computation",
+       "statement": "c_f(c′ t) = m(f ∘ c′)(t) for charts c′ and measurable t ⊆ dom c′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ofPlaneLaw_zero",
+       "kind": "degenerate",
+       "statement": "The zero law gives the zero charge."
+      },
+      {
+       "name": "ofPlaneLaw_dir",
+       "kind": "compatibility",
+       "statement": "The Dirichlet law of 3.1 gives the Dirichlet charge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "metric differentials and the Dirichlet density",
+   "targets": [
+    {
+     "id": "2.1a",
+     "kind": "definition",
+     "name": "metricSpeed",
+     "statement": "For f : E → M from a real normed space and x, v ∈ E, the speed σ(f, x, v) is the limit of d(f(x + tv), f(x))/t as t → 0+ when it exists and a fixed default real number κ otherwise. It depends only on the germ of f at x; where f is metrically differentiable at x (GeometricCurrents Layer G3, its section on the metric differential) it is the metric differential: a continuous seminorm, bounded by K‖v‖ under a local K-bound, equal to TauCeti.metricDerivative of t ↦ f(x + t v) at 0, with the chain rule σ(f ∘ g, x, v) = σ(f, g x, L v) for g with Fréchet derivative L.",
+     "hypotheses": [
+      "E real normed space",
+      "M metric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirCore.lean, defs speed and HasSpeed; Speed.lean, lemmas speed_congr, HasSpeed.congr, HasSpeed.seminorm, HasSpeed.bound, HasSpeed.comp_eq, hasSpeed_id"
+     },
+     "prerequisites": [
+      "gap:metric-differential",
+      "tauceti:TauCeti.metricDerivative",
+      "tauceti:TauCeti.metricDerivative_eq_of_tendsto",
+      "mathlib:HasFDerivAt"
+     ],
+     "api": [
+      {
+       "name": "metricSpeed_congr",
+       "role": "property",
+       "statement": "σ(f, x, ·) = σ(g, x, ·) if f = g near x."
+      },
+      {
+       "name": "metricSpeed_eq_metricDerivative",
+       "role": "compatibility",
+       "statement": "At a point of metric differentiability, σ(f, x, v) is the real value of TauCeti.metricDerivative (fun t ↦ f (x + t • v)) 0."
+      },
+      {
+       "name": "metricSpeed_comp",
+       "role": "functoriality",
+       "statement": "σ(f ∘ g, x, v) = σ(f, g x, L v) when g has Fréchet derivative L at x and f is metrically differentiable at g x."
+      },
+      {
+       "name": "metricSpeed_of_hasFDerivAt",
+       "role": "computation",
+       "statement": "A map g into a normed space with Fréchet derivative L at x has σ(g, x, v) = ‖L v‖."
+      }
+     ],
+     "tests": [
+      {
+       "name": "metricSpeed_id",
+       "kind": "computation",
+       "statement": "The identity of ℂ has σ_z(v) = |v|; a constant has σ_z = 0."
+      },
+      {
+       "name": "metricSpeed_l1",
+       "kind": "computation",
+       "statement": "The identity of ℂ into ℝ² with the norm |x| + |y| has σ_z(v) = |Re v| + |Im v|."
+      },
+      {
+       "name": "metricSpeed_absRe_not_md",
+       "kind": "non-example",
+       "statement": "f(z) = |Re z| has σ_0(v) = |Re v| but is not metrically differentiable at 0: for u = 1, v = −1 the quotients d(f(t), f(−t))/t are 0 while σ_0(2) = 2."
+      },
+      {
+       "name": "metricSpeed_sqrt_default",
+       "kind": "degenerate",
+       "statement": "At 0 the map z ↦ |z|^(1/2) has no speed in any direction, so σ_0 is the constant κ."
+      }
+     ]
+    },
+    {
+     "id": "2.1b",
+     "kind": "theorem",
+     "name": "ae_metricDifferentiableAt_of_mem_lipLocus",
+     "statement": "For E finite-dimensional with an additive Haar measure μ and any f : E → M, f is metrically differentiable at μ-almost every point of Lip(f); for every s ⊆ Lip(f) and v ∈ E, x ↦ σ(f, x, v) is almost everywhere measurable for μ restricted to s.",
+     "hypotheses": [
+      "E finite-dimensional real normed space",
+      "μ additive Haar measure",
+      "M metric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/MetricDifferentiability/SpeedProof.lean, theorem MetricDifferentiability.main; BSD/Ad/RS/SpeedAE.lean, lemmas ae_hasSpeed, ae_hasSpeed_of_lip, aemeasurable_speed"
+     },
+     "prerequisites": [
+      "target:2.1a",
+      "gap:metric-differentiation-theorem",
+      "gap:metric-differential",
+      "mathlib:aemeasurable_of_tendsto_metrizable_ae"
+     ],
+     "api": [
+      {
+       "name": "aemeasurable_metricSpeed",
+       "role": "measurability",
+       "statement": "For s ⊆ Lip(f), x ↦ σ(f, x, v) is AEMeasurable for μ.restrict s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ae_md_lipschitz_l1",
+       "kind": "computation",
+       "statement": "The identity of ℂ into (ℝ², |x| + |y|) is metrically differentiable everywhere, with σ_z(v) = |Re v| + |Im v|."
+      },
+      {
+       "name": "ae_md_absRe",
+       "kind": "degenerate",
+       "statement": "|Re z| fails metric differentiability only on the null line Re z = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2a",
+     "kind": "definition",
+     "name": "dirichletDensity",
+     "statement": "For f : ℂ → M and z ∈ ℂ the frame mean is F_z(v) = (σ_z(v)² + σ_z(iv)²)/2 and the Dirichlet density D_f(z) is the supremum of F_z(v) over |v| = 1 when these values are bounded above, and 0 otherwise.",
+     "hypotheses": [
+      "M metric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirCore.lean, def dirDensity; BSD/Ad/RS/Density.lean, def frameSq"
+     },
+     "prerequisites": [
+      "target:2.1a"
+     ],
+     "api": [
+      {
+       "name": "frameMean",
+       "role": "definition",
+       "statement": "F_z(v) = (σ_z(v)² + σ_z(iv)²)/2."
+      },
+      {
+       "name": "dirichletDensity_nonneg",
+       "role": "property",
+       "statement": "D_f(z) ≥ 0."
+      },
+      {
+       "name": "dirichletDensity_le",
+       "role": "property",
+       "statement": "F_z(v) ≤ a for all |v| = 1 gives D_f(z) ≤ a."
+      },
+      {
+       "name": "dirichletDensity_congr",
+       "role": "property",
+       "statement": "D_f(z) = D_g(z) if f = g near z."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletDensity_id",
+       "kind": "computation",
+       "statement": "The identity of ℂ has F_z = 1 and D = 1; a constant has D = 0."
+      },
+      {
+       "name": "dirichletDensity_re",
+       "kind": "computation",
+       "statement": "Re z into ℝ has F_z(e^(iθ)) = (cos²θ + sin²θ)/2 and D = 1/2."
+      },
+      {
+       "name": "dirichletDensity_diag",
+       "kind": "computation",
+       "statement": "x + iy ↦ 2x + iy has σ(e^(iθ))² = 4cos²θ + sin²θ, F = 5/2 in every direction, D = 5/2, while max σ² = 4."
+      },
+      {
+       "name": "dirichletDensity_l1",
+       "kind": "computation",
+       "statement": "The identity into (ℝ², |x| + |y|) has F_z(e^(iθ)) = 1 + |sin 2θ|, D = 2, F_z(1) = 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2b",
+     "kind": "theorem",
+     "name": "MetricDifferentiableAt.frameMean_le",
+     "statement": "If f is metrically differentiable at z, then F_z is continuous, F_z(a v) = a² F_z(v) for real a, F_z(v₀) = D_f(z) for some unit v₀, F_z(v) ≤ |v|² D_f(z), σ_z(v)² ≤ 2|v|² D_f(z), and D_f(z) ≤ K² when d(f w, f z) ≤ K|w − z| near z. If z ∈ Lip(f), with no differentiability, σ_z(v)² ≤ 2 D_f(z) for every unit v.",
+     "hypotheses": [
+      "M metric space",
+      "f metrically differentiable at z (first part); z ∈ Lip(f) (last part)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Density.lean, lemmas HasSpeed.continuous_frameSq, HasSpeed.frame_unit_le, HasSpeed.exists_frame, HasSpeed.frame_smul, HasSpeed.frame_le, HasSpeed.sq_le, HasSpeed.dir_bound, HasSpeed.dir_bound_lip, LipAt.speed_sq_le"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.1a",
+      "mathlib:IsCompact.exists_isMaxOn"
+     ],
+     "api": [
+      {
+       "name": "MetricDifferentiableAt.exists_frameMean_eq",
+       "role": "property",
+       "statement": "The supremum is attained at some unit vector."
+      },
+      {
+       "name": "MetricDifferentiableAt.dirichletDensity_le_sq",
+       "role": "property",
+       "statement": "D_f(z) ≤ K² under a local K-bound at z."
+      },
+      {
+       "name": "metricSpeed_sq_le_of_mem_lipLocus",
+       "role": "property",
+       "statement": "z ∈ Lip(f) gives σ_z(v)² ≤ 2 D_f(z) for |v| = 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletDensity_l1_sharp",
+       "kind": "computation",
+       "statement": "The √2-Lipschitz identity into (ℝ², |x| + |y|) has D = 2 = (√2)²: the bound is sharp."
+      },
+      {
+       "name": "frameMean_attained_diagonal",
+       "kind": "computation",
+       "statement": "For the ℓ¹ identity the maximum 2 is attained only at θ = π/4 + kπ/2."
+      }
+     ]
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "aemeasurable_dirichletDensity",
+     "statement": "For every s ⊆ Lip(f), D_f is almost everywhere measurable for the restriction of area to s.",
+     "hypotheses": [
+      "M metric space",
+      "s ⊆ Lip(f)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Density.lean, lemma aemeasurable_dirDensity"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.1b",
+      "mathlib:AEMeasurable.iSup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "aemeasurable_dirichletDensity_empty",
+       "kind": "degenerate",
+       "statement": "For s = ∅ the statement is trivial."
+      }
+     ]
+    },
+    {
+     "id": "2.3a",
+     "kind": "theorem",
+     "name": "isotropic_comp_conformal",
+     "statement": "Let I be a [0, ∞)-valued function on continuous seminorms of a finite-dimensional real inner product space E, homogeneous of degree α > 0 and invariant under a subgroup G of the orthogonal group. If h : E → E has Fréchet derivative λR at x with λ ≥ 0, R ∈ G, and g is metrically differentiable at h x, then g ∘ h is metrically differentiable at x and I(σ(g ∘ h, x, ·)) = λ^α I(σ(g, h x, ·)).",
+     "hypotheses": [
+      "E finite-dimensional real inner product space",
+      "M metric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Density.lean, lemmas HasSpeed.dir_comp and HasSpeed.conj, the plane cases"
+     },
+     "prerequisites": [
+      "target:2.1a",
+      "gap:metric-differential"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "isotropic_identity",
+       "kind": "degenerate",
+       "statement": "For h the identity (λ = 1, R = 1) both sides agree."
+      },
+      {
+       "name": "isotropic_scaling",
+       "kind": "computation",
+       "statement": "For I(τ) = τ(e)² with G trivial and h(x) = 3x, the factor is 9."
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "theorem",
+     "name": "dirichletDensity_comp",
+     "statement": "If p : ℂ → ℂ has complex derivative a at z and f is metrically differentiable at p(z), then f ∘ p is metrically differentiable at z and D_(f∘p)(z) = |a|² D_f(p z). More generally the same holds with |a| replaced by λ for a real derivative λR, R orthogonal; in particular D_(f∘conj)(z) = D_f(z̄).",
+     "hypotheses": [
+      "M metric space",
+      "f metrically differentiable at p(z)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Density.lean, lemmas HasSpeed.dir_comp, HasSpeed.conj"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "target:2.2b"
+     ],
+     "api": [
+      {
+       "name": "dirichletDensity_comp_orthogonal",
+       "role": "functoriality",
+       "statement": "The O(2) form: derivative λR with R orthogonal gives factor λ²."
+      },
+      {
+       "name": "dirichletDensity_comp_conj",
+       "role": "functoriality",
+       "statement": "D_(f∘conj)(z) = D_f(z̄)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletDensity_comp_linear",
+       "kind": "computation",
+       "statement": "f the identity and p(z) = az: both sides |a|²; for a = 0 both 0."
+      },
+      {
+       "name": "dirichletDensity_comp_antiholo",
+       "kind": "computation",
+       "statement": "p(z) = 2z̄: λ = 2 and D_p = 4."
+      },
+      {
+       "name": "dirichletDensity_comp_nonconformal",
+       "kind": "non-example",
+       "statement": "p(x + iy) = 2x + iy has D_p = 5/2, neither |det Dp| D_id = 2 nor ‖Dp‖² D_id = 4."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "dirichletDensity_eq_halfTrace",
+     "statement": "If M satisfies Reshetnyak's quadruple inequality (Q) and f is metrically differentiable at z, then F_z(v) = |v|² F_z(1) for all v and D_f(z) = (σ_z(1)² + σ_z(i)²)/2.",
+     "hypotheses": [
+      "M metric space satisfying (Q), e.g. a CAT(0) space",
+      "f metrically differentiable at z"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Trace.lean, lemmas HasSpeed.frame and HasSpeed.trace (under class CAT0, used only through Bus.lean theorem quad)"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "gap:infinitesimal-parallelogram-law",
+      "roadmap:CATZeroSpaces §1.3",
+      "tauceti:TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le"
+     ],
+     "api": [
+      {
+       "name": "frameMean_eq_of_quadruple",
+       "role": "property",
+       "statement": "Under (Q), F_z is constant on the unit circle."
+      }
+     ],
+     "tests": [
+      {
+       "name": "halfTrace_id",
+       "kind": "computation",
+       "statement": "The identity of ℂ: both sides 1."
+      },
+      {
+       "name": "halfTrace_absRe",
+       "kind": "computation",
+       "statement": "|Re z| at Re z ≠ 0: both sides 1/2."
+      },
+      {
+       "name": "halfTrace_l1_fails",
+       "kind": "non-example",
+       "statement": "The identity into (ℝ², |x| + |y|), which violates (Q): D = 2 while (σ(1)² + σ(i)²)/2 = 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "the Dirichlet charge",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "construction",
+     "name": "dirichletCharge",
+     "statement": "On every metric space M there is exactly one charge dir with dir_f(s) = ∫ over s ∩ Lip(f) of D_f dA for every f : ℂ → M and measurable s ⊆ ℂ.",
+     "hypotheses": [
+      "M metric space"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirCore.lean, defs dirLaw and dir; BSD/Ad/RS/DirBasic.lean, lemmas dir_law, dir_mass_eq, lintegral_patch_image, hasSpeed_patch_iff"
+     },
+     "prerequisites": [
+      "target:1.4c",
+      "target:2.2c",
+      "target:2.3b",
+      "target:2.1b",
+      "target:1.1b",
+      "tauceti:TauCeti.lintegral_image_eq_lintegral_enorm_deriv_sq_mul",
+      "mathlib:MeasureTheory.Measure.withDensity"
+     ],
+     "api": [
+      {
+       "name": "dirichletCharge_apply_plane",
+       "role": "computation",
+       "statement": "dir_f(s) = ∫⁻ over s ∩ Lip(f) of D_f for plane maps."
+      },
+      {
+       "name": "dirichletLaw_isPlaneLaw",
+       "role": "property",
+       "statement": "s ↦ ∫ over s ∩ Lip(f) of D_f is a plane law."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletCharge_id",
+       "kind": "computation",
+       "statement": "The identity of ℂ has dir = area; dir_id(B(0, 1)) = π."
+      },
+      {
+       "name": "dirichletCharge_const",
+       "kind": "degenerate",
+       "statement": "A constant map has dir = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "dirichletCharge_apply_of_subset_lipLocus",
+     "statement": "For f : ℂ → M and measurable s: dir_f ≪ area; if s ⊆ Lip(f), dir_f(s) = ∫_s D_f dA and its real mass is the Bochner integral of D_f on s; if moreover dir_f(s) < ∞ then D_f and z ↦ σ_z(v)² are integrable on s; a local K-bound at each point of s ⊆ Lip(f), or K-Lipschitz on a neighbourhood of s, gives dir_f(s) ≤ K² area(s).",
+     "hypotheses": [
+      "M metric space",
+      "s ⊆ ℂ measurable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirBasic.lean, lemmas dir_ac, dir_mass, dir_mass_real, integrable_dirDensity, integrable_speed_sq, dir_mass_bound, dir_mass_bound_lip"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:2.2b",
+      "target:2.2c",
+      "mathlib:MeasureTheory.withDensity_apply",
+      "mathlib:MeasureTheory.integral_eq_lintegral_of_nonneg_ae"
+     ],
+     "api": [
+      {
+       "name": "dirichletCharge_absolutelyContinuous",
+       "role": "property",
+       "statement": "dir_f ≪ volume."
+      },
+      {
+       "name": "dirichletCharge_real_apply",
+       "role": "computation",
+       "statement": "(dir_f).real s = ∫ z in s, D_f z for s ⊆ Lip(f)."
+      },
+      {
+       "name": "integrableOn_dirichletDensity",
+       "role": "property",
+       "statement": "dir_f(s) < ∞ gives IntegrableOn D_f s."
+      },
+      {
+       "name": "dirichletCharge_le_of_lipschitz",
+       "role": "property",
+       "statement": "dir_f(s) ≤ K² area(s) under local K-bounds."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletCharge_l1_bound_attained",
+       "kind": "computation",
+       "statement": "The √2-Lipschitz identity into (ℝ², |x| + |y|) has dir_f(s) = 2 area(s)."
+      },
+      {
+       "name": "dirichletCharge_real_infinite",
+       "kind": "degenerate",
+       "statement": "The identity of ℂ on s = ℂ: dir = ∞, real mass 0, Bochner integral of 1 over ℂ also 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "dirichletCharge_finite_of_mem_regLocus",
+     "statement": "For a second countable surface X and f : X → M: dir_f is finite near every point of Reg(f), finite on compact subsets of Reg(f), zero for constant f, and null on points.",
+     "hypotheses": [
+      "M metric space",
+      "X, Y second countable (SecondCountableTopology)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirBasic.lean, lemmas NiceAt.dir_finite, dir_mass_lt_top, dir_const, instance dir_nullSingletonClass"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:1.3b",
+      "target:1.1b",
+      "target:1.2b"
+     ],
+     "api": [
+      {
+       "name": "dirichletCharge_const",
+       "role": "computation",
+       "statement": "dir of a constant map is 0."
+      },
+      {
+       "name": "dirichletCharge_singleton",
+       "role": "property",
+       "statement": "dir_f {x} = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dirichletCharge_log_compact",
+       "kind": "non-example",
+       "statement": "f(z) = log|z| (f(0) = 0) into ℝ: D_f = 1/(2|z|²) and dir_f(B̄(0, 1)) = π ∫₀¹ dr/r = ∞; 0 ∉ Reg(f)."
+      },
+      {
+       "name": "dirichletCharge_square_annulus",
+       "kind": "non-example",
+       "statement": "p(z) = z² on {1 < |z| < 2}: dir_id(p s) = 15π, dir_p(s) = ∫ 4|z|² = 30π."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "dirichletCharge_eq_halfTrace",
+     "statement": "If M satisfies (Q), f : ℂ → M and s ⊆ Lip(f) is measurable, then the real mass of dir_f on s is ∫_s (σ_z(1)² + σ_z(i)²)/2 dA, and the same holds in [0, ∞] with the lower integral.",
+     "hypotheses": [
+      "M metric space satisfying (Q)",
+      "s ⊆ Lip(f) measurable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Trace.lean, lemma dir_mass_real_trace"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.2",
+      "target:2.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "halfTrace_charge_l1_fails",
+       "kind": "non-example",
+       "statement": "For the identity into (ℝ², |x| + |y|): right side area(s), dir_f(s) = 2 area(s)."
+      }
+     ]
+    },
+    {
+     "id": "3.5a",
+     "kind": "definition",
+     "name": "HasSymmDerivAt",
+     "statement": "A measure μ on ℂ has symmetric derivative a at z if a ≥ 0 is real and μ(B̄(z, r))/area(B̄(z, r)) → a as r → 0+.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirCore.lean, structure HasDensityAt"
+     },
+     "prerequisites": [
+      "mathlib:Complex.volume_ball"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "symmDeriv_area",
+       "kind": "computation",
+       "statement": "Area has symmetric derivative 1 at every point."
+      },
+      {
+       "name": "symmDeriv_dirac",
+       "kind": "non-example",
+       "statement": "The Dirac mass at 0 has none at 0: the ratios are 1/(πr²) → ∞."
+      }
+     ]
+    },
+    {
+     "id": "3.5b",
+     "kind": "theorem",
+     "name": "ae_hasSymmDerivAt_dirichletCharge",
+     "statement": "If f : ℂ → M is locally Lipschitz, then at almost every z the symmetric derivative of dir_f exists and equals D_f(z).",
+     "hypotheses": [
+      "M metric space",
+      "f locally Lipschitz"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirCore.lean, structure HasDensityAt (the notion; the almost-everywhere statement is added)"
+     },
+     "prerequisites": [
+      "target:3.5a",
+      "target:3.2",
+      "target:3.3",
+      "mathlib:Besicovitch.ae_tendsto_rnDeriv",
+      "mathlib:MeasureTheory.Measure.rnDeriv_withDensity₀"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "symmDeriv_dir_id",
+       "kind": "computation",
+       "statement": "For the identity of ℂ the symmetric derivative of dir = area is 1 = D everywhere."
+      },
+      {
+       "name": "symmDeriv_dir_l1",
+       "kind": "computation",
+       "statement": "For the identity into (ℝ², |x| + |y|) it is 2 everywhere."
+      }
+     ]
+    },
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "dirichletDensity_eq_half_sq_frobenius",
+     "statement": "If f : ℂ → F, F a real inner product space, has Fréchet derivative L at z, then D_f(z) = ½‖L‖²_F; so D_f agrees with TauCeti.mapDirichletEnergyDensity for plane maps into Euclidean targets and is half the integrand of TauCeti.Manifold.dirichletEnergy for real functions.",
+     "hypotheses": [
+      "F real inner product space",
+      "f Fréchet differentiable at z"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Density.lean, def frameSq with Speed.lean lemma HasFDerivAt.speed_eq (the ingredients)"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "target:2.1a",
+      "tauceti:TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_apply",
+      "tauceti:TauCeti.mapDirichletEnergyDensity_eq_sum",
+      "tauceti:TauCeti.Manifold.dirichletEnergy"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frobenius_diag",
+       "kind": "computation",
+       "statement": "x + iy ↦ (2x, y): ‖L‖²_F = 5, D = 5/2."
+      },
+      {
+       "name": "frobenius_re",
+       "kind": "computation",
+       "statement": "Re z: D = 1/2 while ‖grad‖² = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "conformalEnergyMeasure_frameMax_eq_dirichletCharge",
+     "statement": "For Φ the largest frame mean on continuous seminorms of ℂ, the conformal energy measure E_Φ of HarmonicMapsDictionary Layer 1 (its section on conformal energy measures) equals dir.",
+     "hypotheses": [
+      "M metric space",
+      "X, Y second countable (SecondCountableTopology)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/ChargeBasic.lean and BSD/Ad/RS/Compare.lean, whose arguments give the frame-maximum case"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:1.4b",
+      "target:2.2b",
+      "target:2.1b",
+      "gap:conformal-energy-measures"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conformalEnergy_id",
+       "kind": "computation",
+       "statement": "For the identity of ℂ both measures are area."
+      }
+     ]
+    },
+    {
+     "id": "3.6c",
+     "kind": "theorem",
+     "name": "ksEnergyOn_le_dirichletCharge",
+     "statement": "For Ω ⊆ ℂ open with the flat metric, X a complete metric space and f : Ω → X locally Lipschitz: f ∈ W^(1,2)_loc(Ω, X) of HarmonicMapsDictionary §1.2, its energy density is (1/π)∫₀^(2π) σ_z(e^(iθ))² dθ, and E(f; U) = ∫_U (circle average of F_z) dA ≤ dir_f(U) for every open U ⊆ Ω, with equality when X satisfies (Q).",
+     "hypotheses": [
+      "Ω ⊆ ℂ open",
+      "X complete metric space",
+      "f locally Lipschitz"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/DirBasic.lean, lemma dir_mass, and Speed.lean, lemma HasSpeed.tendsto_speed (the ingredients; the comparison is added)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:2.4",
+      "target:2.1b",
+      "roadmap:HarmonicMapsDictionary §1.1",
+      "roadmap:HarmonicMapsDictionary §1.2",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ks_identity",
+       "kind": "computation",
+       "statement": "Identity of ℂ: KS density 2, energy density 1, D = 1."
+      },
+      {
+       "name": "ks_l1_strict",
+       "kind": "computation",
+       "statement": "Identity into (ℝ², |x| + |y|): half the KS density is 1 + 2/π ≈ 1.637 < 2 = D."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "costs and comparison",
+   "targets": [
+    {
+     "id": "4.1a",
+     "kind": "definition",
+     "name": "Cost",
+     "statement": "A cost on a measurable space X is a pair (δ, μ) of a function δ : X × X → ℝ and a measure μ, with componentwise sum, multiplication by k ≥ 0 and zero; the cost of a map f : X → M is ((x, y) ↦ d(f x, f y)², dir_f).",
+     "hypotheses": [
+      "X measurable space in the chosen universe"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, structure Cost, def cost, instances Zero, Add, SMul ℝ≥0"
+     },
+     "prerequisites": [
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "Cost.ofMap",
+       "role": "constructor",
+       "statement": "cost(f) = (d(f ·, f ·)², dir_f)."
+      },
+      {
+       "name": "Cost.add_mass",
+       "role": "computation",
+       "statement": "(e + e′).mass = e.mass + e′.mass."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cost_const",
+       "kind": "degenerate",
+       "statement": "A constant map has cost (0, 0)."
+      }
+     ]
+    },
+    {
+     "id": "4.1b",
+     "kind": "definition",
+     "name": "Cost.FrameData",
+     "statement": "A cost (δ, μ) has frame data with a predicate 𝒫 on s if for every chart c and measurable u ⊆ dom c with c(u) ⊆ s there is m, almost everywhere measurable on u, with μ(c u) = ∫_u max(m, 0) dA, such that at almost every z ∈ u, m(z) ≥ 0 and some q satisfies (i) δ(c(z + r g(r)), c(z))/r² → q(v) whenever g(r) → v, (ii) q̄(v) = (q(v) + q(iv))/2 ≤ m(z) on the unit circle, (iii) 𝒫(m(z), q̄). Frame-bounded, frame-attained and frame-exact are 𝒫 true, attained at some unit vector, attained at every unit vector.",
+     "hypotheses": [
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra (any measurable structure)",
+      "s ⊆ X any set"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, defs Has, Ready, Attained, Exact"
+     },
+     "prerequisites": [
+      "target:4.1a",
+      "target:1.1a"
+     ],
+     "api": [
+      {
+       "name": "Cost.FrameBounded",
+       "role": "definition",
+       "statement": "Frame data with 𝒫 always true."
+      },
+      {
+       "name": "Cost.FrameAttained",
+       "role": "definition",
+       "statement": "𝒫(a, φ): φ(v) = a for some |v| = 1."
+      },
+      {
+       "name": "Cost.FrameExact",
+       "role": "definition",
+       "statement": "𝒫(a, φ): φ(v) = a for all |v| = 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "frame_empty",
+       "kind": "degenerate",
+       "statement": "On s = ∅ every cost is frame-exact."
+      },
+      {
+       "name": "frame_point",
+       "kind": "degenerate",
+       "statement": "On {x} a cost is frame-exact iff μ{x} = 0, and otherwise not frame-bounded."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Cost.FrameData.imp",
+     "statement": "Frame data pass to weaker predicates; frame-exact ⇒ frame-attained ⇒ frame-bounded; 0 is frame-exact; sums of frame data with 𝒫, 𝒫′ have frame data with any 𝒫″ closed under the sum, giving frame-bounded + frame-bounded, frame-exact + frame-exact, and frame-attained + frame-exact (either order); k · e inherits frame data for predicates stable under k.",
+     "hypotheses": [
+      "X, Y are surfaces: ChartedSpace ℂ X with IsManifold 𝓘(ℂ) ω X (holomorphic coordinate changes), no separation axiom, Borel σ-algebra",
+      "s ⊆ X"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, lemmas Has.imp, Exact.attained, Attained.ready, exact_zero, Has.add, Ready.add, Attained.add, Exact.add_attained, Exact.add, Has.smul, Ready.smul, Attained.smul, Exact.smul"
+     },
+     "prerequisites": [
+      "target:4.1b"
+     ],
+     "api": [
+      {
+       "name": "Cost.FrameAttained.add_exact",
+       "role": "property",
+       "statement": "Frame-attained plus frame-exact is frame-attained."
+      },
+      {
+       "name": "Cost.FrameBounded.smul",
+       "role": "property",
+       "statement": "The three classes are stable under k ·, k ≥ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "frame_attained_sum_fails",
+       "kind": "non-example",
+       "statement": "cost(f) + cost(f ∘ ρ) for the ℓ¹ identity f and ρ the rotation by π/4: m = 4, max of q̄ + q̄′ = 2 + √2 < 4; frame-bounded, not frame-attained."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Cost.ofMap_frameAttained",
+     "statement": "For f : X → M and s ⊆ Reg(f), any predicate true of (D_h(z), F_z) at every point of metric differentiability of every h : ℂ → M gives frame data for cost(f) on s; so cost(f) is frame-attained on s, and frame-exact if M satisfies (Q).",
+     "hypotheses": [
+      "M metric space",
+      "X, Y second countable (SecondCountableTopology)",
+      "s ⊆ Reg(f)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, lemmas has_cost (private), attained_cost, ready_cost, exact_cost"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:3.2",
+      "target:2.2b",
+      "target:2.4",
+      "target:2.1b",
+      "target:1.3b"
+     ],
+     "api": [
+      {
+       "name": "Cost.ofMap_frameExact",
+       "role": "property",
+       "statement": "Under (Q), cost(f) is frame-exact on s ⊆ Reg(f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cost_l1_not_exact",
+       "kind": "non-example",
+       "statement": "The ℓ¹ identity: q̄ runs over [1, 2] on the unit circle and m = 2, so cost(f) is frame-attained but not frame-exact."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "ae_adjacentTangentCone_eq_univ",
+     "statement": "For E finite-dimensional with an additive Haar measure and u ⊆ E measurable, at almost every z ∈ u every v ∈ E is the limit as r → 0+ of points g(r) with z + r g(r) ∈ u for all small r > 0.",
+     "hypotheses": [
+      "E finite-dimensional real normed space",
+      "μ additive Haar measure",
+      "u measurable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, private lemma tangent (the case E = ℂ)"
+     },
+     "prerequisites": [
+      "mathlib:Besicovitch.ae_tendsto_measure_inter_div",
+      "mathlib:MeasureTheory.Measure.eventually_nonempty_inter_smul_of_density_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tangent_halfplane_boundary",
+       "kind": "non-example",
+       "statement": "u = {Re z ≥ 0}: at 0 the adjacent tangent cone is {Re v ≥ 0}; the boundary is null."
+      },
+      {
+       "name": "tangent_fat_cantor",
+       "kind": "computation",
+       "statement": "A product of fat Cantor sets: positive area, empty interior, the statement holds almost everywhere."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "Cost.FrameAttained.mass_le",
+     "statement": "If e = (δ, μ) is frame-attained and e′ = (δ′, μ′) frame-bounded on a measurable s ⊆ X, and δ(y, x) ≤ δ′(y, x) for y ∈ s near each x ∈ s, then μ(s) ≤ μ′(s).",
+     "hypotheses": [
+      "X, Y second countable (SecondCountableTopology)",
+      "s measurable",
+      "e frame-attained on s",
+      "e′ frame-bounded on s"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, lemmas Attained.le_local, Attained.le"
+     },
+     "prerequisites": [
+      "target:4.1b",
+      "target:4.4",
+      "target:1.2b"
+     ],
+     "api": [
+      {
+       "name": "Cost.FrameAttained.mass_le_of_forall",
+       "role": "corollary",
+       "statement": "The form with δ ≤ δ′ on all of s × s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "mass_le_self",
+       "kind": "degenerate",
+       "statement": "e = e′ frame-attained: equality."
+      },
+      {
+       "name": "mass_le_needs_attained",
+       "kind": "non-example",
+       "statement": "e = (0, area) is frame-bounded, not frame-attained, e′ = 0: on B(0, 1), π > 0."
+      }
+     ]
+    },
+    {
+     "id": "4.6a",
+     "kind": "theorem",
+     "name": "dirichletCharge_le_of_dist_le",
+     "statement": "For f : X → M arbitrary, g : X → N with s ⊆ Reg(g), k ≥ 0 and d(f y, f x) ≤ k d(g y, g x) for y ∈ s near each x ∈ s: dir_f(s) ≤ k² dir_g(s).",
+     "hypotheses": [
+      "M, N metric spaces",
+      "X, Y second countable (SecondCountableTopology)",
+      "s measurable",
+      "s ⊆ Reg(g)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, lemmas dir_le_local, dir_le, dir_le'"
+     },
+     "prerequisites": [
+      "target:4.5",
+      "target:4.3",
+      "target:4.2",
+      "target:1.3b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dir_le_self",
+       "kind": "degenerate",
+       "statement": "f = g, k = 1."
+      },
+      {
+       "name": "dir_le_k_zero",
+       "kind": "computation",
+       "statement": "f = max(Re z, 0), g = id, s = {Re z ≤ 0}: 0 ≤ 0 · ∞ = 0."
+      },
+      {
+       "name": "dir_le_snowflake",
+       "kind": "non-example",
+       "statement": "g the identity into (ℂ, |a − b|^(1/2)), f the identity of ℂ: Reg(g) = ∅, dir_g = 0, dir_f(B(0, 1)) = π."
+      }
+     ]
+    },
+    {
+     "id": "4.6b",
+     "kind": "theorem",
+     "name": "dirichletCharge_eq_of_dist_eq",
+     "statement": "If s ⊆ Reg(f) ∩ Reg(g) and d(f x, f y) = d(g x, g y) on s, then dir_f(s) = dir_g(s); maps agreeing on s with s in both regular loci have equal charge on s; if distances agree on all of X, dir_f = dir_g with no regularity assumed.",
+     "hypotheses": [
+      "M, N metric spaces",
+      "X, Y second countable (SecondCountableTopology)",
+      "s measurable"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/Ad/RS/Compare.lean, lemmas dir_eq, dir_congr, dir_eq_of_dist_eq"
+     },
+     "prerequisites": [
+      "target:4.6a",
+      "target:1.1b"
+     ],
+     "api": [
+      {
+       "name": "dirichletCharge_congr_on",
+       "role": "corollary",
+       "statement": "f = f′ on s ⊆ Reg(f) ∩ Reg(f′) gives dir_f(s) = dir_f′(s)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dir_eq_isometry",
+       "kind": "computation",
+       "statement": "f and an isometric image ι ∘ f have equal Dirichlet charges."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Taylor coefficients",
+   "targets": [
+    {
+     "id": "5.1a",
+     "kind": "definition",
+     "name": "taylorAt",
+     "statement": "For f : ℂ → ℂ and z ∈ ℂ, T_z f is the Taylor series at 0 of ClassicalArithmeticCompletion §2.5 applied to w ↦ f(z + w); its n-th coefficient is f⁽ⁿ⁾(z)/n! with Mathlib's iteratedDeriv.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/P4/Interp/Taylor.lean, def taylor, lemma coeff_taylor"
+     },
+     "prerequisites": [
+      "roadmap:ClassicalArithmeticCompletion §2.5",
+      "mathlib:iteratedDeriv",
+      "mathlib:iteratedDeriv_comp_const_add"
+     ],
+     "api": [
+      {
+       "name": "coeff_taylorAt",
+       "role": "computation",
+       "statement": "The n-th coefficient is iteratedDeriv n f z / n!."
+      },
+      {
+       "name": "taylorAt_congr",
+       "role": "property",
+       "statement": "T_z f depends only on the germ of f at z."
+      },
+      {
+       "name": "constantCoeff_taylorAt",
+       "role": "computation",
+       "statement": "The constant term is f(z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "taylorAt_sq",
+       "kind": "computation",
+       "statement": "T_1(w ↦ w²) = 1 + 2X + X²."
+      },
+      {
+       "name": "taylorAt_id",
+       "kind": "computation",
+       "statement": "T_z id = z + X; at z = 0 it is X."
+      }
+     ]
+    },
+    {
+     "id": "5.1b",
+     "kind": "theorem",
+     "name": "taylorAt_mul",
+     "statement": "On functions analytic at z, T_z is additive, multiplicative, commutes with finite sums and powers, sends constants to constants and id to z + X; and T_z f = TauCeti.taylorSeries f z.",
+     "hypotheses": [
+      "f, g, fᵢ analytic at z"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/P4/Interp/Taylor.lean, lemmas taylor_const, taylor_add, taylor_mul, taylor_pow, taylor_sum, taylor_id"
+     },
+     "prerequisites": [
+      "target:5.1a",
+      "roadmap:ClassicalArithmeticCompletion §2.5",
+      "tauceti:TauCeti.taylorSeries",
+      "tauceti:AnalyticAt.coeff_taylorSeries_eq_iteratedDeriv_div"
+     ],
+     "api": [
+      {
+       "name": "taylorAt_add",
+       "role": "property",
+       "statement": "T_z(f + g) = T_z f + T_z g."
+      },
+      {
+       "name": "taylorAt_pow",
+       "role": "property",
+       "statement": "T_z(fⁿ) = (T_z f)ⁿ."
+      },
+      {
+       "name": "taylorAt_eq_taylorSeries",
+       "role": "compatibility",
+       "statement": "T_z f = TauCeti.taylorSeries f z for f analytic at z."
+      }
+     ],
+     "tests": [
+      {
+       "name": "taylorAt_mul_check",
+       "kind": "computation",
+       "statement": "T_0(w(1 + w)) = X(1 + X) = X + X²."
+      },
+      {
+       "name": "taylorAt_sum_check",
+       "kind": "computation",
+       "statement": "T_2(w ↦ 1 + w + w²) = 7 + 5X + X², the expansion of 1 + w + w² in powers of w − 2."
+      }
+     ]
+    },
+    {
+     "id": "5.2a",
+     "kind": "theorem",
+     "name": "order_taylorAt",
+     "statement": "If f is analytic at z, the order of T_z f equals analyticOrderAt f z in ℕ ∪ {∞}.",
+     "hypotheses": [
+      "f analytic at z"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/P4/Interp/Taylor.lean, lemma order_taylor"
+     },
+     "prerequisites": [
+      "target:5.1a",
+      "mathlib:PowerSeries.nat_le_order_iff",
+      "mathlib:natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order_cube",
+       "kind": "computation",
+       "statement": "(w − 1)³: order 3 at 1 and order 0 at 0."
+      },
+      {
+       "name": "order_zero_fn",
+       "kind": "degenerate",
+       "statement": "The zero function: both sides ∞."
+      }
+     ]
+    },
+    {
+     "id": "5.2b",
+     "kind": "theorem",
+     "name": "norm_coeff_taylorAt_le",
+     "statement": "If r > 0, f is analytic at every point of B̄(z, r) and |f| ≤ B there, then the n-th coefficient of T_z f has absolute value at most B/rⁿ.",
+     "hypotheses": [
+      "r > 0",
+      "f analytic on a neighbourhood of each point of B̄(z, r)",
+      "|f| ≤ B on B̄(z, r)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/P4/Interp/Taylor.lean, lemma norm_coeff_taylor"
+     },
+     "prerequisites": [
+      "target:5.1a",
+      "mathlib:Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cauchy_sharp",
+       "kind": "computation",
+       "statement": "wⁿ at 0 with r = 1, B = 1: n-th coefficient 1 = B/rⁿ."
+      },
+      {
+       "name": "cauchy_n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: |f(z)| ≤ B."
+      }
+     ]
+    },
+    {
+     "id": "5.2c",
+     "kind": "theorem",
+     "name": "norm_coeff_taylorAt_le_of_ball",
+     "statement": "If f is complex differentiable on the open disk B(z, r), r > 0, and |f| ≤ B there, then the n-th coefficient of T_z f has absolute value at most B/rⁿ.",
+     "hypotheses": [
+      "r > 0",
+      "f DifferentiableOn ℂ on B(z, r)",
+      "|f| ≤ B on B(z, r)"
+     ],
+     "locator": {
+      "source": "OAI26SAClib",
+      "where": "BSD/P4/Interp/Taylor.lean, lemma norm_coeff_taylor (the closed-disk case it generalises); the open-disk bound for TauCeti.taylorSeries is cited"
+     },
+     "prerequisites": [
+      "target:5.1b",
+      "tauceti:DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le",
+      "tauceti:DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cauchy_open_geometric",
+       "kind": "computation",
+       "statement": "1/(1 − w) on B(0, 1) is unbounded, while on B(0, 1/2) it is bounded by 2 and its coefficients 1 satisfy 1 ≤ 2 · 2ⁿ."
+      },
+      {
+       "name": "cauchy_open_implies_closed",
+       "kind": "compatibility",
+       "statement": "5.2b follows from 5.2c applied on B(z, r)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "QuasiregularMaps",
+   "sections": [
+    "Layer 2"
+   ],
+   "what": "the chart calculus of local Lipschitzness (R1)–(R4) for charted spaces with locally bi-Lipschitz transition groupoids, a section the package adds at the end of Layer 2; §1.1 is its case for surfaces"
+  },
+  {
+   "roadmap": "GeometricCurrents",
+   "sections": [
+    "Layer G3"
+   ],
+   "what": "the metric differential of a map from a real normed space into a metric space (definition, seminorm, bounds, chain rule, comparison with TauCeti.metricDerivative), a section the package adds at the end of Layer G3 after G3c"
+  },
+  {
+   "roadmap": "GeometricMeasureTheory",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "the metric differentiation theorem for maps Lipschitz on a measurable subset of a finite-dimensional space, a section the package adds at the end of Layer 1"
+  },
+  {
+   "roadmap": "HarmonicMapsDictionary",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "Layer 1"
+   ],
+   "what": "the energy density ½|du|² (§1.1), the Korevaar–Schoen energy and energy density (§1.2), and two sections the package adds at the end of Layer 1: the infinitesimal parallelogram law, and conformal energy measures of metric-valued maps from surfaces"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Reshetnyak's quadruple inequality and the quadrilateral inequality"
+  },
+  {
+   "roadmap": "ClassicalArithmeticCompletion",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "the Taylor series at 0 as a formal power series and its laws on functions analytic at 0"
+  },
+  {
+   "roadmap": "BelyiMaps",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "the Riemann-surface hypothesis stack, whose Hausdorff assumption the surfaces here drop"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SurfaceEnergyAndPathLiftsPartII",
+   "what": "the formulas and bounds of §§3.2 and 3.3, the comparison with the squared gradient of §3.6, the equalities of §4.6(b), (c), and the Taylor bounds of §5.2"
+  },
+  {
+   "roadmap": "GermsChannelsAndTheCentralGermPartVI",
+   "what": "statements of this roadmap"
+  },
+  {
+   "roadmap": "JetInterpolationAndCouplingOnTowersPartII",
+   "what": "statements of this roadmap"
+  },
+  {
+   "roadmap": "JetInterpolationAndCouplingOnTowersPartIII",
+   "what": "statements of this roadmap"
+  },
+  {
+   "roadmap": "JetInterpolationAndCouplingOnTowersPartIV",
+   "what": "statements of this roadmap"
+  },
+  {
+   "roadmap": "LocalConditionsAndMatricesAtFinitePrecisionPartIV",
+   "what": "statements of this roadmap"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "chart-calculus-local-lipschitz",
+   "title": "chart calculus of local Lipschitzness",
+   "neededBy": [
+    "1.1b"
+   ],
+   "detail": "For a charted space over a real normed space whose structure groupoid consists of locally bi-Lipschitz maps, the locus where a map into a pseudometric space is locally Lipschitz in charts: one chart suffices and the locus is open (R1); invariance under local groupoid maps (R2); agreement with the locally Lipschitz locus when a compatible metric makes the charts bi-Lipschitz (R3); stability under distance domination (R4). QuasiregularMaps §2.8 treats continuous maps between Riemannian manifolds only.",
+   "needs": "A section at the end of QuasiregularMaps Layer 2 proving (R1)–(R4) for maps locally Lipschitz in charts of a charted space with a locally bi-Lipschitz groupoid.",
+   "supplier": "QuasiregularMaps",
+   "section": "Layer 2: quasiregular maps and the outer distortion"
+  },
+  {
+   "slug": "metric-differential",
+   "title": "the metric differential",
+   "neededBy": [
+    "2.1a",
+    "2.1b",
+    "2.3a"
+   ],
+   "detail": "Metric differentiability of f : E → M at x (joint convergence of d(f(x + tU), f(x + tV))/t to τ(u − v)), uniqueness of τ, its identification with the one-sided speeds and with TauCeti.metricDerivative along rays, the seminorm property, local bounds, germ dependence and the chain rule with Fréchet differentiable maps. GeometricCurrents G3a mentions the metric differential and states that it is not a target there.",
+   "needs": "A section at the end of GeometricCurrents Layer G3, after G3c, defining the metric differential and proving its seminorm, bound, germ and chain-rule properties.",
+   "supplier": "GeometricCurrents",
+   "section": "G3. Ordinary integral-current homology and chain comparisons"
+  },
+  {
+   "slug": "metric-differentiation-theorem",
+   "title": "the metric differentiation theorem",
+   "neededBy": [
+    "2.1b"
+   ],
+   "detail": "For f Lipschitz on a measurable subset A of a finite-dimensional real normed space with Haar measure, at almost every point of A there is a seminorm τ_x with d(f y, f z) − τ_x(y − z) = o(|y − x| + |z − x|) for y, z ∈ A; at interior points this is the joint form of metric differentiability.",
+   "needs": "A section at the end of GeometricMeasureTheory Layer 1 proving the metric differentiation theorem for maps Lipschitz on a measurable set.",
+   "supplier": "GeometricMeasureTheory",
+   "section": "Layer 1: rectifiable curves and arclength"
+  },
+  {
+   "slug": "infinitesimal-parallelogram-law",
+   "title": "the infinitesimal parallelogram law",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "If M satisfies the quadrilateral inequality and f : E → M is metrically differentiable at x, the square of the metric differential is a continuous quadratic form; on an inner product space its trace is basis independent.",
+   "needs": "A section at the end of HarmonicMapsDictionary Layer 1 proving that the squared metric differential of a map into a space with the quadrilateral inequality is a quadratic form.",
+   "supplier": "HarmonicMapsDictionary",
+   "section": "Layer 1: energies of maps"
+  },
+  {
+   "slug": "conformal-energy-measures",
+   "title": "conformal energy measures of metric-valued maps",
+   "neededBy": [
+    "3.6b"
+   ],
+   "detail": "For a Borel integrand Φ on seminorms of ℂ with Φ(τ(a·)) = |a|² Φ(τ), the unique Borel measure E_Φ(f) on a second countable surface given in charts by ∫ Φ(σ(f ∘ c, z, ·)) over the locally Lipschitz locus; vanishing off the regular locus, naturality under biholomorphisms, zero mass of constants, and for monotone Φ finiteness on compact subsets of the regular locus and the comparison E_Φ(f)(s) ≤ k² E_Φ(g)(s).",
+   "needs": "A section at the end of HarmonicMapsDictionary Layer 1 constructing the conformal energy measures of maps from surfaces into metric spaces with their naturality and comparison.",
+   "supplier": "HarmonicMapsDictionary",
+   "section": "Layer 1: energies of maps"
+  }
+ ]
+}

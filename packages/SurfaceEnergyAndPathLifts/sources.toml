@@ -16,8 +16,8 @@ sha256 = "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (running heads checked on pp. 89, 90 and 104). Theorem 12.2 (Jet interpolation on a double cover), p. 89, whose proof uses Cauchy's inequality on p. 90; Lemma 15.2 (Paired interpolation), p. 104, whose proof uses Cauchy's estimate on the same page. Compared only with the filed section 9(b); no statement rests on it."
-cited_for = ["9"]
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (running heads checked on pp. 89, 90 and 104). Theorem 12.2 (Jet interpolation on a double cover), p. 89, whose proof uses Cauchy's inequality on p. 90; Lemma 15.2 (Paired interpolation), p. 104, whose proof uses Cauchy's estimate on the same page. Compared only with the Cauchy bound of the roadmap's §5.2; no statement rests on it."
+cited_for = ["5.2", "References"]
 
 [[source]]
 id = "OAI26SAClib"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit a2bbc6f of openai/math, Apache-2.0. Keyed by BSD/Ad/RS/ChargeCore.lean; the files BSD/Ad/RS/{ChargeBasic, DirCore, MetricDifferentiability/SpeedProof, SpeedAE, Density, Trace, DirBasic, Compare, RSCore, Surface}.lean, the files Lip.lean, Speed.lean, CATBasic.lean and Bus.lean at the top of the folder, and BSD/P4/Interp/Taylor.lean were read at the same commit through the same service (sixteen files, no sorry and no axiom). The folder BirchSwinnertonDyer does not exist at commit 25d68c0, where the OAI26lib key of older packages of this collection is pinned. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "Exact supplier contracts", "References"]
