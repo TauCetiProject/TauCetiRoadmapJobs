@@ -1,0 +1,322 @@
+{
+  "roadmap": "EntropyTopologiesAndProbes",
+  "title": "Entropy topologies and probes, part I: probes, the entropy topology, reduced abelian sheaves, directed Hausdorff excess and entropy",
+  "parent": null,
+  "summary": "Supplier roadmap for the statement, given named inputs, that for every abelian variety over a number field the order of vanishing of its L-function at s = 1 equals the rank and the leading coefficient is the predicted one (LeadingTermsOfLFunctionsOfAbelianVarieties), reached through EntropyTopologiesAndProbesPartII. Defines probes (small categories with nonempty hom-sets, a terminal object, chosen binary products, a closed two-sided ideal of null arrows with monic N-kernels and a loss in [0, ∞] with (L1)-(L3)) and saturation; the cost of a condition, local conditions and the entropy topology (headline (1), with its general form for weighted categories with a closed ideal); the sheaf condition by separation and gluing (2); sheafification, quotients, limits and the abelian category of reduced sheaves (3), with its general form for sheaves vanishing where only the maximal sieve covers; subsheaves and pointed subsheaves on any site; the directed Hausdorff excess and entropy with the vanishing criterion, triangle inequality and adjunction (4)-(6), the product lower bound, product additivity, shear inequality and complement formula (7)-(10); and the losses of real dimensions with the cost formula (11), (12).",
+  "baseline": {
+    "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+    "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Probes",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "ProbeKit",
+          "statement": "A probe kit on a small category C: (K1) nonempty hom-sets; (K2) a terminal object 1; (K3) chosen binary products with pairing; (K4) a two-sided ideal N of null arrows, closed under pairing and containing id_1; (K5) for each f : X → Y a monic N-kernel ι_f : Z(f) → X, f∘ι_f null and universal among g with f∘g null; (K6) id of Z(id_X) null. X is N-trivial if id_X is null; qX = Z(id_X). API (a)-(d): 1 and qX are N-trivial, arrows from or to N-trivial objects are null, pairing is natural and null iff both components are; f is null iff it factors through an N-trivial object, uniquely through ι_Y; closedness of N is equivalent to (K6); ι_f∘a null iff a null; N-monic f has N-trivial Z(f), and ι_f and isomorphisms are N-monic. General statement (e): for a two-sided ideal with monos ι_Y : qY → Y through which exactly the null arrows factor, N-kernels are the pullbacks of ι_Y; with qY N-trivial, the ι_X form the counit of a coreflection onto N-trivial objects, invertible exactly at them; for zero morphisms N-kernels are kernel forks.",
+          "hypotheses": ["C a small category"],
+          "locator": {"source": "OAI26SAClib", "where": "ProbeCore.lean, Kit, Kit.quiet, Kit.silent_factors, Kit.silent_comp_ι_iff; Probe/Kit/RealDim.lean, quiet_fiber"},
+          "prerequisites": ["mathlib:CategoryTheory.Limits.IsTerminal", "mathlib:CategoryTheory.Limits.BinaryFan.isLimitMk", "mathlib:CategoryTheory.Limits.prod.comp_lift", "mathlib:CategoryTheory.MorphismProperty.Respects", "mathlib:CategoryTheory.IsPullback", "mathlib:CategoryTheory.Limits.KernelFork"],
+          "api": [
+            {"name": "ProbeKit.IsNTrivial", "role": "definition", "statement": "X is N-trivial iff id_X is null."},
+            {"name": "ProbeKit.null_iff_factors", "role": "characterisation", "statement": "f is null iff it factors through an N-trivial object, and then uniquely through ι_Y."},
+            {"name": "ProbeKit.null_comp_ι_iff", "role": "cancellation", "statement": "ι_f∘a is null iff a is null."},
+            {"name": "isNKernel_iff_isPullback", "role": "general statement", "statement": "For a two-sided ideal with monos ι_Y through which exactly the null arrows factor, i is an N-kernel of f iff it is a pullback of ι_Y along f."}
+          ],
+          "tests": [
+            {"name": "vector-space kit", "kind": "computation", "statement": "On finite-dimensional vector spaces with zero maps null and kernels as N-kernels, (K1)-(K6) hold, 0 is the only N-trivial object and the N-monic maps are the injective maps."},
+            {"name": "non-closed ideal", "kind": "non-example", "statement": "N = {h, h∘g} in the category W → V → U is a two-sided ideal with no null identity, so h factors through no N-trivial object."}
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "Probe",
+          "statement": "A probe is a small category with a probe kit and a loss on arrows in [0, ∞] with (L1) loss(e) = 0 for isomorphisms, (L2) loss(g∘f) ≤ loss(f) + loss(g), (L3) loss⟨f, g⟩ = loss(f) + loss(g∘ι_f). General statement: in a weighted category (w(id) = 0, subadditive), composing with an isomorphism e with w(e) = w(e⁻¹) = 0 on either side preserves weights; so loss(id) = 0 and loss(e∘f) = loss(f) = loss(f∘e).",
+          "hypotheses": ["a probe kit on a small category C"],
+          "locator": {"source": "OAI26SAClib", "where": "ProbeCore.lean, Probe, Probe.loss_id, Probe.loss_comp_iso"},
+          "prerequisites": ["target:1.1"],
+          "api": [
+            {"name": "Probe.loss_comp_iso", "role": "invariance", "statement": "Composing on either side with an isomorphism leaves the loss unchanged."}
+          ],
+          "tests": [
+            {"name": "pairing law on the diagonal", "kind": "non-example", "statement": "In the vector-space probe loss⟨id_k, id_k⟩ = 1 = loss(id_k) + loss(0 → k); the variant loss(f) + loss(g) gives 0."},
+            {"name": "one-object probe", "kind": "degenerate", "statement": "The terminal category with loss 0 and all arrows null is a probe."}
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "Probe.Saturated",
+          "statement": "A probe is saturated if (S1) every sequence (X_n) admits (T_n) with T_n ≅ T_(n+1) × X_n, and (S2) every tower f_n : X_(n+1) → X_n over Y with g_n∘f_n = g_(n+1) and loss(g_n) ≤ B admits T and p_n : T → X_n with f_n∘p_(n+1) = p_n and loss(g_0∘p_0) ≤ B.",
+          "hypotheses": ["P a probe"],
+          "locator": {"source": "OAI26SAClib", "where": "ProbeCore.lean, Probe.Saturated"},
+          "prerequisites": ["target:1.2"],
+          "tests": [
+            {"name": "one-object probe saturated", "kind": "degenerate", "statement": "T_n = 1 and p_n = id satisfy (S1) and (S2)."},
+            {"name": "vector spaces not saturated", "kind": "non-example", "statement": "X_n = k forces dim T_0 = dim T_n + n for all n."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Cost, local conditions, the entropy topology and its sheaves",
+      "targets": [
+        {
+          "id": "2.4",
+          "kind": "definition",
+          "name": "arrowCost",
+          "statement": "cost(p) = inf{loss(f) : p(f)} for a condition p on arrows into U (empty condition: ∞). (a) cost(p) ≤ loss(f) for p(f); it is the greatest lower bound; cost(p) < r yields f with p(f), loss(f) < r; cost is antitone in p. (b) General statement: for a Lawvere metric d (d(x, x) = 0, triangle inequality) and A, B ⊆ E, d(x, B) = inf_b d(x, b) and H(A, B) = sup_a d(a, B) satisfy d(x, B) ≤ d(x, y) + d(y, B), d(x, B) ≤ d(x, A) + H(A, B), H(A, C) ≤ H(A, B) + H(B, C), H monotone in A and antitone in B; instance d(f, h) = inf{loss(g) : f∘g = h} on arrows into U with d(id, h) = loss(h), d(f, p) = cost(f*p), so cost(p) ≤ loss(f) + cost(f*p). (c) If cost(f*p) ≤ r whenever q(f), then cost(p) ≤ cost(q) + r.",
+          "hypotheses": ["P a probe (for (a), (c) and the instance)", "d a Lawvere metric on a set E (for the general part of (b))"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Logic.lean, cost, cost_le, le_cost, get_of_cost_lt, cost_mono, cost_le_restrict, cost_bind"},
+          "prerequisites": ["target:1.2", "mathlib:iInf_le", "mathlib:le_sInf", "mathlib:sInf_le_sInf", "mathlib:sInf_lt_iff", "mathlib:ENNReal.iInf_add"],
+          "api": [
+            {"name": "lawvereInfDist", "role": "definition", "statement": "d(x, B) = inf over b ∈ B of d(x, b) for a Lawvere metric d."},
+            {"name": "lawvereExcess", "role": "definition", "statement": "H(A, B) = sup over a ∈ A of d(a, B)."},
+            {"name": "lawvereExcess_triangle", "role": "triangle inequality", "statement": "H(A, C) ≤ H(A, B) + H(B, C)."}
+          ],
+          "tests": [
+            {"name": "asymmetry", "kind": "computation", "statement": "In the vector-space probe d(id_k, 0_k) = 1 and d(0_k, id_k) = ∞."},
+            {"name": "empty and full conditions", "kind": "degenerate", "statement": "cost(∅) = ∞ and the full condition has cost 0."},
+            {"name": "cost of nullity", "kind": "computation", "statement": "The cost of 'a is null' into kⁿ is n."}
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "definition",
+          "name": "IsLocalCondition",
+          "statement": "p persists at f if p(f∘g) for all g; p is local if (i) p holds on every null arrow into U and (ii) for every f : V → U the condition 'p persists at f∘g' has cost 0. (a) the full condition is local; (b) local conditions are upward closed; (c) stable under pullback; (d) local implies cost 0; (e) local at an N-trivial U contains id_U; (f) 'p persists' is local when p is; (g) local character: p local and f*q local for all f with p(f) imply q local; (h) closed under conjunction; (i) local conditions form a filter, I-complete for finite I, and I-completeness is closure under intersections of fewer than (#I)⁺ members. General statement: in a preorder {x : ↓x ⊆ S} is the largest lower set in S.",
+          "hypotheses": ["P a probe", "U an object of C"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Logic.lean, Persistent, Loc, Loc.pure, Loc.mono, Loc.res, Loc.cost_zero, Loc.now_quiet, Loc.persistent, Loc.bind, Loc.and; Probe/PartProd.lean, LocChoice"},
+          "prerequisites": ["target:1.1", "target:1.2", "target:2.4", "mathlib:Filter.inter_mem", "mathlib:CardinalInterFilter.cardinal_sInter_mem", "mathlib:Filter.mem_ofCardinalInter"],
+          "api": [
+            {"name": "IsLocalCondition.bind", "role": "local character", "statement": "If p is local and f*q is local whenever p(f), then q is local."},
+            {"name": "IsLocalCondition.and", "role": "filter", "statement": "The conjunction of two local conditions is local."}
+          ],
+          "tests": [
+            {"name": "cost zero is not locality", "kind": "non-example", "statement": "'f is surjective' into k has cost 0 but misses the null arrow 0 → k."},
+            {"name": "N-trivial object", "kind": "degenerate", "statement": "At the object 0 of the vector-space probe a condition is local iff it holds for every arrow into 0."}
+          ]
+        },
+        {
+          "id": "2.6",
+          "kind": "theorem",
+          "name": "mem_entropyTopology_iff",
+          "statement": "(a) A sieve S on U is covering if it contains every null arrow into U and cost(f*S) = 0 for all f; J_P is the infimum of the Grothendieck topologies in which every covering sieve covers. (1) The J_P-covering sieves are exactly the covering sieves. (b) A condition is local iff it contains a covering sieve; only the maximal sieve covers an object with null identity; the covering filters are I-complete iff I-indexed intersections of covering sieves cover. (c) General statement: for a small category with a weight (w(id) = 0, subadditive) and a closed two-sided ideal N, the sieves containing the N-arrows into U with cost zero after every pullback form a Grothendieck topology, and local conditions are those containing a covering sieve.",
+          "hypotheses": ["P a probe (for (a), (1), (b))", "a weighted small category with a closed two-sided ideal (for (c))"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Topology.lean, top, mem_top; Probe/Logic.lean, Loc.persistent, Loc.mono, Loc.now_quiet"},
+          "prerequisites": ["target:1.1", "target:1.2", "target:2.4", "target:2.5", "mathlib:CategoryTheory.GrothendieckTopology", "mathlib:CategoryTheory.GrothendieckTopology.mem_sInf"],
+          "api": [
+            {"name": "entropyTopology", "role": "definition", "statement": "sInf of the Grothendieck topologies containing every covering sieve."},
+            {"name": "isLocalCondition_iff_exists_covering", "role": "characterisation", "statement": "A condition is local iff it contains a covering sieve."},
+            {"name": "weightedTopology_isGrothendieck", "role": "general statement", "statement": "For a weighted small category with a closed two-sided ideal the covering sieves form a Grothendieck topology."}
+          ],
+          "tests": [
+            {"name": "chaotic topology for vector spaces", "kind": "computation", "statement": "In the vector-space probe only maximal sieves cover; the sieve of zero maps into U ≠ 0 contains all null arrows but has cost dim U."},
+            {"name": "finite abelian groups", "kind": "computation", "statement": "The sieve generated by ℤ/4 → ℤ/2 covers ℤ/2 without containing its identity."},
+            {"name": "closedness needed", "kind": "non-example", "statement": "For N = {h, h∘g} on W → V → U with weights 0, transitivity fails for the sieve generated by h∘g."}
+          ]
+        },
+        {
+          "id": "2.7",
+          "kind": "theorem",
+          "name": "isSheaf_entropyTopology_iff",
+          "statement": "(2) A presheaf of sets X is a J_P-sheaf iff (sep) x = y whenever 'x|f = y|f' is local in f, and (glue) every stable, uniquely and locally solvable family of predicates p_f on X(V) has an x ∈ X(U) with x|f = y whenever p_f(y); a presheaf of abelian groups is a J_P-sheaf iff its underlying presheaf of sets satisfies (sep) and (glue). (b) A presheaf of abelian groups is reduced if it vanishes on N-trivial objects (then x|f = 0 for null f); reduced sheaves are the full subcategory of Sh(J_P; Ab) on reduced objects; the reduced presheaves with (sep) and (glue) embed fully faithfully in Sh(J_P; Ab) with essential image the reduced sheaves.",
+          "hypotheses": ["P a probe", "presheaves valued in the universe of C"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Sheaf.lean, Pre.IsSheaf, PreAb.Reduced, RAb; Probe/Topology.lean, Pre.isSheaf_iff, PreAb.isSheaf_iff, toSheaf, toSheafFullyFaithful, RAb.eval"},
+          "prerequisites": ["target:1.1", "target:2.5", "target:2.6", "mathlib:CategoryTheory.Presheaf.IsSheaf", "mathlib:CategoryTheory.Sheaf", "mathlib:CategoryTheory.isSheaf_iff_isSheaf_of_type", "mathlib:CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget", "mathlib:CategoryTheory.Presieve.IsSheaf", "mathlib:CategoryTheory.Presieve.IsSheafFor", "mathlib:CategoryTheory.Presieve.isSeparatedFor_and_exists_isAmalgamation_iff_isSheafFor", "mathlib:CategoryTheory.ObjectProperty.FullSubcategory", "mathlib:CategoryTheory.ObjectProperty.ι", "mathlib:CategoryTheory.ObjectProperty.fullyFaithfulι"],
+          "api": [
+            {"name": "IsReduced", "role": "definition", "statement": "X(U) = 0 for every N-trivial U."},
+            {"name": "ReducedSheaf", "role": "definition", "statement": "The full subcategory of Sh(J_P; Ab) on reduced objects."}
+          ],
+          "tests": [
+            {"name": "reduced sheaf on finite abelian groups", "kind": "computation", "statement": "Hom(−, ℤ/2) is a reduced sheaf."},
+            {"name": "reducedness is a condition", "kind": "non-example", "statement": "The constant presheaf ℤ on the vector-space probe is a sheaf but not reduced."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "The abelian category of reduced sheaves",
+      "targets": [
+        {
+          "id": "3.8",
+          "kind": "theorem",
+          "name": "reducedSheafification",
+          "statement": "(a) General statement: for a left exact reflection a ⊣ i and π with a kernel pair and aπ effective epi, maps Y → iZ are the maps X → iZ equalising the kernel pair; on a small site, maps from the target of a locally surjective π to a sheaf are the maps constant on fibres, and for locally bijective π all maps; every presheaf has a sheafification. (b) Locally surjective (injective) maps are surjective (injective) over N-trivial objects; sheafification of a reduced presheaf is a reduced sheaf with the universal property among reduced sheaves. (c) For a subgroup presheaf k ⊆ X equal to X on N-trivial objects, X/k is reduced, a(X/k) represents the maps killing k to all abelian sheaves and is the cokernel of k → X for sheaves; a quotient of X by k (π vanishing on k with X/k → Y locally bijective, equivalently locally surjective with locally trivial kernel modulo k) exists, is universal among maps to reduced sheaves killing k, and is unique up to unique isomorphism.",
+          "hypotheses": ["P a probe", "k ⊆ X a subgroup presheaf with k(U) = X(U) for N-trivial U (for (c))"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Sheafify.lean, LocSurj.surjective_quiet, LocInj.injective_quiet, LocSurj.reduced, assoc, assocDesc, assocMap; Probe/PreAb/Kernel.lean, Kernel, IsProjection, exists_projection, desc, ext"},
+          "prerequisites": ["target:2.5", "target:2.6", "target:2.7", "mathlib:CategoryTheory.Presheaf.IsLocallySurjective", "mathlib:CategoryTheory.Presheaf.IsLocallyInjective", "mathlib:CategoryTheory.EffectiveEpiStruct.isColimitCoforkOfIsPullback", "mathlib:CategoryTheory.GrothendieckTopology.W_iff_isLocallyBijective", "mathlib:CategoryTheory.presheafToSheaf", "mathlib:CategoryTheory.toSheafify", "mathlib:CategoryTheory.sheafificationAdjunction", "mathlib:CategoryTheory.Sheaf.isColimitSheafifyCocone", "mathlib:CategoryTheory.Presheaf.isLocallySurjective_iff_range_sheafify_eq_top", "mathlib:CategoryTheory.Subfunctor.sheafifyLift", "mathlib:CategoryTheory.Subfunctor.to_sheafifyLift", "mathlib:CategoryTheory.Subfunctor.to_sheafify_lift_unique", "mathlib:QuotientAddGroup.map", "mathlib:CategoryTheory.HasSheafify", "mathlib:CategoryTheory.GrothendieckTopology.HasSheafCompose", "mathlib:CategoryTheory.GrothendieckTopology.PreservesSheafification", "mathlib:CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective", "tauceti:CategoryTheory.Presheaf.surjective_app_of_isLocallySurjective", "tauceti:CategoryTheory.Presheaf.injective_app_of_isLocallyInjective", "tauceti:CategoryTheory.isIso_homMk_sheafifyLift"],
+          "api": [
+            {"name": "IsQuotientSheaf", "role": "definition", "statement": "π : X → Y vanishes on k and X/k → Y is locally bijective."}
+          ],
+          "tests": [
+            {"name": "quotient sheaf is not sectionwise", "kind": "computation", "statement": "For X = Hom(−, ℤ/4), k the maps into 2ℤ/4ℤ, (X/k)(ℤ/2) = 0 while the quotient sheaf Hom(−, ℤ/2) has value ℤ/2 there."},
+            {"name": "chaotic case", "kind": "degenerate", "statement": "In the vector-space probe the quotient is the sectionwise quotient."}
+          ]
+        },
+        {
+          "id": "3.9",
+          "kind": "theorem",
+          "name": "reducedSheaf_hasLimits_hasColimits",
+          "statement": "(a) Reduced sheaves have limits and colimits of diagrams small relative to the universe of C, preserved by the inclusion into Sh(J_P; Ab); evaluation preserves limits. (b) Binary products and products over index types of universe at most that of C are sectionwise, with componentwise projections, pairings and product maps. (c) Reduced sheaves form a preadditive category with sectionwise addition; inclusion and evaluation are additive.",
+          "hypotheses": ["P a probe in universe max u v, index types in universe v (for (b))"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Limits.lean; Probe/Product.lean, RAb.prod, IsSheaf.pi, Reduced.pi; Probe/Preadditive.lean; Probe/Abelian.lean"},
+          "prerequisites": ["target:2.7", "target:3.8", "mathlib:CategoryTheory.Sheaf.createsLimits", "mathlib:CategoryTheory.Sheaf.isColimitSheafifyCocone", "mathlib:CategoryTheory.Sheaf.Hom.add_app"],
+          "tests": [
+            {"name": "empty product", "kind": "degenerate", "statement": "The empty product is the zero reduced sheaf."}
+          ]
+        },
+        {
+          "id": "3.10",
+          "kind": "theorem",
+          "name": "reducedSheaf_abelian",
+          "statement": "(3) The reduced sheaves form an abelian category (hence have finite biproducts). (b) A morphism of reduced sheaves is mono iff injective on sections, epi iff locally surjective, iso iff bijective on sections. (c) General statement: on a small site, for a set Q of objects each covered only by its maximal sieve, the abelian sheaves vanishing on Q form a full subcategory of Sh(J; Ab) containing 0 and closed under kernels, cokernels, finite products and small limits and colimits; it is abelian, with monos the sectionwise injections and epis the locally surjective maps.",
+          "hypotheses": ["P a probe (for (3), (b))", "(C, J) a small site and Q a set of objects covered only by their maximal sieves (for (c))"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Abelian.lean, coimageImageComparison_iso, mono_iff, epi_iff, isIso_iff"},
+          "prerequisites": ["target:2.6", "target:2.7", "target:3.8", "target:3.9", "mathlib:CategoryTheory.sheafIsAbelian", "mathlib:CategoryTheory.ObjectProperty.FullSubcategory", "mathlib:CategoryTheory.ObjectProperty.ContainsZero", "mathlib:CategoryTheory.ObjectProperty.IsClosedUnderKernels", "mathlib:CategoryTheory.ObjectProperty.IsClosedUnderCokernels", "mathlib:CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts", "mathlib:CategoryTheory.Abelian.hasFiniteBiproducts", "mathlib:CategoryTheory.Sheaf.createsLimits", "mathlib:AddCommGrpCat.mono_iff_injective", "mathlib:CategoryTheory.Sheaf.isLocallySurjective_iff_epi'", "tauceti:CategoryTheory.Presheaf.surjective_app_of_isLocallySurjective", "tauceti:CategoryTheory.Presheaf.injective_app_of_isLocallyInjective"],
+          "api": [
+            {"name": "vanishingSheaves_abelian", "role": "general statement", "statement": "Sheaves of abelian groups vanishing on objects covered only by their maximal sieve form an abelian full subcategory."}
+          ],
+          "tests": [
+            {"name": "epi not surjective", "kind": "non-example", "statement": "Hom(−, ℤ/4) → Hom(−, ℤ/2) is an epimorphism of reduced sheaves not surjective over ℤ/2; with its kernel it gives a short exact sequence."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Pointed subsheaves, directed Hausdorff excess and entropy",
+      "targets": [
+        {
+          "id": "4.11",
+          "kind": "theorem",
+          "name": "subsheaf_frame",
+          "statement": "On any site: (a) subfunctors of a presheaf form a frame and closure is a nucleus, so subsheaves of a sheaf form a frame (meets sectionwise, joins closed unions); (b) φ⁻¹(cl B) = cl(φ⁻¹B) for presheaf maps; for sheaf maps φ⁻¹ preserves meets and joins with left adjoint φ_* (closed image) and Frobenius reciprocity φ_*(A ⊓ φ⁻¹B) = φ_*A ⊓ B; (c) subsheaves are the subobjects in sheaves of sets, which form a regular category whose regular epis are the locally surjective maps, with image factorisation toImage, imageι, and φ⁻¹, φ_* become Subobject.pullback and Subobject.exists.",
+          "hypotheses": ["(C, J) a site; sheaves of sets in any universe"],
+          "locator": {"source": "Stacks", "where": "Lemmas 7.11.2 and 7.11.3 (Tags 00WN, 086K), p. 21"},
+          "prerequisites": ["mathlib:CategoryTheory.Subfunctor", "mathlib:CategoryTheory.Subfunctor.sieveOfSection", "mathlib:CategoryTheory.Subfunctor.sheafify", "mathlib:CategoryTheory.Subfunctor.le_sheafify", "mathlib:CategoryTheory.Subfunctor.sheafify_sheafify", "mathlib:CategoryTheory.Subfunctor.eq_sheafify_iff", "mathlib:CategoryTheory.Subfunctor.sheafify_le", "mathlib:CategoryTheory.Subfunctor.sheafifyLift", "mathlib:CategoryTheory.Subfunctor.to_sheafify_lift_unique", "mathlib:CategoryTheory.Subfunctor.iSup_min", "mathlib:CategoryTheory.Subfunctor.image", "mathlib:CategoryTheory.Subfunctor.preimage", "mathlib:CategoryTheory.Subfunctor.image_le_iff", "mathlib:CategoryTheory.Subfunctor.orderIsoSubobject", "mathlib:CategoryTheory.GrothendieckTopology.intersection_covering_iff", "mathlib:CategoryTheory.GrothendieckTopology.pullback_close", "mathlib:Nucleus", "mathlib:Order.Frame.ofMinimalAxioms", "mathlib:CategoryTheory.Sheaf.createsLimits", "mathlib:CategoryTheory.Presheaf.isLocallySurjective_iff_range_sheafify_eq_top", "mathlib:CategoryTheory.Sheaf.image", "mathlib:CategoryTheory.Sheaf.toImage", "mathlib:CategoryTheory.Sheaf.imageι", "mathlib:CategoryTheory.Regular", "mathlib:CategoryTheory.Regular.exists_inf_pullback_eq_exists_inf", "mathlib:CategoryTheory.Subobject.pullback", "mathlib:CategoryTheory.Subobject.exists", "mathlib:CategoryTheory.Subobject.existsPullbackAdj", "tauceti:CategoryTheory.Subfunctor.mem_sheafify_iff", "tauceti:CategoryTheory.Subfunctor.mem_sieveOfSection_iff"],
+          "api": [
+            {"name": "Subfunctor.frame", "role": "instance", "statement": "The subfunctors of a presheaf of sets form a frame."},
+            {"name": "sheafifyNucleus", "role": "definition", "statement": "Closure under covering sieves as a nucleus on subfunctors."},
+            {"name": "Sheaf.regular", "role": "instance", "statement": "Sheaves of sets on a site form a regular category."}
+          ],
+          "tests": [
+            {"name": "presheaf image versus image sheaf", "kind": "computation", "statement": "The presheaf image of Hom(−, ℤ/4) → Hom(−, ℤ/2) is not closed; its closure is everything."},
+            {"name": "chaotic case", "kind": "degenerate", "statement": "With only maximal sieves covering, closure is the identity."}
+          ]
+        },
+        {
+          "id": "4.12",
+          "kind": "definition",
+          "name": "PointedSubsheaf",
+          "statement": "For a 0-pointed sheaf of sets X on a site, the pointed subsheaves are the subsheaves containing {0}, the interval Part(X) above {0}. (a) Part(X) is a frame (nonempty joins as subsheaves, empty join {0}); local closures of predicates true at 0 are pointed subsheaves. (b) For 0-preserving φ the adjunction φ_* ⊣ φ⁻¹ and reciprocity restrict; φ_* preserves joins, φ⁻¹ meets and nonempty joins; both functorial. (c) Pullback along automorphisms, intertwining, and negation −A = (−id)⁻¹A as an involutive frame automorphism for sheaves of abelian groups, with (−φ)_*A = −φ_*A and (−φ)⁻¹B = −φ⁻¹B. Instance: on J_P, restriction-stable sets of sections with 0 closed under local membership.",
+          "hypotheses": ["X a sheaf of sets with a global section 0 on a site"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Part.lean, RAb.Part, Part.localize; Probe/RAb/Part/PartOps.lean, gc, image_inf_preimage, negOrderIso, image_neg, preimage_neg"},
+          "prerequisites": ["target:4.11", "target:2.5", "target:2.6", "target:2.7", "mathlib:Sublocale.carrier.instFrame", "mathlib:CategoryTheory.Subfunctor.sheafify_isSheaf", "mathlib:CategoryTheory.Subfunctor.le_sheafify", "mathlib:CategoryTheory.Subfunctor.isSheaf_iff", "mathlib:CategoryTheory.Subfunctor.preimage_id", "mathlib:CategoryTheory.Subfunctor.preimage_comp", "mathlib:CategoryTheory.Subobject.mapIso", "mathlib:CategoryTheory.Subobject.exists", "mathlib:CategoryTheory.Subobject.existsPullbackAdj"],
+          "api": [
+            {"name": "PointedSubsheaf.image", "role": "direct image", "statement": "φ_*A, the closed image of A."},
+            {"name": "PointedSubsheaf.preimage", "role": "inverse image", "statement": "φ⁻¹B."},
+            {"name": "PointedSubsheaf.image_le_iff", "role": "adjunction", "statement": "φ_*A ≤ B iff A ≤ φ⁻¹B."}
+          ],
+          "tests": [
+            {"name": "empty join and kernels", "kind": "non-example", "statement": "For reduction mod 2 on Hom(−, ℤ/4), φ⁻¹{0} ≠ {0}, so φ⁻¹ does not preserve the empty join."}
+          ]
+        },
+        {
+          "id": "4.13",
+          "kind": "theorem",
+          "name": "PointedSubsheaf.add_eq_image_prod",
+          "statement": "On any site, for sheaves of abelian groups: (a) A + B = closure of sectionwise sums = σ_*(A × B); A + B ≤ E iff sections sum into E; ordered commutative monoid with identity {0}; negation distributes; + and − monotone and preserve nonempty joins. (b) Direct image preserves sums, differences, finite sums and multiples; projection formula φ⁻¹(φ_*A + B) = A + φ⁻¹B and φ⁻¹B + φ⁻¹D ≤ φ⁻¹(B + D), also for subsheaves of sheaves of groups. (c) lim of monic components is monic and represents ⨅ π_j⁻¹S_j; A × B = pr₁⁻¹A ⊓ pr₂⁻¹B with projection images A, B. (d) Indexed products: (∏φ_i)⁻¹(∏D_i) = ∏φ_i⁻¹D_i, ∏A_i + ∏B_i ≤ ∏(A_i + B_i), (∏φ_i)_*(∏A_i) ≤ ∏(φ_i)_*A_i, with equality when I-indexed intersections of covering sieves cover (always for finite I).",
+          "hypotheses": ["(C, J) a site; sheaves of abelian groups; additive maps; small index sets"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Part.lean, add_le_iff; Probe/RAb/Part/PartOps.lean, image_add, add_preimage_le, preimage_image_add, add_eq_zero, image_nsmul, mem_sum; Probe/PartProd.lean, LocChoice, Part.prod, image_fst, image_snd, prod_add_prod, image_prodMap, preimage_prodMap"},
+          "prerequisites": ["target:4.11", "target:4.12", "target:2.5", "target:2.6", "target:3.9", "mathlib:CategoryTheory.Limits.limMap_mono", "mathlib:CategoryTheory.Sheaf.createsLimits", "mathlib:CategoryTheory.GrothendieckTopology.intersection_covering_iff", "mathlib:Set.add_image_prod", "mathlib:Set.image_add", "mathlib:Set.preimage_add_preimage_subset"],
+          "api": [
+            {"name": "PointedSubsheaf.prod", "role": "definition", "statement": "A × B = pr₁⁻¹A ⊓ pr₂⁻¹B."},
+            {"name": "PointedSubsheaf.preimage_image_add", "role": "projection formula", "statement": "φ⁻¹(φ_*A + B) = A + φ⁻¹B."}
+          ],
+          "tests": [
+            {"name": "two lines", "kind": "computation", "statement": "Hom(−, L₁) + Hom(−, L₂) = Hom(−, k²) and their meet is {0}."},
+            {"name": "empty join", "kind": "degenerate", "statement": "A + {0} = A, so + preserves the empty join only for A = {0}."}
+          ]
+        },
+        {
+          "id": "4.14",
+          "kind": "theorem",
+          "name": "excess_eq_zero_iff",
+          "statement": "For reduced sheaves X, Y on J_P, pointed subsheaves A, B, C of X, A′, B′ of Y and φ : X → Y: with d((U, x), (V, y)) = inf{loss(f) : x|f = y}, c_B(x) the cost of {f : x|f ∈ B}, H(A, B) = sup of c_B over sections of A and ent(X) = H(X, {0}): (a) the cost identities and local bound; (b) H(A, B) ≤ r iff c_B ≤ r on A, monotonicity, H ≤ ent, H(A, X) = H({0}, A) = H(A, A) = 0; (4) H(A, B) = 0 iff A ≤ B; (5) H(A, C) ≤ H(A, B) + H(B, C), H(A, B ⊓ C) = H(A, C) if A ≤ B and consequences; (6) adjoint maps of Lawvere metric spaces are nonexpansive, H(φ_*A, B′) = H(A, φ⁻¹B′), φ_*, φ⁻¹ nonexpansive, H(−A, −B) = H(A, B); (c) H(⨆A_i, B) = sup_i H(A_i, B).",
+          "hypotheses": ["P a probe", "X, Y reduced sheaves of abelian groups on J_P"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Part.lean, Part.cost, h, RAb.entropy; Probe/Capacity.lean, h_le_iff, mem_iff_cost, h_triangle, h_inf_of_le, h_image, h_image_le, h_preimage_le, h_iSup, h_sup"},
+          "prerequisites": ["target:2.4", "target:2.5", "target:2.7", "target:4.12"],
+          "api": [
+            {"name": "sectionCost", "role": "definition", "statement": "c_B(x) = cost of the sieve of arrows along which x restricts into B."},
+            {"name": "excess", "role": "definition", "statement": "H(A, B) = sup over sections x of A of c_B(x)."},
+            {"name": "entropy", "role": "definition", "statement": "ent(X) = H(X, {0})."},
+            {"name": "excess_image_eq_excess_preimage", "role": "adjunction", "statement": "H(φ_*A, B′) = H(A, φ⁻¹B′)."}
+          ],
+          "tests": [
+            {"name": "entropy of Hom(−, kᵐ)", "kind": "computation", "statement": "c_0(x) = rank x, so the entropy is m."},
+            {"name": "vanishing detects inclusion", "kind": "computation", "statement": "H(Hom(−, L₁), Hom(−, L₂)) = 1 for distinct lines."},
+            {"name": "logarithmic value", "kind": "computation", "statement": "ent(Hom(−, ℤ/2)) = log 2 in the finite abelian group probe."}
+          ]
+        },
+        {
+          "id": "4.15",
+          "kind": "theorem",
+          "name": "excess_prod",
+          "statement": "For reduced sheaves X, Y, j = ⟨0, id⟩ : Y → X × Y: (7) c_((pr₁)_*C)(x) + c_(j⁻¹C)(y) ≤ c_C((x|pr_U, y|pr_V)), so H(A, (pr₁)_*C) + H(B, j⁻¹C) ≤ H(A × B, C); (8) H(A × B, A′ × B′) = H(A, A′) + H(B, B′), so ent(X × Y) = ent(X) + ent(Y); (9) H(A, C − B) + H(B, C) ≤ H(A + B, C); (b) H(A + B, C + D), H(A − B, C − D) ≤ H(A, C) + H(B, D), finite sums; (10) H(A, B) + H(B, {0}) ≤ H(A − B, {0}) and H(X, B) + H(B, {0}) = ent(X).",
+          "hypotheses": ["P a probe", "X, Y reduced sheaves of abelian groups on J_P"],
+          "locator": {"source": "OAI26SAClib", "where": "Probe/Capacity.lean, cost_lower, h_lower, h_prod, RAb.entropy_prod, h_shear, h_add_add_le, h_sub_sub_le, h_sum_sum_le, h_add_le_sub, h_add_top"},
+          "prerequisites": ["target:1.1", "target:1.2", "target:2.4", "target:2.7", "target:3.9", "target:4.11", "target:4.12", "target:4.13", "target:4.14", "mathlib:ENNReal.iSup_add"],
+          "api": [
+            {"name": "entropy_prod", "role": "additivity", "statement": "ent(X × Y) = ent(X) + ent(Y)."},
+            {"name": "excess_shear", "role": "shear inequality", "statement": "H(A, C − B) + H(B, C) ≤ H(A + B, C)."},
+            {"name": "excess_top_add_entropy", "role": "complement formula", "statement": "H(X, B) + H(B, {0}) = ent(X)."}
+          ],
+          "tests": [
+            {"name": "additivity not maximum", "kind": "non-example", "statement": "ent(Hom(−, k) × Hom(−, k)) = 2, not 1."},
+            {"name": "complement formula", "kind": "computation", "statement": "For Hom(−, L) in Hom(−, k²): 1 + 1 = 2."},
+            {"name": "shear with equality", "kind": "computation", "statement": "A = X, B = Hom(−, L), C = {0}: 1 + 1 = 2 = H(X + B, {0})."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Losses from a real dimension",
+      "targets": [
+        {
+          "id": "5.16",
+          "kind": "theorem",
+          "name": "RealDimension.loss_pair",
+          "statement": "A real dimension on a probe kit is δ : Ob C → ℝ with (D1) δ ≥ 0, (D2) isomorphism invariance, (D3) δ = 0 on N-trivial objects, (D4) δ(X × Y) = δX + δY, (D5) δX ≤ δY + δZ(f). (a) δX ≤ δY for N-monic f; δZ(f) ≤ δX; δW ≤ δZ(f) for N-monic g with f∘g null; δZ(f) = δX for null f; general statements (i) ι_f∘ι_(g∘ι_f) is an N-kernel of ⟨f, g⟩ when N is pairing-closed in both directions, (ii) k : Z(f) → Z(g∘f) is an N-kernel of b : Z(g∘f) → Z(g) when N-kernel inclusions are N-monic; so δZ⟨f, g⟩ = δZ(g∘ι_f) and δZ(g∘f) ≤ δZ(g) + δZ(f). (11) λ(f) = δY − δX + δZ(f) is ≥ 0, zero on isomorphisms, subadditive and satisfies λ⟨f, g⟩ = λ(f) + λ(g∘ι_f); λ(f) = δY for null f, λ(ι_f) = δX − δZ(f). (12) In P_δ the cost of 'f∘a is null' over arrows a into X is δX − δZ(f); that of 'a is null' is δX.",
+          "hypotheses": ["a probe kit on a small category C", "δ a real dimension"],
+          "locator": {"source": "OAI26SAClib", "where": "ProbeCore.lean, Kit.RealDim; Probe/Kit/RealDim.lean, δ_fiber_pair, δ_fiber_comp_le, loss, loss_nonneg, loss_comp, loss_pair, loss_iso, loss_silent, loss_ι, cost_silent_comp, cost_silent"},
+          "prerequisites": ["target:1.1", "target:1.2", "target:2.4", "mathlib:ENNReal.ofReal", "mathlib:ENNReal.ofReal_add", "mathlib:ENNReal.ofReal_le_ofReal"],
+          "api": [
+            {"name": "RealDimension", "role": "definition", "statement": "The structure (D1)-(D5)."},
+            {"name": "RealDimension.loss", "role": "definition", "statement": "λ(f) = δY − δX + δZ(f)."},
+            {"name": "RealDimension.cost_null_comp", "role": "cost formula", "statement": "The cost of 'f∘a is null' is δX − δZ(f)."}
+          ],
+          "tests": [
+            {"name": "vector spaces", "kind": "computation", "statement": "δ = dim gives λ = dim coker; (12) gives 0 for f = 0 : k² → k and 2 for f = id."},
+            {"name": "finite abelian groups", "kind": "computation", "statement": "δ = log of the order is a real dimension with λ(f) = log of the order of coker f."},
+            {"name": "kernel term needed", "kind": "non-example", "statement": "δY − δX is −1 on k → 0, while λ = 0."}
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [],
+  "consumers": [
+    {"roadmap": "EntropyTopologiesAndProbesPartII", "what": "the entropy topology (§2.6), the abelian category of reduced sheaves (Layer 3), the excess and entropy (§§4.14, 4.15) and saturation (§1.3), for weighted ultrapowers, the sequential cost bound, countable products and coproducts"},
+    {"roadmap": "OperatorCostsGaugesAndLogVolume", "what": "reduced abelian sheaves (Layer 3) for gauges, and saturated probes (§1.3) for Haar log volume"},
+    {"roadmap": "PairedComplexesAndTheCapacityDeterminantPartVII", "what": "test sites whose reduced sheaves are those of §2.7"}
+  ],
+  "gaps": []
+}

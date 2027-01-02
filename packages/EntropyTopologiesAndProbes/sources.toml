@@ -16,8 +16,8 @@ sha256 = "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-version_note = "Folder preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 355 and 356). Section 47 (Definitions 47.1–47.3, pp. 354–355; Proposition 47.4, pp. 355–356). Compared only (filed section 17); no statement rests on it."
-cited_for = ["17"]
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 355 and 356). Section 47 (Definitions 47.1–47.3, pp. 354–355; Proposition 47.4, pp. 355–356). Cited at the statements it shares with this roadmap and in the provenance comparison; every route here is complete without it."
+cited_for = ["1.1", "1.2", "2.4", "2.6", "2.7", "3.8", "3.10", "4.14", "4.15", "5.16"]
 
 [[source]]
 id = "OAI26SAC2"
@@ -34,8 +34,8 @@ sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 50, 51, 52). Definitions 9.5 and 9.7 (p. 50), Proposition 9.8 (pp. 51–52), Definition 9.9 (p. 52). Compared only (filed sections 3 and 17); no statement rests on it."
-cited_for = ["3", "17"]
+version_note = "Folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6f, Apache-2.0. Printed page numbers equal the page positions (checked at pp. 50, 51, 52). Definitions 9.5 and 9.7 (p. 50), Proposition 9.8 (pp. 51–52), Definition 9.9 (p. 52). Cited for the loss of a null arrow (5.16) and in the provenance comparison with 1.3; no route rests on it."
+cited_for = ["1.3", "5.16"]
 
 [[source]]
 id = "OAI26SAClib"
@@ -53,4 +53,22 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "Commit a2bbc6f of openai/math, Apache-2.0. Keyed by BSD/ProbeCore.lean; the fourteen files BSD/Probe/{Logic, Topology, Sheaf, Sheafify, PreAb/Kernel, Limits, Product, Preadditive, Abelian, Part, RAb/Part/PartOps, PartProd, Capacity, Kit/RealDim}.lean were read at the same commit through the same service. The folder BirchSwinnertonDyer does not exist at commit 25d68c0, where the OAI26lib key of other packages of this collection is pinned, so this is a separate snapshot. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "3.8", "3.9", "3.10", "4.12", "4.13", "4.14", "4.15", "5.16"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project"
+year = 2026
+venue = "Online, open repository; chapter Sites and Sheaves"
+locator_scheme = "tag"
+locator = "Tag 00ZG (Section 7.49, p. 110); also Tags 00W2 (Lemma 7.10.1, p. 16), 00WN and 086K (Lemmas 7.11.2 and 7.11.3, p. 21), 00Z7 (Lemma 7.47.9, p. 106), 00ZJ (Theorem 7.49.3, p. 111)"
+url = "https://stacks.math.columbia.edu/tag/00ZG"
+fetched_from = "https://stacks.math.columbia.edu/download/sites.pdf#nameddest=00ZG"
+fetched_at = "2027-01-02T10:42:34Z"
+sha256 = "d1e48eea2193d890f4da5ce52c4710a70434c677197636c4ceed58ba9d96031f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2027-01-02"
+version_note = "Chapter Sites and Sheaves (sites.pdf), whose printed page numbers equal the page positions. Classical background for the sheaf-theoretic facts of §§2.6, 3.8-3.10 and 4.11; SAC I cites Tag 00ZG (its reference [57]). The routes use the Mathlib declarations named at each statement."
+cited_for = ["2.6", "3.8", "3.9", "3.10", "4.11"]
