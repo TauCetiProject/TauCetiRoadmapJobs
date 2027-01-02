@@ -1,0 +1,520 @@
+{
+ "roadmap": "MinimalCostLiftsPartII",
+ "title": "Minimal cost lifts, part II: leakage, descent, moves and drops of precision on views",
+ "parent": "MinimalCostLifts",
+ "summary": "Supplier roadmap for ZerosOfEllipticLFunctions (all zeros of the completed L-function of an elliptic curve over Q on Re s = 1) and RankAndOrderOfVanishing (rank = order of vanishing at s = 1), reached through MinimalCostLifts, whose lifts of least cost give two-way relations between flags and, through visibility, the witness flags of the shared assembly. It completes the calculus of points of views of a length category: drops between pair-law cones along a ring homomorphism of a convex subring, with tracking and fitting (Layer 0, general form); leakage between points of views read at the joint unit, descent of cut maps, cut isometries, moves of views and the action of automorphisms of the carrier, drops of precision between arenas, and the refinement of a view at a finer scale with its drop (Layer 1).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Drops between pair-law cones along a ring homomorphism",
+   "targets": [
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.IsDrop",
+     "statement": "K, L linearly ordered fields with square-root maps, O a convex subring of K, rho : O -> L a ring homomorphism, P, Q pair-law cones over K, L. a rho-tracks b iff a in O and rho a = b; x fits O iff x has a box in O; a rho-drop delta : P -> Q keeps, on elements fitting O and for a rho-tracking b, pairings (pi(x,y) rho-tracks pi(dx,dy)), constants (d c(a) = c(b)), +, sup, inf and scalars (d(a.x) = b.dx). (a) rho is monotone; tracking is kept by +, -, *, max, min, |.| and sqrt; (b) fitting is kept by c(a), clip, +, sup, inf, seg, scaling and shift by O-elements, a common box >= 0 exists; (c) for a rho-drop: d0 = 0, d commutes with shift, clip, seg at tracking parameters; tr, d, norm, owe, tail, d1 rho-track their images; m(P) rho-tracks m(Q); dx <= dy iff rho(owe(x,y,0)) = 0; dx = dy iff rho(d(x,y)) = 0; monotone on fitting elements; boxes a -> b. Composites of drops are drops along the composite homomorphism on {a in O : rho a in O'}.",
+     "hypotheses": [
+      "K, L linearly ordered fields with square-root maps (sqrt x >= 0, (sqrt x)^2 = max(x,0))",
+      "O a convex subring of K",
+      "rho : O ->+* L",
+      "P, Q pair-law cones over K, L",
+      "x, y fit O; a rho-tracks b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Drop.lean (Tracks, Pt.Fits, Drop and its lemmas), read for a ring homomorphism of a convex subring; written here"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §0.18",
+      "roadmap:NonstandardExtensionsAndTransfer §0.13",
+      "mathlib:Subring",
+      "mathlib:Subring.toIsStrictOrderedRing",
+      "mathlib:RingHom",
+      "mathlib:ringHom_monotone",
+      "mathlib:Monotone",
+      "mathlib:LinearOrder",
+      "mathlib:Field",
+      "mathlib:IsStrictOrderedRing",
+      "mathlib:Lattice"
+     ],
+     "api": [
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.Tracks",
+       "role": "definition",
+       "statement": "a rho-tracks b iff a in O and rho a = b"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.FitsIn",
+       "role": "definition",
+       "statement": "x has a box c(-a) <= x <= c(a) with a in O"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.IsDrop",
+       "role": "definition",
+       "statement": "the six laws of a rho-drop on elements fitting O"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.monotone_of_ringHom",
+       "role": "lemma",
+       "statement": "every ring homomorphism from a convex subring of a field with square roots into an ordered field is monotone (the nonnegative elements of the subring are squares in it, by convexity; then Mathlib ringHom_monotone)"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.IsDrop.comp",
+       "role": "lemma",
+       "statement": "composite of a rho-drop and a sigma-drop is a (sigma o rho)-drop on {a in O : rho a in O'}"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.PairLawCone.IsDrop.id",
+       "role": "lemma",
+       "statement": "the identity is a drop for O = K, rho = id"
+      }
+     ],
+     "tests": [
+      {
+       "name": "standardPart",
+       "kind": "computation",
+       "statement": "K with a positive infinitesimal eps and square roots, O finite elements, rho = standard part, one-point models: x = 1+eps, y = 1 give owe = d = d1 = tail = eps, tr x = 1+eps with images 0,0,0,0,1; dx = dy = 1."
+      },
+      {
+       "name": "orderCriterionNotOrder",
+       "kind": "non-example",
+       "statement": "x = 1+eps is not <= 1, yet dx <= dy since rho(owe(x,y,0)) = rho(eps) = 0"
+      },
+      {
+       "name": "idDropsAreEmbeddings",
+       "kind": "compatibility",
+       "statement": "K = L, O = K, rho = id, all elements boxed: rho-drops = embeddings of RestrictionToSynchronizedIntervals 0.19(b)"
+      },
+      {
+       "name": "rescaledWeight",
+       "kind": "non-example",
+       "statement": "identity from one-point model of weight 1 to weight 2 keeps c, +, sup, inf, action but pi(1,1) = 1 vs 2, d(0,1) = 1 vs sqrt 2: not a drop"
+      },
+      {
+       "name": "conjugationNotMonotone",
+       "kind": "non-example",
+       "statement": "conjugation of Q(sqrt 2) is a non-monotone ring hom; Q(sqrt 2) has no square-root map (3 not a square)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Further calculus of points of views",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "TauCetiRoadmap.MinimalCostLiftsPartII.leak",
+     "statement": "Views V, W, U of a length category C at g, maps f, f' : carrier V -> carrier W, k : carrier W -> carrier U; J(V,W) = (carrier V, max(u V, u W)). (a) leak_f(X,Y) is J(V,W)-small for flags fitting g; exactly one leak_f(p,q) in R_g is read in J(V,W) by leak_f(X,Y) for all representing X, Y; read in V when u V = u W; legal in (V,W,p,f,q). (b)(1) leak >= 0 and leak_f(p,q) <= owe(p,p',0) + leak_f(p',q') + owe(q',q,0), monotone; (2) leak_id(p,p') = owe(p,p',0); (3) leak_0 = 0, leak_(-f) = leak_f, leak_(f+f') <= leak_f + leak_f'; (4) u W <= max(u V, u U) gives leak_(k o f)(p,r) <= leak_f(p,q) + leak_k(q,r); (5) sorting and sums; (6) constants 0, shift invariance, clip decreases, a.p scales by max(a,0), seg convexity.",
+     "hypotheses": [
+      "g <= G scales; C a length category at G",
+      "V, W, U views of C at g",
+      "f, f', k maps of C",
+      "for (4): u(W) <= max(u(V), u(U))",
+      "for seg: 0 <= a <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/ViewLeak.lean (jointUnit, small_leak, Pt.leak, Projects.leak, leak_triangle, leak_comp_le, leak_sort, leak_smul, leak_seg and the other leak lemmas)"
+     },
+     "prerequisites": [
+      "roadmap:MinimalCostLifts §1.1",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9"
+     ],
+     "api": [
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.jointView",
+       "role": "definition",
+       "statement": "J(V,W): carrier of V, unit max(u V, u W); a view at g, legal; J(V,W) = V when u W <= u V"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.leak_project",
+       "role": "lemma",
+       "statement": "leak_f(project X, project Y) = read_J(V,W) leak_f(X,Y) for flags fitting g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "jointUnitNeeded",
+       "kind": "non-example",
+       "statement": "g < G, line l, V = (l, res v(G)), W = (l, 1): X = 0 and X' = const_1 represent the single point of V; leak_id(X,0) = 0, leak_id(X',0) = 1 read 0 and 1 in W, both 0 in J(V,W)"
+      },
+      {
+       "name": "compositionNeedsUnits",
+       "kind": "non-example",
+       "statement": "V = U = (l,1), W = (l, res v(G)): leak_id(c(1), 0) = 1 while both right-hand terms read 0"
+      },
+      {
+       "name": "scalingFactor",
+       "kind": "computation",
+       "statement": "p = project 1_x at unit 1: leak_id(p,0) = 1; leak_id((-1).p,(-1).0) = 0 = max(-1,0)*1, not |-1|*1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "TauCetiRoadmap.MinimalCostLiftsPartII.move",
+     "statement": "(a) a cut map f : carrier V -> carrier W (V view of C, W view of D at g) descends if V-tiny over gives W-tiny over of images; then f_*(p) = the point f X represents for every X representing p is well defined, legal in (V,W,f,p), monotone, fixes c(a) and 0, commutes with shift and scaling. (b) D(x,y) is V-small; a cut isometry (read_W D(fx,fy) = read_V D(x,y)) keeps the reading of over, descends, keeps owe at every threshold, and f_* is an embedding of arena objects. (c) for phi : carrier V = carrier W with u V = u W, the cut map is a cut isometry; move(phi) is an isomorphism of arena objects with inverse move(phi^-1), legal in (V,W,phi); identities and composites; leak_f(move phi p, q) = leak_(f o phi)(p,q), leak_f(q, move phi p) = leak_(phi^-1 o f)(q,p), leak_phi(p,q') = owe(move phi p, q', 0); petit w, phi and rich x give rich (phi_i)_* x_i. (d) act(a) = move(a): a left action of Aut(carrier V) on Pt(V) (MulAction), legal, rich on petit a and rich x.",
+     "hypotheses": [
+      "V view of C, W view of D, both at g (a)-(b)",
+      "u(V) = u(W) and phi an isomorphism of C (c)",
+      "I internal of the probes' level; w, phi petit; x rich (rich clauses)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Descend.lean (Descends, Descends.map, CutIsometry, CutIsometry.over, embeds); RC/Flags/ViewMove.lean (move_isometry, rich_desc_move, move, leak_move, act, the MulAction instance); RC/Rich/Move.lean (rich_move, rich_smul, rich_sub_smul)"
+     },
+     "prerequisites": [
+      "roadmap:MinimalCostLifts §1.1",
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §3.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.11",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.12",
+      "roadmap:HyperfiniteLengthCategoriesPartV §3.14",
+      "roadmap:HyperfiniteLengthCategoriesPartV §4.15",
+      "roadmap:HyperfiniteLengthCategoriesPartV §4.16",
+      "roadmap:HyperfiniteLengthCategoriesPartV §4.17",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9",
+      "roadmap:RestrictionToSynchronizedIntervals §1.2",
+      "mathlib:MulAction",
+      "mathlib:Monotone"
+     ],
+     "api": [
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Descends",
+       "role": "definition",
+       "statement": "descent of a cut map between views"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Descends.map",
+       "role": "definition",
+       "statement": "f_* by the property that f X represents f_* p for every X representing p"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.CutIsometry",
+       "role": "definition",
+       "statement": "read_W D(fx,fy) = read_V D(x,y)"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Descends.comp",
+       "role": "lemma",
+       "statement": "identity descends with id_* = id; composites descend with (f' o f)_* = f'_* o f_*; composites of cut isometries are cut isometries"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.act_inv",
+       "role": "lemma",
+       "statement": "act(a^-1) = act(a)^-1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "descentDependsOnUnits",
+       "kind": "non-example",
+       "statement": "identity does not descend from (l, res v(G)) to (l, 1) at g < G; it descends the other way"
+      },
+      {
+       "name": "descentWithoutIsometry",
+       "kind": "non-example",
+       "statement": "surjection pi : E (dim 2) -> F (dim 1) with kernel a third line: image cut map descends at unit 1, D(pi x, pi y) = 0 vs D(x,y) = 1, pi_* identifies project 1_x and project 1_y (d1 = 2)"
+      },
+      {
+       "name": "leftAction",
+       "kind": "computation",
+       "statement": "a = (l1 l2), b = (l2 l3) on three lines of a plane: act(ab) project 1_l1 = project 1_l2, right action would give project 1_l3; d1 = 2 reads 2"
+      },
+      {
+       "name": "leakAlongAutomorphism",
+       "kind": "computation",
+       "statement": "leak_a(project 1_l1, project 1_l2) = 0 = owe(project 1_l2, project 1_l2, 0); leak_a(p,p) = 1 = owe(project 1_l2, project 1_l1, 0)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Drop",
+     "statement": "A arena at h, B arena at g, V object of A, W object of B. (a) a in R_h tracks b in R_g iff val a - val b is g-tiny; then b = res_g val a and val a is g-moderate; tracking kept by +, -, *, max, min, |.|, sqrt; x fits g iff it has a box of g-moderate value; closure facts; every point fits h. (b) a drop (g <= h) is legal on points fitting g and keeps pi (tracking), c(a) -> c(b), +, sup, inf, a.x -> b.dx on fitting points; drops carry a law and are legal. (c) d0 = 0, shift, clip, seg; tr, d, norm, owe, tail, d1 track; m(V) tracks m(W); dx <= dy iff val owe(x,y,0) g-tiny; dx = dy iff val d(x,y) g-tiny; monotone; boxes. Instance of 0.5 at rho = res_g o val on O = {val a g-moderate}.",
+     "hypotheses": [
+      "A arena at h, B arena at g",
+      "g <= h for drops",
+      "x, y fit g; a tracks b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Drop.lean (Tracks, Pt.Fits, Fits.both, Drop, Drop.seg, Drop.d, le_iff, eq_iff, mono, box)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5"
+     ],
+     "api": [
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Tracks",
+       "role": "definition",
+       "statement": "val a - val b g-tiny"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Pt.Fits",
+       "role": "definition",
+       "statement": "a box of g-moderate value"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.Drop.comp",
+       "role": "lemma",
+       "statement": "a drop to an arena at g followed by a drop to an arena at k <= g is a drop"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonzeroTracksZero",
+       "kind": "computation",
+       "statement": "g < h, a = res_h(1/v(h)) != 0 tracks 0; every drop sends c(a) to 0; d(c(a),0) = a sqrt m(V) has g-tiny value"
+      },
+      {
+       "name": "orderCriterion",
+       "kind": "non-example",
+       "statement": "c(a) is not <= 0 when m(V) != 0, yet its drop is <= the drop of 0 (val owe(c(a),0,0) = val(a m(V)) g-tiny)"
+      },
+      {
+       "name": "equalScales",
+       "kind": "degenerate",
+       "statement": "at g = h tracking is equality, and drops keep pi, constants, +, sup, inf and scalars on all points"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCetiRoadmap.MinimalCostLiftsPartII.drop",
+     "statement": "g <= h <= G, V view of C at g; refine(V) = (carrier V, u V) at h, legal in V. (a) readings in refine(V) track readings in V; refine(V)-tiny is V-tiny; a representing flag fitting g gives a point fitting g. (b) for any arena at h, any scale g, testable I, legal objects and legal points fitting g: a legal b : I -> R* with b_i >= 0 g-moderate and val d1(z_i, clip(z_i, res_h b_i)) g-tiny. (c) drop(x) for x fitting g is the point of V that every flag fitting g representing x in refine(V) represents (such flags exist), drop(x) = 0 otherwise; drop is a drop from refine(V) to V, legal in V; drop(project X) = project X; onto. (d) leak_f(x,z) tracks leak_f(drop x, drop z); drop commutes with move(phi) (equal units) and act(a).",
+     "hypotheses": [
+      "g <= h <= G",
+      "V, W views of C at g",
+      "x, z fit g (d)",
+      "I testable (b)",
+      "u(V) = u(W) for moves"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Flags/Refine.lean (refine, tracks_refine, fits_refine, Pt.fit_clips, drop, legal_drop, drop_rep, drop_onto, drop_leak, drop_move, drop_act)"
+     },
+     "prerequisites": [
+      "roadmap:MinimalCostLifts §1.1",
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategories §3.8",
+      "roadmap:HyperfiniteLengthCategories §4.9",
+      "roadmap:HyperfiniteLengthCategories §4.11",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.7",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §2.5",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §3.9"
+     ],
+     "api": [
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.refine",
+       "role": "definition",
+       "statement": "the view at h with carrier and unit of V; refine(V) = V at h = g; refine(J(V,W)) = J(refine V, refine W)"
+      },
+      {
+       "name": "TauCetiRoadmap.MinimalCostLiftsPartII.drop",
+       "role": "definition",
+       "statement": "by the property of (c), junk 0 off points fitting g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sameScale",
+       "kind": "degenerate",
+       "statement": "h = g: refine(V) = V and drop = identity"
+      },
+      {
+       "name": "dropIdentifies",
+       "kind": "computation",
+       "statement": "g < h: drop(c(res_h(1/v(h)))) = 0"
+      },
+      {
+       "name": "junkOffFitting",
+       "kind": "non-example",
+       "statement": "probability view, b = res_h v(h): c(b) does not fit g, drop(c(b)) = 0 while drop(c(1)) = c(1) and c(1) <= c(b): no monotonicity off fitting points"
+      },
+      {
+       "name": "tinyAtHandG",
+       "kind": "computation",
+       "statement": "x = u(V) res_G(1/v(h)) reads res_h(1/v(h)) != 0 in refine(V) and 0 in V"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "MinimalCostLifts",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "readings of elements of R_G in a view, representing flags with their laws, legal lifting of points to flags (filed Part I §1; board target, its triage C1 gives id 1.1)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§3.8",
+    "§4.9",
+    "§4.11"
+   ],
+   "what": "testable types and probes, laws and legality, closure rules"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9"
+   ],
+   "what": "growth relations, scales, moderate and tiny elements, R_g with val, res and sqrt, legality on R_g, legal minimisers, the cap mesh"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§2.4",
+    "§3.9",
+    "§3.11",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "length categories, dim and D, relations, maps and graphs, isomorphisms and automorphism groups"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§2.5",
+    "§2.7",
+    "§3.11",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "cut maps, shift and scale of flags, moves of flags, the levelwise comparison, over and leak_f of flags, feed, fitting, charts, points of a chart"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "sections": [
+    "§3.11",
+    "§3.12",
+    "§3.14",
+    "§4.15",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "petit and rich families, wealth, rich subobjects and images, rich flags, rich chart points"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§0.17",
+    "§0.18",
+    "§1.1",
+    "§1.2",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.9"
+   ],
+   "what": "pair-law cones and their identities, arenas, derived operations and boxes, order through owe, the comparison of hinge functionals, the arena of views and projection"
+  },
+  {
+   "roadmap": "RestrictionToSynchronizedIntervals",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "common boxes over internal index types of the probes' level (compared); embeddings and isomorphisms of arena objects and their automorphism groups"
+  },
+  {
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "sections": [
+    "§0.13"
+   ],
+   "what": "convex subrings of an ordered field (definition used in 0.5)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousTranslatedFlagsPartV",
+   "what": "1.1(a), 1.1(b)(3), 1.1(b)(4), 1.2, 1.2(c), 1.2(d), 1.3, 1.3(a), 1.3(c)"
+  },
+  {
+   "roadmap": "SimultaneousTranslatedFlagsPartVI",
+   "what": "1.2(d), 1.3(a), 1.3(c), 1.4, 1.4(c), 1.4(d)"
+  },
+  {
+   "roadmap": "SimultaneousVerticalRestrictionPartII",
+   "what": "1.3(b), 1.4, 1.4(c)"
+  },
+  {
+   "roadmap": "PresentationsOfRampStatesPartII",
+   "what": "1.2(d), 1.3(a)-(c), 1.4(a)-(d)"
+  },
+  {
+   "roadmap": "ZerosOfEllipticLFunctions",
+   "what": "end goal, through the consumers above and MinimalCostLifts"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "what": "end goal, through the consumers above and MinimalCostLifts"
+  }
+ ],
+ "gaps": []
+}
