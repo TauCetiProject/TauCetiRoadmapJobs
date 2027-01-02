@@ -7,7 +7,7 @@ authors = "OpenAI"
 title = "OpenAI Math Release: formal library (lean/OAI, Lean 4 with Mathlib)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol: Cost, Topology, WeightDefs, WeightBasic, Tame, CostRank (restated in §§1-11); Scalars and Ban/VolCost (conventions and §12); BSD/Bound/Defs (allowances); BirchSwinnertonDyer/TopCat (§4(b))"
+locator = "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol: Cost.lean (§1.1), Topology.lean (§§1.2-1.4), WeightDefs.lean (§2.5), WeightBasic.lean (§§2.6-2.7), Tame.lean (§2.8), CostRank.lean (§§1.1(c), 3.9-3.11); Scalars.lean (conventions) and Ban/VolCost.lean (provenance comparison); BSD/Bound/Defs.lean and BSD/Bound/Scale.lean (allowances, scale); BirchSwinnertonDyer/TopCat.lean (§1.4(b)); cited by file and declaration"
 url = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean"
 fetched_at = "2027-01-02T10:16:59Z"
@@ -15,8 +15,8 @@ sha256 = "56c711f9ffac9cc03eb01f7310c9aa7969491b9a214024232fc790493523a2f7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-version_note = "openai/math at commit a2bbc6fd79ca (2026-12-31); the BirchSwinnertonDyer/BSD folder is absent from the December 19 commit 25d68c0. Apache License 2.0. This entry records Cost.lean; the other files named in the locator were read at the same commit through the sources service, one file each, and the filed file:line positions were checked against them. Cited by folder, file and declaration."
-cited_for = ["§§1-11", "§12"]
+version_note = "openai/math at commit a2bbc6fd79ca (2026-12-31); the BirchSwinnertonDyer/BSD folder is absent from the December 19 commit 25d68c0. Apache License 2.0. This entry records Cost.lean; the other files named in the locator, and the import closure BSD/Bound/Growth.lean, BSD/Bound/Basic.lean and BSD/Bound/Tactic/Tactic.lean, were read at the same commit through the sources service, one file each. Cited by folder, file and declaration."
+cited_for = ["§§1.1-1.4", "§§2.5-2.8", "§§3.9-3.11", "Provenance"]
 
 [[source]]
 id = "OAI26SAC2"
@@ -33,7 +33,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
 version_note = "December 25, 2026 edition (OpenAI Math Release preprint), folder preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026 of openai/math at commit a2bbc6fd79ca; 546 pages, printed page numbers read from the running heads. The filing's line numbers (l.) do not match the text of this PDF; cite printed statement numbers and pages only."
-cited_for = ["§12"]
+cited_for = ["Provenance (comparison with the manuscript)"]
 
 [[source]]
 id = "Chi10"
@@ -44,8 +44,8 @@ venue = "Nonlinear Analysis: Theory, Methods & Applications 72"
 doi = "10.1016/j.na.2009.04.057"
 url = "https://doi.org/10.1016/j.na.2009.04.057"
 locator_scheme = "section"
-locator = "whole paper (attribution of the notion of a metric modular only; no statement is taken from it)"
+locator = "whole paper (the terminology of metric modulars only; no statement is taken from it)"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text. Optional background: every general statement on metric modulars in §§2-3 carries its own complete route."
-cited_for = ["§1(a)", "§2"]
+version_note = "paywalled; cited by its locator without the text. The roadmap writes its definition of a metric modular out in full, and every general statement on metric modulars in §§1.2-1.3 carries its own complete route."
+cited_for = ["§1.1"]

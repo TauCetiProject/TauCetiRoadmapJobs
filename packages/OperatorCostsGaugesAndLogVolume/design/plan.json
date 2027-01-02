@@ -1,0 +1,786 @@
+{
+ "roadmap": "OperatorCostsGaugesAndLogVolume",
+ "title": "Operator costs, gauges and log volume, part I: metric modulars on preadditive categories, scaled weights and the modular rank",
+ "parent": null,
+ "summary": "Part I of a five-part roadmap serving the Birch and Swinnerton-Dyer formula for abelian varieties over number fields (LeadingTermsOfLFunctionsOfAbelianVarieties, given named inputs). It defines metric-modular categories (preadditive categories with modulars c_f(t) satisfying (O1)-(O9)) and k-linear modulars, constructs the induced complete metric on the Hom groups with joint continuity of composition, defines scaled weights of families of morphisms with their tests and permanence and tame morphisms, and the modular rank with uniqueness, zero detection, a limit criterion, lower semicontinuity and the tail bound.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Metric modulars and the topology of the groups of morphisms",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "MetricModularCat",
+     "statement": "A metric-modular category: a preadditive category C with data c_f(t) in [0,inf] for every morphism f and real t, satisfying (O1) c_0(t)=0; (O2) c_(-f)(t)=c_f(t); (O3) e^s+e^t<=e^u implies c_(f+g)(u)<=c_f(s)+c_g(t); (O4) c_(k.f)(s+t)<=c_f(s)+c_k(t); (O5) c_(id)(t)=0 for t>=0; (O6) s<=t implies c_f(t)<=c_f(s); (O7) c_f(t)=0 for all t implies f=0; (O8) c_f(t)->0 as t->+inf; (O9) a sequence with c_(f_(n+1)-f_n)(-n)<=e^(-n) has g with c_(f_n-g)(t)->0 for all t. A metric modular on a set M (omega_r, r>0: symmetric, omega_r(x,x)=0, separating, omega_(r+s)(x,y)<=omega_r(x,z)+omega_s(z,y)) and its modular space at x0. (b) For RCLike k and a k-linear C, the modular is k-linear if (L): ||a|| e^s <= e^t implies c_(a.f)(t)<=c_f(s). (c) deductions.",
+     "hypotheses": [
+      "C preadditive (Mathlib CategoryTheory.Preadditive)",
+      "for (b): RCLike k, CategoryTheory.Linear k C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Cost.lean: CostCat, CostLinear; CostRank.lean: initial"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Preadditive",
+      "mathlib:CategoryTheory.Linear",
+      "mathlib:RCLike",
+      "mathlib:Metric.externalCoveringNumber",
+      "tauceti:ContinuousLinearMap.entropyNumber",
+      "tauceti:ContinuousLinearMap.entropyNumber_eq_iInf_externalCoveringNumber",
+      "tauceti:ContinuousLinearMap.entropyNumber_add_index_le",
+      "tauceti:ContinuousLinearMap.entropyNumber_comp_add_le_mul",
+      "tauceti:ContinuousLinearMap.entropyNumber_zero",
+      "roadmap:SNumbers §SN-D01",
+      "roadmap:SNumbers §SN-D02",
+      "roadmap:SNumbers §SN-D03",
+      "roadmap:SNumbers §SN-D04"
+     ],
+     "api": [
+      {
+       "name": "MetricModularCat.homModular",
+       "role": "construction",
+       "statement": "omega_r(f,g)=c_(f-g)(log r) is a translation-invariant metric modular on Hom(X,Y) whose modular space at 0 is Hom(X,Y) (by O1, O2, O7, O3 with e^u=r+s, O8)"
+      },
+      {
+       "name": "MetricModularCat.IsLinear.modular_eq",
+       "role": "characterisation",
+       "statement": "for a k-linear modular c_f(t)=rho(e^(-t) f) with rho(f)=c_f(0)"
+      },
+      {
+       "name": "MetricModularCat.IsLinear.semimodular",
+       "role": "structure",
+       "statement": "rho(0)=0; rho(a f)=rho(f) for ||a||=1; rho(alpha f+beta g)<=rho f+rho g for alpha,beta>=0, alpha+beta=1; f=0 if rho(eps f)=0 for all eps>0; rho(eps f)->0 as eps->0"
+      },
+      {
+       "name": "MetricModularCat.exists_modular_le_one",
+       "role": "evaluation",
+       "statement": "for every f there is u>=0 with c_f(u)<=1"
+      },
+      {
+       "name": "MetricModularCat.modular_add_log_two",
+       "role": "evaluation",
+       "statement": "c_(f+g)(t+log 2)<=c_f(t)+c_g(t)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_category",
+       "kind": "degenerate",
+       "statement": "one object, only the zero morphism, c=0 is a metric-modular category; in (O9) g=0"
+      },
+      {
+       "name": "covering_number_modular",
+       "kind": "compatibility",
+       "statement": "on Banach spaces over R or C, c_T(t)=log N(T(B_X), e^t) (Mathlib externalCoveringNumber) satisfies (O1)-(O9) and (L), through the covering facts N(A+B,W)<=N(A,U)N(B,V) for U+V in W and N(phi A,V)<=N(A,U)N(phi U,V); entropyNumber_zero gives c_T(t)=0 iff ||T||<=e^t"
+      },
+      {
+       "name": "line_values",
+       "kind": "computation",
+       "statement": "on Hom(R,R): c_(a id)(t)=log ceil(|a| e^(-t)) for a/=0; c_id(-log 2)=log 2>0, so (O5) cannot hold at negative t"
+      },
+      {
+       "name": "ultrametric_variant_fails",
+       "kind": "non-example",
+       "statement": "c_(f+g)(max(s,t))<=c_f(s)+c_g(t) fails: f=g=id_R, s=t=0 gives log 2 > 0"
+      },
+      {
+       "name": "norm_modular",
+       "kind": "compatibility",
+       "statement": "c_T(t)=0 if ||T||<=e^t else inf satisfies (O1)-(O9) and (L) on Banach spaces"
+      },
+      {
+       "name": "zero_modular",
+       "kind": "non-example",
+       "statement": "c=0 on a category with a nonzero morphism fails only (O7)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "MetricModularCat.inducedNorm",
+     "statement": "(a) For nonincreasing h:(0,inf)->[0,inf], inf{r>0: h(r)<=r} = inf_r max(r,h(r)) and min(r,h(r)) <= it <= max(r,h(r)); d_omega(x,y)=inf{r>0: omega_r(x,y)<=r}. (b) d_omega is an extended metric, finite on each modular space; for translation-invariant omega on an additive group the modular space at 0 is a subgroup with additive group norm x -> d_omega(x,0). (c) Headline (1): mu(f)=inf_t max(e^t,c_f(t)) is finite and an AddGroupNorm on Hom(X,Y), with min(e^t,c_f(t))<=mu(f)<=max(e^t,c_f(t)); d(f,g)=mu(f-g) is a translation-invariant metric making Hom(X,Y) a uniform additive group.",
+     "hypotheses": [
+      "(a) h nonincreasing",
+      "(b) omega a metric modular; translation invariance for the group statements",
+      "(c) C a metric-modular category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Topology.lean: gauge, gauge_le, gauge_ge, gauge_zero, gauge_separated, gauge_neg, gauge_add, EMetricSpace and IsUniformAddGroup instances"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:AddGroupNorm",
+      "mathlib:AddGroupNorm.toNormedAddCommGroup",
+      "mathlib:NormedAddGroup.ofAddDist'",
+      "mathlib:normAddGroupNorm",
+      "mathlib:SeminormedAddCommGroup.to_isUniformAddGroup",
+      "tauceti:GroupNorm.ofLeftInvariantMetric"
+     ],
+     "api": [
+      {
+       "name": "crossingValue_eq_iInf_max",
+       "role": "characterisation",
+       "statement": "(a)"
+      },
+      {
+       "name": "MetricModular.inducedDist",
+       "role": "construction",
+       "statement": "(b) extended metric"
+      },
+      {
+       "name": "MetricModularCat.addGroupNorm",
+       "role": "structure",
+       "statement": "(c) the AddGroupNorm mu"
+      },
+      {
+       "name": "MetricModularCat.modular_le_inducedNorm",
+       "role": "evaluation",
+       "statement": "mu(f)<e^t implies c_f(t)<=mu(f)"
+      },
+      {
+       "name": "MetricModularCat.inducedNorm_lt",
+       "role": "evaluation",
+       "statement": "c_f(t)<eps and e^t<eps imply mu(f)<eps"
+      }
+     ],
+     "tests": [
+      {
+       "name": "crossing_one_over_r",
+       "kind": "computation",
+       "statement": "h(r)=1/r: crossing value 1 = inf max(r,1/r)"
+      },
+      {
+       "name": "monotone_needed",
+       "kind": "non-example",
+       "statement": "h(r)=r+1: crossing value inf, inf max = 1"
+      },
+      {
+       "name": "sqrt_metric",
+       "kind": "computation",
+       "statement": "omega_r=d/r induces sqrt d; the indicator modular induces d"
+      },
+      {
+       "name": "small_modular_space",
+       "kind": "degenerate",
+       "statement": "omega=inf off the diagonal: modular space {0}"
+      },
+      {
+       "name": "norm_modular_norm",
+       "kind": "compatibility",
+       "statement": "norm modular: mu = operator norm"
+      },
+      {
+       "name": "classical_norm",
+       "kind": "computation",
+       "statement": "covering-number modular: min(||T||,log 2)<=mu(T)<=||T||; mu(2 id_R)<=1<2"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "MetricModularCat.tendsto_iff_modular",
+     "statement": "(a) Headline (2): for a metric modular, x_i->x in d_omega iff omega_r(x_i,x)->0 for all r>0; F_i->f iff c_(F_i-f)(t)->0 for every real t. (b) Headline (3): Hom(X,Y) is complete. (c) For a metric modular, x_i->x, y_i->y, 0<r<R: limsup omega_R(x_i,y_i)<=omega_r(x,y), and for nontrivial l omega_R(x,y)<=liminf omega_r(x_i,y_i); instance: F_i->f, s<t, c_f(s)<a imply c_(F_i)(t)<a eventually. (d) F_i->f, a>0 give s with c_(F_i)(s)<a eventually. (e) Headline (4): l nontrivial, F_i->f, s<t, c_(F_i)(s)<=a eventually imply c_f(t)<=a.",
+     "hypotheses": [
+      "l a filter; nontrivial for the liminf inequality and (e)",
+      "0<r<R, s<t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Topology.lean: tendsto_iff_ocost, CompleteSpace instance, tendsto_zero_iff_ocost, eventually_ocost_lt, exists_eventually_ocost_lt, ocost_le_of_tendsto"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:EMetric.complete_of_convergent_controlled_sequences"
+     ],
+     "api": [
+      {
+       "name": "MetricModularCat.completeSpace",
+       "role": "structure",
+       "statement": "(b)"
+      },
+      {
+       "name": "MetricModularCat.eventually_modular_lt",
+       "role": "evaluation",
+       "statement": "(c) instance"
+      },
+      {
+       "name": "MetricModularCat.exists_eventually_modular_lt",
+       "role": "evaluation",
+       "statement": "(d)"
+      },
+      {
+       "name": "MetricModularCat.modular_le_of_tendsto",
+       "role": "evaluation",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_convergence",
+       "kind": "compatibility",
+       "statement": "covering-number modular: convergence at every radius = operator-norm convergence"
+      },
+      {
+       "name": "radii_differ",
+       "kind": "non-example",
+       "statement": "indicator modular on R, x_i=1+1/i, y=0, r=R=1: limsup=inf > 0"
+      },
+      {
+       "name": "nontrivial_filter",
+       "kind": "non-example",
+       "statement": "along bot every F_i->f, and (e) would force every morphism to be 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "MetricModularCat.tendsto_comp",
+     "statement": "(a) Headline (5): F_i->f in Hom(X,Y), G_i->g in Hom(Y,Z) along one filter imply G_i.F_i -> g.f; composition is jointly continuous. (b) Hom(X,Y) is a Hausdorff topological additive group; one-sided composition is continuous and commutes with sums (HasSum.map with leftComp, rightComp); End(X) is a complete topological ring; in a linear category multiplication by a fixed scalar commutes with sums. (c) For a k-linear modular a -> a.id_X and scalar multiplication are continuous; mu(f)=inf{r>0: rho(f/r)<=r}.",
+     "hypotheses": [
+      "C a metric-modular category; (c) k-linear modular"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Topology.lean: tendsto_cost_comp, continuous_cost_comp, IsTopCat instance, End instances, continuous_cost_smul_id, ContinuousSMul; B/TopCat.lean: IsTopCat"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "mathlib:HasSum.map",
+      "mathlib:CategoryTheory.Preadditive.leftComp",
+      "mathlib:CategoryTheory.Preadditive.rightComp",
+      "mathlib:CategoryTheory.Linear.smul_comp",
+      "mathlib:IsTopologicalRing"
+     ],
+     "api": [
+      {
+       "name": "MetricModularCat.continuous_comp",
+       "role": "evaluation",
+       "statement": "continuity of j -> g(j).f(j)"
+      },
+      {
+       "name": "MetricModularCat.isTopologicalRing_end",
+       "role": "structure",
+       "statement": "End(X) complete topological ring"
+      },
+      {
+       "name": "MetricModularCat.continuousSMul",
+       "role": "structure",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "norm_modular_composition",
+       "kind": "compatibility",
+       "statement": "norm modular: (a),(c) are continuity of composition and scalars in operator norm"
+      },
+      {
+       "name": "f_norm_formula",
+       "kind": "computation",
+       "statement": "covering-number modular: rho(T/r)=c_T(log r)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Scaled weights and tame morphisms",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "ScaledWeight",
+     "statement": "A family F_i: X_i -> Y_i in metric-modular categories C_i has weight at most w at parameter u and scale T if one polynomial allowance P gives c_(F_i)(w_i + sigma(T_i) P(|u_i|+h)) <= e^(-sigma(T_i) h) for all i and all h>=1, sigma(T)=max(1,T); weight at parameter u is scale 0.",
+     "hypotheses": [
+      "iota any index set, C_i metric-modular categories (may vary with i)",
+      "u,T,w: iota -> R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/WeightDefs.lean: ScaledWeight, Weight, weight_iff"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
+     ],
+     "api": [
+      {
+       "name": "ScaledWeight.weight_iff",
+       "role": "characterisation",
+       "statement": "scale-free form at T=0; same for every T<=1"
+      },
+      {
+       "name": "ScaledWeight.mono_allowance",
+       "role": "evaluation",
+       "statement": "by (O6), smaller allowance or weight suffices"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "iota empty: every weight"
+      },
+      {
+       "name": "classical_norm_bound",
+       "kind": "characterisation",
+       "statement": "covering-number modular: weight <= w at (u,T) iff ||F_i|| <= exp(w_i + sigma(T_i) Q(|u_i|)); iff ||F_i|| e^(-w_i) of moderate size in u at scale T"
+      },
+      {
+       "name": "one_allowance",
+       "kind": "non-example",
+       "statement": "F_i=exp(e^i) id_R: each member weight<=0 at parameter 0, the family not; weight<=0 at u_i=e^i"
+      },
+      {
+       "name": "scale_matters",
+       "kind": "computation",
+       "statement": "F_i=e^i id_R, T_i=i, u=0: weight<=0 at (u,T) with Q=1, not at scale 0"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "ScaledWeight.of_test",
+     "statement": "(a) Testing: weight<=w at (u,T), r: kappa->iota, u.r polynomially bounded in v, h polynomially bounded in v give p>=0 polynomially bounded in v with (T) c_(F_r(k))(w_r(k)+sigma p_k)<=e^(-sigma h_k). (b) Headline (6): F has weight<=w at (u,T) if for every kappa in the universe of iota, r, v with u.r polynomially bounded in v and h polynomially bounded in v with h>=1 some p polynomially bounded in v satisfies (T); the single test kappa = iota x [1,inf) suffices. (c) reindexing, converse for surjective r. (d) cases over a subset and its complement. (e) Headline (7): weight along every sequence r: N -> iota gives weight; instance of sequential detection by a countable family of sets.",
+     "hypotheses": [
+      "as in 2.5"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/WeightBasic.lean: ScaledWeight.test, of_test, reindex, of_surjective, cases, ite, of_seq"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+     ],
+     "api": [
+      {
+       "name": "ScaledWeight.test",
+       "role": "evaluation",
+       "statement": "(a)"
+      },
+      {
+       "name": "ScaledWeight.reindex",
+       "role": "functoriality",
+       "statement": "(c)"
+      },
+      {
+       "name": "ScaledWeight.cases",
+       "role": "structure",
+       "statement": "(d)"
+      },
+      {
+       "name": "ScaledWeight.of_seq",
+       "role": "characterisation",
+       "statement": "(e)"
+      },
+      {
+       "name": "exists_subset_of_seq",
+       "role": "general",
+       "statement": "sequential detection"
+      }
+     ],
+     "tests": [
+      {
+       "name": "detection_degenerate",
+       "kind": "degenerate",
+       "statement": "I empty; B_n need not increase; alternating B_n shows the hypothesis failing"
+      },
+      {
+       "name": "test_family",
+       "kind": "computation",
+       "statement": "in the single test u.r and h are bounded by max(0,y)"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "ScaledWeight.comp",
+     "statement": "(a) parameter change; (b) comparison of modulars; (c) relaxing the weight (w<=w', or up to sigma p or p with p polynomially bounded in u); (d) vanishing modular, zero family, identities weight 0; (e) -F, F+G, F-G, F+G weight max(w,w'); (f) Headline (8): H.F has weight <= w+w'; products in End add weights; (g) scalars ||a_i||<=e^(b_i) give b+w, moderate ||a|| keeps w; (h) scale change with sigma ratios polynomially bounded; (i) Headline (9): limits along nontrivial filters l_i of G_i(j)->F_i with the family of pairs of weight <=w_i give F weight <=w.",
+     "hypotheses": [
+      "as in 2.5; (g) k-linear categories with k-linear modular; (i) nontrivial filters l_i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/WeightBasic.lean: mono, of_ocost_le, of_le, of_le_scaled, of_le_add, of_ocost_zero, zero, id, neg, add, sub, add_max, comp, mul, smul, smul_moderate, rescale, weight, limit"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.2"
+     ],
+     "api": [
+      {
+       "name": "ScaledWeight.add",
+       "role": "structure",
+       "statement": "(e)"
+      },
+      {
+       "name": "ScaledWeight.smul",
+       "role": "structure",
+       "statement": "(g)"
+      },
+      {
+       "name": "ScaledWeight.rescale",
+       "role": "functoriality",
+       "statement": "(h)"
+      },
+      {
+       "name": "ScaledWeight.limit",
+       "role": "evaluation",
+       "statement": "(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_rules",
+       "kind": "compatibility",
+       "statement": "covering-number modular: (f),(e),(g) are the operator-norm inequalities"
+      },
+      {
+       "name": "allowance_plus_one",
+       "kind": "computation",
+       "statement": "P+1 <= (2+x)^(n+1) on x>=0"
+      },
+      {
+       "name": "trivial_filter",
+       "kind": "non-example",
+       "statement": "l_i = bot with J_i empty would give every family every weight"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "IsTame",
+     "statement": "f is tame if c_f(P(h))<=e^(-h) for one allowance P and all h>=1 (weight <= 0 at parameter 0). (a) identities, zero, -f, f+g, f-g, finite sums, composites, products and powers in End(X), scalar multiples are tame. (b) c_f(w)=0 for some w gives tame. (c) c_g<=c_f and f tame give g tame. (d) a tame f gives constant families of weight <=0 at any parameter. (e) members of weighted families are tame. Deduction: tame f with P<=(2+x)^n has c_f(t)<=e^2 exp(-t^(1/n)) for t>=3^n.",
+     "hypotheses": [
+      "C a metric-modular category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/Tame.lean: Tame, Tame.id, zero, neg, add, sub, sum, comp, one, mul, pow, smul, of_ocost_zero, of_ocost_le, weight, ScaledWeight.tame"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1"
+     ],
+     "api": [
+      {
+       "name": "IsTame.comp",
+       "role": "structure",
+       "statement": "(a)"
+      },
+      {
+       "name": "IsTame.of_modular_eq_zero",
+       "role": "characterisation",
+       "statement": "(b)"
+      },
+      {
+       "name": "IsTame.weight",
+       "role": "evaluation",
+       "statement": "(d)"
+      },
+      {
+       "name": "ScaledWeight.isTame",
+       "role": "evaluation",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_all_tame",
+       "kind": "compatibility",
+       "statement": "covering-number modular: every bounded operator is tame by (b)"
+      },
+      {
+       "name": "stretched_decay",
+       "kind": "computation",
+       "statement": "P=(2+x)^2, t=16: c_f(16)<=e^-2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The modular rank",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "IsAdmissibleExponent",
+     "statement": "r is an admissible exponent of f if r>=0 and c_f(-t)<=r t + a for some a>=0 and all t>=0 (compared with Metric.HasCoveringExponent); r is a large-scale Lipschitz constant of f if r>=0 and c_f(t-d)<=c_f(t)+r(|d|+1) for all t,d (compared with coarse Lipschitz maps). (a) upward closure, shifted bound; (b) zero, negatives, composites on either side, sums (r+s); (c) 0 is a large-scale Lipschitz constant iff f=0; (d) Headline (10): large-scale Lipschitz r, u>=0, c_f(u)<=1 give c_f(-t)<=r t + 1 + r(u+1), so large-scale Lipschitz constants are admissible exponents; (e) Headline (11): along a nontrivial filter, F_i->f and r eventually a large-scale Lipschitz constant of F_i give r admissible for f.",
+     "hypotheses": [
+      "C a metric-modular category; (e) nontrivial filter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/CostRank.lean: CostGrowth, CostShrink, CostGrowth.mono, shift, zero, neg, add, post, pre, CostShrink.mono, zero_iff, bound, growth, growth_of_limit"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "mathlib:Metric.HasCoveringExponent",
+      "mathlib:dist_triangle",
+      "roadmap:CoarseGeometryOfGroupsDictionary §1.2",
+      "tauceti:TauCeti.div_pow_finrank_le_externalCoveringNumber_closedBall",
+      "tauceti:TauCeti.coveringNumber_le_of_subset_closedBall",
+      "tauceti:ContinuousLinearMap.one_half_le_entropyNumber_id_of_not_finiteDimensional",
+      "mathlib:Metric.externalCoveringNumber_le_coveringNumber",
+      "roadmap:SNumbers §SN-D09"
+     ],
+     "api": [
+      {
+       "name": "IsLargeScaleLipschitzConstant",
+       "role": "definition",
+       "statement": "the large-scale Lipschitz condition"
+      },
+      {
+       "name": "IsAdmissibleExponent.add",
+       "role": "structure",
+       "statement": "(b)"
+      },
+      {
+       "name": "IsLargeScaleLipschitzConstant.zero_iff",
+       "role": "characterisation",
+       "statement": "(c)"
+      },
+      {
+       "name": "IsLargeScaleLipschitzConstant.isAdmissibleExponent",
+       "role": "evaluation",
+       "statement": "(d)"
+      },
+      {
+       "name": "isAdmissibleExponent_of_tendsto",
+       "role": "evaluation",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_morphism",
+       "kind": "degenerate",
+       "statement": "every r>=0 is both for 0"
+      },
+      {
+       "name": "finite_dimension",
+       "kind": "computation",
+       "statement": "identity of an n-dimensional real space: n t <= c_id(-t) <= n t + n log 3, admissible exponents r>=n"
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "a id_R, a/=0: 1 is a large-scale Lipschitz constant; admissible exponents r>=1"
+      },
+      {
+       "name": "infinite_dimension",
+       "kind": "non-example",
+       "statement": "identity of an infinite-dimensional Banach space: c_id(t)=inf for t<-log 2, no admissible exponent"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "IsModularRank.unique",
+     "statement": "r is the modular rank of f if r is a large-scale Lipschitz constant of f and r<=s for every admissible exponent s. (a) r<=s iff s admissible; r is the least admissible exponent. (b) Headline (12): at most one modular rank; rank 0 iff f=0; 0 is the rank of zero morphisms. (c) Limit criterion: large-scale Lipschitz r with c_f(-t)/t -> r gives rank r; general statement: for h bounded on bounded intervals, inf of slopes of affine bounds = limsup h(t)/t.",
+     "hypotheses": [
+      "C a metric-modular category"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/CostRank.lean: IsCostRank, IsCostRank.le_iff, unique, eq_zero_iff, of_tendsto"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.9",
+      "mathlib:IsLeast",
+      "mathlib:IsUpperSet.Ici_subset",
+      "mathlib:IsLeast.unique"
+     ],
+     "api": [
+      {
+       "name": "IsModularRank",
+       "role": "definition",
+       "statement": "the modular rank"
+      },
+      {
+       "name": "IsModularRank.le_iff",
+       "role": "characterisation",
+       "statement": "(a)"
+      },
+      {
+       "name": "IsModularRank.eq_zero_iff",
+       "role": "characterisation",
+       "statement": "(b)"
+      },
+      {
+       "name": "IsModularRank.of_tendsto",
+       "role": "evaluation",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line_rank_one",
+       "kind": "computation",
+       "statement": "a id_R, a/=0: rank 1 by the limit criterion; rank of 0 is 0"
+      },
+      {
+       "name": "cube_rank_n",
+       "kind": "computation",
+       "statement": "identity of R^n with max norm has rank n"
+      },
+      {
+       "name": "no_rank",
+       "kind": "non-example",
+       "statement": "identity of an infinite-dimensional Banach space has no rank"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "IsModularRank.tail_le",
+     "statement": "Assume every f in Hom(X,Y) has a modular rank kappa(f). (a) Headline (13): along a nontrivial filter, F_i->f and kappa(F_i)<=r eventually give kappa(f)<=r. (b) Headline (14): F_n->f, d summable, kappa(F_(j+1)-F_j)<=d_j give kappa(F_n-f)<=sum_(j>=n) d_j; instance of the countable triangle inequality for a lower semicontinuous [0,inf]-valued distance. (c) kappa(F_n-f)->0.",
+     "hypotheses": [
+      "every morphism of Hom(X,Y) has a modular rank",
+      "(a) nontrivial filter",
+      "(b) d summable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P3/Vol/CostRank.lean: IsCostRank.le_of_limit, tail, rank_tendsto"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.9",
+      "target:3.10",
+      "mathlib:summable_nat_add_iff",
+      "mathlib:Summable.sum_le_tsum",
+      "mathlib:tendsto_sum_nat_add"
+     ],
+     "api": [
+      {
+       "name": "IsModularRank.le_of_tendsto",
+       "role": "evaluation",
+       "statement": "(a)"
+      },
+      {
+       "name": "countable_triangle_le",
+       "role": "general",
+       "statement": "the countable triangle inequality"
+      },
+      {
+       "name": "IsModularRank.tendsto_tail",
+       "role": "evaluation",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_sequence",
+       "kind": "degenerate",
+       "statement": "F_n=f, d=0: kappa(0)<=0"
+      },
+      {
+       "name": "line_sequences",
+       "kind": "computation",
+       "statement": "on Hom(R,R): (1/n) id -> 0 drops the rank from 1 to 0; summable rank increments force eventually constant sequences"
+      },
+      {
+       "name": "hypothesis_substantive",
+       "kind": "non-example",
+       "statement": "End(X), X infinite-dimensional Banach: id has no rank"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "polynomial allowances, polynomial bounds and moderate size with their rules (ell(x)=log(1+|x|)); the scale sigma(T)=max(1,T) and moderate size at a scale"
+  },
+  {
+   "roadmap": "SNumbers",
+   "sections": [
+    "§SN-D01",
+    "§SN-D02",
+    "§SN-D03",
+    "§SN-D04",
+    "§SN-D09"
+   ],
+   "what": "entropy numbers of operators, for the classical Checks of 1.1 and 3.9"
+  },
+  {
+   "roadmap": "CoarseGeometryOfGroupsDictionary",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "(L,C)-coarse Lipschitz maps, compared with large-scale Lipschitz constants in 3.9"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "OperatorCostsGaugesAndLogVolumePartII",
+   "what": "gauges on reduced abelian sheaves, Haar log volumes, precision (planned)"
+  },
+  {
+   "roadmap": "OperatorCostsGaugesAndLogVolumePartIII",
+   "what": "the k-linear metric modular on Banach objects over a probe site, rank as slope (planned)"
+  },
+  {
+   "roadmap": "OperatorCostsGaugesAndLogVolumePartIV",
+   "what": "metric modulars on bounded products, finite Banach rank (planned)"
+  },
+  {
+   "roadmap": "WeightedOperatorSeriesAndLatticeMaps",
+   "what": "named in the filed text (planned)"
+  },
+  {
+   "roadmap": "BanachRankAndIntegralForms",
+   "what": "named in the filed text (planned)"
+  },
+  {
+   "roadmap": "LatticeRealizationsAndTheProductFormula",
+   "what": "named in the filed text (planned)"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal (planned)"
+  }
+ ],
+ "gaps": []
+}
