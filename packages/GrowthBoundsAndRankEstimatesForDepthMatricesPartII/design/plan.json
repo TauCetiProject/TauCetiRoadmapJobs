@@ -1,0 +1,1075 @@
+{
+ "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartII",
+ "title": "Growth bounds and rank estimates for depth matrices, part II",
+ "parent": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+ "summary": "Supplier part of the roadmap family whose end goal is the statement (LeadingTermsOfLFunctionsOfAbelianVarieties), given named inputs, that for abelian varieties over number fields the order of vanishing of the L-function at s = 1 is the rank and the leading coefficient is the predicted one; reached through GrowthBoundsAndRankEstimatesForDepthMatricesPartIII and RankTestsAndFrameConditionsPartIII. Builds matrices of arrows with chosen-sum products over topologised preadditive categories, weight systems with twelve laws, labels with support functions and penalties, depth weights of families of matrices between depth sequences, and proves the penalty along a chain, the excursion bound, the grading of paths by slack, the estimates for sums over arbitrary sets of paths and for iterated products along chains of polynomial length, and the graph form over finite quivers.",
+ "baseline": {
+  "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "tauceti": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Matrices of arrows and families indexed by depths",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "DepthMatrices.chainComp",
+     "statement": "Composite f_1 >> ... >> f_n : X_0 -> X_n of arrows f_k : X_(k-1) -> X_k, the arrow from first to last object of the composable arrows they define (identity for n = 0). (i) n copies of g compose to g^n; (ii) a zero factor gives 0; (iii) linear over a commutative semiring: (a_1 f_1) >> ... >> (a_n f_n) = (a_1...a_n)(f_1 >> ... >> f_n); (iv) recursion f_1 >> (f_2 >> ... >> f_n) agrees with the functor's arrow.",
+     "hypotheses": [
+      "C a category; (ii) zero morphisms; (iii) C linear over a commutative semiring R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Chain.lean (chain, chain_nil, chain_cons, map_chain, chain_naturality, chain_pow, chain_zero, chain_smul)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.ComposableArrows.hom",
+      "mathlib:CategoryTheory.ComposableArrows.map'_comp",
+      "mathlib:CategoryTheory.ComposableArrows.naturality'",
+      "mathlib:CategoryTheory.ComposableArrows.homMk",
+      "mathlib:CategoryTheory.ComposableArrows.mkOfObjOfMapSucc",
+      "mathlib:CategoryTheory.Functor.mapComposableArrows",
+      "mathlib:List.prod_replicate",
+      "mathlib:CategoryTheory.End.monoid",
+      "mathlib:CategoryTheory.Limits.zero_comp",
+      "mathlib:CategoryTheory.Limits.comp_zero",
+      "mathlib:Fin.prod_univ_succ",
+      "mathlib:CategoryTheory.Linear.smul_comp",
+      "mathlib:CategoryTheory.Linear.comp_smul"
+     ],
+     "api": [
+      {
+       "name": "DepthMatrices.chainComp_cons",
+       "role": "recursion",
+       "statement": "the composite of f_1..f_n is f_1 >> composite of f_2..f_n; identity for n = 0"
+      },
+      {
+       "name": "DepthMatrices.chainComp_map",
+       "role": "functoriality",
+       "statement": "a functor sends the composite to the composite of the images"
+      },
+      {
+       "name": "DepthMatrices.chainComp_naturality",
+       "role": "naturality",
+       "statement": "f_k >> t_k = t_(k-1) >> g_k for all k gives composite(f) >> t_n = t_0 >> composite(g)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "chainComp_nil",
+       "kind": "degenerate",
+       "statement": "n = 0 gives the identity; (iii) reads id = 1 id"
+      },
+      {
+       "name": "chainComp_smul_two",
+       "kind": "computation",
+       "statement": "(2 f) >> (3 g) = 6 (f >> g) in Q-vector spaces"
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "definition",
+     "name": "DepthMatrices.ArrowMatrix",
+     "statement": "Matrices F : X -> Y between families of objects, entries F(y, x) : X_x -> Y_y (output first); product topology, entrywise group and scalars; diag and 1_X with zero morphisms; under (T) sums of matrices are entrywise (Pi.hasSum, Pi.summable, Pi.tsum_apply).",
+     "hypotheses": [
+      "C a category; topologies on Hom sets for the topology; C preadditive for the group; C linear for scalars"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Mat.lean (Mat, diag, id, hasSum_iff, summable_iff, tsum_apply)"
+     },
+     "prerequisites": [
+      "mathlib:Pi.hasSum",
+      "mathlib:Pi.summable",
+      "mathlib:Pi.tsum_apply",
+      "mathlib:CategoryTheory.Mat_.Hom",
+      "tauceti:CategoryTheory.Mat_.smul_apply"
+     ],
+     "api": [
+      {
+       "name": "DepthMatrices.ArrowMatrix.ext",
+       "role": "extensionality",
+       "statement": "matrices with equal entries are equal"
+      },
+      {
+       "name": "DepthMatrices.ArrowMatrix.toMat",
+       "role": "compatibility",
+       "statement": "for finite index sets a matrix is a morphism of Mat_ with f x y = F(y, x)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_case_mat",
+       "kind": "compatibility",
+       "statement": "for finite index sets the product is composition in Mat_; the transposed reading reverses the order"
+      }
+     ]
+    },
+    {
+     "id": "0.2b",
+     "kind": "theorem",
+     "name": "DepthMatrices.ArrowMatrix.mul_assoc_of_summable",
+     "statement": "Composites, summable pairs and triples, the chosen-sum product (F.G)(z,x) = tsum_y F(y,x) >> G(z,y); zero factors; finite-support rule and diagonal factors; under (TP): negation, additivity and scalars on summable pairs; for a summable triple with sum L, L is a composite of (F.G, H) and of (F, G.H) when the inner pairs are summable, so both bracketings equal L.",
+     "hypotheses": [
+      "(T) for the finite-support rules",
+      "(TP) for negation, additivity, scalars and associativity"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Mat.lean (comp, Pair, HasComp, Triple, zero_comp, comp_zero, diag_comp_apply, comp_diag_apply, id_comp, comp_id, neg_comp, add_comp, smul_comp, Triple.assoc); TopCat.lean (IsTopCat)"
+     },
+     "prerequisites": [
+      "mathlib:hasSum_sum_of_ne_finset_zero",
+      "mathlib:tsum_eq_sum",
+      "mathlib:hasSum_single",
+      "mathlib:tsum_eq_single",
+      "mathlib:tsum_neg",
+      "mathlib:Summable.tsum_add",
+      "mathlib:HasSum.map",
+      "mathlib:HasSum.prod_fiberwise",
+      "mathlib:IsTopologicalAddGroup.regularSpace",
+      "target:0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ones_square_zero",
+       "kind": "degenerate",
+       "statement": "over End = R, the N x N matrix of ones has square 0 by the junk value"
+      },
+      {
+       "name": "bracketings_differ",
+       "kind": "non-example",
+       "statement": "F = ones column, G(z,y) = [y >= z], H = difference: (F.G).H = 0 while F.(G.H) = (0,-1,-1,...); the triple is not summable"
+      }
+     ]
+    },
+    {
+     "id": "0.2c",
+     "kind": "definition",
+     "name": "DepthMatrices.ArrowMatrix.chainProd",
+     "statement": "Paths p = (p_0..p_n) of a chain of matrices, path terms tau_F(p) (composite of F_k(p_k, p_(k-1)), identity for n = 0), path-summability, iterated product PiF = 1 for n = 0 and F_1.Pi(F_2..F_n); chains of two (three) are path-summable iff the pair (triple) is summable.",
+     "hypotheses": [
+      "(T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/MatChain.lean (MPath, pathTerm, chain, SummablePath, summablePath_two_iff, summablePath_three_iff)"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.hasSum_iff",
+      "target:0.1",
+      "target:0.2b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2d",
+     "kind": "theorem",
+     "name": "DepthMatrices.ArrowMatrix.hasSum_pathTerm_chainProd",
+     "statement": "Path expansion: under (TP), if every tail (F_k..F_n) is path-summable, the path terms from x to y have sum (PiF)(y, x).",
+     "hypotheses": [
+      "(TP)",
+      "every tail path-summable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/MatChain.lean (HasPath.cons, PathsOK.cons, PathsOK.nil)"
+     },
+     "prerequisites": [
+      "mathlib:HasSum.sigma",
+      "mathlib:HasSum.map",
+      "target:0.2c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2e",
+     "kind": "theorem",
+     "name": "DepthMatrices.ArrowMatrix.coord_identities",
+     "statement": "Coordinates iota_x, pi_x, restrictions incl_p, proj_p, masks mask_p, finite sums sigma-iota_m, sigma-pi_m: products of two or three with at most one other factor are summable under (T), bracketings agree; column/row extraction, iota_x.pi_x = 1, incl.proj = 1, proj.incl = mask, sum_m sigma-pi_m.sigma-iota_m = 1, mask_p.mask_q = mask_(p and q), block criterion.",
+     "hypotheses": [
+      "(T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Biproduct.lean (inj, proj, inj_proj_self, inj_proj_ne, proj_inj_sum): finite sums only; general statement here"
+     },
+     "prerequisites": [
+      "target:0.2b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "DepthMatrices.ArrowMatrix.map_mul",
+     "statement": "Entrywise change of coefficients P(F) along a functor: identity, composition, injective for faithful P; additive P: additive, diag and 1 preserved; linear scalars; continuity for P continuous on Hom sets; additive continuous P preserves sums, composites, summable pairs and triples, and, with Hausdorff Hom groups in D, chosen sums and products of summable pairs.",
+     "hypotheses": [
+      "functor P : C -> D",
+      "(b): topologised Hom sets, P continuous on each; C, D preadditive and P additive for sums"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Mat/Map.lean (map, map_identity, map_map, map_injective, map_diag, map_id, continuous_map, map_tsum, HasComp.map, Pair.map, map_comp, Triple.map)"
+     },
+     "prerequisites": [
+      "mathlib:HasSum.map",
+      "mathlib:Summable.map_tsum",
+      "mathlib:Continuous.piMap",
+      "mathlib:CategoryTheory.Functor.mapMat_",
+      "mathlib:CategoryTheory.Functor.map_smul",
+      "mathlib:CategoryTheory.Functor.map_zero",
+      "mathlib:CategoryTheory.Functor.map_id",
+      "target:0.2b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_functor",
+       "kind": "non-example",
+       "statement": "the functor to the one-arrow category kills every matrix: faithfulness is needed for injectivity"
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "DepthMatrices.ArrowMatrix.conj_mul",
+     "statement": "Conjugation F^(alpha,beta)(y,x) = alpha_x^-1 >> F(y,x) >> beta_y (Iso.homCongr entrywise): additive bijection, homeomorphism under (TI), composition of conjugations; composites, summable pairs and triples correspond; (F.G)^(alpha,gamma) = F^(alpha,beta).G^(beta,gamma) with Hausdorff targets; unit families F^(u,v) = (u_x v_y^-1) F; exponential gauge F^(p,q) = e^(p(x)-q(y)) F.",
+     "hypotheses": [
+      "C preadditive; (TI) for the topological statements; (c) C linear over a commutative semiring, RCLike for the gauge"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Mat/Rescale.lean (rescale, rescale_rescale, rescale_cancel, rescale_comp_pair, HasComp.rescale, Pair.rescale, Triple.rescale): exponential gauge only; general statement here"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Iso.homCongr",
+      "mathlib:CategoryTheory.Iso.homCongr_comp",
+      "mathlib:CategoryTheory.Iso.homCongr_refl",
+      "mathlib:CategoryTheory.Iso.homCongr_trans",
+      "mathlib:CategoryTheory.Iso.homCongr_symm",
+      "mathlib:CategoryTheory.Linear.homCongr",
+      "mathlib:CategoryTheory.Linear.units_smul_comp",
+      "mathlib:Function.LeftInverse.map_tprod",
+      "target:0.2b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_convention",
+       "kind": "computation",
+       "statement": "u_x = 2, v_y = 4 gives F/2; the reversed reading gives 2F"
+      },
+      {
+       "name": "identity_needs_same_iso",
+       "kind": "non-example",
+       "statement": "(1_X)^(id, 2 id) = 2, not 1"
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "definition",
+     "name": "DepthMatrices.DepthShape",
+     "statement": "Depth shapes (iota, d : iota -> Z) with |d| grading iota over a point of size 0 (finite balls, counts moderate in l(n)), hence countable; depth sequences; formats of families of shapes (absolute depths grade over u); reindexing, change of size, constant families, gluing; (c) formats of chain vertices from the start and the edge targets.",
+     "hypotheses": [
+      "u : A -> R for formats"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Shape.lean (Shape, DSeq, Format, Format.reindex, Format.const); BSD/Depth/DepthBasic.lean (format_cases_of); BSD/Depth/Chain.lean (Format.vertices)"
+     },
+     "prerequisites": [
+      "mathlib:Set.Finite.countable",
+      "mathlib:Set.countable_iUnion",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:0.2",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "int_shape",
+       "kind": "computation",
+       "statement": "Z with d = id has balls of 2n + 1 elements"
+      },
+      {
+       "name": "nat_zero_not_shape",
+       "kind": "non-example",
+       "statement": "N with d = 0: the ball of radius 0 is infinite"
+      },
+      {
+       "name": "format_needs_size",
+       "kind": "non-example",
+       "statement": "{1..a} at depth 0 has format over u_a = a but not over u = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Weight systems",
+   "targets": [
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "DepthMatrices.WeightSystem",
+     "statement": "A weight system S on (C, R) is a predicate F in S(u, r, w) on families of arrows with size u, tag r, weight w; lawful under laws (1)-(12): reindexing, size change by Pol, tag raise, weight change by w <= w' + p (p in Pol(u)), gluing, zero, identities at (0,0), sums, negatives, composites (tags and weights add), chain composites for n in Pol(u), and series over sets graded by deg over u at (|u| + l(deg), r, w - deg) are summable with good chosen sums. Linear law for a normed field; reindexing relation between two universes.",
+     "hypotheses": [
+      "R an additive commutative monoid and a join-semilattice",
+      "C satisfies (T)",
+      "index sets in a fixed universe w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/System.lean (WSys, WSys.Law, WSys.LawLinear); BSD/Depth/Defs.lean (WSys.Reindexes)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:0.1"
+     ],
+     "api": [
+      {
+       "name": "DepthMatrices.WeightSystem.Reindexes.refl",
+       "role": "reflexivity",
+       "statement": "a lawful system reindexes to itself"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponential_system",
+       "kind": "computation",
+       "statement": "on End = R, |F_i| <= exp(w_i + P(|u_i|)) is lawful and R-lawful"
+      },
+      {
+       "name": "all_good_not_lawful",
+       "kind": "non-example",
+       "statement": "the system of all families fails law (12): the constant family 1 over N graded by the identity is not summable"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "DepthMatrices.WeightSystem.Good.sum",
+     "statement": "Consequences of the laws: weight monotonicity, differences, transport; identities and partial identities; support; finite sums with #J_i in Mod(u); scalars for k-lawful systems; small arrows under (TP).",
+     "hypotheses": [
+      "S lawful"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/System.lean (WSys.Good.of_le, sub, of_eqToHom, of_partial_id, smul_const, sum, small); BSD/Depth/DepthBasic.lean (WSys.Good.of_support)"
+     },
+     "prerequisites": [
+      "mathlib:tsum_fintype",
+      "mathlib:Summable.tendsto_atTop_zero",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.20",
+     "kind": "theorem",
+     "name": "DepthMatrices.WeightSystem.Good.series_univ",
+     "statement": "Law (12) and 1.7(d) hold for sets J_i of the universe w of index sets, not only of the lowest universe.",
+     "hypotheses": [
+      "S lawful with index sets in universe w",
+      "J_i in universe w graded over u (resp. finite with #J_i in Mod(u))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/System.lean (WSys.Law, the series law): the lowest-universe form; this general form is new"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.summable_iff",
+      "mathlib:Equiv.tsum_eq",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Labels",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "DepthMatrices.Label",
+     "statement": "Labels l = (a, b, K), a <= b, K > 0; s_l(y) = max(e^-a y, e^-b y), the support function of [e^-b, e^-a]; phi_l(x,y) = -(x - s_l(y))+/K; order by interval inclusion and K, join (min a, max b, max K); product l.m = (a_l + a_m, b_l + b_m, max(K_l, e^-a_l K_m)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Label.lean (Label, s, phi, single, basic, le_iff, sup_a, mul_K, s_mono, phi_nonpos, phi_eq_zero, phi_le_phi, phi_mono); BSD/Depth/Regular.lean (phi_iff, delay_le, delay_choice)"
+     },
+     "prerequisites": [
+      "tauceti:Set.realSupportFunction_segment",
+      "tauceti:TauCeti.supportFunction_convexHull",
+      "mathlib:ConvexOn.le_max_of_mem_segment",
+      "mathlib:max_le_iff",
+      "mathlib:div_le_iff₀",
+      "mathlib:max_le_max",
+      "mathlib:div_le_div₀",
+      "mathlib:NonemptyInterval",
+      "mathlib:NonemptyInterval.fst_sup",
+      "mathlib:Prod.instSemilatticeSup"
+     ],
+     "api": [
+      {
+       "name": "DepthMatrices.Label.s_eq_realSupportFunction",
+       "role": "compatibility",
+       "statement": "s_l(y) is the real support function of the segment [e^-b, e^-a] at y"
+      },
+      {
+       "name": "DepthMatrices.Label.phi_iff",
+       "role": "characterisation",
+       "statement": "-phi_l(x,y) <= p iff x - s_l(y) <= pK and 0 <= p"
+      }
+     ],
+     "tests": [
+      {
+       "name": "s_sign",
+       "kind": "computation",
+       "statement": "l = (-1,2,1): s_l(1) = e, s_l(-1) = -e^-2; the variant e^-a y fails at y = -1"
+      },
+      {
+       "name": "product_noncommutative",
+       "kind": "non-example",
+       "statement": "(1,1,1).(0,0,e) = (1,1,1) but (0,0,e).(1,1,1) = (1,1,e)"
+      },
+      {
+       "name": "join_hull",
+       "kind": "computation",
+       "statement": "(0,1,1) join (2,3,5) = (0,3,5)"
+      }
+     ]
+    },
+    {
+     "id": "2.8c",
+     "kind": "theorem",
+     "name": "SemigroupSemidirect.mul_assoc",
+     "statement": "For semigroups A, B and endomorphisms alpha_a of B with alpha_(ab) = alpha_a o alpha_b, (a,u)(b,v) = (ab, u alpha_a(v)) is associative on A x B; with components exchanged it is Mathlib's SemidirectProduct for groups; labels are the instance A = intervals under addition, B = positive reals under max, alpha_[a,b](K) = e^-a K.",
+     "hypotheses": [
+      "A, B semigroups",
+      "alpha : A -> End(B) with alpha_(ab) = alpha_a o alpha_b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Label.lean (the semigroup of labels): labels only; general statement here"
+     },
+     "prerequisites": [
+      "mathlib:SemidirectProduct",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "DepthMatrices.Label.ChainBound",
+     "statement": "m is a chain bound of (l_k) if a_m <= A_n, sum b_k <= b_m, e^(-A_(k-1)) K_k <= K_m; the chain label (A_n, sum b_k, max_k e^(-A_(k-1)) K_k), budget 1 for n = 0, is a chain bound; l.m bounds (l, m); beta bounds (beta..beta); labels above the chain label are chain bounds, exactly so for n >= 1; the chain label is the iterated product.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Label.lean (ChainBound, chain, chainBound_chain); BSD/Depth/Chain.lean (Two.chainBound)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.8c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9b",
+     "kind": "theorem",
+     "name": "DepthMatrices.Label.ChainBound.sum_phi_le",
+     "statement": "Penalty along a chain: if m is a chain bound of l_1..l_n (n >= 0), then sum_k phi_(l_k)(x_(k-1), x_k) <= phi_m(x_0, x_n) for all reals; for n = 0, 0 <= phi_m(x_0, x_0).",
+     "hypotheses": [
+      "m a chain bound of (l_k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Regular.lean (Label.ChainBound.phi)"
+     },
+     "prerequisites": [
+      "mathlib:Fin.sum_univ_succ",
+      "mathlib:Fin.sum_univ_castSucc",
+      "target:2.8",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "budget_factor",
+       "kind": "non-example",
+       "statement": "l_1 = (-1,-1,1), l_2 = beta, x = (e,1,0): equality -1 = -1 with budget e; budget max K_k = 1 would give -e < -1"
+      },
+      {
+       "name": "beta_chain",
+       "kind": "computation",
+       "statement": "x = (3,1,2): -2 <= -1"
+      },
+      {
+       "name": "empty_chain_negative",
+       "kind": "non-example",
+       "statement": "m = (1,2,1) is no chain bound of the empty chain and phi_m(1,1) < 0"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "definition",
+     "name": "DepthMatrices.Label.Regular",
+     "statement": "A family of labels is regular over u if a, b, log K are in Pol(u); then K, 1/K, s_l(y), phi_l(x,y) are moderate for moderate x, y; regularity passes to reindexing, change of size, joins, products, constants, cases; chain labels of regular families of polynomial length are regular.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Label.lean (Regular); BSD/Depth/Regular.lean (Regular.const, reindex, mono, K, invK, sup, mul, s, phi, chain); BSD/Depth/DepthBasic.lean (Regular.glue)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3",
+      "target:2.8",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10c",
+     "kind": "theorem",
+     "name": "DepthMatrices.Label.excursion",
+     "statement": "Excursion bound: n in Pol(u), labels l_(i,k) regular over (i,k) -> u(i), reals x_(i,v) with end values in Mod(u), p in Mod(u) bounding every -phi_(l_(i,k))(x_(i,k-1), x_(i,k)); then (i,v) -> x_(i,v) is in Mod((i,v) -> u(i)).",
+     "hypotheses": [
+      "n in Pol(u)",
+      "labels regular over (i,k) -> u(i)",
+      "x_(i,0), x_(i,n_i), p in Mod(u)",
+      "-phi <= p_i at every step"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Regular.lean (Label.excursion)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3",
+      "target:2.8",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "regularity_needed",
+       "kind": "non-example",
+       "statement": "u = 0, labels (0,i,1), x = (0,-e^i,0), p = 1: all hypotheses but regularity hold and l(x_(i,1)) >= i"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Depth weights",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "DepthMatrices.DepthWeight",
+     "statement": "Entries e = (i,x,y) with size u*(e) = |u(i)| + l(d_x) + l(d_y); F in D_S(u,l,r,w) if source and target shapes have format over u, l is regular over u and e -> F_i(y,x) is S-good at (u*, r(i), w(i) + phi_(l_i)(d_x, d_y)); bounds B_S(l,r) = one-member D_S(0,l,r,0); propagators; delays; transfer along reindexing systems; F in D_S gives F_i in B_S(l_i, r_i); constant families.",
+     "hypotheses": [
+      "S a weight system",
+      "F_i matrices between depth sequences"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Defs.lean (Entry, Entry.param, DWt, DBound, IsPropagator, Delayed); BSD/Depth/DepthBasic.lean (DWt.rebase, DWt.toBound, DBound.const, DBound.transfer)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "target:0.2",
+      "target:0.5",
+      "target:1.6",
+      "target:2.8",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "decaying_propagator",
+       "kind": "computation",
+       "statement": "on Z, e^(-(x-y)+) is in B_S(beta, 0) in the exponential system; the matrix of ones is not"
+      },
+      {
+       "name": "doubling_delay",
+       "kind": "computation",
+       "statement": "depth x -> 2x has delay log 2 for every K and not log 3"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.rules",
+     "statement": "Rules: reindexing, change of size, tags, weights, labels (l <= m, or nonnegative outputs with a_m <= a_l and K_l <= K_m), gluing; entries at moderate depths; zero, sums, negatives, joined labels, masks; partial identities and diagonals; scalars; finite sums and, under (TP), graded series; B_S(l,r) closed under the operations, 1 in B_S(beta,0), monotone, B_S(l,r) + B_S(l',r') in B_S(l join l', r join r').",
+     "hypotheses": [
+      "S lawful"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/DepthBasic.lean (DWt.reindex, mono, relax, of_le_add, weaken, weaken_nonneg, glue, entry, zero, add, add_sup, neg, mask, of_partial_id, id, diag, smul, smul_moderate, sum, finset_sum, series; DBound.*)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:0.2",
+      "target:0.5",
+      "target:1.6",
+      "target:1.7",
+      "target:2.8",
+      "target:2.10",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lower_delay_only_nonneg",
+       "kind": "non-example",
+       "statement": "l = (0,5,1), m = (0,0,1): s_l = s_m on y >= 0 but phi_l(-1/2,-1) = 0 > -1/2 = phi_m(-1/2,-1)"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.of_cover",
+     "statement": "Finite covers: depth weights along maps f_j : K_j -> I (J finite) covering I glue; empty I; descent along surjections; finite I from bounds; slices over I x J.",
+     "hypotheses": [
+      "S lawful",
+      "J finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (DWt.descend, of_surjective, of_isEmpty, of_cover, of_finite, of_slices)"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.21",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.sum_univ",
+     "statement": "The finite-sum and graded-series rules of 3.12(f) hold for sets J_i of the universe w of index sets.",
+     "hypotheses": [
+      "S lawful",
+      "(dagger) of 3.12",
+      "(TP) for the graded case"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/DepthBasic.lean (DWt.sum, DWt.series): lowest-universe form; this general form is new"
+     },
+     "prerequisites": [
+      "target:1.20",
+      "target:3.11",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Paths and chains",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "DepthMatrices.Path.radiusGrading",
+     "statement": "The radius of a path (largest |d(p_v)| over all vertices, ends included) is attained; paths of radius <= r inject into the product of balls; paths from x to y are countable; under (N) and uniform format of all vertex shapes, the radius grades the sets P_i over u.",
+     "hypotheses": [
+      "(N) n in Pol(u)",
+      "all X_(i,v) of format over (i,v) -> u(i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/MPath/MPathCount.lean (MPath.radius, radius_le_iff, ballEmb, grading)"
+     },
+     "prerequisites": [
+      "mathlib:Finset.sup'_le_iff",
+      "mathlib:Fintype.card_pi",
+      "mathlib:Set.Finite.pi",
+      "mathlib:Set.Finite.countable",
+      "mathlib:Set.countable_iUnion",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.3",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:0.2",
+      "target:0.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radius_three_vertices",
+       "kind": "computation",
+       "statement": "on Z,Z,Z from 0 to 0 the paths of radius <= r number 2r + 1"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "definition",
+     "name": "DepthMatrices.Path.slackGrade",
+     "statement": "Penalty pi(p) = sum_k phi_(l_(i,k))(d(p_(k-1)), d(p_k)) <= 0; slack sigma(p) = natfloor((Phi_i - pi(p))/2); under (B) pi(p) <= Phi_i - 2 sigma(p); without (B) every step has -phi <= 2(sigma(p)+1) - Phi_i; excursion along paths at size |u(i)| + l(sigma(p)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (MPath.penalties, slackGrade, penalties_le_sub, single_bound, slackParam, moderate_depth, moderate_radius)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.floor_le",
+      "mathlib:Nat.lt_floor_add_one",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "grades_computed",
+       "kind": "computation",
+       "statement": "beta labels, depth 3 to 2: paths through 1, 0, -5 have slack 0, 1, 3"
+      },
+      {
+       "name": "without_chain_bound",
+       "kind": "degenerate",
+       "statement": "m = (1,1,1): negative argument, slack 0, step bound 1 <= 4.264"
+      }
+     ]
+    },
+    {
+     "id": "4.15c",
+     "kind": "theorem",
+     "name": "DepthMatrices.Path.slackGrading",
+     "statement": "Grading by slack: under (N), (E), (M), edge labels regular over (i,k) -> u(i) and uniform format of all vertex shapes, sigma is a grading of the sets P_i over u; no chain bound assumed.",
+     "hypotheses": [
+      "(N)",
+      "(E)",
+      "(M)",
+      "l regular over (i,k) -> u(i)",
+      "all vertex shapes of format over (i,v) -> u(i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (MPath.slackGrading)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §1.1",
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:4.14",
+      "target:4.15",
+      "target:2.10c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.pathTerm_good",
+     "statement": "Path terms: under (N), (H), (M), (B), (E) the family (i,p) -> tau_(F_i)(p) is S-good at (|u(i)| + l(sigma(p)), sum r, sum w + Phi_i - 2 sigma(p)); one chain of propagators is path-summable with all its tails, for every set of paths.",
+     "hypotheses": [
+      "(N)",
+      "(H)",
+      "(M)",
+      "(B)",
+      "(E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (DWt.path_grade, IsPropagator.summable_subpaths, IsPropagator.summablePath)"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:1.7",
+      "target:3.11",
+      "target:3.13",
+      "target:4.15"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16b",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.subpath_series",
+     "statement": "Sums over sets of paths with fixed endpoints: under (N), (H), (M), (B), (E), (X), for arbitrary s_i subset P_i the path terms are summable and (tsum_(p in s_i) tau_(F_i)(p))_i in S(u, sum r, sum w + Phi_i).",
+     "hypotheses": [
+      "(N)",
+      "(H)",
+      "(M)",
+      "(B)",
+      "(E)",
+      "(X)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (DWt.subpath_series)"
+     },
+     "prerequisites": [
+      "roadmap:GrowthBoundsAndRankEstimatesForDepthMatrices §3.13",
+      "target:0.5",
+      "target:1.6",
+      "target:4.15c",
+      "target:4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16c",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.subpaths_bound",
+     "statement": "Matrices of path sums: under (N), (H), (M), (B), (X), for arbitrary sets s_i(y,x) of paths, G_i(y,x) = tsum over s_i(y,x) of path terms gives G in D_S(u, m, sum r, sum w); in particular for the chain labels.",
+     "hypotheses": [
+      "(N)",
+      "(H)",
+      "(M)",
+      "(B)",
+      "(X)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (DWt.subpaths_bound, DWt.subpaths)"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:4.16b",
+      "target:2.9",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chain_bound_needed",
+       "kind": "non-example",
+       "statement": "n = 0, u = 0, m = (1,2,1): the identity matrix on N is not in D_S(0, m, 0, 0) in the exponential system"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.chain_bound",
+     "statement": "Chain estimate: under (TP), (N), (X), (H), (M), (B), (PiF_i)_i in D_S(u, m, sum r, sum w); under (N), (X), (H) alone with m_i the chain labels. Chains of propagators are path-summable with the path expansion.",
+     "hypotheses": [
+      "(TP)",
+      "(N)",
+      "(X)",
+      "(H)",
+      "(M)",
+      "(B)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (IsPropagator.pathsOK, DWt.pathsOK, DWt.chain_bound, DWt.chain)"
+     },
+     "prerequisites": [
+      "target:0.2d",
+      "target:4.16",
+      "target:4.16c",
+      "target:2.9",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_chain",
+       "kind": "degenerate",
+       "statement": "n = 0: 1 in D_S(u, m, 0, 0) for chain bounds of the empty chain, as in 3.12(d)"
+      }
+     ]
+    },
+    {
+     "id": "4.17c",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.pow_bound",
+     "statement": "Powers: F in D_S(u,l,r,w) on endomorphisms, n in Pol(u): (F_i^(n_i)) in D_S(u, m, n r, n w) for m regular with m_i a chain bound of n_i copies of l_i; chain labels; beta when l = beta.",
+     "hypotheses": [
+      "(TP)",
+      "S lawful",
+      "n in Pol(u)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (DWt.repeat_bound, DWt.repeat, DWt.repeat_basic)"
+     },
+     "prerequisites": [
+      "target:4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "beta_powers",
+       "kind": "computation",
+       "statement": "the chain label of n copies of beta is beta for every n"
+      }
+     ]
+    },
+    {
+     "id": "4.17d",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.mul_bound",
+     "statement": "Pairs: F in D_S(u,l,r,w), G in D_S(u,m,r',w'): the chains (F_i, G_i) satisfy (H) with labels (l_i, m_i), l.m is a regular chain bound, and under (TP) (F_i.G_i) in D_S(u, l.m, r + r', w + w').",
+     "hypotheses": [
+      "S lawful",
+      "(TP) for the product"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Depth/Chain.lean (Two.chainBound, Two.join); the product consequence is a deduction"
+     },
+     "prerequisites": [
+      "target:3.13",
+      "target:2.9",
+      "target:2.10",
+      "target:4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pair_order",
+       "kind": "computation",
+       "statement": "l = (1,1,1), m = (0,0,e): F.G in B_S((1,1,1)), G.F in B_S((1,1,e))"
+      }
+     ]
+    },
+    {
+     "id": "4.22",
+     "kind": "theorem",
+     "name": "DepthMatrices.DepthWeight.quiverPathSum_bound",
+     "statement": "Sums over the paths of a finite graph: quivers Gamma_i with finite path sets P_i from s_i to t_i, #P_i in Mod(u), lengths in Pol, end shapes of format over u, edge family in D_S((i,e) -> u(i), l, r, w), S lawful, (TP), m regular and a chain bound along every path, r*, w* bounding tag and weight sums along every path: sum over P_i of the iterated products is in D_S(u, m, r*, w*). Canonical choices: join of chain labels (beta if no path), join of tag sums, largest weight sum.",
+     "hypotheses": [
+      "(TP)",
+      "S lawful",
+      "P_i finite, #P_i in Mod(u), lengths in Pol",
+      "end shapes of format over u",
+      "edge family in D_S",
+      "m regular, chain bound along every path",
+      "r*, w* bound the sums along every path"
+     ],
+     "locator": {
+      "source": "OAI26SAC2",
+      "where": "Lemma 55.3(1), p. 389, and the second sentence of Theorem 55.6, p. 391 (graph form, manuscript); no declaration in the collection"
+     },
+     "prerequisites": [
+      "mathlib:Quiver",
+      "mathlib:Quiver.Path",
+      "mathlib:Quiver.Path.length",
+      "target:0.5",
+      "target:2.9",
+      "target:2.10",
+      "target:3.12",
+      "target:4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "acyclic_counts",
+       "kind": "computation",
+       "statement": "finite simple acyclic quiver with N vertices: #P <= 2^(N-2), lengths <= N - 1"
+      },
+      {
+       "name": "hull_label",
+       "kind": "computation",
+       "statement": "chain labels (0,1,1), (2,3,5) give m = (0,3,5)"
+      },
+      {
+       "name": "cycle_excluded",
+       "kind": "non-example",
+       "statement": "a loop on an s-t path gives infinitely many paths"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatrices",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§3.13"
+   ],
+   "what": "l, allowances, Pol and Mod with the rules 1.1(a), 1.1(b)(i)-(vi); sums over finite fibres 1.3(a), counts of dependent products 1.3(c), gluing over finite covers 1.3(d); gradings 3.13(a), codes 3.13(b), operations 3.13(c)(i)-(v); for index types of every universe"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GrowthBoundsAndRankEstimatesForDepthMatricesPartIII",
+   "what": "the grading by slack 4.15(c) for rank estimates; instances of 0.2(e)"
+  },
+  {
+   "roadmap": "RankTestsAndFrameConditionsPartIII",
+   "what": "the chain estimate for products of two propagators, 4.17(d)"
+  },
+  {
+   "roadmap": "MomentBoundsTimeOperatorsAndPrecisionPartII",
+   "what": "weight systems, depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "MomentBoundsTimeOperatorsAndPrecisionPartIII",
+   "what": "weight systems, depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "MomentBoundsTimeOperatorsAndPrecisionPartIV",
+   "what": "weight systems, depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "GluingCellsAndDecayOfTheTruncatedCharacteristicPartII",
+   "what": "depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "CostsOfOperatorsAndHalfSpaceProjectorsPartIII",
+   "what": "depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "WeightedTowersAndComparisonOfGrowthLevelsPartIV",
+   "what": "depth weights and the chain estimate"
+  },
+  {
+   "roadmap": "ClocksAndRealizationsOfPropagatorsPartII",
+   "what": "propagators and the chain estimate"
+  },
+  {
+   "roadmap": "LeadingTermsOfLFunctionsOfAbelianVarieties",
+   "what": "the end goal, through the later parts"
+  }
+ ],
+ "gaps": []
+}

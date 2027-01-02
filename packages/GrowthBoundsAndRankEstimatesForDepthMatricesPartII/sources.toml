@@ -16,7 +16,7 @@ sha256 = "eefbd924ad0a7813dc8a68d216141e0bb3217ed83aa74eb3694d6402b0699191"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["0.1", "0.2", "0.3", "0.4", "0.5", "1.6", "1.7", "2.8", "2.9", "2.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "4.17"]
+cited_for = ["0.1", "0.2", "0.3", "0.4", "0.5", "1.6", "1.7", "1.20", "2.8", "2.9", "2.10", "3.11", "3.12", "3.13", "3.21", "4.14", "4.15", "4.16", "4.17"]
 
 [[source]]
 id = "OAI26SAC2"
@@ -33,7 +33,7 @@ sha256 = "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
 licence_class = "author-page"
 status = "certified"
 accessed = "2027-01-02"
-cited_for = ["What the manuscripts state"]
+cited_for = ["What the manuscripts state", "4.22"]
 
 [[source]]
 id = "OAI26SAC3"
