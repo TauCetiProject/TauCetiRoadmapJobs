@@ -1,0 +1,743 @@
+{
+ "roadmap": "EllipticCurveTorsorPointsPartIII",
+ "title": "Elliptic curve torsor points, part III: sections of theta bundles on the curve, the total height of their zeros, small spanning sections and root discriminants",
+ "parent": "EllipticCurveTorsorPoints",
+ "summary": "Serves the finiteness of Tate–Shafarevich groups (TateShafarevichFiniteness) through EllipticCurveTorsorPointsPartIV and PartV. On a metrized theta model: the spaces Sects(m, d) of sections of level m and degree d as functions on T², their canonical values fee, factorisation and prescribed zeros, elementary sections, the distribution relation and the bound of the total height of the zeros of a split section by the adelic sum of its local bounds (no error term), eigen-sections and Weierstrass monomials, avoidance and the pencil, roots near approximate roots, twisted conjugation and traces, small spanning sections over a split field, the root discriminant of the field of a point from one spanning family (Layer 2, 2.1–2.10, with the Riemann–Roch comparison 2.1(d)); Green scaling, grids at a pad and isometries of worlds (Layer 3, 3.11).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "2",
+   "title": "Sections of theta bundles on the curve",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "EllipticCurveTorsorPointsPartIII.sectionSpace",
+     "statement": "For m ≥ 1, d ∈ ℕ: raise f(x) = f([x])·lead(mx)^d, lower F(P) = F(P̃)/lead(mP̃)^d. (a) Sects(m, d) = {f : T² → ℂ : raise f ∈ S(m²d, 0)}; raise : Sects(m, d) ≃ S(m²d, 0) with inverse lower; finite-dimensional, dim = m²d when m²d > 0. (b) 1 ∈ Sects(m, 0); Sects(m, d)·Sects(m, d′) ⊆ Sects(m, d + d′); f^k ∈ Sects(m, kd); f(n·) ∈ Sects(mn, d) for n ≥ 1. (c) fee_w f(P) = |f(P)|_w·green_w(mP)^d: fee_w f([x]) = |raise f(x)|_w/W_w(m²d, 0, x); fee ≥ 0, = 0 iff f(P) = 0; multiplicative (degrees adding), powers, |c|_w scaling, pull-back (n ≥ 1) fee of f(n·) at level mn is fee f(nP); sum bound loss_w(#s)·r; ultrametric at finite worlds. (d) (argued here) f ∈ Sects(1, d) iff f(P) = p(x(P)) + q(x(P))y(P) off 0 with 2deg p ≤ d, q = 0 or 2deg q + 3 ≤ d, and f(0) = (−1)^(b(d))·(coefficient of weight d); f ↦ p + qy is a linear bijection onto the Riemann–Roch space L(d·O) of y² = x³ + ax + b over ℂ.",
+     "hypotheses": [
+      "E a metrized theta model",
+      "m ≥ 1, d ∈ ℕ",
+      "m²d > 0 for the dimension"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Basic.lean (raiseS, Sects, mem_Sects, lowerS, lowerS_raiseS, raiseS_lowerS, sectsEquiv, finrank_Sects, raiseS_mul, Sects.one, Sects.mul, Sects.pow, Sects.pull, feeS, feeS_pr, feeS_le_iff, feeS_eq_zero, feeS_mul, feeS_pow, feeS_pull, feeS_smul, feeS_sum, feeS_ultra); (d) written here"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.4",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.6",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.15",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "tauceti:WeierstrassCurve.Affine.mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff",
+      "tauceti:WeierstrassCurve.Affine.dim_natCast_zsmul_ofPoint_infinity"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.raise",
+       "role": "construction",
+       "statement": "raise f(x) = f([x])·lead(mx)^d, linear"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.lower",
+       "role": "construction",
+       "statement": "lower F(P) = F(P̃)/lead(mP̃)^d, linear, inverse of raise on S(m²d, 0)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.sectionSpace_equiv",
+       "role": "structure",
+       "statement": "Sects(m, d) ≃ₗ S(m²d, 0)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.finrank_sectionSpace",
+       "role": "computation",
+       "statement": "dim Sects(m, d) = m²d for m²d > 0"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.canonicalValue",
+       "role": "definition",
+       "statement": "fee_w f(P) = |f(P)|_w·green_w(mP)^d"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_weight",
+       "role": "evaluation",
+       "statement": "fee_w f([x]) = |raise f(x)|_w/W_w(m²d, 0, x)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_mul",
+       "role": "structure",
+       "statement": "fee(f·f′) = fee f·fee f′, degrees adding"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_sum_le",
+       "role": "bound",
+       "statement": "fee(Σ_s f_i) ≤ loss_w(#s)·r when each fee f_i ≤ r"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.mem_sectionSpace_one_iff",
+       "role": "characterisation",
+       "statement": "Sects(1, d) = evaluations of L(d·O), value at 0 the leading coefficient"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degree_zero",
+       "kind": "degenerate",
+       "statement": "Sects(m, 0) = constants, dimension 1 although m²·0 = 0"
+      },
+      {
+       "name": "level_one_degree_one",
+       "kind": "computation",
+       "statement": "Sects(1, 1) = ℂ·σ_E"
+      },
+      {
+       "name": "value_at_origin",
+       "kind": "non-example",
+       "statement": "x with value 0 at 0 is not in Sects(1, 2); x_E (value 1) is"
+      },
+      {
+       "name": "weight_form_origin",
+       "kind": "compatibility",
+       "statement": "both sides of the weight form equal |f(0)|_w at P = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.exists_section_of_sum_eq_zero",
+     "statement": "(a) f ∈ Sects(m, d), f ≠ 0: for each world w there are R_1..R_(m²d) and c_w > 0 with f(P) = 0 iff P = R_i and fee_w f(P) = c_w·∏δ_w(P − R_i); finitely many zeros. (b) split section with zeros R (injective family of m²d points): f ≠ 0 vanishing at every R_i; then (a) with these R_i, cf split with zeros R for c ≠ 0, zeros determined up to reindexing, uniqueness given a value at P, every g vanishing at the R_i is a multiple. (c) For every family R_1..R_(m²d) with Σ R_i = 0 some f ≠ 0 vanishes exactly at the R_i; split if R injective; normalised f(P) = 1 at P not a zero.",
+     "hypotheses": [
+      "f ∈ Sects(m, d)",
+      "Σ R_i = 0 in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Split.lean (zero_of_factor, Sects.factor, Sects.factor_one, Sects.finite_zeros, SplitS, SplitS.factor, SplitS.eq_zero, SplitS.smul, SplitS.unique, SplitS.proportional, exists_of_sum, exists_split, exists_normalized)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:EllipticCurveEnvironments §1.3",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.15"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.IsSplitSection",
+       "role": "definition",
+       "statement": "f ∈ Sects(m, d), f ≠ 0, vanishing at an injective family of m²d points"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.IsSplitSection.canonicalValue_eq",
+       "role": "evaluation",
+       "statement": "fee_w f = c_w·∏δ_w(· − R_i)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.IsSplitSection.eq_smul",
+       "role": "characterisation",
+       "statement": "every g vanishing at the R_i is a multiple of f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "abel_needed",
+       "kind": "non-example",
+       "statement": "m = d = 1, R_1 = R ≠ 0: no section of ℂ·σ_E vanishes exactly at R"
+      },
+      {
+       "name": "two_zeros",
+       "kind": "computation",
+       "statement": "m = 1, d = 2, 2R ≠ 0: x_E − x(R)σ_E² is split with zeros (R, −R)"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_pair",
+     "statement": "(a) σ_E ∈ Sects(1, 1), equivariant over every K, fee σ_E = δ_w, σ_E^d with fee δ_w^d. (b) x_E ∈ Sects(1, 2), equivariant over every K, fee ≤ s_w, fee = 1 at a finite world where ρ_w < 1. (c) even d: x_E^(d/2) has fee ≤ 1 at pads over good primes, = 1 where δ < 1. (d) pair(f, g)(P) = f(P + A)g(P − A)c(P, A)^d ∈ Sects(1, 2d) with fee pair·green(A)^(2d) = fee f(P + A)·fee g(P − A); equivariant over K when f, g are and A ∈ E(K).",
+     "hypotheses": [
+      "f, g ∈ Sects(1, d)",
+      "A ∈ T²",
+      "d even in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Operations.lean (sigmaS, covariant_sigmaS, feeS_sigmaS_pow, xS, covariant_xS, feeS_xS, feeS_xS_unit, exists_xS_even, pairS, feeS_pairS, Sects.pairS, covariant_pairS)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.sigmaE",
+       "role": "construction",
+       "statement": "0 at 0, 1 elsewhere"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.xE",
+       "role": "construction",
+       "statement": "1 at 0, x(P) elsewhere"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.pair",
+       "role": "construction",
+       "statement": "paired translation by A"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pair_zero",
+       "kind": "compatibility",
+       "statement": "A = 0: pair = f·g, identity = product law"
+      },
+      {
+       "name": "xE_good_prime",
+       "kind": "computation",
+       "statement": "|x(P)|_e = p² at a good prime: fee x_E = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.sum_height_le_asum",
+     "statement": "f split with zeros R_1..R_(m²d), equivariant over alg. (a) Balance: field-finite C with asum C = Σ height(R_i) and fee_w f(P) = exp C(w)·∏δ_w(P − R_i). (b) Distribution relation: k ≥ 1, field-finite D, asum D = 0, δ_w(kP) = exp D(w)·∏_(t∈G_k) δ_w(P − t). (c) Headline: B field-finite with fee_w f(P) ≤ exp B(w) for all w, P ⇒ Σ height(R_i) ≤ asum B. (d) f equivariant over a number field K, fee ≤ 1 at finite worlds, ≤ e^H at archimedean ⇒ Σ height(R_i) ≤ H.",
+     "hypotheses": [
+      "f split with zeros R",
+      "f equivariant over alg (over a number field K in (d))",
+      "B field-finite",
+      "k ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Balance.lean (Covariant.mem_of_defined, Sects.algebraic_zero, exists_tors_avoiding, SplitS.algebraic, SplitS.balance, split_sigmaS, delta_distribution); ShaFiniteness/Section/Height.lean (SplitS.sum_height_le, SplitS.sum_height_le_arch)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.2",
+      "roadmap:EllipticCurveTorsorPoints §2.2",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.IsSplitSection.balance",
+       "role": "structure",
+       "statement": "fee_w f = exp C(w)·∏δ_w(· − R_i), asum C = Σ height(R_i)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.delta_distribution",
+       "role": "structure",
+       "statement": "δ_w(kP) = exp D(w)·∏δ_w(P − t), asum D = 0"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.sum_height_le_of_arch",
+       "role": "bound",
+       "statement": "Σ height(R_i) ≤ H under the fee ≤ 1 / ≤ e^H hypotheses"
+      }
+     ],
+     "tests": [
+      {
+       "name": "k_one",
+       "kind": "degenerate",
+       "statement": "k = 1: D = 0"
+      },
+      {
+       "name": "good_prime",
+       "kind": "computation",
+       "statement": "pad over a good odd prime, k = 2, P ≠ 0, ρ(P) < 1: both sides ρ(P), D = 0"
+      },
+      {
+       "name": "two_zero_section",
+       "kind": "computation",
+       "statement": "c ∈ ℚ with c³ + ac + b ≠ 0, R ≠ 0 with x(R) = c (so 2R ≠ 0), f = x_E − cσ_E²: 2·height(R) ≤ log 2 + 2(1 + N)log max(2, C_geo) + ht(c)"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.span_eigenSection",
+     "statement": "(a) eig_t (t ∈ G_m) = lower of x ↦ ψ_(mx)(t̃)/lead(t̃) ∈ Sects(m, 1); eig_t(P) = 0 iff t + mP = 0; eig_t(P + s) = χ_m(t, s)eig_t(P). (b) g·t = s ⇒ g(eig_t(P)) = eig_s(g·P). (c) the eig_t are a basis of Sects(m, 1); Sects(m, 1) stable under G_m-translation. (d) fee eig_t(P) = δ(mP + t)/green(t); |m|_w ≤ loss_w(m²)s_w green_w(t); fee(m·eig_t) ≤ loss_w(m²)s_w². (e) mon_i (lowered m_(m²d,i)) ∈ Sects(m, d), equivariant over every K, spanning, fee ≤ s_w^(2m²d); conjugates stay in Sects(m, d). (f) C = 2log(a_E·max(2, C_geo)): the f ∈ Sects(1, d) equivariant over ℚ with fee ≤ 1 finite, ≤ e^(Cd) archimedean span Sects(1, d).",
+     "hypotheses": [
+      "m ≥ 1",
+      "t ∈ G_m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Eigen.lean (eigS, Sects_eigS, eigS_zero, eigS_add, map_eigS, eigS_independent, span_eigS, Sects.add_grid, feeS_eigS, green_grid_bound, feeS_eigS_bound); ShaFiniteness/Section/Monomials.lean (monS, Sects_monS, covariant_monS, feeS_monS, Sects.expansion, Sects.conj, span_monS, cheap_span_Sects)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:EllipticCurveEnvironments §1.3",
+      "roadmap:EllipticCurveEnvironments §2.5",
+      "roadmap:EllipticCurveEnvironments §2.6",
+      "roadmap:EllipticCurveEnvironments §3.10",
+      "roadmap:EllipticCurveEnvironments §4.11",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.6",
+      "roadmap:EllipticCurveEnvironmentsPartII §3.11",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.15",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.4",
+      "roadmap:EllipticCurveEnvironmentsPartIII §2.8",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.eigenSection",
+       "role": "construction",
+       "statement": "eig_t"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.monomialSection",
+       "role": "construction",
+       "statement": "mon_i"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.eigenSection_translate",
+       "role": "evaluation",
+       "statement": "eig_t(P + s) = χ_m(t, s)eig_t(P)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_eigenSection",
+       "role": "evaluation",
+       "statement": "fee eig_t(P) = δ(mP + t)/green(t)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level_one",
+       "kind": "compatibility",
+       "statement": "eig_0 = σ_E at m = 1"
+      },
+      {
+       "name": "level_two",
+       "kind": "computation",
+       "statement": "four eig_t span Sects(2, 1); eig_0 vanishes on G₂"
+      },
+      {
+       "name": "degree_zero",
+       "kind": "degenerate",
+       "statement": "(f) at d = 0: the constant 1"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.span_mul_of_basePointFree",
+     "statement": "(a) P ∉ s, #s + 2 ≤ m²d ⇒ some f vanishes on s with f(P) ≠ 0; for 2 ≤ m²d every spanning set has a member nonzero at P. (b) #s + 4 ≤ 2m²d ⇒ f, g with f(P)g(P) = 1, fg = 0 on s. (c) Pencil: V ≤ Sects(m, d) base-point free, 0 < m²d, d < n ⇒ V·Sects(m, n) spans Sects(m, d + n). (d) S spans Sects(m, d), 2 ≤ m²d, #ι + 3 ≤ 2m²d, P_i distinct ⇒ (f(P_i)g(P_i))_i span ℂ^ι.",
+     "hypotheses": [
+      "finite s",
+      "m²d bounds as stated",
+      "d < n in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Pencil.lean (avoid, free, avoid_two, pencil_pair, pencil, pencil_span, free_of_span); ShaFiniteness/Section/Eval.lean (eval_pairs_span)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:EllipticCurveEnvironmentsPartII §1.5",
+      "mathlib:Module.Dual.exists_forall_mem_ne_zero_of_forall_exists"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "avoid_sharp",
+       "kind": "non-example",
+       "statement": "m = 1, d = 2, s = {Q} with 2Q ≠ 0, P = −Q: no f"
+      },
+      {
+       "name": "pencil_needs_d_lt_n",
+       "kind": "non-example",
+       "statement": "d = n = 2: products span 3 < 4 dimensions"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.split_near",
+     "statement": "Finite world w. (a) ρ(Q) < ρ(P) ⇒ δ(P)² = δ(P + Q)δ(P − Q); ρ(Q) ≤ ρ(P), ρ(Q) < 1 ⇒ δ(P + Q) ≤ δ(P). (b) f ≠ 0, ρ(Q − P) < 1, fee f(P) < fee f(Q) ⇒ zero R with ρ(R − P) < ρ(Q − P). (c) separated approximate roots with probes ⇒ f split with zeros S_i, ρ(S_i − R_i) < r, unique.",
+     "hypotheses": [
+      "w a finite world",
+      "f ∈ Sects(m, d), f ≠ 0",
+      "r < 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Perturb.lean (delta_mid, delta_add_lt, delta_add_le, ne_of_probe, Sects.root_near, Sects.split_near)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "strict",
+       "kind": "non-example",
+       "statement": "Q = P ≠ 0, ρ(P) < 1: δ(P)² > 0 = δ(2P)δ(0)"
+      },
+      {
+       "name": "good_prime_units",
+       "kind": "computation",
+       "statement": "ρ(Q) < 1 = ρ(P) at a good prime: δ(P ± Q) = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.canonicalValue_twist",
+     "statement": "T a twist. (a) killed by m ⇒ m·twist_g(P) = g·(mP); Sects(m, 1) stable under twisted conjugation. (b) twist_g(0) = 0 for g fixing K ⇒ equivariance over K equivalent for the two actions; twist-equivariance over ℚ ⇒ equivariance over alg; f(P) ∈ K for P T-defined over K; fee of the twisted conjugate at twist_g P = fee at w·g of f at P; fee_(w′) f(twist_g P) = fee_w f(P) when |g(z)|_(w′) = |z|_w. (c) traces tr_x f of LDTE III §1.5(d) for act = twist. (d) descent by traces (LDTE III §1.5(e)).",
+     "hypotheses": [
+      "T a twist of E",
+      "killed by m where stated",
+      "K a number field in (c)–(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Twist.lean (Twist.Killed.nsmul_twist, Sects.conj_twist, covariant_untwist, Covariant.untwist, Covariant.mem_twist, feeS_conj_twist, Covariant.fee_twist); ShaFiniteness/Section/Descent.lean (archLift, traceFn, Covariant.conj_eq, Covariant.trace, Covariant.of_trace_mem)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "target:2.1",
+      "target:2.5",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_twist",
+       "kind": "degenerate",
+       "statement": "coc = 0: tautology, transport of green"
+      },
+      {
+       "name": "killed_by_two",
+       "kind": "computation",
+       "statement": "coc in G₂: 2·twist_g(P) = g·(2P)"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.smallSpan_of_split_field",
+     "statement": "(a) small section: f ∈ Sects(m, 1) twist-equivariant over ℚ with fee_w ≤ exp(winf H(w)); SmallSpan(T, m, H): they span Sects(m, 1). (b) C = 1 + 2log a_E + 2log max(2, C_geo). (c) Headline: ∃ C, ∀ T, m ≥ 1 with T killed by m, ∀ number fields K with twist_g(0) = 0 for g fixing K and G_m ⊆ E(K), ∀ H ≥ log[K:ℚ] + adelicCost K + C + 2log m: SmallSpan(T, m, H).",
+     "hypotheses": [
+      "T killed by m, m ≥ 1",
+      "K a number field, 0 T-defined over K, G_m ⊆ E(K)",
+      "H ≥ log[K:ℚ] + adelicCost K + C + 2 log m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Small.lean (SmallS, SmallSpan, SmallS.fin, SmallS.arch, mem_span_smallS_of_trace, smallSpan_of_split_field)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.5",
+      "target:2.5",
+      "target:2.8",
+      "roadmap:EllipticCurveTorsorPoints §2.5",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.10",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12"
+     ],
+     "api": [
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.IsSmallSection",
+       "role": "definition",
+       "statement": "twist-equivariant over ℚ, fee ≤ exp(winf H)"
+      },
+      {
+       "name": "EllipticCurveTorsorPointsPartIII.SmallSpan",
+       "role": "definition",
+       "statement": "small sections span Sects(m, 1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rationals_level_one",
+       "kind": "computation",
+       "statement": "m = 1, K = ℚ, trivial twist: threshold 100 + C; a_E²σ_E small"
+      },
+      {
+       "name": "eigen_cost",
+       "kind": "computation",
+       "statement": "m = 3, t ≠ 0, archimedean world: fee_w(3·eig_t) ≤ 9s_w² ≤ 9a_E²max(2, C_geo)²"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.rdLog_le_of_sections",
+     "statement": "K number field, T twist, X algebraic, O = O(K, X), F = T.field(K, X). (a) instance of SSAAV III §3.8(a) for the twisted action: if S restricted to O spans ℂ^O, f(twist_g X) = g(f(X)) for g fixing K, U spans K over ℚ, then the f(X)·x span F over ℚ. (b) Headline: F a number field, φ injective with φ(X) algebraic, S spans Sects(m, d), 3 ≤ m²d, #O ≤ m²d, f(φ(twist_g X)) = g(f(φ(X))) for g fixing K, fee_w f(φ(X)) ≤ exp(winf H(w)) ⇒ rdLog F ≤ 2(2(H + m²d·height(φ(X))) + adelicCost K + 1 + log[F:ℚ]).",
+     "hypotheses": [
+      "K a number field",
+      "X algebraic",
+      "F a number field (instance)",
+      "φ injective, φ(X) algebraic",
+      "S spans Sects(m, d)",
+      "3 ≤ m²d, #O ≤ m²d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Section/Relative.lean (orbit_span); ShaFiniteness/Section/Discriminant.lean (orbit_discr_eval, section_discr)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.4",
+      "roadmap:SmallSectionsOnAmbientAbelianVarietiesPartIII §3.8",
+      "target:2.1",
+      "target:2.6",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveTorsorPoints §3.6",
+      "roadmap:EllipticCurveTorsorPoints §3.7",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_over_K",
+       "kind": "degenerate",
+       "statement": "trivial twist, X = 0, φ = id, m = 1, d = 3: H ≥ 0 forced; bound implied by rdLog K ≤ adelicCost K"
+      },
+      {
+       "name": "count",
+       "kind": "non-example",
+       "statement": "m²d = 2, #O = 2: #O + 3 ≤ 2m²d fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Green functions, grids at a pad and isometries of worlds",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "EllipticCurveTorsorPointsPartIII.green_scale",
+     "statement": "K a number field. (a) pad e over a good prime, P ∈ E(K): green_e(P) = |e(z)|, z = x(P)/y(P) if P ≠ 0 and ρ_e(P) < 1, else 1. (b) S ⊇ non-good primes, P ∈ E(K), n ∈ ℕ: some z ∈ K ∖ 0 with |z|_w ≤ exp(winf(adelicCost K + n·height(P) + Σ_S log p)(w))·green_w(P)^n. (c) good prime, ρ_e(nP) < 1 ⇒ some τ ∈ G_n with ρ_e(P − τ) < 1. (d) good prime, |n|_e = 1, #ι < n² ⇒ some Q ∈ G_n with ρ_e(Q − P_i) = 1 ∀ i. (e) PadIso(e, d, g): green_d(g·P) = green_e(P), ρ_d(g·P) = ρ_e(P), including transport to a representative pad over K.",
+     "hypotheses": [
+      "K a number field",
+      "e a pad over a good prime in (a), (c), (d)",
+      "S finite containing the primes that are not good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Green/Scale.lean (green_realize, green_scale); ShaFiniteness/Pad/Grid.lean (near_grid, grid_far); ShaFiniteness/Pad/Iso.lean (PadIso, PadIso.green, PadIso.rho, toRep)"
+     },
+     "prerequisites": [
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.1",
+      "roadmap:LocalDifferentsThroughEmbeddingsPartIII §1.6",
+      "target:2.4",
+      "roadmap:EllipticCurveTorsorPoints §2.3",
+      "roadmap:EllipticCurveTorsorPoints §2.4",
+      "roadmap:EllipticCurveEnvironments §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartII §2.7",
+      "roadmap:EllipticCurveEnvironmentsPartII §4.14",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.1",
+      "roadmap:EllipticCurveEnvironmentsPartIII §1.2",
+      "roadmap:LocalDifferentsThroughEmbeddings §3.8",
+      "roadmap:LocalDifferentsThroughEmbeddings §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "origin",
+       "kind": "computation",
+       "statement": "P = 0: green 1 = |e(1)|; |x(P)|_e = p²: |x/y|_e = p⁻¹"
+      },
+      {
+       "name": "grid_sharp",
+       "kind": "non-example",
+       "statement": "#ι = n² with the grid points themselves: no Q"
+      },
+      {
+       "name": "n_one",
+       "kind": "degenerate",
+       "statement": "n = 1: τ = 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurveEnvironments",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.10",
+    "§4.11"
+   ],
+   "what": "torus and grids, Weil pairing, theta data and S(d, z), their calculus and factorisation, theta models with the action, metrized theta models and worlds"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartII",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§2.7",
+    "§3.11",
+    "§4.14",
+    "§4.15"
+   ],
+   "what": "X and Y, dimension of S(d, z), pencil trick, Weierstrass basis, disc function, transport ratio, slack and estimates, weights"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.8"
+   ],
+   "what": "local parameter and separation of torsion, avoidance and packing, coefficient bounds, transport of monomials"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPoints",
+   "sections": [
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7"
+   ],
+   "what": "points over subfields, Green function and chord, canonical height, a_E, twists, fields of definition and orbits"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "§1.1",
+    "§3.8",
+    "§4.10",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "fixed fields, adelicCost and the class of place data with its instance (3.8(g)), worlds and loss, field-finite functions, asum and winf"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddingsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.5",
+    "§1.6"
+   ],
+   "what": "representative pads and PadIso, small integers spanning K, root discriminant from a covered spanning family, equivariant functions and traces, scaling in world form"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIII",
+   "sections": [
+    "§3.8"
+   ],
+   "what": "span and root discriminant of the field of a point under any action"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§0.23",
+    "§0.24",
+    "§5.17a",
+    "§5.17b",
+    "§5.17g"
+   ],
+   "what": "Néron functions and heights of cycles (comparison); two sections added by this roadmap's package"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartIV",
+   "what": "2.1–3.11, among them 2.4(c)–(d), 2.9(c), 2.10(b), 3.11(a)–(e)"
+  },
+  {
+   "roadmap": "EllipticCurveTorsorPointsPartV",
+   "what": "2.4(c), 3.11, 3.11(e)"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIV",
+   "what": "2.8(d), 3.11(e)"
+  },
+  {
+   "roadmap": "EllipticCurveEnvironmentsPartIV",
+   "what": "2.7(a)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "hrpo-neron-translation-distribution",
+   "title": "Translation law of Néron functions; translate form and distribution relation on an elliptic curve",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "Comparison for 2.4(a)–(b), not a route input. (T) For an abelian variety A over a number field L, a Cartier divisor D, a ∈ A(L) and a place v: P ↦ λ(P + a) is a Néron function of τ_a*D whenever λ is one of D. On an elliptic curve E/L with the Néron functions λ_v of (0) from a canonical adelic metric and a nonzero section s of O(N·(0)) with zero divisor Σ(R_i): (i) −log‖s‖_v = Σλ_v(· − R_i) − c_v with Σ n_v c_v = Σ ĥ(R_i); (ii) λ_v(kP) = Σ_(t∈E[k]) λ_v(P − t) − d_v with Σ n_v d_v = 0. Route: theorem of the cube and the uniqueness of canonical metrics (§0.23), laws of §0.24, product formula, Tau Ceti TauCeti.Isogeny.divisorPullback_mulByIntIsogeny_ofPoint.",
+   "needs": "The translate of a Néron function is a Néron function of the translated divisor, and on an elliptic curve the translate form of the canonical metric of a section of O(N·(0)) and the distribution relation of Néron functions hold with constants of the stated global sums.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 0: height classes, the Weil machine and canonical heights (a new section at the end of the layer, after §0.35)"
+  },
+  {
+   "slug": "hrpo-height-of-divisor-of-section",
+   "title": "Height of the divisor of a section bounded by its sup norms",
+   "neededBy": [
+    "2.4"
+   ],
+   "detail": "Comparison for 2.4(c), not a route input. X integral projective of dimension d ≥ 1 over a number field L, M ample with a semipositive adelic metric, s ≠ 0: I(M^d; div s) ≤ I(M^(d+1); X) + deg_M(X)·Σ_v n_v log sup‖s‖_v; on an abelian variety with M symmetric ample canonically metrised I(M^(d+1); X) = 0, and on an elliptic curve with M = O(N·(0)): Σ ĥ(R_i) ≤ Σ_v n_v b_v. Route: normalisation and projection formula; a common power for rational model metrics; on a normal model with M relatively nef, the recursion of §5.17a along s, with Σ_C a_C·deg_M(C) ≥ e·deg_M(X) and sup‖s‖ ≥ |ϖ|^e at each prime (e = min_C a_C/m_C) and the positivity of c₁(M_σ)^d, of mass deg_M(X), at the archimedean places; limits of models (§5.17b). Compared with the divisor formula of Chambert-Loir–Thuillier (Théorème 1.4).",
+   "needs": "The arithmetic intersection of the divisor of a nonzero section of an ample semipositively metrised line bundle is at most that of the variety plus its degree times the weighted sum of the logarithms of the sup norms of the section.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 5: Cosets, finite rank and small points (a new section at the end of the layer, after §5.20)"
+  }
+ ]
+}

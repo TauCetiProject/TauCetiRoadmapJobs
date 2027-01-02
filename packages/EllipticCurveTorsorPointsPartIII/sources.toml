@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads of pp. 22 and 23 checked). Cite printed numbers and pages only, never lines of build/main.tex. Comparison only (filed §12 and the Remarks of filed §§4, 9, 10), never a route input."
-cited_for = ["4", "9", "10", "12"]
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads of pp. 22 and 23 checked). Cite printed numbers and pages only, never lines of build/main.tex. Comparison only (the section Relation to the manuscript and the Remarks of 2.4, 2.9 and 2.10), never a route input."
+cited_for = ["2.4", "2.9", "2.10", "Relation to the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,15 +35,16 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Section/Height.lean (SplitS.sum_height_le, the headline of filed §4). The 19 further files of the locator were read at the same commit through the same service; every declaration named on a filed Source line was found in its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the other manifests of the family."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "3.11"]
 
 [[source]]
 id = "chambertloirthuillier2009"
 authors = "Antoine Chambert-Loir, Amaury Thuillier"
 title = "Mesures de Mahler et équidistribution logarithmique"
-year = 2006
+year = 2009
 venue = "Ann. Inst. Fourier (Grenoble) 59 (2009), no. 3, 977-1014"
 arxiv = "math/0612556v2"
+doi = "10.5802/aif.2454"
 locator_scheme = "theorem"
 locator = "Théorème 1.4 (p. 5 of arXiv v2)"
 url = "https://arxiv.org/abs/math/0612556v2"
@@ -53,5 +54,5 @@ sha256 = "16259f1cd06f5e1de5ccbbb5417d724d3018c2f5614a2d06bd07aa2e17d05ec5"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v2; the key and file the HeightsRationalPointsAndObstructions manifest on the board uses for this paper. Théorème 1.4 is the divisor formula for an admissible metrized bundle and a section; M2 cites it as [8, Theorem 1.4] for the bound after its Definition 2.10. For the addition to HeightsRationalPointsAndObstructions §5.17b that filed §4 asks (its source line), not for a route of this roadmap. Printed page = page position (running head of p. 6 checked)."
-cited_for = ["4"]
+version_note = "arXiv v2; the key and file the HeightsRationalPointsAndObstructions manifest on the board uses for this paper. Théorème 1.4 is the divisor formula for an admissible metrized bundle and a section; M2 cites it as [8, Theorem 1.4] for the bound after its Definition 2.10. Compared with the section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 5 (the height of the divisor of a section), whose route is the model recursion of that roadmap; cited in the comparison of 2.4, not for a route. Printed page = page position (running head of p. 6 checked). The year is that of the journal article (Ann. Inst. Fourier 59, 2009); the arXiv deposit is of December 2006."
+cited_for = ["2.4"]
