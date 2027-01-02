@@ -1,0 +1,578 @@
+{
+ "roadmap": "AmbientAbelianVarietiesPartII",
+ "title": "Ambient abelian varieties, part II: line bundles, the cube law, standard embeddings and re-embedding",
+ "parent": "AmbientAbelianVarieties",
+ "summary": "Line bundles on the projective algebraic sets of AmbientAbelianVarieties, described by classes of frames and identified with invertible sheaves with bases on the reduced scheme; the cube law for irreducible projective algebraic sets, from the scheme theorems; quadraticity, law data and standard ambient abelian varieties; the re-embedding by (x, −x) and the standard re-embedding of every ambient abelian variety. A supplier of AmbientAbelianVarietiesPartIII–V on the way to the finiteness of Tate–Shafarevich groups of abelian varieties over number fields.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "4",
+   "title": "Line bundles on projective algebraic sets",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "AmbientAbelianVarieties.LineBundle",
+     "statement": "Line bundles on a projective algebraic set X: assignments x ↦ L_x ∈ U(X)/R_x (nowhere-zero functions modulo those regular at x), locally represented by one nowhere-zero function; a commutative group under pointwise product. Regularity for L at x (f/u regular at x for u of class L_x), frames, the local rules, equality by common frames, patching. Γ(L), products of sections, open supports, density, nonzero products on irreducible X; trivialising sections and their laws; the bijection Γ(M) → Γ(L) by a trivialising section of L/M. Pic(X) = line bundles modulo those with a trivialising section, cls; cls(L) = 1 iff L has a trivialising section, normalisable to 1 at any point; cls(L) = cls(M) iff L/M has one.",
+     "hypotheses": [
+      "X a projective algebraic set (AmbientAbelianVarieties Conventions)",
+      "irreducibility of X for the nonzero-product clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/Core.lean (Line, Line.RegAt, Line.exists_frame, Line.regAt_one, Line.ext, Line.exists_line); SAV/Line/Sections.lean (Line.Γ, Line.mul_ne_zero_of_mem, Line.Unit, Pic, cls, Line.exists_unit)"
+     },
+     "prerequisites": [
+      "roadmap:AmbientAbelianVarieties §1.1(d)",
+      "roadmap:AmbientAbelianVarieties §1.2(a)"
+     ],
+     "api": [
+      {
+       "name": "regAt_iff_div_frame",
+       "role": "characterisation",
+       "statement": "for a frame g of L at x, f is regular for L at x iff f/g is regular at x"
+      },
+      {
+       "name": "ext_of_common_frames",
+       "role": "extensionality",
+       "statement": "two line bundles with a common frame at every point are equal"
+      },
+      {
+       "name": "exists_of_patching",
+       "role": "constructor",
+       "statement": "functions t_x nonzero near x with t_x/t_y regular at y for y near x are the frames of some line bundle"
+      },
+      {
+       "name": "unit_mul_bijective",
+       "role": "structure",
+       "statement": "a trivialising section u of L/M gives the bijection f ↦ uf from Γ(M) onto Γ(L)"
+      },
+      {
+       "name": "cls_eq_one_iff",
+       "role": "characterisation",
+       "statement": "cls(L) = 1 iff L has a trivialising section, which may be taken equal to 1 at any given point"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "on ℙ⁰ the only line bundle is 1 and Pic is trivial"
+      },
+      {
+       "name": "two points",
+       "kind": "non-example",
+       "statement": "on {[1:0],[0:1]} the two indicator functions are nonzero sections of 1 with product 0: the product clause needs irreducibility"
+      },
+      {
+       "name": "classes versus bundles",
+       "kind": "non-example",
+       "statement": "on the cubic y²z = x³ + z³, [−1]*O(1) ≠ O(1) as line bundles while their classes agree"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "AmbientAbelianVarieties.hyper",
+     "statement": "O(1): the unique line bundle with every coordinate function a section; regularity for O(1)^d through coord_i^d; forms_d ⊆ Γ(O(1)^d); completion; X full (every f with f/coord_i^d regular wherever coord_i ≠ 0 is a form of degree d) iff Γ(O(1)^d) = forms_d for all d ∈ ℕ; saturation in degree d gives Γ(O(1)^d) = forms_d; saturated in every degree implies full. Pullback φ* (a homomorphism, characterised for regular φ by s∘φ regular for φ*L at x when s is regular for L at φ(x)); functoriality, constants pull back to 1, classes preserved, sections along a regular right inverse; presentations of degree d are sections of O(1)^d/φ*O(1), conversely when X is full. O(1) on products, pairs, slices and closed subsets.",
+     "hypotheses": [
+      "X, Y projective algebraic sets",
+      "φ regular for the laws of pullback",
+      "X full for the converse on presentations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/Basic.lean (hyper, regAt_hyper_pow, forms_le_Γ, Full.Γ_eq, full_of_Γ_le, Line.RegAt.exists_mul_form); SAV/Line/Full.lean (Full); SAV/Line/Saturation.lean (Saturated.Γ_eq, eventually_Γ_eq, full_of_saturated); SAV/Line/Pull.lean (pull, Line.comp_mem_iff, Presents.mem_Γ, Full.presents_iff); SAV/Line/Product.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:AmbientAbelianVarieties §1.1(b)",
+      "roadmap:AmbientAbelianVarieties §1.2(a)",
+      "roadmap:AmbientAbelianVarieties §1.2(b)",
+      "roadmap:AmbientAbelianVarieties §1.3(a)",
+      "roadmap:AmbientAbelianVarieties §1.3(b)",
+      "roadmap:AmbientAbelianVarieties §1.4(b)"
+     ],
+     "api": [
+      {
+       "name": "eq_hyper",
+       "role": "characterisation",
+       "statement": "a line bundle of which every coordinate is a section is O(1)"
+      },
+      {
+       "name": "pull_comp",
+       "role": "functoriality",
+       "statement": "(ψ∘φ)* = φ*ψ* for regular φ, ψ; id* = id; constant maps pull back to 1"
+      },
+      {
+       "name": "Presents.mem_Γ",
+       "role": "compatibility",
+       "statement": "a presentation of φ of degree d is a section of O(1)^d/φ*O(1)"
+      },
+      {
+       "name": "Full.presents_iff",
+       "role": "characterisation",
+       "statement": "on full X, sections of O(1)^d/φ*O(1) are exactly the presentations of degree d"
+      },
+      {
+       "name": "prod_hyper",
+       "role": "compatibility",
+       "statement": "O(1) on X × Y is pr₁*O(1)·pr₂*O(1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two points not full",
+       "kind": "non-example",
+       "statement": "on {[1:0],[0:1]}, Γ(O(1)^0) has dimension 2 while forms_0 has dimension 1"
+      },
+      {
+       "name": "fullness in the converse",
+       "kind": "non-example",
+       "statement": "on {[1:0],[0:1]}, O(1) = 1 and s = 1 is a section of O(1)^0/id*O(1) but the only presentation of id of degree 0 is 0"
+      },
+      {
+       "name": "conic map",
+       "kind": "computation",
+       "statement": "for ℙ¹ → ℙ², [u₀:u₁] ↦ [u₀²:u₀u₁:u₁²], the constant 1 presents φ in degree 2, φ*O(1) = O(1)², the only presentation of degree 1 is 0, and coord_0 presents φ in degree 3"
+      },
+      {
+       "name": "cubic negation",
+       "kind": "computation",
+       "statement": "on y²z = x³ + z³, −ε is a trivialising section of O(1)/[−1]*O(1) equal to 1 at O, and [−1]*O(1) ≠ O(1)"
+      }
+     ]
+    },
+    {
+     "id": "4.2d",
+     "kind": "theorem",
+     "name": "AmbientAbelianVarieties.lineBundleEquivInvertibleSheaf",
+     "statement": "(i) For every open V of 𝒳, restriction to closed points is a ring isomorphism from O_𝒳(V) onto the functions on V(ℂ) regular at every point. (ii) The functions regular for L form an invertible sheaf ℒ_L on 𝒳 whose fibre at x ∈ X is identified with ℂ by evaluation; L ↦ (ℒ_L, bases) is a bijection onto isomorphism classes of invertible sheaves with bases of the fibres at the points of X, multiplicative. (iii) L ↦ class of ℒ_L induces a group isomorphism λ_X : Pic(X) ≅ LineBundleClass 𝒳; Γ(L) = H⁰(𝒳, ℒ_L). (iv) ℒ_(O(1)^d) ≅ i^*O(d) with polynomials going to forms; λ_X(cls O(1)^d) = class of i^*O(d) for d ∈ ℤ; X full iff every global section of i^*O(d) comes from a polynomial of degree d. (v) λ_X(cls φ*M) is the pullback of λ_Y(cls M) along the morphism φ̃ of a regular φ. (vi) λ on products of pullbacks along projections. (vii) For irreducible X, 𝒳 is integral, proper, geometrically integral over ℂ, and 𝒳 × 𝒴 → 𝒴 is proper, flat, finitely presented with geometrically integral fibres over a reduced Noetherian base.",
+     "hypotheses": [
+      "X a projective algebraic set with scheme 𝒳 (AmbientAbelianVarieties Conventions)",
+      "φ : X → Y regular in (v)",
+      "X irreducible in (vii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/Core.lean, module documentation (line bundles with a chosen basis at every point, frames with regular-unit transitions); the comparison itself is argued here, as in the routes of filed §§1–2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:AmbientAbelianVarieties §1.2(a)",
+      "roadmap:AmbientAbelianVarieties §1.2(b)",
+      "roadmap:AmbientAbelianVarieties §1.3(a)",
+      "roadmap:AmbientAbelianVarieties §3.10(e)",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.mk_eq_one_iff",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.pullback",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mk",
+      "tauceti:TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible_iff_exists_isOpenCover",
+      "tauceti:AlgebraicGeometry.Proj.twistingSheaf",
+      "tauceti:AlgebraicGeometry.Proj.isBasis_basicOpen_pos",
+      "tauceti:AlgebraicGeometry.Proj.lineBundleClass_twistingSheaf_eq_zpow",
+      "tauceti:TauCeti.SymmetricAlgebra.lineBundleClass_twistingSheaf_eq_zpow",
+      "tauceti:TauCeti.AlgebraicGeometry.isReduced_pullback_of_perfectField",
+      "tauceti:TauCeti.AlgebraicGeometry.bijOn_preimage_irreducibleComponents_of_isSepClosed",
+      "mathlib:AlgebraicGeometry.Proj",
+      "mathlib:AlgebraicGeometry.IsReduced",
+      "mathlib:AlgebraicGeometry.basicOpen_eq_bot_iff",
+      "mathlib:AlgebraicGeometry.pointEquivClosedPoint",
+      "mathlib:AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace",
+      "mathlib:nonempty_inter_closedPoints",
+      "mathlib:AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible"
+     ],
+     "api": [
+      {
+       "name": "regularFunctionsEquiv",
+       "role": "comparison",
+       "statement": "O_𝒳(V) ≅ functions on V(ℂ) regular at every point, by restriction to closed points"
+      },
+      {
+       "name": "toInvertibleSheaf",
+       "role": "construction",
+       "statement": "the invertible sheaf ℒ_L of functions regular for L, with evaluation bases"
+      },
+      {
+       "name": "picEquiv",
+       "role": "comparison",
+       "statement": "λ_X : Pic(X) ≅ LineBundleClass 𝒳, cls L ↦ class of ℒ_L"
+      },
+      {
+       "name": "picEquiv_hyper",
+       "role": "compatibility",
+       "statement": "λ_X(cls O(1)^d) is the class of the restricted twisting sheaf O(d), d ∈ ℤ"
+      },
+      {
+       "name": "picEquiv_pull",
+       "role": "functoriality",
+       "statement": "λ_X(cls φ*M) = pullback along φ̃ of λ_Y(cls M)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "projective line",
+       "kind": "compatibility",
+       "statement": "λ and Tau Ceti picardDegreeEquiv give Pic(ℙ¹) ≅ ℤ with cls O(1) ↦ 1"
+      },
+      {
+       "name": "two points",
+       "kind": "computation",
+       "statement": "for {[1:0],[0:1]} the global sections of O_𝒳 form ℂ² while degree-0 polynomials give ℂ: not full"
+      },
+      {
+       "name": "bases needed",
+       "kind": "non-example",
+       "statement": "on the cubic, 1 and O(1)/[−1]*O(1) have isomorphic invertible sheaves but non-isomorphic bases"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The cube law, standard embeddings and re-embedding",
+   "targets": [
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "AmbientAbelianVarieties.cubeLaw",
+     "statement": "The cube law holds: for all projective algebraic sets X, Y, Z, (1) if X is irreducible and L is a line bundle on X × Y, {y : cls(L|X×{y}) = 1} is closed in Y; (2) if X is irreducible, x₀ ∈ X, cls(L|X×{y}) = 1 for every y and cls(L|{x₀}×Y) = 1, then cls(L) = 1; (3) if X, Y, Z are irreducible with points x₀, y₀, z₀ and L on X × (Y × Z) has class 1 on the three faces through them, then cls(L) = 1.",
+     "hypotheses": [
+      "no group law, smoothness or normality on X, Y, Z",
+      "irreducibility as stated in each field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/CubeLaw.lean (CubeLaw); SAV/Line/Cube.lean (cubeLaw)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.2d",
+      "roadmap:AmbientAbelianVarieties §3.10(e)",
+      "roadmap:JacobianChallenge §E.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.4",
+      "roadmap:ComplexComparisonPartII §C3.2d.2",
+      "roadmap:ComplexComparisonPartII §C3.2d.3",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §7.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §7.6.1",
+      "mathlib:closure_closedPoints"
+     ],
+     "api": [
+      {
+       "name": "CubeLaw",
+       "role": "definition",
+       "statement": "the conjunction of the three fields, quantified over all projective algebraic sets"
+      },
+      {
+       "name": "cubeLaw",
+       "role": "theorem",
+       "statement": "the cube law holds, with no hypothesis"
+      }
+     ],
+     "tests": [
+      {
+       "name": "three faces",
+       "kind": "non-example",
+       "statement": "on (ℙ¹)³, pr₁*O(1) is trivial on {x₀} × ℙ¹ × ℙ¹ but not on the other faces"
+      },
+      {
+       "name": "reducible seesaw",
+       "kind": "non-example",
+       "statement": "for X two points and Y = ℙ¹, the bundle trivial on {a} × Y and O(1) on {b} × Y has trivial rows and column at a but is not trivial"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "AmbientAbelianVarieties.standard",
+     "statement": "(a) Under the cube law, for L on an ambient abelian variety X with cls([−1]*L) = cls(L) and regular x, y : S → X: cls((x+y)*L)·cls((x−y)*L) = cls(x*L)²·cls(y*L)² and cls((n·x)*L) = cls(x*L)^(n²). (b) Law data (ν_n, π, M_(n,i), A_(i,j)), validity (normalisations, multiplicative identities, forms of degree n² and 2, equivariance under stable g), standard = full with valid law data; for standard X: the forms, ν_n and π trivialising sections of N_n and Q, π(0,0) = 1, rationality over a field of definition. (c) Under the cube law every full X with cls([−1]*O(1)) = cls(O(1)) is standard; conversely standard X has symmetric class of O(1). (d) By 5.3, (a) and (c) hold with no class argument.",
+     "hypotheses": [
+      "X an ambient abelian variety",
+      "the cube law in (a) and (c), supplied by 5.3 in (d)",
+      "X full with cls([−1]*O(1)) = cls(O(1)) in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/Quadratic.lean (cls_parallelogram, cls_zsmul); SAV/Line/Standard.lean (LawData, LawData.Valid, Standard, normer, para, mulPoly, dup, addPoly and their lemmas); SAV/Line/StandardLine.lean (normer_unit, para_unit, symmetric); SAV/Line/StandardProof.lean (standard)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.2d",
+      "target:5.3",
+      "roadmap:AmbientAbelianVarieties §1.3(a)",
+      "roadmap:AmbientAbelianVarieties §1.5(b)",
+      "roadmap:AmbientAbelianVarieties §1.5(e)",
+      "roadmap:AmbientAbelianVarieties §1.5(g)",
+      "roadmap:AmbientAbelianVarieties §2.6(a)",
+      "roadmap:AmbientAbelianVarieties §2.6(b)",
+      "roadmap:AmbientAbelianVarieties §2.6(c)",
+      "roadmap:AmbientAbelianVarieties §2.6(d)",
+      "roadmap:AmbientAbelianVarieties §2.7(b)",
+      "roadmap:AmbientAbelianVarieties §3.10(e)",
+      "roadmap:LocalDifferentsThroughEmbeddings §1.1(d)",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A0.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A1.5",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety",
+      "gap:hrpo-multiplication-by-forms"
+     ],
+     "api": [
+      {
+       "name": "LawData.Valid",
+       "role": "definition",
+       "statement": "the validity conditions of (b)"
+      },
+      {
+       "name": "Standard",
+       "role": "definition",
+       "statement": "full with valid law data"
+      },
+      {
+       "name": "normer_unit",
+       "role": "compatibility",
+       "statement": "ν_n is a trivialising section of O(1)^(n²)/[n]*O(1)"
+      },
+      {
+       "name": "para_unit",
+       "role": "compatibility",
+       "statement": "π is a trivialising section of O(1)²/((x+y)*O(1)·(x−y)*O(1)) on X × X"
+      },
+      {
+       "name": "Defined.normer_mem",
+       "role": "rationality",
+       "statement": "ν_n(x) ∈ F when X is defined over F and x is rational over F"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ν₀ and ν₁",
+       "kind": "computation",
+       "statement": "ν_0 = 1 from M_(0,i) constant and ν_0(0) = 1; ν_1 = 1 from ν_1 = ν_1²"
+      },
+      {
+       "name": "diagonal",
+       "kind": "characterisation",
+       "statement": "π(x,x) = ν_2(x) is exactly the agreement of A_(i,j)(x,x) with D_i(x)·coord_j(0)"
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "on ℙ⁰: ν_n = 1, π = 1, M_(n,0) = x₀^(n²), A_(0,0) = w₀₀²"
+      },
+      {
+       "name": "cubic",
+       "kind": "non-example",
+       "statement": "on y²z = x³ + z³, ν_(−1) = −ε is not constant and π(0,y) = −1 at points led by X: π is not symmetric"
+      },
+      {
+       "name": "small n",
+       "kind": "degenerate",
+       "statement": "n = 0 and n = −1 of (a) reduce to 4.2(b) and the symmetry hypothesis"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "AmbientAbelianVarieties.exists_standard_reembedding",
+     "statement": "(a) X′ = X with coordinates coord_i(x)·coord_j(−x) is an ambient abelian variety, the identity a re-embedding, negation permutes its coordinates; if negation permutes the coordinates of X then forms_d(X′) = forms_(2d)(X) and saturation in degree 2d gives saturation of X′ in degree d. (b) Every ambient abelian variety has a re-embedding saturated in every degree, hence full, with negation permuting coordinates and [−1]*O(1) = O(1). (c) ReembedKit (every ambient abelian variety has a standard re-embedding) holds by reembedKit given the conclusion of 5.4(c) for every X. (d) Every ambient abelian variety has a standard re-embedding compatible with conjugation (no hypothesis).",
+     "hypotheses": [
+      "X an ambient abelian variety",
+      "in (c) the explicit hypothesis of reembedKit"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAV/Line/Reembed.lean (ReembedKit); SAV/Line/ReembedProof.lean (nextPV, NegPerm, nextAV_forms, nextAV_saturated, mk_of_bound, reembed_negPerm, reembedKit); SAV/Finiteness.lean (afterBaseChange, mordellWeil)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.3",
+      "target:5.4",
+      "roadmap:AmbientAbelianVarieties §1.1(b)",
+      "roadmap:AmbientAbelianVarieties §1.2(b)",
+      "roadmap:AmbientAbelianVarieties §1.3(a)",
+      "roadmap:AmbientAbelianVarieties §1.3(b)",
+      "roadmap:AmbientAbelianVarieties §1.4(b)",
+      "roadmap:AmbientAbelianVarieties §1.5(g)",
+      "roadmap:AmbientAbelianVarieties §2.6(a)",
+      "roadmap:AmbientAbelianVarieties §2.6(b)",
+      "roadmap:AmbientAbelianVarieties §2.6(d)"
+     ],
+     "api": [
+      {
+       "name": "nextAV",
+       "role": "construction",
+       "statement": "the re-embedding X′ by the coordinates of (x, −x)"
+      },
+      {
+       "name": "reembed_negPerm",
+       "role": "theorem",
+       "statement": "a re-embedding saturated in every degree on which negation permutes the coordinates"
+      },
+      {
+       "name": "ReembedKit",
+       "role": "definition",
+       "statement": "every ambient abelian variety has a standard re-embedding"
+      },
+      {
+       "name": "reembedKit",
+       "role": "theorem",
+       "statement": "ReembedKit from the conclusion of 5.4(c) for every X"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "for ℙ⁰ every step is the identity"
+      },
+      {
+       "name": "symmetrisation",
+       "kind": "computation",
+       "statement": "the identity X → X′ pulls O(1) of X′ back to O(1)·[−1]*O(1)"
+      },
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "on the cubic, −ε·coord_Y² lies in forms_1(E′) but not in forms_2(E)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "AmbientAbelianVarieties",
+   "sections": [
+    "Conventions",
+    "§1.1(b)",
+    "§1.1(d)",
+    "§1.2(a)",
+    "§1.2(b)",
+    "§1.3(a)",
+    "§1.3(b)",
+    "§1.4(b)",
+    "§1.5(b)",
+    "§1.5(e)",
+    "§1.5(g)",
+    "§2.6(a)",
+    "§2.6(b)",
+    "§2.6(c)",
+    "§2.6(d)",
+    "§2.7(b)",
+    "§3.10(e)"
+   ],
+   "what": "projective algebraic sets, regularity, regular maps, Segre products, saturation, minors, constants, ambient abelian varieties with conjugation, equivariant representatives, the scheme 𝒳 and regular maps as morphisms (base roadmap; board design stage)"
+  },
+  {
+   "roadmap": "LocalDifferentsThroughEmbeddings",
+   "sections": [
+    "Conventions",
+    "§1.1(d)"
+   ],
+   "what": "Amb, AutC, fixing; the fixed-field criterion"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§2.11"
+   ],
+   "what": "Pic as H¹ of the units"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§E.1"
+   ],
+   "what": "theorem of the cube over a field"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A0.1",
+    "§A1.4",
+    "§A1.5"
+   ],
+   "what": "field adapter; seesaw; cube and multiplication pullbacks"
+  },
+  {
+   "roadmap": "ComplexComparisonPartII",
+   "sections": [
+    "§C3.2d.2",
+    "§C3.2d.3"
+   ],
+   "what": "representability and separatedness of Picard spaces"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§7.2",
+    "§7.6.1"
+   ],
+   "what": "universal functions; relative Picard sheaf and its kernel sequence"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§0.25",
+    "§5.9d",
+    "Layer 0 (addition)"
+   ],
+   "what": "quartic duplication and presentations, compared in 5.4; the addition (A2)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "AmbientAbelianVarietiesPartIII",
+   "what": "4.1(b), 4.2(a)–(c), 5.3, 5.4(b)–(c)"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartIV",
+   "what": "5.3, 5.4"
+  },
+  {
+   "roadmap": "AmbientAbelianVarietiesPartV",
+   "what": "4.1(c), 4.2, 4.2d, 5.3, 5.4(a), 5.5(c)"
+  },
+  {
+   "roadmap": "ArcsAndDiscsOnAmbientAbelianVarieties",
+   "what": "5.4, 5.4(b)–(c) (and its Parts II–IV)"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIII",
+   "what": "5.4(b)"
+  },
+  {
+   "roadmap": "SmallSectionsOnAmbientAbelianVarietiesPartIV",
+   "what": "4.1(b), 4.2, 5.4(b)"
+  },
+  {
+   "roadmap": "AbelianTorsorPoints",
+   "what": "4.1(b), 4.2(a)–(b), 5.4(b) (and its later parts)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "hrpo-multiplication-by-forms",
+   "title": "Multiplication by n and the sum–difference map by forms on a projectively normal abelian variety",
+   "neededBy": [
+    "5.4"
+   ],
+   "detail": "Let A be an abelian variety over a field k and L a symmetric very ample line bundle, rigidified at 0, whose complete linear system embeds A projectively normally; let φ_n : L^(n²) ≅ [n]^*L (n ∈ ℤ) and ψ : L² ⊠ L² ≅ (x+y, x−y)^*(L ⊠ L) be the rigidified isomorphisms of AbelianSchemesAndArithmeticModuli §A1.5. (i) For every n ∈ ℤ, [n] is given by homogeneous polynomials of degree n² in a basis of H⁰(L) without common zero on A, and (x, y) ↦ (x+y, x−y) by polynomials of degree 2 in the Segre coordinates of A × A. (ii) Any two isomorphisms between the same line bundles on a power of A built from the φ_n and ψ by pullback along homomorphisms, tensor products, inverses and composition are equal. (iii) φ_n, ψ commute with extension of k and with every automorphism of k preserving A, L, the rigidification and the basis; the polynomials of (i) can be chosen fixed by all such automorphisms. Route: §A1.5; projective normality and Künneth lift pulled-back sections; rigidified isomorphisms differ by a constant equal to 1 at 0; pivot normalisation of the lift. Filed as the addition (A2) to §0.25; a comparison for 5.4(b)–(c), not a route input.",
+   "needs": "The classical form of the presentations by forms of multiplication by every integer n (degree n²) and of the sum–difference map (degree 2 in Segre coordinates), with uniqueness and equivariance of the rigidified isomorphisms.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 0: height classes, the Weil machine and canonical heights"
+  }
+ ]
+}
